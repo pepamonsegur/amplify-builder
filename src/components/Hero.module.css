@@ -1,0 +1,96 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* or whatever height you want */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: var(--space-lg);
+}
+
+/* Floating pill */
+.floatingPill {
+  position: absolute;
+  top: var(--space-sm);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  backdrop-filter: blur(10px);
+  z-index: 2;
+}
+
+.heroContent {
+  margin-top: var(--space-xxl);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: center;
+  text-align: center;
+}
+
+/* Logo box */
+.logoBox img {
+  width: 120px;
+  height: auto;
+}
+
+/* Text box */
+.textBox h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.textBox p {
+  font-size: 16px;
+  margin-top: var(--space-xs);
+}
+
+/* Responsive: 2 columns on desktop */
+@media screen and (min-width: 768px) {
+
+  .content {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    align-items: center;
+  }
+
+  .logoBox {
+    flex: 0 0 200px;
+  }
+
+  .textBox {
+    flex: 1;
+    padding-left: var(--space-lg);
+  }
+
+  .textBox h1 {
+    font-size: var(--space-xl);
+  }
+
+  .textBox p {
+    font-size: 18px;
+  }
+}

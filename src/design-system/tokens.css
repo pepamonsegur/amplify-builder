@@ -1,0 +1,30 @@
+:root {
+  --color-primary: #ffcc00;
+  --color-primary-hover: #e6c800;
+  --color-secondary: #000000;
+  --color-text: #000000;
+  --color-outline: black;
+  --color-outline-bg-hover: #fefae0;
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+
+  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Helvetica Neue', sans-serif;
+
+  --font-button: 'Helvetica Neue', sans-serif;
+  --font-size-button: 16px;
+  --button-min-width: 140px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  --border-width: 2px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+}

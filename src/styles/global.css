@@ -1,0 +1,38 @@
+/* Reset default margins, paddings, borders */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Set default font, background, color */
+body {
+  font-family: system-ui, sans-serif;
+  background-color: white;
+  color: black;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Remove list styles */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Remove anchor default styles */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Set media to display block */
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

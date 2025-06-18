@@ -6,7 +6,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+}
+
+.heroGradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9));
+  z-index: 1;
+  pointer-events: none;
 }
 
 .media {
@@ -14,57 +24,54 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
   object-fit: cover;
   z-index: 0;
 }
 
 .content {
-  position: relative;
+  display: flex;
+  padding-top: 15rem;
+  flex-direction: column;
   z-index: 1;
-  text-align: center;
-  padding: var(--space-lg);
+  max-width: 75rem;
 }
 
 /* Floating pill */
 .floatingPill {
-  position: absolute;
-  top: var(--space-sm);
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.2);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 14px;
-  backdrop-filter: blur(10px);
   z-index: 2;
+  justify-content: center;
+  align-items: center;
+  padding-top: var(--space-lg);
+  display: flex;
+  position: fixed;
+  inset: 0% 0% auto;
 }
 
-.heroContent {
-  margin-top: var(--space-xxl);
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
+.floatingPillContainer {
+  grid-column-gap: var(--space-lg);
+  grid-row-gap: var(--space-lg);
+  background: var(--color-action-content);
+  border-radius: 99999px;
+  flex-flow: wrap;
+  justify-content: center;
   align-items: center;
-  text-align: center;
+  padding: var(--space-md);
+  display: flex;
+}
+
+.floatingPillItem {
+    grid-column-gap: var(--space-xs);
+    display: flex;
 }
 
 /* Logo box */
 .logoBox img {
-  width: 120px;
+  width: 400px;
   height: auto;
 }
 
-/* Text box */
-.textBox h1 {
-  font-size: 28px;
-  margin: 0;
-}
-
-.textBox p {
-  font-size: 16px;
-  margin-top: var(--space-xs);
+.textBox {
+  color: var(--color-action);
 }
 
 /* Responsive: 2 columns on desktop */
@@ -75,10 +82,11 @@
     justify-content: space-between;
     text-align: left;
     align-items: center;
+    gap: 20%;
   }
 
   .logoBox {
-    flex: 0 0 200px;
+    flex: 0 0 400px;
   }
 
   .textBox {
@@ -86,11 +94,8 @@
     padding-left: var(--space-lg);
   }
 
-  .textBox h1 {
-    font-size: var(--space-xl);
+  p {
+    color: var(--color-action-content);
   }
 
-  .textBox p {
-    font-size: 18px;
-  }
 }

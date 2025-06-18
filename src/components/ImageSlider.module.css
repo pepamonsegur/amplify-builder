@@ -1,71 +1,65 @@
 .sliderSection {
-  background-color: black;
   padding: var(--space-xlg) var(--space-md);
-  color: white;
-}
-
-.title {
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.2;
-  text-transform: uppercase;
-  margin-bottom: var(--space-md);
-  font-family: var(--font-heading);
-}
-
-.subtitle {
-  font-size: 14px;
-  text-transform: uppercase;
-  color: #aaa;
-  margin-bottom: var(--space-sm);
 }
 
 .slider {
-  padding-bottom: var(--space-md);
-}
-
-.card {
-  background-color: #111;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  text-align: center;
+  width: 100%;
 }
 
 .card img {
   width: 100%;
   height: auto;
-  object-fit: cover;
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
-  aspect-ratio: 3 / 4;
+  display: block;
+  border-radius: var(--radius-md);
 }
 
 .card p {
-  margin-top: var(--space-sm);
-  font-weight: 600;
-  font-size: 14px;
-  color: white;
+  margin-top: var(--space-md);
+  font-size: var(--font-body-sm:); /* Ajusta según tu sistema tipográfico */
+  color: var(--color-action-content);
 }
 
-.swiper-button-next,
-.swiper-button-prev {
-  color: white;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 10px;
-  border-radius: 50%;
-  transition: background 0.2s ease;
-  top: 45%;
+.navWrapper {
+  position: relative;
+  display: flex;
+  justify-content: space-between; /* Spread pagination and buttons */
+  align-items: center;
+  padding-top: var(--space-xl);
+  gap: var(--space-md);
 }
 
-.swiper-button-next:hover,
-.swiper-button-prev:hover {
-  background: rgba(255, 255, 255, 0.3);
+.navWrapperPagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-xs);
 }
 
-.swiper-pagination-bullet {
-  background: white;
-  opacity: 0.4;
+.navWrapperButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-md);
 }
 
-.swiper-pagination-bullet-active {
-  opacity: 1;
+.navButton {
+  position: static !important;
+  /* border: 1px solid var(--color-action-content);
+  border-radius: 50%; */
+  flex: none;
+  padding: var(--space-xs);
+  background: transparent;
+}
+
+.title {
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+  color: var(--color-action-content);
+}
+
+.subtitle {
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
 }

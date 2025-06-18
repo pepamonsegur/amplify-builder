@@ -1,9 +1,9 @@
 .button {
   font-family: var(--font-button);
   font-weight: 700;
-  font-size: var(--font-size-button);
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-md);
+  font-size: var(--font-body-sm);
+  padding: var(--space-md) var(--space-md);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   text-transform: uppercase;
   transition: all 0.2s ease-in-out;

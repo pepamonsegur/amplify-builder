@@ -1,30 +1,100 @@
 :root {
-  --color-primary: #ffcc00;
-  --color-primary-hover: #e6c800;
-  --color-secondary: #000000;
-  --color-text: #000000;
-  --color-outline: black;
-  --color-outline-bg-hover: #fefae0;
-  --color-bg: #ffffff;
-  --color-text: #1a1a1a;
+  /* 🎨 Brand */
+  --color-primary: #FFEA00;
+  --color-primary-hover: #E6C800;
 
+  --color-secondary: #000000;
+  --color-alert: #CB0000;
+
+  /* ✏️ Text & Content (black-based) */
+  --color-text: #1A1A1A;
+  --color-content: #000000;
+  --color-content-80: rgba(0, 0, 0, 0.8);
+  --color-content-60: rgba(0, 0, 0, 0.6);
+  --color-content-40: rgba(0, 0, 0, 0.4);
+  --color-content-20: rgba(0, 0, 0, 0.2);
+  --color-content-10: rgba(0, 0, 0, 0.1);
+  --color-content-5:  rgba(0, 0, 0, 0.05);
+
+  /* 🟡 Action (yellow-based) */
+  --color-action: #FFEA00;
+  --color-action-80: rgba(255, 234, 0, 0.8);
+  --color-action-60: rgba(255, 234, 0, 0.6);
+  --color-action-40: rgba(255, 234, 0, 0.4);
+  --color-action-20: rgba(255, 234, 0, 0.2);
+  --color-action-10: rgba(255, 234, 0, 0.1);
+  --color-action-5:  rgba(255, 234, 0, 0.05);
+
+  --color-action-content: #FFFFFF;
+  --color-action-content-80: rgba(255, 255, 255, 0.8);
+  --color-action-content-60: rgba(255, 255, 255, 0.6);
+  --color-action-content-40: rgba(255, 255, 255, 0.4);
+  --color-action-content-20: rgba(255, 255, 255, 0.2);
+
+  /* ⬜ Backgrounds */
+  --color-bg: #FFFFFF;
+  --color-background: #FFFFFF;
+  --color-background-transparent: rgba(255, 255, 255, 0);
+
+  /* 🧊 Foregrounds */
+  --color-foreground: #FBFBFB;
+  --color-foreground-transparent: rgba(251, 251, 251, 0);
+
+  /* 🧩 Misc */
+  --color-outline: black;
+  --color-outline-bg-hover: #FEFAE0;
+
+
+  --font-heading: 'AG Headline', sans-serif;
   --font-body: 'Inter', sans-serif;
-  --font-heading: 'Helvetica Neue', sans-serif;
 
   --font-button: 'Helvetica Neue', sans-serif;
-  --font-size-button: 16px;
   --button-min-width: 140px;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
+  --radius-sm: 0.25rem;  /* 4px */
+  --radius-md: 0.5rem;   /* 8px */
+  --radius-lg: 1rem;     /* 16px */
 
   --border-width: 2px;
 
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-xxl: 48px;
+  --space-xs: 0.25rem;   /* 4px */
+  --space-sm: 0.5rem;    /* 8px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+  --space-xxl: 3rem;     /* 48px */
+
+  /* Headings — now more impactful */
+  --font-h1: clamp(2.5rem, 6vw, 5rem);      /* 40px → 80px */
+  --font-h2: clamp(2rem, 5vw, 4.5rem);      /* 32px → 72px */
+  --font-h3: clamp(1.75rem, 4vw, 4rem);     /* 28px → 64px */
+  --font-h4: clamp(1.5rem, 3.5vw, 3.5rem);  /* 24px → 56px */
+  --font-h5: clamp(1.25rem, 2.5vw, 3rem);   /* 20px → 48px */
+  --font-h6: clamp(1.125rem, 2vw, 2.5rem);  /* 18px → 40px */
+
+  /* Body text — a touch larger for readability */
+  --font-body-lg: clamp(1.25rem, 2vw, 1.5rem);   /* ~20–24px */
+  --font-body: clamp(1.125rem, 1.5vw, 1.25rem);  /* ~18–20px */
+  --font-body-sm: clamp(1rem, 1.2vw, 1.125rem);  /* ~16–18px */
+  --font-caption: clamp(0.875rem, 1vw, 1rem);    /* ~14–16px */
+
+  /* Line heights stay the same */
+  --leading-tight: 1;
+  --leading-normal: 1.2;
+  --leading-loose: 1.3;
+
+  /* ----- Navigation Arrows ----- */
+  --swiper-navigation-color: var(--color-action-content);         /* Arrow icon color */
+  --swiper-navigation-size: 24px;                                 /* Arrow button size */
+  --swiper-navigation-top-offset: 50%;                            /* Distance from top (center vertically) */
+  --swiper-navigation-sides-offset: var(--space-md);              /* Distance from sides */
+  --swiper-navigation-sides-offset: 1rem;
+
+  /* ----- Pagination Bullets ----- */
+  --swiper-pagination-bullet-inactive-color: rgba(255, 255, 255, 0.4);
+  --swiper-pagination-bullet-inactive-opacity: 1;
+  --swiper-pagination-color: var(--color-action-content); /* Activa (blanco) */
+  --swiper-pagination-bullet-size: 8px;
+  --swiper-pagination-bullet-horizontal-gap: 6px;
+
 }

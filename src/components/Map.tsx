@@ -2,17 +2,45 @@ import { useEffect } from 'react';
 import { Icon } from '../design-system/Icons';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import './Map.css'; // if you have custom styles
+import './Map.css';
 
-export function MapComponent() {
+type MapComponentProps = {
+  title?: string;
+  description?: string;
+  locationName?: string;
+  coordinates?: [number, number];
+  zoom?: number;
+  tileLayer?: TileLayerConfig;
+};
+
+const defaultConfig = {
+  title: 'Map Section',
+  description:
+    'No camping needed — just great music and a restful night. The festival is based in Glasgow’s oldest park in the city, Glasgow Green, Scotland.',
+  locationName: 'Glasgow Green, Scotland',
+  coordinates: [55.8551, -4.2425] as [number, number],
+  zoom: 15,
+};
+
+type TileLayerConfig = {
+  url: string;
+  attribution?: string;
+};
+
+export function MapComponent({
+  title = defaultConfig.title,
+  description = defaultConfig.description,
+  locationName = defaultConfig.locationName,
+  coordinates = defaultConfig.coordinates,
+  zoom = defaultConfig.zoom,
+  tileLayer,
+}: MapComponentProps) {
   useEffect(() => {
     const mapElement = document.getElementById('map');
     if (!mapElement) return;
 
     // ✅ Prevent double initialization
-    if ((mapElement as any)._leaflet_id) {
-      return;
-    }
+    if ((mapElement as any)._leaflet_id) return;
 
     const isMobile = window.innerWidth <= 768;
 
@@ -23,48 +51,41 @@ export function MapComponent() {
       boxZoom: isMobile,
       keyboard: isMobile,
       tap: isMobile,
-    }).setView([55.8551, -4.2425], 15);
+    }).setView(coordinates, zoom);
 
+    L.tileLayer(
+      tileLayer?.url ||
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      {
+        maxZoom: 18,
+        attribution:
+          tileLayer?.attribution ||
+          'Tiles © Esri — Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+      }
+    ).addTo(map);
 
-    // https://leaflet-extras.github.io/leaflet-providers/preview/
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 18,
-      attribution: 'Tiles © Esri — Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
-    }).addTo(map);
-
-    L.marker([55.8551, -4.2425])
-      .addTo(map)
-      .bindPopup('Glasgow Green')
-      .openPopup();
-  }, []);
+    L.marker(coordinates).addTo(map).bindPopup(locationName).openPopup();
+  }, [coordinates, locationName, zoom]);
 
   return (
-
     <div className="container padding-section-medium padding-global">
       <div className="spacer-md"></div>
-        <section className="map-section">
+      <section className="map-section">
+        <div className="map-text">
+          <h2 className="h5 text-color-action-content text-uppercase">{title}</h2>
+          <div className="spacer-md"></div>
+          <p className="text text-color-action-content-80">{description}</p>
+        </div>
 
-            <div className="map-text">
-              <h2 className="h5 text-color-action-content text-uppercase">
-                GETTING HERE IS EASY
-              </h2>
-              <div className="spacer-md"></div>
-              <p className="text text-color-action-content-80">
-                No camping needed — just great music and a restful night. The festival is based in
-                Glasgow’s oldest park in the city, Glasgow Green, Scotland.
-              </p>
-            </div>
-
-            <div className="spacer-md"></div>
-            <div className="map-image-wrapper">
-              <div id="map" style={{ height: '400px', width: '100%' }} />
-              <div className="map-label">
-                  <Icon name="MapPin" className="icon icon-body" />
-                  Glasgow Green, Scotland
-              </div>
-            </div>
-
-        </section>
-      </div>
+        <div className="spacer-md"></div>
+        <div className="map-image-wrapper">
+          <div id="map" style={{ height: '400px', width: '100%' }} />
+          <div className="map-label">
+            <Icon name="MapPin" className="icon icon-body" />
+            {locationName}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

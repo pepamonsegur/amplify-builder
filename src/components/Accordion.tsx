@@ -2,33 +2,48 @@ import * as Accordion from '@radix-ui/react-accordion';
 import { Icon } from '../design-system/Icons';
 import './Accordion.css';
 
-const faqs = [
+type Faq = {
+  question: string;
+  answer: string;
+};
+
+type FaqAccordionProps = {
+  faqs?: Faq[]; // optional prop
+};
+
+const defaultFaqs: Faq[] = [
   {
-    question: 'Who can join TRNSMT?',
-    answer: 'Anyone over 16 can join the festival, with valid ID.'
+    question: 'How do I get to the festival?',
+    answer: 'You can arrive by bus, train, or rideshare. Check our travel section for tips.'
   },
   {
-    question: 'When and where is TRNSMT 2025?',
-    answer: 'The festival takes place at Glasgow Green from 11–13 August 2025.'
+    question: 'Is re-entry allowed?',
+    answer: 'No, re-entry is not permitted once you’re inside the grounds.'
   },
   {
-    question: 'Who can join TRNSMT?',
-    answer: 'Anyone over 16 can join the festival, with valid ID.'
+    question: 'Can I bring food and drinks?',
+    answer: 'Only sealed water bottles and snacks are allowed. No alcohol.'
   },
   {
-    question: 'Who can join TRNSMT?',
-    answer: 'Anyone over 16 can join the festival, with valid ID.'
+    question: 'What’s the bag policy?',
+    answer: 'Small bags only. Backpacks and large items are not permitted.'
   },
   {
-    question: 'Who can join TRNSMT?',
-    answer: 'Anyone over 16 can join the festival, with valid ID.'
+    question: 'Are there charging stations?',
+    answer: 'Yes, we offer charging points in select areas.'
+  },
+  {
+    question: 'Is it family-friendly?',
+    answer: 'Yes, with some areas tailored for adults. Parental guidance is advised.'
   }
 ];
 
-export default function FaqAccordion() {
+export default function FaqAccordion({ faqs }: FaqAccordionProps) {
+  const finalFaqs = faqs && faqs.length > 0 ? faqs : defaultFaqs;
+
   return (
     <Accordion.Root type="single" collapsible className="faq-accordion">
-      {faqs.map((faq, index) => (
+      {finalFaqs.map((faq, index) => (
         <Accordion.Item value={`item-${index}`} key={index} className="faq-item">
           <Accordion.Trigger className="faq-trigger">
             {faq.question}

@@ -4,65 +4,39 @@ import { Icon } from '../design-system/Icons';
 import SliderWrapper from './SliderWrapper'; // Asegurate de que esté bien importado
 import './TicketCarrousel.css';
 
-type Ticket = {
-  title: string;
-  price: string;
-  description: string;
-  cta: string;
-  tooltip: string;
-  payment: string;
+
+type TicketCarouselProps = {
+  title?: string;
+  tickets?: Ticket[];
 };
 
-const tickets: Ticket[] = [
-  {
-    title: 'Sunday: VIP Ticket',
-    price: '£165.00 + fees',
-    cta: 'Get Tickets',
-    tooltip: 'I am a tooltip',
-    payment: 'Payment plans available with PayPal & Klarna',
-    description:
-      'Join us on Sunday, 13th July! Enjoy access to the VIP area, bars and street food, chill out zone and seated areas, enhanced toilet facilities and extended hours to midnight.',
-  },
-  {
-    title: 'Sunday: VIP+ Ticket',
-    price: '£260.00 + fees',
-    cta: 'Get Tickets',
-    tooltip: 'I am a tooltip',
-    payment: 'Payment plans available with PayPal & Klarna',
-    description:
-      'Join us on Sunday, 13th July! VIP+ gives you all the benefits from VIP, a VIP+ Bar in front pen, and gets you a spot down the front of the main stage.',
-  },
-  {
-    title: 'Sunday: VIP+ Ticket',
-    price: '£260.00 + fees',
-    cta: 'Get Tickets',
-    tooltip: 'I am a tooltip',
-    payment: 'Payment plans available with PayPal & Klarna',
-    description:
-      'Join us on Sunday, 13th July! VIP+ gives you all the benefits from VIP, a VIP+ Bar in front pen, and gets you a spot down the front of the main stage.',
-  },
-  {
-    title: 'Sunday: VIP+ Ticket',
-    price: '£260.00 + fees',
-    cta: 'Get Tickets',
-    tooltip: 'I am a tooltip',
-    payment: 'Payment plans available with PayPal & Klarna',
-    description:
-      'Join us on Sunday, 13th July! VIP+ gives you all the benefits from VIP, a VIP+ Bar in front pen, and gets you a spot down the front of the main stage.',
-  },
-  {
-    title: 'Sunday: VIP+ Ticket',
-    price: '£260.00 + fees',
-    cta: 'Get Tickets',
-    tooltip: 'I am a tooltip',
-    payment: 'Payment plans available with PayPal & Klarna',
-    description:
-      'Join us on Sunday, 13th July! VIP+ gives you all the benefits from VIP, a VIP+ Bar in front pen, and gets you a spot down the front of the main stage.',
-  },
-  // más tickets...
-];
+export default function TicketCarousel({ title, tickets }: TicketCarouselProps) {
+  const defaultTitle = 'Start with a Sunday Pass';
+  const defaultTickets: Ticket[] = [
+    {
+      title: 'Sunday: VIP Ticket',
+      price: '£165.00 + fees',
+      cta: 'Get Tickets',
+      tooltip: 'Includes access to VIP area, bars & chill zone',
+      payment: 'Payment plans available with PayPal & Klarna',
+      description:
+        'Join us on Sunday, 13th July! Enjoy access to the VIP area, bars and street food, chill out zone and seated areas, enhanced toilet facilities and extended hours to midnight.',
+    },
+    {
+      title: 'Sunday: VIP+ Ticket',
+      price: '£260.00 + fees',
+      cta: 'Get Tickets',
+      tooltip: 'Front of stage access and VIP+ bar',
+      payment: 'Payment plans available with PayPal & Klarna',
+      description:
+        'Everything in VIP plus a VIP+ Bar in the front pen and access near the main stage.',
+    },
+    // ...más si querés
+  ];
 
-export default function TicketCarousel() {
+  const finalTickets = tickets ?? defaultTickets;
+  const finalTitle = title ?? defaultTitle;
+
   useEffect(() => {
     const handleScroll = () => {
       const event = new CustomEvent('autoplayStop');
@@ -97,13 +71,12 @@ export default function TicketCarousel() {
     <div className="container padding-section-medium padding-global">
       <div className="spacer-md"></div>
       <div className="ticket-carousel">
-        <h2 className="h5 text-color-action-content uppercase">Start with a Sunday Pass</h2>
+        <h2 className="h5 text-color-action-content uppercase">{finalTitle}</h2>
         <div className="spacer-xl"></div>
 
         <SliderWrapper
-          items={tickets}
+          items={finalTickets}
           renderItem={renderTicketCard}
-          // autoplay={true}
           slidesPerView={1.2}
           breakpoints={{
             640: { slidesPerView: 2.2 },

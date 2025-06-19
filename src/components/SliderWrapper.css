@@ -1,28 +1,20 @@
+/* SliderWrapper.css */
+
 .sliderSection {
   padding: var(--space-xlg) var(--space-md);
+  width: 100%;
 }
 
+/* Swiper base style */
 .slider {
   width: 100%;
 }
 
-.card img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: var(--radius-md);
-}
-
-.card p {
-  margin-top: var(--space-md);
-  font-size: var(--font-body-sm:); /* Ajusta según tu sistema tipográfico */
-  color: var(--color-action-content);
-}
-
+/* Nav container */
 .navWrapper {
   position: relative;
   display: flex;
-  justify-content: space-between; /* Spread pagination and buttons */
+  justify-content: space-between;
   align-items: center;
   padding-top: var(--space-xl);
   gap: var(--space-md);
@@ -46,20 +38,8 @@
 
 .navButton {
   position: static !important;
-  /* border: 1px solid var(--color-action-content);
-  border-radius: 50%; */
   flex: none;
   padding: var(--space-xs);
   background: transparent;
-}
-
-.title {
-  text-transform: uppercase;
-  margin-bottom: var(--space-md);
-  color: var(--color-action-content);
-}
-
-.subtitle {
-  text-transform: uppercase;
-  margin-bottom: var(--space-sm);
+  color: var(--color-action-content)
 }

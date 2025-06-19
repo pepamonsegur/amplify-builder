@@ -64,13 +64,13 @@
   --space-xl: 2rem;      /* 32px */
   --space-xxl: 3rem;     /* 48px */
 
-  /* Headings — now more impactful */
-  --font-h1: clamp(2.5rem, 6vw, 5rem);      /* 40px → 80px */
-  --font-h2: clamp(2rem, 5vw, 4.5rem);      /* 32px → 72px */
-  --font-h3: clamp(1.75rem, 4vw, 4rem);     /* 28px → 64px */
-  --font-h4: clamp(1.5rem, 3.5vw, 3.5rem);  /* 24px → 56px */
-  --font-h5: clamp(1.25rem, 2.5vw, 3rem);   /* 20px → 48px */
-  --font-h6: clamp(1.125rem, 2vw, 2.5rem);  /* 18px → 40px */
+  /* Headings */
+  --font-h1: clamp(2.5rem, 6vw, 4rem);      /* 40px → 64px */
+  --font-h2: clamp(2rem, 5vw, 3.5rem);      /* 32px → 56px */
+  --font-h3: clamp(1.75rem, 4vw, 3rem);     /* 28px → 48px */
+  --font-h4: clamp(1.5rem, 3.5vw, 2.5rem);  /* 24px → 40px */
+  --font-h5: clamp(1.25rem, 2.5vw, 2rem);   /* 20px → 32px */
+  --font-h6: clamp(1.125rem, 2vw, 1.75rem); /* 18px → 28px */
 
   /* Body text — a touch larger for readability */
   --font-body-lg: clamp(1.25rem, 2vw, 1.5rem);   /* ~20–24px */

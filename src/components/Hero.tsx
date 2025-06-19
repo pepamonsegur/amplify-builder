@@ -1,4 +1,4 @@
-import styles from './Hero.module.css';
+import './Hero.css';
 import { Button } from '../design-system';
 import { Icon } from '../design-system/Icons';
 
@@ -13,13 +13,13 @@ type HeroProps = {
 
 export function Hero({ image, videoSrc, title, price, deadline, ctaLabel }: HeroProps) {
   return (
-    <section className={styles.hero}>
+    <section className="hero">
 
-      <div className={styles.heroGradient}></div>
-      <div className={styles.media}>
+      <div className="heroGradient"></div>
+      <div className="media">
         {videoSrc ? (
           <video
-            className={styles.video}
+            className="video"
             src={videoSrc}
             autoPlay
             muted
@@ -27,24 +27,27 @@ export function Hero({ image, videoSrc, title, price, deadline, ctaLabel }: Hero
             playsInline
           />
         ) : (
-          <img
-            className={styles.backgroundMedia}
-            src={backgroundImage}
-            alt=""
-            aria-hidden="true"
+          <div
+            className="media"
+            style={{
+              backgroundImage: `
+                linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, #000),
+                url(${image})
+              `,
+            }}
           />
         )}
       </div>
 
-      <div className={styles.floatingPill}>
-        <div className={styles.floatingPillContainer}>
-          <div className={styles.floatingPillItem}>
+      <div className="floatingPill">
+        <div className="floatingPillContainer">
+          <div className="floatingPillItem">
             <Icon name="Calendar" className="icon icon-body" />
             <div>
               11 - 13 Aug
             </div>
           </div>
-          <div className={styles.floatingPillItem}>
+          <div className="floatingPillItem">
             <Icon name="MapPin" className="icon icon-body" />
             <div className="font-bold">
               GLASGOW GREEN
@@ -53,12 +56,12 @@ export function Hero({ image, videoSrc, title, price, deadline, ctaLabel }: Hero
         </div>
       </div>
 
-      <div className={styles.content}>
-        <div className={styles.logoBox}>
+      <div className="content padding-section-medium padding-global">
+        <div className="logoBox">
           <img src="https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/theme/images/site/2024/header/trnsmt-header-logo.png" alt="Festival Logo" />
         </div>
 
-        <div className={styles.textBox}>
+        <div className="textBox">
           <h1 className="h1 uppercase">Make Your Sunday Memorable</h1>
           <div className="spacer-md"></div>
           <p className="text">Join us for the most unforgettable weekend.</p>

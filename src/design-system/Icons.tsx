@@ -4,14 +4,20 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  ChevronDownIcon,
+  Info,
+  Ticket,
 } from 'lucide-react';
 
-const icons = {
+export const icons = {
   Calendar,
   MapPin,
   ArrowRight,
-  ChevronLeft,
   ChevronRight,
+  ChevronLeft,
+  ChevronDownIcon,
+  Info,
+  Ticket,
 };
 
 type IconProps = {

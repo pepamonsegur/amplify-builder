@@ -1,0 +1,42 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-content); /* usa tu token */
+}
+
+.main {
+  flex: 1;
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+}
+
+section {
+  position: relative;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1200px;
+  padding: 0 var(--space-md);
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: flex-start;
+  z-index: 0;
+  height: 100%;
+}
+
+@media screen and (min-width: 768px) {
+
+  .container{
+
+  }
+}
+
+.footer {
+
+}

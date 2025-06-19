@@ -1,4 +1,4 @@
-import styles from './Layout.module.css';
+import './Layout.css';
 import { ReactNode } from 'react';
 
 type LayoutProps = {
@@ -7,12 +7,11 @@ type LayoutProps = {
 
 export function Layout({ children }: LayoutProps) {
   return (
-    <div className={styles.layout}>
-    
-      <main className={styles.main}>{children}</main>
-
-      <footer className={styles.footer}>
-        <p>© 2025 Festival. All rights reserved.</p>
+    <div className="layout">
+      <main className="main">
+        {children}
+      </main>
+      <footer className="footer">
       </footer>
     </div>
   );

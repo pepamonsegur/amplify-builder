@@ -1,0 +1,47 @@
+#map {
+  position: relative;
+  z-index: 1; /* Try increasing this */
+}
+
+.map-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+}
+
+.map-text h2 {
+  margin-bottom: var(--space-sm);
+}
+
+.map-text p {
+  max-width: 800px;
+  font-size: var(--font-body);
+  line-height: var(--leading-normal);
+}
+
+.map-image-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.map-image {
+  width: 100%;
+  border-radius: inherit;
+  display: block;
+}
+
+.map-label {
+  position: absolute;
+  bottom: var(--space-sm);
+  left: var(--space-sm);
+  background: var(--color-action-content);
+  border-radius: 99999px;
+  padding: var(--space-md);
+  z-index: 3;
+}
+
+.leaflet-control-attribution {
+  display: none;
+}

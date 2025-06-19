@@ -10,6 +10,7 @@ export default function Footer() {
   return (
 
     <div className="container padding-section-medium padding-global">
+      <div className="spacer-xxl"></div>
       <footer className="footer">
 
           <div className="footer-left">

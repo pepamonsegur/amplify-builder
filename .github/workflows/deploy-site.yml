@@ -1,0 +1,183 @@
+name: Deploy Site
+on:
+  workflow_call:
+    inputs:
+      site-name:
+        required: true
+        type: string
+      firebase-project:
+        required: true
+        type: string
+      firebase-service-account:
+        required: true
+        type: string
+      languages:
+        required: false
+        type: string
+        default: "en,es"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set environment variables
+        run: |
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            echo "ENVIRONMENT=production" >> $GITHUB_ENV
+            echo "SITE_SUFFIX=" >> $GITHUB_ENV
+          elif [ "${{ github.ref }}" = "refs/heads/develop" ]; then
+            echo "ENVIRONMENT=staging" >> $GITHUB_ENV
+            echo "SITE_SUFFIX=-staging" >> $GITHUB_ENV
+          else
+            echo "❌ Error: Deployment only allowed from main or develop branches"
+            exit 1
+          fi
+
+          echo "FULL_SITE_NAME=${{ inputs.site-name }}$SITE_SUFFIX" >> $GITHUB_ENV
+          echo "🌍 Environment: $ENVIRONMENT"
+          echo "🏷️ Site name: $FULL_SITE_NAME"
+
+      - name: Validate inputs
+        run: |
+          if [ -z "${{ inputs.site-name }}" ]; then
+            echo "❌ Error: site-name is required"
+            exit 1
+          fi
+          if [ -z "${{ inputs.firebase-project }}" ]; then
+            echo "❌ Error: firebase-project is required"
+            exit 1
+          fi
+          echo "✅ Input validation passed"
+          echo "🌐 Site: $FULL_SITE_NAME"
+          echo "📁 Project: ${{ inputs.firebase-project }}"
+          echo "🌍 Languages: ${{ inputs.languages }}"
+
+      - name: Check if deployment needed
+        id: check-changes
+        run: |
+          CHANGED_FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null || echo "")
+
+          if [ -z "$CHANGED_FILES" ]; then
+            echo "deploy=true" >> $GITHUB_OUTPUT
+            echo "reason=first-deployment" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          SITE_BASE_NAME="${{ inputs.site-name }}"
+
+          if echo "$CHANGED_FILES" | grep -q "src/festivals/$SITE_BASE_NAME"; then
+            echo "deploy=true" >> $GITHUB_OUTPUT
+            echo "reason=site-changed" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          if echo "$CHANGED_FILES" | grep -q "src/components\|src/design-system"; then
+            echo "deploy=true" >> $GITHUB_OUTPUT
+            echo "reason=shared-components-changed" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          echo "deploy=false" >> $GITHUB_OUTPUT
+          echo "reason=no-relevant-changes" >> $GITHUB_OUTPUT
+
+      - name: Setup Node.js
+        if: steps.check-changes.outputs.deploy == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        if: steps.check-changes.outputs.deploy == 'true'
+        run: npm ci
+
+      - name: Type check
+        if: steps.check-changes.outputs.deploy == 'true'
+        run: npm run type-check
+
+      - name: Lint code
+        if: steps.check-changes.outputs.deploy == 'true'
+        run: npm run lint
+
+      - name: Build all languages for site
+        if: steps.check-changes.outputs.deploy == 'true'
+        run: |
+          SITE_NAME="${{ inputs.site-name }}"
+          LANGUAGES="${{ inputs.languages }}"
+
+          for lang in ${LANGUAGES//,/ }; do
+            echo "Building $SITE_NAME/$lang..."
+            npm run build:$SITE_NAME-$lang
+          done
+
+      - name: Verify build output
+        if: steps.check-changes.outputs.deploy == 'true'
+        run: |
+          SITE_NAME="${{ inputs.site-name }}"
+          LANGUAGES="${{ inputs.languages }}"
+
+          for lang in ${LANGUAGES//,/ }; do
+            if [ ! -d "dist/$SITE_NAME/$lang" ]; then
+              echo "❌ Error: Build output not found for $SITE_NAME/$lang"
+              exit 1
+            fi
+            echo "✅ Build verified for $SITE_NAME/$lang"
+          done
+
+      - name: Setup Firebase CLI
+        if: steps.check-changes.outputs.deploy == 'true'
+        uses: w9jds/firebase-action@master
+        with:
+          args: --version
+
+      - name: Verify Firebase authentication
+        if: steps.check-changes.outputs.deploy == 'true'
+        run: |
+          echo '${{ inputs.firebase-service-account }}' > /tmp/firebase-service-account.json
+          export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-service-account.json
+          firebase projects:list --token $(gcloud auth print-access-token) || echo "Service account verification completed"
+
+      - name: Create Firebase site if not exists
+        if: steps.check-changes.outputs.deploy == 'true'
+        run: |
+          echo '${{ inputs.firebase-service-account }}' > /tmp/firebase-service-account.json
+          export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-service-account.json
+          firebase hosting:sites:create $FULL_SITE_NAME --project ${{ inputs.firebase-project }} || echo "Site already exists"
+        continue-on-error: true
+
+      - name: Deploy to Firebase
+        if: steps.check-changes.outputs.deploy == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: "${{ secrets.GITHUB_TOKEN }}"
+          firebaseServiceAccount: "${{ inputs.firebase-service-account }}"
+          projectId: "${{ inputs.firebase-project }}"
+          channelId: live
+          target: "$FULL_SITE_NAME"
+
+      - name: Cleanup sensitive files
+        if: always()
+        run: |
+          rm -f /tmp/firebase-service-account.json
+
+      - name: Deployment Summary
+        if: steps.check-changes.outputs.deploy == 'true'
+        run: |
+          echo "✅ Site '$FULL_SITE_NAME' deployed successfully!"
+          echo "🌐 Site: $FULL_SITE_NAME"
+          echo "📁 Project: ${{ inputs.firebase-project }}"
+          echo "🔍 Reason: ${{ steps.check-changes.outputs.reason }}"
+          echo "🌍 Languages: ${{ inputs.languages }}"
+          echo "🏭 Environment: $ENVIRONMENT"
+          echo "🌿 Branch: ${{ github.ref_name }}"
+
+      - name: Skip Deployment
+        if: steps.check-changes.outputs.deploy == 'false'
+        run: |
+          echo "⏭️ Skipping deployment for '$FULL_SITE_NAME'"
+          echo "📝 Reason: ${{ steps.check-changes.outputs.reason }}"

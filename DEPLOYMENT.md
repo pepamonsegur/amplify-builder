@@ -4,6 +4,16 @@ This project implements a deployment infrastructure for multi-site, multi-langua
 
 ## How It Works
 
+### Pre-Merge Quality Checks
+
+Before any code can be merged, PR checks ensure code quality:
+
+- **Type Checking**: Ensures TypeScript types are correct
+- **Linting**: Enforces code style and catches potential issues
+- **Build Verification**: Confirms the project builds successfully
+
+These checks run automatically on all pull requests to `main` and `develop` branches.
+
 ### Environment-Based Deployment
 
 Deployments are automatically triggered based on the branch:

@@ -181,3 +181,21 @@ jobs:
         run: |
           echo "⏭️ Skipping deployment for '$FULL_SITE_NAME'"
           echo "📝 Reason: ${{ steps.check-changes.outputs.reason }}"
+
+      - name: Notify Slack - Success
+        if: steps.check-changes.outputs.deploy == 'true' && success()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+            --data '{
+              "text": "🚀 **Deployment Successful**\n**Site:** $FULL_SITE_NAME\n**Environment:** $ENVIRONMENT\n**Branch:** ${{ github.ref_name }}\n**URL:** https://$FULL_SITE_NAME-${{ inputs.firebase-project }}.web.app"
+            }' \
+            ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Notify Slack - Failure
+        if: failure()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+            --data '{
+              "text": "❌ **Deployment Failed**\n**Site:** $FULL_SITE_NAME\n**Environment:** $ENVIRONMENT\n**Branch:** ${{ github.ref_name }}\n**Job:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            }' \
+            ${{ secrets.SLACK_WEBHOOK_URL }}

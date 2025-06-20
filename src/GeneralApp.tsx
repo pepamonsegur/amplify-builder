@@ -1,10 +1,3 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-
-import AppGeneral from './GeneralApp';
-import TrnsmtEn from './festivals/trnsmt/en/App';
-
 import 'leaflet/dist/leaflet.css';
 import './design-system/tokens.css';
 import './styles/global.css';

@@ -18,12 +18,11 @@ export default function TrnsmtEn() {
         <Hero {...config.hero} />
 
         <ArtistCarousel
-          headline={config.artistCarousel.headline}
-          title={config.artistCarousel.title}
-          subtitle={config.artistCarousel.subtitle}
-          items={config.artistCarousel.items}
+          headline={config.artistCarousel?.headline}
+          title={config.artistCarousel?.title}
+          subtitle={config.artistCarousel?.subtitle}
+          items={config.artistCarousel?.items}
         />
-
 
         <TicketCarousel
           title={config.tickets?.title}
@@ -34,7 +33,7 @@ export default function TrnsmtEn() {
           title={config.map?.title}
           description={config.map?.description}
           locationName={config.map?.locationName}
-          coordinates={config.map?.coordinates}
+          coordinates={config.map?.coordinates as [number, number]}
           zoom={config.map?.zoom}
           tileLayer={config.map?.tileLayer}
         />
@@ -42,7 +41,7 @@ export default function TrnsmtEn() {
         <div className="container padding-section-medium padding-global">
           <div className="footer">
             <div className="footer-left">
-              <h3 className="h3 text-color-action">DON’T MISS OUT</h3>
+              <h3 className="h3 text-color-action">DON'T MISS OUT</h3>
               <Countdown
                 target={config.countdown?.target}
                 labels={config.countdown?.labels}
@@ -57,7 +56,7 @@ export default function TrnsmtEn() {
           </div>
         </div>
         <Footer
-          socialLinks={config.footer?.socialLinks}
+          socialLinks={config.footer?.socialLinks as import('../../../types').SocialLink[]}
           legalLinks={config.footer?.legalLinks}
           label={config.footer?.label}
         />

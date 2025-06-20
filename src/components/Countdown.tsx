@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import './Countdown.css';
 
 
@@ -12,10 +12,10 @@ type TimeLeft = {
 type CountdownProps = {
   target?: string; // ISO date
   labels?: {
-    days: string;
-    hours: string;
-    minutes: string;
-    seconds: string;
+    days?: string;
+    hours?: string;
+    minutes?: string;
+    seconds?: string;
   };
 };
 
@@ -40,7 +40,7 @@ function getTimeLeft(targetDate: Date): TimeLeft {
 }
 
 export default function Countdown({ target, labels }: CountdownProps) {
-  const targetDate = target ? new Date(target) : defaultTarget;
+  const targetDate = useMemo(() => target ? new Date(target) : defaultTarget, [target]);
   const mergedLabels = { ...defaultLabels, ...labels };
 
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => getTimeLeft(targetDate));

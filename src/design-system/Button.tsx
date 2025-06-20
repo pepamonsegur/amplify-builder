@@ -1,5 +1,5 @@
 import styles from './Button.module.css';
-import { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 type Variant = 'primary' | 'outline';
 

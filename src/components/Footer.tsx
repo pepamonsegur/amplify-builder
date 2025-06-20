@@ -1,10 +1,5 @@
-import { Icon } from '../design-system/Icons';
 import './Footer.css';
-
-type SocialLink = {
-  platform: 'instagram' | 'facebook' | 'tiktok';
-  url: string;
-};
+import type { SocialLink } from '../types';
 
 type LegalLink = {
   label: string;

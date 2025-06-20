@@ -9,7 +9,7 @@ import {
   Ticket,
 } from 'lucide-react';
 
-export const icons = {
+const icons = {
   Calendar,
   MapPin,
   ArrowRight,
@@ -37,7 +37,7 @@ export function Icon({
 }: IconProps) {
   const LucideIcon = icons[name];
   if (!LucideIcon) {
-    console.warn(`Icon "${name}" not found in registry.`);
+    console.warn(`Icon "${String(name)}" not found in registry.`);
     return null;
   }
 

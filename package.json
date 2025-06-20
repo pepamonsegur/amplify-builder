@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:trnsmt-en": "SITE_NAME=trnsmt SITE_LANGUAGE=en vite build",
-    "build:trnsmt-es": "SITE_NAME=trnsmt SITE_LANGUAGE=es vite build",
+    "dev:trnsmt": "SITE_NAME=trnsmt vite",
+    "build:trnsmt": "tsc -b && SITE_NAME=trnsmt vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "type-check": "tsc --noEmit"

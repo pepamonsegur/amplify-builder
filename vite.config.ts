@@ -4,7 +4,6 @@ import { fileURLToPath } from 'url'
 import { dirname, resolve } from 'path'
 
 const site = process.env.SITE_NAME
-const lang = process.env.SITE_LANGUAGE
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig(({ command }) => {
@@ -14,8 +13,7 @@ export default defineConfig(({ command }) => {
     return {
       plugins: [react()],
       define: {
-        'process.env.SITE_NAME': JSON.stringify('all'),
-        'process.env.SITE_LANGUAGE': JSON.stringify('all'),
+        'process.env.SITE_NAME': JSON.stringify(site || 'all'),
         'process.env.NODE_ENV': JSON.stringify('development')
       },
       server: {
@@ -27,16 +25,25 @@ export default defineConfig(({ command }) => {
     return {
       plugins: [react()],
       build: {
-        outDir: site && lang ? `dist/${site}/${lang}` : 'dist',
+        outDir: site ? `dist/${site}` : 'dist',
         rollupOptions: {
           input: {
             main: resolve(__dirname, 'index.html')
           },
           output: {
-            manualChunks: {
-              vendor: ['react', 'react-dom'],
-              router: ['react-router-dom'],
-              ui: ['lucide-react', '@radix-ui/react-accordion']
+            manualChunks: (id) => {
+              if (id.includes('node_modules')) {
+                if (id.includes('react') || id.includes('react-dom')) {
+                  return 'vendor';
+                }
+                if (id.includes('react-router-dom')) {
+                  return 'router';
+                }
+                return 'ui';
+              }
+              if (id.includes('festivals/') && !id.includes(`festivals/${site}`)) {
+                return null;
+              }
             }
           }
         },
@@ -46,7 +53,6 @@ export default defineConfig(({ command }) => {
       },
       define: {
         'process.env.SITE_NAME': JSON.stringify(site),
-        'process.env.SITE_LANGUAGE': JSON.stringify(lang),
         'process.env.NODE_ENV': JSON.stringify('production')
       }
     }

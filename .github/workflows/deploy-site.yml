@@ -8,13 +8,11 @@ on:
       firebase-project:
         required: true
         type: string
-      firebase-service-account:
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT:
         required: true
-        type: string
-      languages:
+      SLACK_WEBHOOK_URL:
         required: false
-        type: string
-        default: "en,es"
 
 jobs:
   deploy:
@@ -23,39 +21,31 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Set environment variables
+        id: env-setup
         run: |
           if [ "${{ github.ref }}" = "refs/heads/main" ]; then
             echo "ENVIRONMENT=production" >> $GITHUB_ENV
-            echo "SITE_SUFFIX=" >> $GITHUB_ENV
+            SITE_SUFFIX=""
           elif [ "${{ github.ref }}" = "refs/heads/develop" ]; then
             echo "ENVIRONMENT=staging" >> $GITHUB_ENV
-            echo "SITE_SUFFIX=-staging" >> $GITHUB_ENV
+            SITE_SUFFIX="-staging"
           else
             echo "❌ Error: Deployment only allowed from main or develop branches"
             exit 1
           fi
 
-          echo "FULL_SITE_NAME=${{ inputs.site-name }}$SITE_SUFFIX" >> $GITHUB_ENV
-          echo "🌍 Environment: $ENVIRONMENT"
-          echo "🏷️ Site name: $FULL_SITE_NAME"
+          echo "BASE_SITE_NAME=${{ inputs.site-name }}" >> $GITHUB_ENV
+          echo "FIREBASE_SITE_NAME=${{ inputs.site-name }}-node$SITE_SUFFIX" >> $GITHUB_ENV
 
-      - name: Validate inputs
+      - name: Display environment configuration
         run: |
-          if [ -z "${{ inputs.site-name }}" ]; then
-            echo "❌ Error: site-name is required"
-            exit 1
-          fi
-          if [ -z "${{ inputs.firebase-project }}" ]; then
-            echo "❌ Error: firebase-project is required"
-            exit 1
-          fi
-          echo "✅ Input validation passed"
-          echo "🌐 Site: $FULL_SITE_NAME"
+          echo "✅ Environment configured"
+          echo "🌐 Site: $FIREBASE_SITE_NAME"
           echo "📁 Project: ${{ inputs.firebase-project }}"
-          echo "🌍 Languages: ${{ inputs.languages }}"
+          echo "🏭 Environment: $ENVIRONMENT"
 
       - name: Check if deployment needed
         id: check-changes
@@ -104,61 +94,101 @@ jobs:
         if: steps.check-changes.outputs.deploy == 'true'
         run: npm run lint
 
-      - name: Build all languages for site
+      - name: Build festival site
         if: steps.check-changes.outputs.deploy == 'true'
         run: |
-          SITE_NAME="${{ inputs.site-name }}"
-          LANGUAGES="${{ inputs.languages }}"
-
-          for lang in ${LANGUAGES//,/ }; do
-            echo "Building $SITE_NAME/$lang..."
-            npm run build:$SITE_NAME-$lang
-          done
+          echo "Building $BASE_SITE_NAME..."
+          npm run build:$BASE_SITE_NAME
+          
+          if [ $? -eq 0 ]; then
+            echo "✅ Build completed for $BASE_SITE_NAME"
+          else
+            echo "❌ Build failed for $BASE_SITE_NAME"
+            exit 1
+          fi
 
       - name: Verify build output
         if: steps.check-changes.outputs.deploy == 'true'
         run: |
-          SITE_NAME="${{ inputs.site-name }}"
-          LANGUAGES="${{ inputs.languages }}"
+          BUILD_DIR="dist/$BASE_SITE_NAME"
+          if [ ! -d "$BUILD_DIR" ]; then
+            echo "❌ Error: Build output not found for $BASE_SITE_NAME"
+            exit 1
+          fi
+          
+          if [ ! -f "$BUILD_DIR/index.html" ]; then
+            echo "❌ Error: Build output incomplete for $BASE_SITE_NAME (missing index.html)"
+            exit 1
+          fi
+          
+          echo "✅ Build verified for $BASE_SITE_NAME"
 
-          for lang in ${LANGUAGES//,/ }; do
-            if [ ! -d "dist/$SITE_NAME/$lang" ]; then
-              echo "❌ Error: Build output not found for $SITE_NAME/$lang"
-              exit 1
-            fi
-            echo "✅ Build verified for $SITE_NAME/$lang"
-          done
+      - name: Generate Firebase configuration
+        if: steps.check-changes.outputs.deploy == 'true'
+        run: |
+          cat > firebase.json << EOF
+          {
+            "hosting": [
+              {
+                "target": "$FIREBASE_SITE_NAME",
+                "public": "dist/$BASE_SITE_NAME",
+                "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+                "i18n": {
+                  "root": "/"
+                },
+                "rewrites": [
+                  {
+                    "source": "**",
+                    "destination": "/index.html"
+                  }
+                ]
+              }
+            ]
+          }
+          EOF
+          
+          echo "Generated firebase.json for target: $FIREBASE_SITE_NAME"
+          cat firebase.json
 
       - name: Setup Firebase CLI
         if: steps.check-changes.outputs.deploy == 'true'
-        uses: w9jds/firebase-action@master
-        with:
-          args: --version
+        run: |
+          curl -sL https://firebase.tools | bash
+          firebase --version
 
-      - name: Verify Firebase authentication
+      - name: Setup Firebase authentication
         if: steps.check-changes.outputs.deploy == 'true'
         run: |
-          echo '${{ inputs.firebase-service-account }}' > /tmp/firebase-service-account.json
+          echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > /tmp/firebase-service-account.json
+          chmod 600 /tmp/firebase-service-account.json
           export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-service-account.json
-          firebase projects:list --token $(gcloud auth print-access-token) || echo "Service account verification completed"
+          
+          if ! firebase projects:list --project ${{ inputs.firebase-project }} | grep -q "${{ inputs.firebase-project }}"; then
+            echo "❌ Error: Cannot access Firebase project ${{ inputs.firebase-project }}"
+            exit 1
+          fi
+          echo "✅ Firebase authentication verified"
 
       - name: Create Firebase site if not exists
         if: steps.check-changes.outputs.deploy == 'true'
         run: |
-          echo '${{ inputs.firebase-service-account }}' > /tmp/firebase-service-account.json
           export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-service-account.json
-          firebase hosting:sites:create $FULL_SITE_NAME --project ${{ inputs.firebase-project }} || echo "Site already exists"
+          firebase hosting:sites:create $FIREBASE_SITE_NAME --project ${{ inputs.firebase-project }} || echo "Site already exists"
         continue-on-error: true
+
+      - name: Configure Firebase hosting target
+        if: steps.check-changes.outputs.deploy == 'true'
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-service-account.json
+          
+          firebase target:apply hosting $FIREBASE_SITE_NAME $FIREBASE_SITE_NAME --project ${{ inputs.firebase-project }}
 
       - name: Deploy to Firebase
         if: steps.check-changes.outputs.deploy == 'true'
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ inputs.firebase-service-account }}"
-          projectId: "${{ inputs.firebase-project }}"
-          channelId: live
-          target: "$FULL_SITE_NAME"
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-service-account.json
+          
+          firebase deploy --only hosting:$FIREBASE_SITE_NAME --project ${{ inputs.firebase-project }}
 
       - name: Cleanup sensitive files
         if: always()
@@ -168,34 +198,41 @@ jobs:
       - name: Deployment Summary
         if: steps.check-changes.outputs.deploy == 'true'
         run: |
-          echo "✅ Site '$FULL_SITE_NAME' deployed successfully!"
-          echo "🌐 Site: $FULL_SITE_NAME"
+          echo "✅ Site '$FIREBASE_SITE_NAME' deployed successfully!"
+          echo "🌐 Site: $FIREBASE_SITE_NAME"
           echo "📁 Project: ${{ inputs.firebase-project }}"
           echo "🔍 Reason: ${{ steps.check-changes.outputs.reason }}"
-          echo "🌍 Languages: ${{ inputs.languages }}"
           echo "🏭 Environment: $ENVIRONMENT"
           echo "🌿 Branch: ${{ github.ref_name }}"
 
       - name: Skip Deployment
         if: steps.check-changes.outputs.deploy == 'false'
         run: |
-          echo "⏭️ Skipping deployment for '$FULL_SITE_NAME'"
+          echo "⏭️ Skipping deployment for '$FIREBASE_SITE_NAME'"
           echo "📝 Reason: ${{ steps.check-changes.outputs.reason }}"
 
       - name: Notify Slack - Success
         if: steps.check-changes.outputs.deploy == 'true' && success()
         run: |
-          curl -X POST -H 'Content-type: application/json' \
-            --data '{
-              "text": "🚀 **Deployment Successful**\n**Site:** $FULL_SITE_NAME\n**Environment:** $ENVIRONMENT\n**Branch:** ${{ github.ref_name }}\n**URL:** https://$FULL_SITE_NAME-${{ inputs.firebase-project }}.web.app"
-            }' \
-            ${{ secrets.SLACK_WEBHOOK_URL }}
+          if [ -n "${{ secrets.SLACK_WEBHOOK_URL }}" ]; then
+            curl -s -X POST -H 'Content-type: application/json' \
+              --data "{
+                \"text\": \"🚀 *Deployment Successful*\n*Site:* $FIREBASE_SITE_NAME\n*Environment:* $ENVIRONMENT\n*Branch:* ${{ github.ref_name }}\n*URL:* https://$FIREBASE_SITE_NAME.web.app\"
+              }" \
+              ${{ secrets.SLACK_WEBHOOK_URL }}
+          else
+            echo "ℹ️ Slack webhook not configured, skipping notification"
+          fi
 
       - name: Notify Slack - Failure
         if: failure()
         run: |
-          curl -X POST -H 'Content-type: application/json' \
-            --data '{
-              "text": "❌ **Deployment Failed**\n**Site:** $FULL_SITE_NAME\n**Environment:** $ENVIRONMENT\n**Branch:** ${{ github.ref_name }}\n**Job:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            }' \
-            ${{ secrets.SLACK_WEBHOOK_URL }}
+          if [ -n "${{ secrets.SLACK_WEBHOOK_URL }}" ]; then
+            curl -s -X POST -H 'Content-type: application/json' \
+              --data "{
+                \"text\": \"❌ *Deployment Failed*\n*Site:* $FIREBASE_SITE_NAME\n*Environment:* $ENVIRONMENT\n*Branch:* ${{ github.ref_name }}\n*Job:* https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\"
+              }" \
+              ${{ secrets.SLACK_WEBHOOK_URL }}
+          else
+            echo "ℹ️ Slack webhook not configured, skipping notification"
+          fi

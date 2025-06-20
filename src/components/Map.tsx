@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Icon } from '../design-system/Icons';
-import L from 'leaflet';
+import * as L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './Map.css';
 
@@ -16,14 +16,14 @@ type MapComponentProps = {
 const defaultConfig = {
   title: 'Map Section',
   description:
-    'No camping needed — just great music and a restful night. The festival is based in Glasgow’s oldest park in the city, Glasgow Green, Scotland.',
+    'No camping needed — just great music and a restful night. The festival is based in Glasgow\'s oldest park in the city, Glasgow Green, Scotland.',
   locationName: 'Glasgow Green, Scotland',
   coordinates: [55.8551, -4.2425] as [number, number],
   zoom: 15,
 };
 
 type TileLayerConfig = {
-  url: string;
+  url?: string;
   attribution?: string;
 };
 
@@ -40,7 +40,7 @@ export function MapComponent({
     if (!mapElement) return;
 
     // ✅ Prevent double initialization
-    if ((mapElement as any)._leaflet_id) return;
+    if ((mapElement as { _leaflet_id?: number })._leaflet_id) return;
 
     const isMobile = window.innerWidth <= 768;
 
@@ -50,7 +50,6 @@ export function MapComponent({
       doubleClickZoom: isMobile,
       boxZoom: isMobile,
       keyboard: isMobile,
-      tap: isMobile,
     }).setView(coordinates, zoom);
 
     L.tileLayer(
@@ -65,7 +64,7 @@ export function MapComponent({
     ).addTo(map);
 
     L.marker(coordinates).addTo(map).bindPopup(locationName).openPopup();
-  }, [coordinates, locationName, zoom]);
+  }, [coordinates, locationName, zoom, tileLayer?.url, tileLayer?.attribution]);
 
   return (
     <div className="container padding-section-medium padding-global">

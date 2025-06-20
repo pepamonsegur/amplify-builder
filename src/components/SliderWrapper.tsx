@@ -8,9 +8,12 @@ import 'swiper/css/pagination';
 import './SliderWrapper.css';
 
 type SliderWrapperProps = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   items: any[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   renderItem: (item: any, index: number) => React.ReactNode;
   autoplay?: boolean;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   breakpoints?: any;
   slidesPerView?: number;
 };

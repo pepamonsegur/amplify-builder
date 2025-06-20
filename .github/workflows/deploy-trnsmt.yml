@@ -1,0 +1,19 @@
+name: Deploy TRNSMT Node
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - "src/festivals/trnsmt/**"
+      - "src/components/**"
+      - "src/design-system/**"
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site-name: trnsmt-node
+      firebase-project: amplify-trnsmt
+      firebase-service-account: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TRNSMT }}
+      languages: en,es

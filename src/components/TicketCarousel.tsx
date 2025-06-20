@@ -3,6 +3,7 @@ import { Button } from '../design-system';
 import { Icon } from '../design-system/Icons';
 import SliderWrapper from './SliderWrapper'; // Asegurate de que esté bien importado
 import './TicketCarrousel.css';
+import type { Ticket } from '../types';
 
 
 type TicketCarouselProps = {

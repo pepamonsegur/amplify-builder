@@ -1,4 +1,5 @@
 import SliderWrapper from './SliderWrapper';
+import './ArtistCarrousel.css';
 
 type Artist = {
   name: string;

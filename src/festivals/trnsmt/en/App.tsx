@@ -2,6 +2,7 @@ import { Layout } from '../../../components/Layout';
 import { Hero } from '../../../components/Hero';
 import ArtistCarousel from '../../../components/ArtistCarrousel';
 import TicketCarousel from '../../../components/TicketCarousel';
+import TikTokCarousel from '../../../components/TikTokCarrousel';
 import Accordion from '../../../components/Accordion';
 import Countdown from '../../../components/Countdown';
 import { MapComponent } from '../../../components/Map';
@@ -38,6 +39,15 @@ export default function TrnsmtEn() {
           zoom={config.map?.zoom}
           tileLayer={config.map?.tileLayer}
         />
+
+        {config.tiktok && (
+          <TikTokCarousel
+            headline={config.tiktok.headline}
+            title={config.tiktok.title}
+            subtitle={config.tiktok.subtitle}
+            videos={config.tiktok.videos}
+          />
+        )}
 
         <div className="container padding-section-medium padding-global">
           <div className="footer">

@@ -1,0 +1,17 @@
+.card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+.card p {
+  margin-top: var(--space-md);
+  font-size: var(--font-body-sm);
+  color: var(--color-action-content);
+}
+
+.subtitle {
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+}

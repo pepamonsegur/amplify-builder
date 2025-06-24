@@ -23,7 +23,7 @@ const defaultArtists: Artist[] = [
   },
   {
     name: 'Default Artist 2',
-    genre: 'Genre B',
+    genre: 'Genre C',
     image: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/Artist%20Header%20Images/1.jpg',
   },
   {

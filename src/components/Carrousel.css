@@ -1,0 +1,66 @@
+/* 🎟️ Card base */
+.card {
+  border-radius: var(--radius-md);
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+  color: var(--color-content);
+}
+
+/* 📸 Imagen dentro de la card */
+.card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+/* 📝 Texto debajo de la imagen */
+.ArtistCarrousel-artistName {
+  margin-top: var(--space-sm);
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-accent);
+  color: var(--color-content-80);
+  line-height: var(--leading-normal);
+}
+
+/* 🔠 Subtítulo del bloque (por ejemplo, "Lineup") */
+.subtitle {
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-h6);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* 🧭 Swiper slide adaptado */
+.swiper-slide {
+  width: auto !important;
+  flex-shrink: 0;
+}
+
+.ArtistCarrousel-textBoxTitle, .TikTokCarrousel-textBoxTitle {
+  color: var(--color-content);
+  font-size: var(--font-h2);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ArtistCarrousel-textBoxSubtitle, .TikTokCarrousel-textBoxSubtitle {
+  color: var(--color-content-80);
+  font-size: var(--font-h3);
+  font-weight: var(--font-weight-accent);
+  text-transform: uppercase;
+}
+
+.HighlightsCarrousel-textBoxTitle, .HighlightsCarrousel-textBoxSubtitle {
+  color: var(--color-content-80);
+  font-size: var(--font-h3);
+  font-weight: var(--font-weight-accent);
+  text-transform: uppercase;
+}
+

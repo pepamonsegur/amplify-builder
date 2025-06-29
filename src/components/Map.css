@@ -1,47 +1,64 @@
+/* 🗺️ Map root */
 #map {
   position: relative;
-  z-index: 1; /* Try increasing this */
+  z-index: 1;
 }
 
+/* 📦 Section container */
 .map-section {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
   width: 100%;
+  color: var(--color-content-80);
 }
 
-.map-text h2 {
+/* 📝 Text block */
+.Map-textBoxTitle {
   margin-bottom: var(--space-sm);
+  font-size: var(--font-h2);
+  font-weight: var(--font-weight-heading);
+  color: var(--color-content);
+  text-transform: uppercase;
 }
 
-.map-text p {
+.Map-textBoxSubtitle {
   max-width: 800px;
   font-size: var(--font-body);
-  line-height: var(--leading-normal);
+  font-weight: var(--font-weight-body);
+  line-height: var(--leading-loose);
+  color: var(--color-content-80);
 }
 
+/* 🖼️ Image wrapper */
 .map-image-wrapper {
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
+/* 📍 Static map or fallback image */
 .map-image {
   width: 100%;
   border-radius: inherit;
   display: block;
 }
 
+/* 🏷️ Label or CTA on top of map */
 .map-label {
   position: absolute;
   bottom: var(--space-sm);
   left: var(--space-sm);
   background: var(--color-action-content);
+  color: var(--color-action);
   border-radius: 99999px;
   padding: var(--space-md);
+  font-size: var(--font-caption);
+  font-weight: var(--font-weight-accent);
   z-index: 3;
 }
 
+/* 🧼 Cleanup Leaflet controls */
 .leaflet-control-attribution {
   display: none;
 }

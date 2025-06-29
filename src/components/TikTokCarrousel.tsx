@@ -1,60 +1,102 @@
+import { useEffect } from 'react';
 import SliderWrapper from './SliderWrapper';
+import './Carrousel.css';
 
 type TikTokItem = {
   embedUrl: string;
 };
 
 type TikTokCarouselProps = {
-  headline?: string;
   title?: string;
-  subtitle?: string;
   videos?: TikTokItem[];
 };
 
 const defaultVideos: TikTokItem[] = [
-  { embedUrl: 'https://www.tiktok.com/embed/v2/7353460128346271018' },
-  { embedUrl: 'https://www.tiktok.com/embed/v2/7353468914566619906' },
-  { embedUrl: 'https://www.tiktok.com/embed/v2/7353468914566619906' },
-  { embedUrl: 'https://www.tiktok.com/embed/v2/7353468914566619906' },
-  { embedUrl: 'https://www.tiktok.com/embed/v2/7353475419619357983' }
+  { embedUrl: 'https://www.tiktok.com/@ddlovato/video/7481747639336176939' },         // Demi Lovato
+  { embedUrl: 'https://www.tiktok.com/@sambucha/video/7306188735383620906' },         // Zach King (más visto)
+  { embedUrl: 'https://www.tiktok.com/@jordynnehahn/video/...' },                    // Trending vídeo
+  { embedUrl: 'https://www.tiktok.com/@someuser/video/6718335390845095173' },         // Ejemplo oEmbed
+  { embedUrl: 'https://www.tiktok.com/@scout2015/video/6718335390845095173' }         // Repetido de ejemplo de dev docs
 ];
 
 export default function TikTokCarousel({
-  headline = 'Festival Moments from TikTok',
-  title = 'I am a title',
-  subtitle = 'I am a subtitle',
+  title = 'Festival Moments from TikTok',
   videos
 }: TikTokCarouselProps) {
   const videosToRender = videos?.length ? videos : defaultVideos;
 
+  useEffect(() => {
+    if (!document.querySelector('script[src="https://www.tiktok.com/embed.js"]')) {
+      const script = document.createElement('script');
+      script.src = 'https://www.tiktok.com/embed.js';
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
+
   return (
-    <div className="container padding-section-medium padding-global">
-      <div className="spacer-xl" />
-      {headline && <h2 className="h2 text-color-action-content uppercase">{headline}</h2>}
-      {title && <h2 className="h5 text-color-action-content">{title}</h2>}
-      {subtitle && <p className="text-color-action-content">{subtitle}</p>}
-      <div className="spacer-xl" />
+    <div className="tiktok-carousel">
+      <div className="spacer-xxl" />
+
+      {title && <h2 className="TikTokCarrousel-textBoxTitle">{title}</h2>}
+
+      <div className="spacer-xxl" />
 
       <SliderWrapper
         items={videosToRender}
+        slidesPerView={1.2}
         breakpoints={{
-          640: { slidesPerView: 1.2 },
-          1024: { slidesPerView: 2.5 }
+          640: { slidesPerView: 2.2 },
+          768: { slidesPerView: 3.2 },
+          1024: { slidesPerView: 3.3 },
         }}
-        renderItem={(item, index) => (
-          <div key={index} className="card">
-            <iframe
-              src={item.embedUrl}
-              allow="autoplay; encrypted-media"
-              allowFullScreen
-              loading="lazy"
-              width="100%"
-              height="600"
-              style={{ borderRadius: 12 }}
-            ></iframe>
-          </div>
-        )}
+        renderItem={(item, index) => {
+          const { cite, videoId } = parseTikTokUrl(item.embedUrl);
+
+          return (
+            <div
+              key={index}
+              className="card"
+              data-event-category="Engagement"
+              data-event-action="Click"
+              data-event-label={`TikTok Video ${index + 1}`}
+            >
+              <blockquote
+                className="tiktok-embed"
+                cite={cite}
+                data-video-id={videoId}
+                style={{ maxWidth: '100%' }}
+              >
+                <section> </section>
+              </blockquote>
+            </div>
+          );
+        }}
       />
     </div>
   );
+}
+
+function parseTikTokUrl(url: string): { cite: string; videoId: string } {
+  const embeddedMatch = url.match(/embed\/v2\/(\d+)/);
+  const standardMatch = url.match(/tiktok\.com\/@[\w.-]+\/video\/(\d+)/);
+
+  if (embeddedMatch) {
+    return {
+      cite: `https://www.tiktok.com/@placeholder/video/${embeddedMatch[1]}`, // TikTok needs full URL with @user, so we fake it
+      videoId: embeddedMatch[1]
+    };
+  }
+
+  if (standardMatch) {
+    return {
+      cite: url,
+      videoId: standardMatch[1]
+    };
+  }
+
+  return {
+    cite: url,
+    videoId: ''
+  };
 }

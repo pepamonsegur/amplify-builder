@@ -42,9 +42,23 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
   const finalFaqs = faqs && faqs.length > 0 ? faqs : defaultFaqs;
 
   return (
-    <Accordion.Root type="single" collapsible className="faq-accordion">
+    <Accordion.Root
+      type="single"
+      collapsible
+      className="faq-accordion"
+      data-event-category="Awareness"
+      data-event-action="Interact"
+      data-event-label="FAQ Accordion"
+    >
       {finalFaqs.map((faq, index) => (
-        <Accordion.Item value={`item-${index}`} key={index} className="faq-item">
+        <Accordion.Item
+          value={`item-${index}`}
+          key={index}
+          className="faq-item"
+          data-event-category="Awareness"
+          data-event-action="Click"
+          data-event-label={`FAQ: ${faq.question}`}
+        >
           <Accordion.Trigger className="faq-trigger">
             {faq.question}
             <Icon name="ChevronDownIcon" className="faq-icon" />

@@ -1,5 +1,5 @@
 import SliderWrapper from './SliderWrapper';
-import './ArtistCarrousel.css';
+import './Carrousel.css';
 
 type Artist = {
   name: string;
@@ -7,12 +7,13 @@ type Artist = {
   image: string;
 };
 
-type ArtistCarouselProps = {
-  headline?: string;
+type ArtistSlider = {
   title?: string;
   subtitle?: string;
-  items?: Artist[];
+  artists?: Artist[];
 };
+
+type ArtistCarouselProps = ArtistSlider;
 
 // Default fallback artists
 const defaultArtists: Artist[] = [
@@ -49,39 +50,50 @@ const defaultArtists: Artist[] = [
 ];
 
 export default function ArtistCarousel({
-  title = 'Featured Artists',
+  title = 'Watch your favorite artists and make the most of the moment',
   subtitle = 'Lineup Highlights',
-  headline = 'Watch your favorite artists and make the most of the moment.',
-  items,
+  artists,
 }: ArtistCarouselProps) {
-  const artistsToRender = Array.isArray(items) && items.length > 0 ? items : defaultArtists;
+  const artistsToRender = Array.isArray(artists) && artists.length > 0 ? artists : defaultArtists;
 
   return (
-    <div className="container padding-section-medium padding-global">
-      <div className="spacer-xxl"></div>
-      {headline && (
-        <>
-          <h2 className="h2 text-color-action-content uppercase">{headline}</h2>
-        </>
+    <div className="artist-carousel">
+      {title && (
+        <h2 className="ArtistCarrousel-textBoxTitle">
+          {title}
+        </h2>
       )}
+
       <div className="spacer-xxl"></div>
-      {title && <h2 className="h5 text-color-action-content font-balance">{title}</h2>}
-      <div className="spacer-sm"></div>
-      {subtitle && <p className="subtitle">{subtitle}</p>}
-      <div className="spacer-xxl"></div>
+
+      {subtitle && (
+        <p
+          className="ArtistCarrousel-textBoxSubtitle">
+          {subtitle}
+        </p>
+      )}
+
+      <div className="spacer-md"></div>
 
       <SliderWrapper
         items={artistsToRender}
+        slidesPerView={1.2}
         breakpoints={{
           640: { slidesPerView: 2.2 },
           768: { slidesPerView: 3.2 },
-          1024: { slidesPerView: 4 },
+          1024: { slidesPerView: 3.3 },
         }}
         renderItem={(artist, index) => (
-          <div key={index} className="card">
+          <div
+            key={index}
+            className="card"
+            data-event-category="Awareness"
+            data-event-action="View"
+            data-event-label={`Artist ${artist.name}`}
+          >
             <img src={artist.image} alt={artist.name} />
             <div className="spacer-md"></div>
-            <p className="font-semibold">{artist.name}</p>
+            <p className="ArtistCarrousel-artistName">{artist.name}</p>
             <p>{artist.genre}</p>
           </div>
         )}

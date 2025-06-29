@@ -1,0 +1,103 @@
+.festival-theme-template {
+  /* 🎨 Brand */
+  --color-primary: #BBBBBB;
+  --color-primary-hover: #999999;
+  --color-secondary: #888888;
+  --color-alert: #FF6666;
+
+  /* ✏️ Text & Content */
+  --color-text: #FFFFFF;
+  --color-content: #E0E0E0;
+  --color-content-80: rgba(224, 224, 224, 0.8);
+  --color-content-60: rgba(224, 224, 224, 0.6);
+  --color-content-40: rgba(224, 224, 224, 0.4);
+  --color-content-20: rgba(224, 224, 224, 0.2);
+  --color-content-10: rgba(224, 224, 224, 0.1);
+  --color-content-5:  rgba(224, 224, 224, 0.05);
+
+  /* ⚙️ Action */
+  --color-action: #66CCFF;
+  --color-action-hover: #33AAEE;
+  --color-action-80: rgba(102, 204, 255, 0.8);
+  --color-action-60: rgba(102, 204, 255, 0.6);
+  --color-action-40: rgba(102, 204, 255, 0.4);
+  --color-action-20: rgba(102, 204, 255, 0.2);
+  --color-action-10: rgba(102, 204, 255, 0.1);
+  --color-action-5:  rgba(102, 204, 255, 0.05);
+
+  --color-action-content: #0A0A0A;
+  --color-action-content-80: rgba(10, 10, 10, 0.8);
+  --color-action-content-60: rgba(10, 10, 10, 0.6);
+  --color-action-content-40: rgba(10, 10, 10, 0.4);
+  --color-action-content-20: rgba(10, 10, 10, 0.2);
+
+  /* ⬛ Backgrounds */
+  --color-bg: #121212;
+  --color-background: #121212;
+  --color-background-transparent: rgba(18, 18, 18, 0);
+
+  /* 🧊 Foregrounds */
+  --color-foreground: #1E1E1E;
+  --color-foreground-transparent: rgba(30, 30, 30, 0);
+
+  /* 🧩 Misc */
+  --color-outline: #333333;
+  --color-outline-bg-hover: #2A2A2A;
+
+  /* 🔤 Typography */
+  --font-heading: 'AG Headline', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-button: 'Helvetica Neue', sans-serif;
+
+  /* 📐 Sizes & Spacing */
+  --button-min-width: 140px;
+
+  --radius-sm: 0.25rem; /* 4px */
+  --radius-md: 0.5rem;  /* 8px */
+  --radius-lg: 1rem;    /* 16px */
+  --radius-xl: 1.5rem;  /* 24px */
+
+  --border-width: 2px;
+
+  --space-xs: 0.25rem;  /* 4px */
+  --space-sm: 0.5rem;   /* 8px */
+  --space-md: 1rem;     /* 16px */
+  --space-lg: 1.5rem;   /* 24px */
+  --space-xl: 2rem;     /* 32px */
+  --space-xxl: 3rem;    /* 48px */
+
+  /* 🧠 Headings */
+  --font-h1: clamp(2rem, 5vw, 3rem);       /* 32px → 48px */
+  --font-h2: clamp(1.75rem, 4.5vw, 2.5rem);/* 28px → 40px */
+  --font-h3: clamp(1.5rem, 4vw, 2rem);     /* 24px → 32px */
+  --font-h4: clamp(1.375rem, 3vw, 1.75rem);/* 22px → 28px */
+  --font-h5: clamp(1.25rem, 2.5vw, 1.5rem);/* 20px → 24px */
+  --font-h6: clamp(1.125rem, 2vw, 1.375rem);/* 18px → 22px */
+
+  --font-body-lg: clamp(1.125rem, 1.8vw, 1.375rem); /* 18px → 22px */
+  --font-body: clamp(1rem, 1.5vw, 1.125rem);        /* 16px → 18px */
+  --font-body-sm: clamp(0.9375rem, 1.2vw, 1rem);    /* 15px → 16px */
+  --font-caption: clamp(0.8125rem, 1vw, 0.9375rem);/* 13px → 15px */
+
+  --leading-tight: 1;
+  --leading-normal: 1.2;
+  --leading-loose: 1.3;
+
+  --font-weight-heading: 900; /* para títulos principales */
+  --font-weight-body: 400;    /* para texto general */
+  --font-weight-accent: 600;  /* para énfasis o subtítulos */
+
+
+  /* 🎯 Swiper */
+  --swiper-navigation-color: var(--color-action);
+  --swiper-pagination-color: var(--color-action);
+  --swiper-navigation-size: 24px;
+  --swiper-navigation-top-offset: 50%;
+  --swiper-navigation-sides-offset: var(--space-md);
+  --swiper-pagination-bullet-inactive-color: rgba(255, 255, 255, 0.3);
+  --swiper-pagination-bullet-inactive-opacity: 1;
+  --swiper-pagination-bullet-size: 8px;
+  --swiper-pagination-bullet-horizontal-gap: 6px;
+
+  --gradient-overlay-color: #1E1E1E;
+}

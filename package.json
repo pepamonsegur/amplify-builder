@@ -11,10 +11,13 @@
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.11",
+    "airtable": "^0.12.2",
+    "axios": "^1.10.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.516.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "react-helmet": "^6.1.0",
     "react-router-dom": "^7.6.2",
     "swiper": "^11.2.8"
   },

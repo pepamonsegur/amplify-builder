@@ -73,19 +73,31 @@ export default function SliderWrapper({
         </Swiper>
       )}
 
-      <div className="navWrapper">
-        <div className="navWrapperPagination">
-          <div ref={paginationRef} className="custom-pagination" />
+        <div className="navWrapper">
+          <div className="navWrapperPagination">
+            <div ref={paginationRef} className="custom-pagination" />
+          </div>
+          <div className="navWrapperButtons">
+            <button
+              ref={prevRef}
+              className="navButton swiper-button-prev"
+              data-event-category="Engagement"
+              data-event-action="Click"
+              data-event-label="Slider Previous"
+            >
+              <Icon name="ChevronLeft" />
+            </button>
+            <button
+              ref={nextRef}
+              className="navButton swiper-button-next"
+              data-event-category="Engagement"
+              data-event-action="Click"
+              data-event-label="Slider Next"
+            >
+              <Icon name="ChevronRight" />
+            </button>
+          </div>
         </div>
-        <div className="navWrapperButtons">
-          <button ref={prevRef} className="navButton swiper-button-prev">
-            <Icon name="ChevronLeft" />
-          </button>
-          <button ref={nextRef} className="navButton swiper-button-next">
-            <Icon name="ChevronRight" />
-          </button>
-        </div>
-      </div>
     </div>
   );
 }

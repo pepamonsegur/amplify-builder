@@ -1,5 +1,4 @@
 /* SliderWrapper.css */
-
 .sliderSection {
   padding: var(--space-xlg) var(--space-md);
   width: 100%;
@@ -41,5 +40,4 @@
   flex: none;
   padding: var(--space-xs);
   background: transparent;
-  color: var(--color-action-content)
 }

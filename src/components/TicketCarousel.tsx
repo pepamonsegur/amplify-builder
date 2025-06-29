@@ -55,28 +55,63 @@ export default function TicketCarousel({ title, tickets }: TicketCarouselProps) 
         <h3 className="ticket-card-title">{ticket.title}</h3>
         <p className="ticket-card-price">{ticket.price}</p>
       </div>
+
       <p className="ticket-card-description">{ticket.description}</p>
       <p className="ticket-card-subtext">{ticket.payment}</p>
+
       <div className="ticket-card-footer">
         <div className="ticket-tooltip">
           <Icon name="Info" size={16} className="ticket-tooltip-icon" />
           <div className="ticket-tooltip-bubble">{ticket.tooltip}</div>
         </div>
-        <Button variant="primary">{ticket.cta}</Button>
+
+        <Button
+          variant="primary"
+          data-event-category="Purchase"
+          data-event-action="Click"
+          data-event-label={`Buy Ticket: ${ticket.title}`}
+        >
+          {ticket.cta}
+        </Button>
       </div>
     </div>
   );
 
   return (
-    <div className="container padding-section-medium padding-global">
-      <div className="spacer-md"></div>
       <div className="ticket-carousel">
-        <h2 className="h5 text-color-action-content uppercase">{finalTitle}</h2>
+        <h2 className="TicketCarrousel-textBoxTitle">{finalTitle}</h2>
+
         <div className="spacer-xl"></div>
 
         <SliderWrapper
           items={finalTickets}
-          renderItem={renderTicketCard}
+          renderItem={(ticket, i) => (
+            <div key={i} className="ticket-card">
+              <div className="ticket-card-header">
+                <div className="ticket-card-icon">
+                  <Icon name="Ticket" size={20} strokeWidth={3} className="ticket-icon" />
+                </div>
+                <h3 className="ticket-card-title">{ticket.title}</h3>
+                <p className="ticket-card-price">{ticket.price}</p>
+              </div>
+              <p className="ticket-card-description">{ticket.description}</p>
+              <p className="ticket-card-subtext">{ticket.payment}</p>
+              <div className="ticket-card-footer">
+                <div className="ticket-tooltip">
+                  <Icon name="Info" size={16} className="ticket-tooltip-icon" />
+                  <div className="ticket-tooltip-bubble">{ticket.tooltip}</div>
+                </div>
+                <Button
+                  variant="primary"
+                  data-event-category="Purchase"
+                  data-event-action="Click"
+                  data-event-label={`Buy Ticket: ${ticket.title}`}
+                >
+                  {ticket.cta}
+                </Button>
+              </div>
+            </div>
+          )}
           slidesPerView={1.2}
           breakpoints={{
             640: { slidesPerView: 2.2 },
@@ -85,6 +120,5 @@ export default function TicketCarousel({ title, tickets }: TicketCarouselProps) 
           }}
         />
       </div>
-    </div>
   );
 }

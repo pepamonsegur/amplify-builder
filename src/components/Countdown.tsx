@@ -55,9 +55,7 @@ export default function Countdown({ target, labels }: CountdownProps) {
   const format = (value: number) => String(value).padStart(2, '0');
 
   return (
-    <>
-      <div className="spacer-xl"></div>
-
+    <div>
       <div className="countdown">
         <div className="countdown-item">
           <span className="countdown-number">{format(timeLeft.days)}</span>
@@ -76,6 +74,6 @@ export default function Countdown({ target, labels }: CountdownProps) {
           <span className="countdown-label">{mergedLabels.seconds}</span>
         </div>
       </div>
-    </>
+    </div>
   );
 }

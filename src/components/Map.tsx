@@ -68,24 +68,21 @@ export function MapComponent({
   }, [coordinates, locationName, zoom]);
 
   return (
-    <div className="container padding-section-medium padding-global">
-      <div className="spacer-md"></div>
-      <section className="map-section">
-        <div className="map-text">
-          <h2 className="h5 text-color-action-content text-uppercase">{title}</h2>
-          <div className="spacer-md"></div>
-          <p className="text text-color-action-content-80">{description}</p>
-        </div>
-
+    <div className="map-section container">
+      <div className="map-text">
+        <h2 className="Map-textBoxTitle">{title}</h2>
         <div className="spacer-md"></div>
-        <div className="map-image-wrapper">
-          <div id="map" style={{ height: '400px', width: '100%' }} />
-          <div className="map-label">
-            <Icon name="MapPin" className="icon icon-body" />
-            {locationName}
-          </div>
+        <p className="Map-textBoxSubtitle">{description}</p>
+      </div>
+
+      <div className="spacer-md"></div>
+      <div className="map-image-wrapper">
+        <div id="map" style={{ height: '400px', width: '100%' }} />
+        <div className="map-label">
+          <Icon name="MapPin" className="icon icon-body" />
+          {locationName}
         </div>
-      </section>
+      </div>
     </div>
   );
 }

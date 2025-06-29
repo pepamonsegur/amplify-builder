@@ -1,0 +1,48 @@
+.highlight-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    width: 350px;
+    height: 550px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .highlight-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  .highlight-overlay {
+    position: absolute;
+    bottom: var(--space-md);
+    left: var(--space-md);
+    background: var(--color-action-content);
+    color: var(--color-action);
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    max-width: 80%;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .highlight-title {
+    font-size: var(--font-body);
+    font-weight: var(--font-weight-accent);
+    margin-bottom: var(--space-xs);
+    color: var(--color-content);
+  }
+  
+  .highlight-description {
+    font-size: var(--font-caption);
+    font-weight: var(--font-weight-body);
+    color: var(--color-content-80);
+  }
+
+  .HighlightsCarrousel-textBoxTitle {
+    color: var(--color-content);
+    font-size: var(--font-h2);
+    font-weight: var(--font-weight-heading);
+    text-transform: uppercase;
+  }

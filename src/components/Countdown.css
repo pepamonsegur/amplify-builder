@@ -33,6 +33,6 @@
 .countdown-label {
   font-family: var(--font-body-sm);
   font-size: var(--font-caption);
-  color: var(--color-action-60);
+  color: var(--color-content-60);
   margin-top: var(--space-xs);
 }

@@ -74,17 +74,16 @@
 }
 
 .textBox {
-  font-family: var(--font-heading);
   max-width: 500px;
   flex: 1;
-  color: var(--color-content); /* 🆕 texto general */
 }
 
 .textBoxTitle {
   color: var(--color-action);
   font-size: var(--font-h1);
   font-weight: var(--font-weight-heading);
-  line-height: 1.2;
+  line-height: var(--leading-normal);
+  text-wrap-mode: balance;
   text-transform: uppercase;
 }
 

@@ -1,6 +1,6 @@
 import './Layout.css';
 import { ReactNode } from 'react';
-import Head from 'react-helmet'; // o next/head si usás Next.js
+import { HelmetProvider } from 'react-helmet-async';
 
 type LayoutProps = {
   children: ReactNode;
@@ -14,7 +14,7 @@ export function Layout({ children, config }: LayoutProps) {
   return (
     <>
       {/* SEO HEAD TAGS */}
-      <Head>
+      <HelmetProvider>
         {seo.title && <title>{seo.title}</title>}
         {seo.description && (
           <meta name="description" content={seo.description} />
@@ -37,7 +37,7 @@ export function Layout({ children, config }: LayoutProps) {
         {seo.canonicalUrl && (
           <link rel="canonical" href={seo.canonicalUrl} />
         )}
-      </Head>
+      </HelmetProvider>
 
       {/* Google Tag Manager */}
       {gtmId && (

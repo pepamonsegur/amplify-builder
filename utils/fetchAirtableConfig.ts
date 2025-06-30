@@ -5,6 +5,7 @@ const baseId = import.meta.env.VITE_AIRTABLE_BASE_ID;
 const tableName = import.meta.env.VITE_AIRTABLE_TABLE_NAME;
 
 
+
 function safeParse(fieldName: string, json: any, fallback = null) {
   if (typeof json === 'object') return json; // ya está parseado
   try {
@@ -59,7 +60,7 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
       const artistQuery = artistIds.map(id => `RECORD_ID()='${id}'`).join(', ');
       const artistUrl = `https://api.airtable.com/v0/${baseId}/Artists?filterByFormula=OR(${artistQuery})`;
 
-      console.log('🎨 Fetching related artists:', { artistUrl });
+      // console.log('🎨 Fetching related artists:', { artistUrl });
 
       const artistRes = await axios.get(artistUrl, {
         headers: {
@@ -67,7 +68,8 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
         },
       });
 
-      console.log('🎨 Artist response:', artistRes.data);
+    
+      // console.log('🎨 Artist response:', artistRes.data);
 
       artistSlider = artistRes.data.records.map((artist: any) => ({
         name: artist.fields['Artist Name'],
@@ -86,6 +88,8 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
 }
 
 function transformAirtableFieldsToConfig(fields: any, artistSlider: any[]) {
+  const parsedHighlights = safeParse("Highlights", fields["Highlights"]);
+
   return {
     hero: {
       image: fields["Hero Image"]?.[0]?.url ?? null,
@@ -115,6 +119,11 @@ function transformAirtableFieldsToConfig(fields: any, artistSlider: any[]) {
       artists: artistSlider,
     },
     social: safeParse("Social JSON", fields["Social JSON"] || 'null'),
+
+    // 👇 Ahora sí se parsean bien los highlights
+    highlights: parsedHighlights?.highlights ?? [],
+    highlightsTitle: parsedHighlights?.title ?? '',
+
     seo: {
       title: fields["SEO Title"] ?? '',
       description: fields["SEO Description"] ?? '',

@@ -20,7 +20,6 @@ section {
   z-index: 0;
 }
 
-/* 🧱 Contenedor central */
 .container {
   max-width: 1200px;
   padding: 0 var(--space-md);
@@ -28,16 +27,18 @@ section {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch; /* <--- Cambiado */
   justify-content: flex-start;
   z-index: 0;
   height: 100%;
 }
 
+.container-padding {
+  padding: 0 var(--space-md);
+}
 
-/* 👣 Footer base (podés completar más tarde) */
+
 .footer {
-  padding: var(--space-lg) var(--space-md);
   background-color: var(--color-foreground);
   color: var(--color-content);
 }

@@ -38,7 +38,7 @@ export default function SliderWrapper({
           modules={[Navigation, Pagination, Autoplay]}
           slidesPerView={slidesPerView}
           spaceBetween={16}
-          loop={Array.isArray(items) && items.length > 3}
+          // loop={Array.isArray(items) && items.length > 3}
           breakpoints={breakpoints}
           navigation={{
             prevEl: prevRef.current!,

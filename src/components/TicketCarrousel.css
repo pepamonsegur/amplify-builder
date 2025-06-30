@@ -1,12 +1,6 @@
-/* 🧩 Swiper slide fix */
 .swiper-slide {
-  height: auto;
+  height: 100% !important; /* <- la clave */
   display: flex;
-}
-
-.ticket-carousel {
-  width: 100%;
-  padding: var(--space-xl) 0;
 }
 
 .TicketCarrousel-textBoxTitle {
@@ -17,10 +11,16 @@
   text-transform: uppercase;
 }
 
+.ticket-card-inner {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
 /* 📦 Ticket Card */
 .ticket-card {
   border-radius: var(--radius-lg);
-  padding: var(--space-lg);
   display: flex;
   flex-direction: column;
   gap: var(--space-md);

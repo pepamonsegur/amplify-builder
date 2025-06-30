@@ -21,6 +21,7 @@ import { fetchAirtableConfig } from '../../../utils/fetchAirtableConfig';
 export default function Template() {
 const [config, setConfig] = useState(null);
 
+
 useEffect(() => {
   const [_, festival, lang = 'en'] = location.pathname.split('/');
   fetchAirtableConfig(festival, lang).then(setConfig);
@@ -41,8 +42,10 @@ useEffect(() => {
           >
 
           <div className="spacer-xxl" />
-          
-            <HighlightsCarousel {...config.highlights} />
+          <HighlightsCarousel
+              title={config.highlightsTitle}
+              highlights={config.highlights}
+            />
           </div>
   
           <div className="spacer-xxl" />
@@ -74,7 +77,7 @@ useEffect(() => {
             data-event-action="View"
             data-event-label="Map"
           >
-            <MapComponent {...config.map} />
+            {config.map && <MapComponent {...config.map} />}
           </div>
   
           <div className="spacer-xxl" />
@@ -142,6 +145,8 @@ useEffect(() => {
                 <LegalLinks {...config.legal} />
               </div>
             </div>
+
+            <div className="spacer-xxl" />
           </footer>
         </>
       )}

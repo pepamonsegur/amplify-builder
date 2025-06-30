@@ -1,13 +1,3 @@
-/* SliderWrapper.css */
-.sliderSection {
-  padding: var(--space-xlg) var(--space-md);
-  width: 100%;
-}
-
-/* Swiper base style */
-.slider {
-  width: 100%;
-}
 
 /* Nav container */
 .navWrapper {
@@ -40,4 +30,28 @@
   flex: none;
   padding: var(--space-xs);
   background: transparent;
+  color: var(--color-content);
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+/* Hover state */
+.navButton:hover {
+  color: var(--color-action);
+  background: var(--color-content-5);
+}
+
+/* Active/clicked state */
+.navButton:active {
+  color: var(--color-action-80);
+  background: var(--color-content-5);
+}
+
+/* Disabled state */
+.navButton:disabled,
+.navButton.swiper-button-disabled {
+  color: var(--color-content-40);
+  cursor: default;
+  opacity: 0.5;
 }

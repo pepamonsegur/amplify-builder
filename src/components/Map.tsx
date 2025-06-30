@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { Icon } from '../design-system/Icons';
+import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { Icon } from '../design-system/Icons';
 import './Map.css';
 
 type MapComponentProps = {
@@ -10,79 +10,58 @@ type MapComponentProps = {
   locationName?: string;
   coordinates?: [number, number];
   zoom?: number;
-  tileLayer?: TileLayerConfig;
-};
-
-const defaultConfig = {
-  title: 'Map Section',
-  description:
-    'No camping needed — just great music and a restful night. The festival is based in Glasgow’s oldest park in the city, Glasgow Green, Scotland.',
-  locationName: 'Glasgow Green, Scotland',
-  coordinates: [55.8551, -4.2425] as [number, number],
-  zoom: 15,
-};
-
-type TileLayerConfig = {
-  url: string;
-  attribution?: string;
 };
 
 export function MapComponent({
-  title = defaultConfig.title,
-  description = defaultConfig.description,
-  locationName = defaultConfig.locationName,
-  coordinates = defaultConfig.coordinates,
-  zoom = defaultConfig.zoom,
-  tileLayer,
+  title = 'Map Section',
+  description = 'No camping needed...',
+  locationName = 'Glasgow Green, Scotland',
+  coordinates = [55.8551, -4.2425],
+  zoom = 15,
 }: MapComponentProps) {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const leafletMapRef = useRef<L.Map | null>(null); // 💡 guarda la instancia de Leaflet
+
   useEffect(() => {
-    const mapElement = document.getElementById('map');
-    if (!mapElement) return;
+    if (!mapRef.current) return;
 
-    // ✅ Prevent double initialization
-    if ((mapElement as any)._leaflet_id) return;
+    // ✅ Si ya existe un mapa, lo destruimos antes de crear uno nuevo
+    if (leafletMapRef.current) {
+      leafletMapRef.current.remove();
+      leafletMapRef.current = null;
+    }
 
-    const isMobile = window.innerWidth <= 768;
-
-    const map = L.map(mapElement, {
+    const map = L.map(mapRef.current, {
       scrollWheelZoom: false,
-      dragging: isMobile,
-      doubleClickZoom: isMobile,
-      boxZoom: isMobile,
-      keyboard: isMobile,
-      tap: isMobile,
+      dragging: window.innerWidth <= 768,
     }).setView(coordinates, zoom);
 
-    L.tileLayer(
-      tileLayer?.url ||
-        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      {
-        maxZoom: 18,
-        attribution:
-          tileLayer?.attribution ||
-          'Tiles © Esri — Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
-      }
-    ).addTo(map);
+    leafletMapRef.current = map; // guarda la instancia
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(map);
 
     L.marker(coordinates).addTo(map).bindPopup(locationName).openPopup();
   }, [coordinates, locationName, zoom]);
 
   return (
-    <div className="map-section container">
-      <div className="map-text">
-        <h2 className="Map-textBoxTitle">{title}</h2>
-        <div className="spacer-md"></div>
-        <p className="Map-textBoxSubtitle">{description}</p>
-      </div>
 
+    <div className="map-section container">
+    <div className="map-text">
+      <h2 className="Map-textBoxTitle">{title}</h2>
       <div className="spacer-md"></div>
-      <div className="map-image-wrapper">
-        <div id="map" style={{ height: '400px', width: '100%' }} />
-        <div className="map-label">
-          <Icon name="MapPin" className="icon icon-body" />
-          {locationName}
-        </div>
+      <p className="Map-textBoxSubtitle">{description}</p>
+    </div>
+
+    <div className="map-image-wrapper">
+      <div ref={mapRef} style={{ height: '400px', width: '100%' }} />
+      <div id="map" className="map-label">
+        <Icon name="MapPin" className="icon icon-body" />
+        {locationName}
       </div>
     </div>
+  </div>
   );
 }

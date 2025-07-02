@@ -1,4 +1,5 @@
 import './Hero.css';
+import { useEffect, useState } from 'react';
 import { Button } from '../design-system';
 import { Icon } from '../design-system/Icons';
 
@@ -8,14 +9,29 @@ type HeroProps = {
   title?: string;
   subtitle?: string;
   ctaLabel?: string;
+  ctaLabelSecondary?: string;
+  ctaLink?: string;
+  ctaLinkSecondary?: string;
+  logo?: string;
+  logoMobile?: string;
+  festivalName?: string;
+  festivalDate?: string;
+  festivalLocation?: string;
 };
 
-// Default values
 const defaultHero = {
   image: 'https://wallpapers.com/images/hd/tomorrowland-world-s-best-music-festival-zsflruvqvikakp39.jpg',
   title: 'Experience the Best Weekend of Your Summer',
   subtitle: 'Join us for the most unforgettable weekend.',
   ctaLabel: 'Buy Tickets Now',
+  ctaLabelSecondary: 'Learn More',
+  ctaLink: 'https://www.tomorrowland.com',
+  ctaLinkSecondary: 'https://www.tomorrowland.com',
+  logo: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/theme/images/site/2024/header/trnsmt-header-logo.png',
+  logoMobile: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/theme/images/site/2024/header/trnsmt-header-logo.png',
+  festivalName: 'Tomorrowland',
+  festivalDates: '11 - 13 Aug',
+  festivalLocation: 'GLASGOW GREEN',
 };
 
 export function Hero({
@@ -23,62 +39,152 @@ export function Hero({
   videoSrc,
   title = defaultHero.title,
   subtitle = defaultHero.subtitle,
+  logo = defaultHero.logo,
+  logoMobile = defaultHero.logoMobile,
   ctaLabel = defaultHero.ctaLabel,
+  ctaLabelSecondary = defaultHero.ctaLabelSecondary,
+  ctaLink = defaultHero.ctaLink,
+  ctaLinkSecondary = defaultHero.ctaLinkSecondary,
+  festivalName = defaultHero.festivalName,
+  festivalDates = defaultHero.festivalDates,
+  festivalLocation = defaultHero.festivalLocation,
 }: HeroProps) {
-  return (
-    <section className="hero">
-      <div className="heroGradient"></div>
+  const [isMobile, setIsMobile] = useState(false);
+  const [gradientColor, setGradientColor] = useState('#000'); // fallback
 
-      <div className="media">
-        {videoSrc ? (
-          <video
-            className="video"
-            src={videoSrc}
-            autoPlay
-            muted
-            loop
-            playsInline
-          />
-        ) : (
-          <div
-            className="media"
-            style={{
-              backgroundImage: `
-                linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, #000),
-                url(${image})
-              `,
-            }}
-          />
-        )}
-      </div>
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 767px)');
+    setIsMobile(mediaQuery.matches);
+    const handleResize = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mediaQuery.addEventListener('change', handleResize);
+    return () => mediaQuery.removeEventListener('change', handleResize);
+  }, []);
 
-      <div className="floatingPill">
-        <div className="floatingPillContainer">
-          <div className="floatingPillItem">
-            <Icon name="Calendar" className="icon icon-body" />
-            <div>11 - 13 Aug</div>
-          </div>
-          <div className="floatingPillItem">
-            <Icon name="MapPin" className="icon icon-body" />
-            <div className="font-bold">GLASGOW GREEN</div>
-          </div>
+  useEffect(() => {
+    const root = document.querySelector('.festival-theme-template') as HTMLElement;
+    if (root) {
+      const festivalId = root.dataset.festival?.toLowerCase(); // "hospitality"
+      root.classList.add(festivalId); // agrega "hospitality" como clase dinámica
+      const computedStyle = getComputedStyle(root);
+      const tokenColor = computedStyle.getPropertyValue('--gradient-overlay-color').trim();
+      if (tokenColor) setGradientColor(tokenColor);
+    }
+  }, []);
+
+  const renderFloatingPill = () => (
+    <div className="floatingPill">
+      <div className="floatingPillContainer">
+        <div className="floatingPillItem">
+          <Icon name="Calendar" className="icon icon-body" />
+          <div>{festivalDates}</div>
+        </div>
+        <div className="floatingPillItem">
+          <Icon name="MapPin" className="icon icon-body" />
+          <div className="font-bold">{festivalLocation}</div>
         </div>
       </div>
+    </div>
+  );
 
-      <div className="content padding-section-medium padding-global">
+  const renderMedia = () =>
+    videoSrc ? (
+      <video
+        className="video"
+        src={videoSrc}
+        autoPlay
+        muted
+        loop
+        playsInline
+      />
+    ) : (
+      <div
+        className="media"
+        style={{
+          backgroundImage: isMobile
+            ? `url(${image})`
+            : `linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, ${gradientColor}), url(${image})`,
+        }}
+      />
+    );
+
+  const renderButtons = () => (
+    <div className="button-group">
+      {ctaLabelSecondary && ctaLinkSecondary && (
+        <Button
+          as="a"
+          href={ctaLinkSecondary}
+          variant="secondary"
+          id="cta-learn-more"
+          data-event-category="CTA"
+          data-event-action="Click"
+          data-event-label={ctaLabelSecondary}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {ctaLabelSecondary}
+        </Button>
+      )}
+      <Button
+        as="a"
+        href={ctaLink}
+        variant="primary"
+        id="cta-get-tickets"
+        data-event-category="CTA"
+        data-event-action="Click"
+        data-event-label={ctaLabel}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {ctaLabel}
+      </Button>
+    </div>
+  );
+
+  return (
+    <section
+      className={isMobile ? 'hero-mobile' : 'hero'}
+      data-event-category="Awareness"
+      data-event-action="View"
+      data-event-label="Hero"
+    >
+      <div
+        className="floating-pill"
+        data-event-category="Awareness"
+        data-event-action="Click"
+        data-event-label="Hero Floating Pill"
+      >
+        {renderFloatingPill()}
+      </div>
+
+      {!isMobile && <div className="heroGradient"></div>}
+
+      <div className="hero-media">{renderMedia()}</div>
+
+      <div className={isMobile ? 'textBox' : 'content'}>
         <div className="logoBox">
           <img
-            src="https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/theme/images/site/2024/header/trnsmt-header-logo.png"
-            alt="Festival Logo"
+            src={isMobile ? logoMobile || logo : logo}
+            alt={festivalName}
+            className="logo"
+            data-event-category="Awareness"
+            data-event-action="Click"
+            data-event-label="Hero Logo"
           />
         </div>
 
         <div className="textBox">
-          <h1 className="h1 uppercase">{title}</h1>
+          <h1 className="textBoxTitle">{title}</h1>
           <div className="spacer-md"></div>
-          <p className="text">{subtitle}</p>
-          <div className="spacer-md"></div>
-          <Button variant="primary">{ctaLabel}</Button>
+          <p className="textBoxSubtitle">{subtitle}</p>
+          <div className={isMobile ? 'spacer-lg' : 'spacer-md'}></div>
+
+          <div
+            data-event-category="Awareness"
+            data-event-action="Click"
+            data-event-label="Hero CTA Buttons"
+          >
+            {renderButtons()}
+          </div>
         </div>
       </div>
     </section>

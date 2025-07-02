@@ -1,6 +1,7 @@
-import 'leaflet/dist/leaflet.css';
-import './design-system/tokens.css';
-import './styles/global.css';
+// ---------------------------------------------
+// GeneralApp.tsx
+// Generic landing page with links to each festival.
+// ---------------------------------------------
 
 export default function GeneralApp() {
   return (
@@ -8,8 +9,10 @@ export default function GeneralApp() {
       <h1>Welcome to Amplify Festival Landings</h1>
       <p>Select a festival to view its landing page</p>
       <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2rem' }}>
-        <a href="/trnsmt/en" style={linkStyle}>TRNSMT (EN)</a>
-        <a href="/trnsmt/es" style={linkStyle}>TRNSMT (ES)</a>
+        <a href="/template" style={linkStyle}>Template</a>
+      </div>
+      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2rem' }}>
+        <a href="/hospitality" style={linkStyle}>Hospitality</a>
       </div>
     </div>
   );

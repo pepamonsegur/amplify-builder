@@ -54,13 +54,11 @@ export default function Footer({
   };
 
   return (
-    <div className="container padding-section-medium padding-global">
-      <div className="spacer-xxl"></div>
-      <footer className="footer">
+    <div>
         <div className="footer-social">
-          <span className="footer-label text-color-action-content-60">{label}</span>
+          <span className="footer-label">{label}</span>
           <div className="spacer-md"></div>
-          <div className="social-icons text-color-action-content-60">
+          <div className="social-icons">
             {socialLinks.map((link, index) => (
               <a key={index} href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.platform}>
                 {renderIcon(link.platform)}
@@ -77,7 +75,6 @@ export default function Footer({
             </div>
           ))}
         </div>
-      </footer>
     </div>
   );
 }

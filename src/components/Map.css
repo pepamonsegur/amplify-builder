@@ -1,47 +1,61 @@
-#map {
+/* 🖼️ Image wrapper */
+.map-image-wrapper {
   position: relative;
-  z-index: 1; /* Try increasing this */
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  width: 100%;
 }
 
+/* 📦 Section container */
 .map-section {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
   width: 100%;
+  color: var(--color-content-80);
 }
 
-.map-text h2 {
+/* 📝 Text block */
+.Map-textBoxTitle {
   margin-bottom: var(--space-sm);
-}
-
-.map-text p {
-  max-width: 800px;
-  font-size: var(--font-body);
+  font-size: var(--font-h2);
+  font-weight: var(--font-weight-heading);
+  color: var(--color-content);
+  text-transform: uppercase;
   line-height: var(--leading-normal);
+  text-align: var(--var-title-text-align);
 }
 
-.map-image-wrapper {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+.Map-textBoxSubtitle {
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--leading-loose);
+  color: var(--color-content-80);
+  text-align: var(--var-title-text-align);
 }
 
+/* 📍 Map DOM element */
 .map-image {
   width: 100%;
   border-radius: inherit;
   display: block;
 }
 
+/* 🏷️ Label or CTA on top of map */
 .map-label {
   position: absolute;
   bottom: var(--space-sm);
   left: var(--space-sm);
   background: var(--color-action-content);
+  color: var(--color-action);
   border-radius: 99999px;
   padding: var(--space-md);
+  font-size: var(--font-caption);
+  font-weight: var(--font-weight-accent);
   z-index: 3;
 }
 
+/* 🧼 Cleanup Leaflet controls */
 .leaflet-control-attribution {
   display: none;
 }

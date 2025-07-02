@@ -4,19 +4,19 @@
   height: 80vh;
   overflow: hidden;
   display: flex;
-  flex-direction: column;          /* stack children vertically */
-  justify-content: flex-end;       /* push content to bottom */
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 1;
 }
 
-/* ✅ Video wrapper */
+/* 🎥 Media background */
 .media {
-  z-index: 1;
   mix-blend-mode: saturation;
   background-position: 0 0, 50%;
   background-repeat: repeat, no-repeat;
   background-size: auto, cover;
   position: absolute;
-  inset: 0%;
+  inset: 0;
   height: 80vh;
 }
 
@@ -28,67 +28,121 @@
 
 .content {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: space-between; 
+  flex-direction: var(--hero-direction);
+  align-items: center;   
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 5% auto;
   width: 100%;
   z-index: 1;
-  gap: var(--space-lg); /* optional, if you want spacing on smaller screens */
+  gap: var(--space-lg);
+  color: var(--color-content);
 }
 
-
-/* Floating Pill (unchanged) */
 .floatingPill {
-  z-index: 2;
+  z-index: 99; 
   justify-content: center;
   align-items: center;
+  inset: 0 0 auto;
+  position: fixed;
   padding-top: var(--space-lg);
   display: flex;
-  position: fixed;
-  inset: 0% 0% auto;
 }
 
 .floatingPillContainer {
-  grid-column-gap: var(--space-lg);
-  grid-row-gap: var(--space-lg);
-  background: var(--color-action-content);
-  border-radius: 99999px;
+  display: flex;
   flex-flow: wrap;
   justify-content: center;
   align-items: center;
+  gap: var(--space-lg);
+  background: var(--color-action-content);
+  color: var(--color-text); /* 🆕 para el texto dentro del pill */
   padding: var(--space-md);
-  display: flex;
+  border-radius: 99999px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .floatingPillItem {
-  grid-column-gap: var(--space-xs);
   display: flex;
+  gap: var(--space-xs);
 }
 
 .logoBox {
-
+  flex: 0 0 var(--logo-flex-basis);
+  z-index: 2;
 }
 
 .textBox {
-  color: var(--color-action);
   max-width: 500px;
+  flex: 1;
 }
 
-@media screen and (min-width: 768px) {
-  .content {
-  }
+.textBoxTitle {
+  color: var(--color-action);
+  font-size: var(--font-h1);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--leading-normal);
+  text-transform: uppercase;
+  text-align: var(--hero-text-align);
+  display: var(--hero-title-display);
+}
 
-  .logoBox {
-    flex: 0 0 400px;
-  }
+.textBoxSubtitle {
+  color: var(--color-content-80);
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-body);
+  text-align: var(--hero-text-align);
+  display: var(--hero-subtitle-display);
+}
 
-  .textBox {
-    flex: 1;
-    padding-left: var(--space-lg);
-  }
+.button-group {
+  display: flex;
+  flex-direction: row;
+  justify-content: var(--hero-button-justify);
+  gap: var(--space-md);
+}
 
-  p {
-    color: var(--color-action-content);
-  }
+/* 📱 Mobile overrides */
+.hero-mobile .media {
+  margin: var(--space-sm);
+  border-radius: var(--radius-md);
+  position: relative;
+  max-height: 450px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-mobile .floatingPill {
+  padding-top: 0;
+  position: relative;
+}
+
+.hero-mobile .logoBox {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-mobile .textBox {
+  padding: var(--space-sm);
+  font-size: var(--font-h4);
+  color: var(--color-content); /* 🆕 para dark/light */
+}
+
+.hero-mobile .textBoxTitle {
+  color: var(--color-content);
+  font-size: var(--font-h2);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.2;
+}
+
+.hero-mobile .textBoxSubtitle {
+  color: var(--color-content-60);
+}
+
+.heroGradient {
+  background: linear-gradient(to bottom, var(--gradient-overlay-color), transparent);
 }

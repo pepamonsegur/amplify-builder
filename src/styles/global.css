@@ -12,7 +12,6 @@ html, body, #root {
   height: 100%;
   margin: 0;
   padding: 0;
-  background-color: black;
 }
 
 /* Set default font, background, color */
@@ -44,154 +43,22 @@ video {
   height: auto;
 }
 
-
-/* Headings */
-.h1 { font-size: var(--font-h1); line-height: var(--leading-tight); font-weight: 800; }
-.h2 { font-size: var(--font-h2); line-height: var(--leading-tight); font-weight: 700; }
-.h3 { font-size: var(--font-h3); line-height: var(--leading-tight); font-weight: 700; }
-.h4 { font-size: var(--font-h4); line-height: var(--leading-tight); font-weight: 600; }
-.h5 { font-size: var(--font-h5); line-height: var(--leading-tight); font-weight: 600; }
-.h6 { font-size: var(--font-h6); line-height: var(--leading-tight); font-weight: 600; }
-
-/* Body */
-.text-lg { font-size: var(--font-body-lg); line-height: var(--leading-loose); }
-.text { font-size: var(--font-body); line-height: var(--leading-normal); }
-.text-sm { font-size: var(--font-body-sm); line-height: var(--leading-normal); }
-.caption { font-size: var(--font-caption); line-height: var(--leading-normal); }
-
-/* 🔁 Margin */
-.m-xs { margin: var(--space-xs); }
-.m-sm { margin: var(--space-sm); }
-.m-md { margin: var(--space-md); }
-.m-lg { margin: var(--space-lg); }
-.m-xl { margin: var(--space-xl); }
-.m-xxl { margin: var(--space-xxl); }
-
-.mt-xs { margin-top: var(--space-xs); }
-.mt-sm { margin-top: var(--space-sm); }
-/* Repeat for mb-*, ml-*, mr-*, mx-*, my-* if you want */
-
-.mb-md { margin-bottom: var(--space-md); }
-.mx-auto { margin-left: auto; margin-right: auto; }
-
-/* 🔁 Padding */
-.p-xs { padding: var(--space-xs); }
-.p-sm { padding: var(--space-sm); }
-.p-md { padding: var(--space-md); }
-.p-lg { padding: var(--space-lg); }
-.p-xl { padding: var(--space-xl); }
-.p-xxl { padding: var(--space-xxl); }
-
-.pt-lg { padding-top: var(--space-lg); }
-.pb-md { padding-bottom: var(--space-md); }
-
-.bg-background { background-color: var(--color-background); }
-.bg-content { background-color: var(--color-content); }
-.bg-content-80 { background-color: var(--color-content-80); }
-/* Repeat for other content levels */
-
-.bg-action { background-color: var(--color-action); }
-.bg-action-60 { background-color: var(--color-action-60); }
-.bg-alert { background-color: var(--color-alert); }
-
-.spacer-xs { height: var(--space-xs); }
-.spacer-sm { height: var(--space-sm); }
-.spacer-md { height: var(--space-md); }
-.spacer-lg { height: var(--space-lg); }
-.spacer-xl { height: var(--space-xl); }
-.spacer-xxl { height: var(--space-xxl); }
-
-.padding-section-medium {
-    padding-top: 2.5rem;
-    padding-bottom: 2.5rem;
+/* 🔳 Spacers */
+.spacer-xs {
+  height: var(--space-xs); /* 4px */
 }
-
-.padding-global {
-    padding-right: 2.5rem;
-    padding-left: 2.5rem;
+.spacer-sm {
+  height: var(--space-sm); /* 8px */
 }
-
-/* 🎨 Brand */
-.text-color-primary           { color: var(--color-primary); }
-.text-color-primary-hover     { color: var(--color-primary-hover); }
-.text-color-secondary         { color: var(--color-secondary); }
-.text-color-alert             { color: var(--color-alert); }
-
-/* ✏️ Text & Content */
-.text-color-text              { color: var(--color-text); }
-.text-color-content           { color: var(--color-content); }
-.text-color-content-80        { color: var(--color-content-80); }
-.text-color-content-60        { color: var(--color-content-60); }
-.text-color-content-40        { color: var(--color-content-40); }
-.text-color-content-20        { color: var(--color-content-20); }
-.text-color-content-10        { color: var(--color-content-10); }
-.text-color-content-5         { color: var(--color-content-5); }
-
-/* 🟡 Action */
-.text-color-action            { color: var(--color-action); }
-.text-color-action-80         { color: var(--color-action-80); }
-.text-color-action-60         { color: var(--color-action-60); }
-.text-color-action-40         { color: var(--color-action-40); }
-.text-color-action-20         { color: var(--color-action-20); }
-.text-color-action-10         { color: var(--color-action-10); }
-.text-color-action-5          { color: var(--color-action-5); }
-
-.text-color-action-content    { color: var(--color-action-content); }
-.text-color-action-content-80 { color: var(--color-action-content-80); }
-.text-color-action-content-60 { color: var(--color-action-content-60); }
-.text-color-action-content-40 { color: var(--color-action-content-40); }
-.text-color-action-content-20 { color: var(--color-action-content-20); }
-
-/* ⬜ Backgrounds (in case you want to use for text-on-background labels, etc.) */
-.text-color-bg                { color: var(--color-bg); }
-.text-color-background        { color: var(--color-background); }
-.text-color-background-transparent { color: var(--color-background-transparent); }
-
-/* 🧊 Foregrounds */
-.text-color-foreground        { color: var(--color-foreground); }
-.text-color-foreground-transparent { color: var(--color-foreground-transparent); }
-
-/* 🧩 Misc */
-.text-color-outline           { color: var(--color-outline); }
-.text-color-outline-bg-hover { color: var(--color-outline-bg-hover); }
-
-
-.uppercase {
-  text-transform: uppercase;
+.spacer-md {
+  height: var(--space-md); /* 16px */
 }
-
-.font-regular {
-  font-weight: 400;
+.spacer-lg {
+  height: var(--space-lg); /* 24px */
 }
-
-.font-medium {
-  font-weight: 500;
+.spacer-xl {
+  height: var(--space-xl); /* 32px */
 }
-
-.font-semibold {
-  font-weight: 600;
-}
-
-.font-bold {
-  font-weight: 700;
-}
-
-.font-balance {
-  text-wrap: balance;
-}
-
-/* Icon size utilities */
-.icon-body {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.icon {
-  display: inline-block;
-  vertical-align: middle;
-  line-height: 1.5rem;
-}
-
-.stroke-1-5 path {
-  stroke-width: 1.5;
+.spacer-xxl {
+  height: var(--space-xxl); /* 48px */
 }

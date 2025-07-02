@@ -23,14 +23,15 @@
   color: var(--color-content);
   text-transform: uppercase;
   line-height: var(--leading-normal);
+  text-align: var(--var-title-text-align);
 }
 
 .Map-textBoxSubtitle {
-  max-width: 800px;
   font-size: var(--font-body);
   font-weight: var(--font-weight-body);
   line-height: var(--leading-loose);
   color: var(--color-content-80);
+  text-align: var(--var-title-text-align);
 }
 
 /* 📍 Map DOM element */

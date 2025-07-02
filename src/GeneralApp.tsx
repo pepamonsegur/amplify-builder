@@ -12,6 +12,9 @@ export default function GeneralApp() {
       <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2rem' }}>
         <a href="/template" style={linkStyle}>Template</a>
       </div>
+      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2rem' }}>
+        <a href="/hospitality" style={linkStyle}>Hospitality</a>
+      </div>
     </div>
   );
 }

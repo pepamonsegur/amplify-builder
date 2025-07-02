@@ -50,4 +50,6 @@
     font-weight: var(--font-weight-heading);
     text-transform: uppercase;
     line-height: var(--leading-normal);
+    display: var(--highlight-title-display);
+    text-align: var(--var-title-text-align);
   }

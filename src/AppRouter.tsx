@@ -11,14 +11,16 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 
 import GeneralApp from './GeneralApp';
 import Template from "./festivals/template/App";
-// import más festivales según necesites
+import Hospitality from "./hospitality/en/App";
+// import more festivals as needed
 
 export default function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<GeneralApp />} />
       <Route path="/template" element={<Template />} />
-      {/* Más rutas si querés */}
+      <Route path="/hospitality" element={<Hospitality />} />
+      {/* More routes if needed */}
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );

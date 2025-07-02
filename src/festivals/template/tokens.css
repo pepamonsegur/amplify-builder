@@ -100,4 +100,16 @@
   --swiper-pagination-bullet-horizontal-gap: 6px;
 
   --gradient-overlay-color: #1E1E1E;
+
+
+  --hero-text-align: left; /* center, left, right */
+  --hero-direction: row; /* column, row */
+  --hero-title-display: flex;
+  --hero-subtitle-display: flex;
+  --logo-flex-basis: 400px;
+  --hero-button-justify: flex-start;
+  
+  --highlight-title-display: flex;
+  
+  --var-title-text-align: left;
 }

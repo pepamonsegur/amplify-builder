@@ -63,6 +63,8 @@ export function Hero({
   useEffect(() => {
     const root = document.querySelector('.festival-theme-template') as HTMLElement;
     if (root) {
+      const festivalId = root.dataset.festival?.toLowerCase(); // "hospitality"
+      root.classList.add(festivalId); // agrega "hospitality" como clase dinámica
       const computedStyle = getComputedStyle(root);
       const tokenColor = computedStyle.getPropertyValue('--gradient-overlay-color').trim();
       if (tokenColor) setGradientColor(tokenColor);
@@ -141,6 +143,9 @@ export function Hero({
   return (
     <section
       className={isMobile ? 'hero-mobile' : 'hero'}
+      data-event-category="Awareness"
+      data-event-action="View"
+      data-event-label="Hero"
     >
       <div
         className="floating-pill"

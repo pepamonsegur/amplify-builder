@@ -11,7 +11,6 @@
 
 /* 🎥 Media background */
 .media {
-
   mix-blend-mode: saturation;
   background-position: 0 0, 50%;
   background-repeat: repeat, no-repeat;
@@ -29,14 +28,15 @@
 
 .content {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: space-between; 
+  flex-direction: var(--hero-direction);
+  align-items: center;   
   max-width: 1200px;
   margin: 5% auto;
   width: 100%;
   z-index: 1;
   gap: var(--space-lg);
-  color: var(--color-content); /* 🆕 para textos por defecto */
+  color: var(--color-content);
 }
 
 .floatingPill {
@@ -69,7 +69,7 @@
 }
 
 .logoBox {
-  flex: 0 0 400px;
+  flex: 0 0 var(--logo-flex-basis);
   z-index: 2;
 }
 
@@ -83,19 +83,23 @@
   font-size: var(--font-h1);
   font-weight: var(--font-weight-heading);
   line-height: var(--leading-normal);
-  text-wrap-mode: balance;
   text-transform: uppercase;
+  text-align: var(--hero-text-align);
+  display: var(--hero-title-display);
 }
 
 .textBoxSubtitle {
   color: var(--color-content-80);
   font-size: var(--font-body);
   font-weight: var(--font-weight-body);
+  text-align: var(--hero-text-align);
+  display: var(--hero-subtitle-display);
 }
 
 .button-group {
   display: flex;
   flex-direction: row;
+  justify-content: var(--hero-button-justify);
   gap: var(--space-md);
 }
 
@@ -137,4 +141,8 @@
 
 .hero-mobile .textBoxSubtitle {
   color: var(--color-content-60);
+}
+
+.heroGradient {
+  background: linear-gradient(to bottom, var(--gradient-overlay-color), transparent);
 }

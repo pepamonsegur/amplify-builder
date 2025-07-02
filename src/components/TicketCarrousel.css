@@ -9,6 +9,7 @@
   font-weight: var(--font-weight-heading);
   line-height: 1.2;
   text-transform: uppercase;
+  text-align: var(--var-title-text-align);
 }
 
 .ticket-card-inner {

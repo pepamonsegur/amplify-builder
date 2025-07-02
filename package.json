@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:hospitality:en": "SITE_NAME=hospitality LANG=en vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -21,14 +21,16 @@ section {
 }
 
 .container {
+  width: 100%; /* NEW: ensures it can shrink/grow */
   max-width: 1200px;
   padding: 0 var(--space-md);
   margin: 0 auto;
-  position: relative;
+
   display: flex;
   flex-direction: column;
-  align-items: stretch; /* <--- Cambiado */
+  align-items: stretch;  /* ✅ Ensures children like Swiper expand properly */
   justify-content: flex-start;
+  position: relative;
   z-index: 0;
   height: 100%;
 }

@@ -1,22 +1,22 @@
 import './hospitality.css';
-import '../../styles/global.css';
-import '../../components/Footer.css';
+import '../../../styles/global.css';
+import '../../../components/Footer.css';
 
 import { useState, useEffect } from 'react';
-import { Layout } from '../../components/Layout';
-import { Hero } from '../../components/Hero';
-import { OneTicket } from '../../components/OneTicket';
-import TikTokCarousel from '../../components/TikTokCarrousel';
-import TransportCarousel from '../../components/TransportCarrousel';
-import HighlightStairs from '../../components/HighlightStairs';
-import Accordion from '../../components/Accordion';
-import Countdown from '../../components/Countdown';
-import { MapComponent } from '../../components/Map';
-import { SocialLinks } from '../../components/Social';
-import { LegalLinks } from '../../components/Legal';
-import AccommodationCarousel from '../../components/AccommodationsCarrousel';
-import type { FestivalConfig } from '../../types';
-import { fetchAirtableConfig } from '../../../utils/fetchAirtableConfig';
+import { Layout } from '../../../components/Layout';
+import { Hero } from '../../../components/Hero';
+import { OneTicket } from '../../../components/OneTicket';
+import TikTokCarousel from '../../../components/TikTokCarrousel';
+import TransportCarousel from '../../../components/TransportCarrousel';
+import HighlightStairs from '../../../components/HighlightStairs';
+import Accordion from '../../../components/Accordion';
+import Countdown from '../../../components/Countdown';
+import { MapComponent } from '../../../components/Map';
+import { SocialLinks } from '../../../components/Social';
+import { LegalLinks } from '../../../components/Legal';
+import AccommodationCarousel from '../../../components/AccommodationsCarrousel';
+import type { FestivalConfig } from '../../../types';
+import { fetchAirtableConfig } from '../../../../utils/fetchAirtableConfig';
 
 
 export default function Hospitality() {

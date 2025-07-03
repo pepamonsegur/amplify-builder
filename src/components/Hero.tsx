@@ -15,7 +15,7 @@ type HeroProps = {
   logo?: string;
   logoMobile?: string;
   festivalName?: string;
-  festivalDate?: string;
+  festivalDates?: string; // ✅ agregado
   festivalLocation?: string;
 };
 
@@ -30,7 +30,7 @@ const defaultHero = {
   logo: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/theme/images/site/2024/header/trnsmt-header-logo.png',
   logoMobile: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/theme/images/site/2024/header/trnsmt-header-logo.png',
   festivalName: 'Tomorrowland',
-  festivalDates: '11 - 13 Aug',
+  festivalDates: '11 - 13 Aug', // ✅ default
   festivalLocation: 'GLASGOW GREEN',
 };
 
@@ -40,7 +40,7 @@ export function Hero({
   title = defaultHero.title,
   subtitle = defaultHero.subtitle,
   logo = defaultHero.logo,
-  logoMobile = defaultHero.logoMobile,
+  logoMobile,
   ctaLabel = defaultHero.ctaLabel,
   ctaLabelSecondary = defaultHero.ctaLabelSecondary,
   ctaLink = defaultHero.ctaLink,
@@ -50,7 +50,7 @@ export function Hero({
   festivalLocation = defaultHero.festivalLocation,
 }: HeroProps) {
   const [isMobile, setIsMobile] = useState(false);
-  const [gradientColor, setGradientColor] = useState('#000'); // fallback
+  const [gradientColor, setGradientColor] = useState('#000');
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 767px)');
@@ -63,8 +63,8 @@ export function Hero({
   useEffect(() => {
     const root = document.querySelector('.festival-theme-template') as HTMLElement;
     if (root) {
-      const festivalId = root.dataset.festival?.toLowerCase(); // "hospitality"
-      root.classList.add(festivalId); // agrega "hospitality" como clase dinámica
+      const festivalId = root.dataset.festival?.toLowerCase();
+      root.classList.add(festivalId || '');
       const computedStyle = getComputedStyle(root);
       const tokenColor = computedStyle.getPropertyValue('--gradient-overlay-color').trim();
       if (tokenColor) setGradientColor(tokenColor);
@@ -88,14 +88,7 @@ export function Hero({
 
   const renderMedia = () =>
     videoSrc ? (
-      <video
-        className="video"
-        src={videoSrc}
-        autoPlay
-        muted
-        loop
-        playsInline
-      />
+      <video className="video" src={videoSrc} autoPlay muted loop playsInline />
     ) : (
       <div
         className="media"
@@ -107,38 +100,36 @@ export function Hero({
       />
     );
 
-  const renderButtons = () => (
-    <div className="button-group">
-      {ctaLabelSecondary && ctaLinkSecondary && (
+    const renderButtons = () => (
+      <div className="button-group">
+        {ctaLabelSecondary && ctaLinkSecondary && (
+          <Button
+            href={ctaLinkSecondary}
+            variant="secondary"
+            id="cta-learn-more"
+            data-event-category="CTA"
+            data-event-action="Click"
+            data-event-label={ctaLabelSecondary}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {ctaLabelSecondary}
+          </Button>
+        )}
         <Button
-          as="a"
-          href={ctaLinkSecondary}
-          variant="secondary"
-          id="cta-learn-more"
+          href={ctaLink}
+          variant="primary"
+          id="cta-get-tickets"
           data-event-category="CTA"
           data-event-action="Click"
-          data-event-label={ctaLabelSecondary}
+          data-event-label={ctaLabel}
           target="_blank"
           rel="noopener noreferrer"
         >
-          {ctaLabelSecondary}
+          {ctaLabel}
         </Button>
-      )}
-      <Button
-        as="a"
-        href={ctaLink}
-        variant="primary"
-        id="cta-get-tickets"
-        data-event-category="CTA"
-        data-event-action="Click"
-        data-event-label={ctaLabel}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {ctaLabel}
-      </Button>
-    </div>
-  );
+      </div>
+    );
 
   return (
     <section
@@ -163,7 +154,7 @@ export function Hero({
       <div className={isMobile ? 'textBox' : 'content'}>
         <div className="logoBox">
           <img
-            src={isMobile ? logoMobile || logo : logo}
+            src={isMobile && logoMobile ? logoMobile : logo}
             alt={festivalName}
             className="logo"
             data-event-category="Awareness"

@@ -67,7 +67,6 @@ export default function TransportCarousel({ title, transports, footer }: Transpo
       <SliderWrapper
         items={finalTransports}
         slidesPerView={1.2}
-        loop={false}
         breakpoints={{
           640: { slidesPerView: 2.2 },
           768: { slidesPerView: 3.2 },

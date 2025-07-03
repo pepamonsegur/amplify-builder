@@ -8,14 +8,13 @@ type Artist = {
 };
 
 type ArtistSlider = {
-  title?: string;
+  headline?: string;
   subtitle?: string;
   artists?: Artist[];
 };
 
 type ArtistCarouselProps = ArtistSlider;
 
-// Default fallback artists
 const defaultArtists: Artist[] = [
   {
     name: 'Default Artist 1',
@@ -50,7 +49,7 @@ const defaultArtists: Artist[] = [
 ];
 
 export default function ArtistCarousel({
-  title = 'Watch your favorite artists and make the most of the moment',
+  headline = 'Watch your favorite artists and make the most of the moment',
   subtitle = 'Lineup Highlights',
   artists,
 }: ArtistCarouselProps) {
@@ -58,17 +57,16 @@ export default function ArtistCarousel({
 
   return (
     <div className="artist-carousel">
-      {title && (
+      {headline && (
         <h2 className="ArtistCarrousel-textBoxTitle">
-          {title}
+          {headline}
         </h2>
       )}
 
       <div className="spacer-xxl"></div>
 
       {subtitle && (
-        <p
-          className="ArtistCarrousel-textBoxSubtitle">
+        <p className="ArtistCarrousel-textBoxSubtitle">
           {subtitle}
         </p>
       )}
@@ -83,7 +81,7 @@ export default function ArtistCarousel({
           768: { slidesPerView: 3.2 },
           1024: { slidesPerView: 3.3 },
         }}
-        renderItem={(artist, index) => (
+        renderItem={(artist: Artist, index: number) => (
           <div
             key={index}
             className="card"

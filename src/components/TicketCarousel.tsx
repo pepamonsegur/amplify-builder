@@ -89,7 +89,6 @@ export default function TicketCarousel({ title, tickets }: TicketCarouselProps) 
             </div>
           )}
           slidesPerView={1.2}
-          loop={false}
           breakpoints={{
             640: { slidesPerView: 2.2 },
             768: { slidesPerView: 3.2 },

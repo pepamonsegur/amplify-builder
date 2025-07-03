@@ -5,8 +5,13 @@ import './OneTicket.css';
 import type { Ticket } from '../types';
 
 type TicketCarouselProps = {
-  title?: string;
-  tickets?: Ticket[];
+  title: string;
+  price: string;
+  cta: string;
+  tooltip?: string;
+  payment?: string;
+  description: string;
+  descriptionExtra?: string; // ✅ agregado
 };
 
 export function OneTicket({ title, tickets }: TicketCarouselProps) {

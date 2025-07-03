@@ -4,31 +4,26 @@ const token = import.meta.env.VITE_AIRTABLE_TOKEN;
 const baseId = import.meta.env.VITE_AIRTABLE_BASE_ID;
 const tableName = import.meta.env.VITE_AIRTABLE_TABLE_NAME;
 
-
-
 function safeParse(fieldName: string, json: unknown, fallback = null) {
-  if (typeof json === 'object') return json; // ya está parseado
+  if (typeof json === 'object') return json;
   try {
-    return JSON.parse(json);
-  } catch (e: unknown)  {
+    return JSON.parse(json as string);
+  } catch (e: unknown) {
     console.warn(`❗️Invalid JSON in field "${fieldName}":`, json, 'Error:', e);
     return fallback;
   }
 }
 
+type AirtableFields = {
+  [key: string]: any;
+  Artists?: string[];
+  [key: `Hero ${string}` | `SEO ${string}` | `${string} JSON` | `${string}`]: any;
+};
+
 export async function fetchAirtableConfig(festival: string, lang: string = 'en') {
   const nodeId = `${festival}-${lang}`;
   const filterFormula = `{Node ID}='${nodeId}'`;
   const url = `https://api.airtable.com/v0/${baseId}/${tableName}?filterByFormula=${encodeURIComponent(filterFormula)}&view=Grid%20view`;
-
-  // console.log('📡 Fetching Airtable config:', {
-  //   nodeId,
-  //   filterFormula,
-  //   url,
-  //   tokenPresent: !!token,
-  //   baseId,
-  //   tableName,
-  // });
 
   if (!token || !baseId || !tableName) {
     console.error('❌ Missing Airtable environment variables');
@@ -42,8 +37,6 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
       },
     });
 
-    console.log('📦 Raw Airtable response:', res.data);
-
     const records = res.data.records;
     if (!records || records.length === 0) {
       console.warn(`⚠️ No Airtable config found for nodeId: ${nodeId}`);
@@ -51,16 +44,17 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
     }
 
     const fields = records[0].fields;
+    if (!isAirtableFields(fields)) {
+      console.error('❌ Invalid fields format received from Airtable');
+      return null;
+    }
 
-    // Fetch related artists
     const artistIds: string[] = fields.Artists ?? [];
 
-    let artistSlider: unknown[] = [];
+    let artistSlider: any[] = [];
     if (artistIds.length > 0) {
       const artistQuery = artistIds.map(id => `RECORD_ID()='${id}'`).join(', ');
       const artistUrl = `https://api.airtable.com/v0/${baseId}/Artists?filterByFormula=OR(${artistQuery})`;
-
-      // console.log('🎨 Fetching related artists:', { artistUrl });
 
       const artistRes = await axios.get(artistUrl, {
         headers: {
@@ -68,26 +62,34 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
         },
       });
 
-    
-      // console.log('🎨 Artist response:', artistRes.data);
-
-      artistSlider = artistRes.data.records.map((artist: unknown) => ({
-        name: artist.fields['Artist Name'],
-        genre: artist.fields['Genre'],
-        subtitle: artist.fields['Subtitle'],
-        slug: artist.fields['Slug'],
-        image: artist.fields['Image URL']?.[0]?.url ?? '',
-      }));
+      artistSlider = artistRes.data.records.map((artist: any) => {
+        const af = artist.fields ?? {};
+        return {
+          name: af['Artist Name'],
+          genre: af['Genre'],
+          subtitle: af['Subtitle'],
+          slug: af['Slug'],
+          image: af['Image URL']?.[0]?.url ?? '',
+        };
+      });
     }
 
     return transformAirtableFieldsToConfig(fields, artistSlider);
   } catch (err: unknown) {
-    console.error('fetchAirtableConfig error:', err.response?.data || err.message);
+    if (axios.isAxiosError(err)) {
+      console.error('❌ Airtable Axios error:', err.response?.data || err.message);
+    } else {
+      console.error('❌ Unknown error fetching Airtable config:', err);
+    }
     return null;
   }
 }
 
-function transformAirtableFieldsToConfig(fields: unknown, artistSlider: unknown[]) {
+function isAirtableFields(obj: unknown): obj is AirtableFields {
+  return typeof obj === 'object' && obj !== null;
+}
+
+function transformAirtableFieldsToConfig(fields: AirtableFields, artistSlider: any[]) {
   const parsedHighlights = safeParse("Highlights JSON", fields["Highlights JSON"]);
 
   return {
@@ -121,11 +123,8 @@ function transformAirtableFieldsToConfig(fields: unknown, artistSlider: unknown[
       artists: artistSlider,
     },
     social: safeParse("Social JSON", fields["Social JSON"] || 'null'),
-
-
     highlights: parsedHighlights?.highlights ?? [],
     highlightsTitle: parsedHighlights?.title ?? '',
-
     seo: {
       title: fields["SEO Title"] ?? '',
       description: fields["SEO Description"] ?? '',

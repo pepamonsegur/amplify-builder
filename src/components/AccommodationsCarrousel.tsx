@@ -65,7 +65,6 @@ export default function AccommodationCarousel({ title, accommodations }: Accommo
           </div>
         )}
         slidesPerView={1.2}
-        loop={false}
         breakpoints={{
           640: { slidesPerView: 2.2 },
           1024: { slidesPerView: 3.3 },

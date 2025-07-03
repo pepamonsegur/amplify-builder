@@ -1,10 +1,21 @@
 import './Layout.css';
-import { ReactNode, useEffect } from 'react';
+import type { ReactNode } from 'react';
+import { useEffect } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 
 type LayoutProps = {
   children: ReactNode;
-  config: unknown;
+  seo?: {
+    title?: string;
+    description?: string;
+    image?: string;
+    themeColor?: string;
+    robots?: string;
+    canonicalUrl?: string;
+  };
+  gtm?: {
+    id?: string;
+  };
 };
 
 export function Layout({ children, config }: LayoutProps) {

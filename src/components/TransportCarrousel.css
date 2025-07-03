@@ -1,7 +1,6 @@
 /* Ensure Swiper container fills the space and slides are aligned */
 .transport-carousel {
   width: 100%;
-  overflow: hidden;
   padding: 0 1rem;
 }
 
@@ -9,10 +8,8 @@
   width: 100%;
 }
 
-.swiper-slide {
-  height: auto !important;
-  display: flex;
-  justify-content: center;
+.transport-carousel .swiper-slide {
+  margin-bottom: var(--space-lg);
 }
 
 .swiper-slide-content {
@@ -28,13 +25,17 @@
   flex-direction: column;
   width: 100%;
   max-width: 320px;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  padding: 1rem;
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
   box-sizing: border-box;
+  background: var(--color-action-content);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  height: 100%;
 }
 
+.transport-card:hover {
+  transform: translateY(-4px);
+}
 /* Card content */
 .transport-card-header {
   display: flex;
@@ -46,32 +47,33 @@
 .transport-card-icon {
   width: 40px;
   height: 40px;
-  background: #333;
-  border-radius: 6px;
+  background-color: var(--color-primary);
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .transport-card-title {
-  font-weight: bold;
-  font-size: 1rem;
+  font-weight: var(--font-weight-accent);
+  font-size: var(--font-body-sm);
+  color: var(--color-content);
 }
 
 .transport-card-price {
-  font-size: 0.9rem;
-  color: #777;
+  font-size: var(--font-body-sm);
+  color: var(--color-content);
 }
 
 .transport-card-description {
-  font-size: 0.875rem;
-  margin-top: 0.5rem;
-  color: #666;
+  font-size: var(--font-body-sm);
+  margin-top: var(--space-sm);
+  color: var(--color-content);
 }
 
 .transport-card-footer {
   margin-top: auto;
-  padding-top: 1rem;
+  padding-top: var(--space-md);
 }
 
 .transport-card-footer button {

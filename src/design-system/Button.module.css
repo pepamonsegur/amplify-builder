@@ -6,9 +6,10 @@
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   min-width: var(--button-min-width);
-  border-radius: var(--radius-xl);
+  border-radius: 999px;
   border: none;
   outline: none;
+  text-align: center;
 }
 
 .button:focus-visible {

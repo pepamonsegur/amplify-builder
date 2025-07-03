@@ -15,9 +15,8 @@ function safeParse(fieldName: string, json: unknown, fallback = null) {
 }
 
 type AirtableFields = {
-  [key: string]: any;
   Artists?: string[];
-  [key: `Hero ${string}` | `SEO ${string}` | `${string} JSON` | `${string}`]: any;
+  [key: `Hero ${string}` | `SEO ${string}` | `${string} JSON` | `${string}`]: string | string[] | { url: string }[] | undefined;
 };
 
 export async function fetchAirtableConfig(festival: string, lang: string = 'en') {
@@ -51,24 +50,34 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
 
     const artistIds: string[] = fields.Artists ?? [];
 
-    let artistSlider: any[] = [];
+    let artistSlider: ArtistSliderItem[] = [];
     if (artistIds.length > 0) {
       const artistQuery = artistIds.map(id => `RECORD_ID()='${id}'`).join(', ');
       const artistUrl = `https://api.airtable.com/v0/${baseId}/Artists?filterByFormula=OR(${artistQuery})`;
-
+    
       const artistRes = await axios.get(artistUrl, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
-
-      artistSlider = artistRes.data.records.map((artist: any) => {
-        const af = artist.fields ?? {};
+    
+      type AirtableArtistRecord = {
+        fields: {
+          ['Artist Name']: string;
+          ['Genre']?: string;
+          ['Subtitle']?: string;
+          ['Slug']?: string;
+          ['Image URL']?: { url: string }[];
+        };
+      };
+    
+      artistSlider = (artistRes.data.records as AirtableArtistRecord[]).map((artist) => {
+        const af = artist.fields;
         return {
           name: af['Artist Name'],
-          genre: af['Genre'],
-          subtitle: af['Subtitle'],
-          slug: af['Slug'],
+          genre: af['Genre'] ?? '',
+          subtitle: af['Subtitle'] ?? '',
+          slug: af['Slug'] ?? '',
           image: af['Image URL']?.[0]?.url ?? '',
         };
       });
@@ -89,7 +98,7 @@ function isAirtableFields(obj: unknown): obj is AirtableFields {
   return typeof obj === 'object' && obj !== null;
 }
 
-function transformAirtableFieldsToConfig(fields: AirtableFields, artistSlider: any[]) {
+function transformAirtableFieldsToConfig(fields: AirtableFields, artistSlider: ArtistSliderItem[]) {
   const parsedHighlights = safeParse("Highlights JSON", fields["Highlights JSON"]);
 
   return {

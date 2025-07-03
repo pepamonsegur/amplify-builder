@@ -6,10 +6,10 @@ import { useState, useEffect } from 'react';
 
 import { Layout } from '../../components/Layout';
 import { Hero } from '../../components/Hero';
-import ArtistCarousel from '../../components/ArtistCarrousel';
-import TicketCarousel from '../../components/TicketCarousel';
+import { OneTicket } from '../../components/OneTicket';
 import TikTokCarousel from '../../components/TikTokCarrousel';
-import HighlightsCarousel from '../../components/HighlightsCarrousel';
+import TransportCarousel from '../../components/TransportCarrousel';
+import HighlightStairs from '../../components/HighlightStairs';
 import Accordion from '../../components/Accordion';
 import Countdown from '../../components/Countdown';
 import { MapComponent } from '../../components/Map';
@@ -42,24 +42,17 @@ useEffect(() => {
           >
 
           <div className="spacer-xxl" />
-          <HighlightsCarousel
+
+          <HighlightStairs
               title={config.highlightsTitle}
               highlights={config.highlights}
             />
           </div>
   
           <div className="spacer-xxl" />
-  
-          {/* <div
-            className="container"
-            data-event-category="Awareness"
-            data-event-action="View"
-            data-event-label="Lineup"
-          >
-            <ArtistCarousel {...config.artistSlider} />
-          </div> */}
-  
           <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
+
   
           <div
             className="container"
@@ -67,9 +60,11 @@ useEffect(() => {
             data-event-action="View"
             data-event-label="Tickets"
           >
-            <TicketCarousel {...config.tickets} />
+            <OneTicket {...config.tickets} />
           </div>
   
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
           <div className="spacer-xxl" />
   
           <div
@@ -80,6 +75,21 @@ useEffect(() => {
             {config.map && <MapComponent {...config.map} />}
           </div>
   
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
+
+          <div
+            className="container"
+            data-event-category="Awareness"
+            data-event-action="View"
+            data-event-label="Transport"
+          >
+            <TransportCarousel {...config.transport} />
+          </div>
+
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
           <div className="spacer-xxl" />
   
           {config.tiktok && (
@@ -93,6 +103,8 @@ useEffect(() => {
             </div>
           )}
   
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
           <div className="spacer-xxl" />
   
           <footer className="footer">

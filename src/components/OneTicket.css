@@ -1,0 +1,126 @@
+.oneticket {
+    position: relative;
+    overflow: visible; /* ensure pseudo shows outside */
+    background: var(--color-background);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    max-width: 720px;
+    margin: 0 auto;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08); 
+    display: flex;
+    justify-content: center;
+  }
+
+  .oneticket::before,
+  .oneticket::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background: var(--color-page-background); /* Match the background of the page */
+    border-radius: 50%;
+    z-index: 2;
+  }
+  
+  .oneticket::before {
+    left: -12px;
+    box-shadow: inset -10px 0 4px rgba(0, 0, 0, 0.05);
+  }
+  
+  .oneticket::after {
+    right: -12px;
+    box-shadow: inset 10px 0 4px rgba(0, 0, 0, 0.05); 
+  }
+
+  .oneticket-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .oneticket-textBoxTitle {
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-h2);
+    font-weight: var(--font-weight-heading);
+    color: var(--color-content);
+    text-transform: uppercase;
+    line-height: var(--leading-normal);
+    text-align: var(--var-title-text-align);
+  }
+  
+  .oneticket-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: left;
+    text-align: left;
+    color: var(--color-content);
+    background-color: var(--color-background);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+  }
+  
+  .oneticket-soldout {
+    font-size: 14px;
+    color: #666;
+  }
+  
+  .oneticket-old-title {
+    text-decoration: line-through;
+    margin-right: 8px;
+  }
+  
+  .oneticket-old-price {
+    text-decoration: line-through;
+    margin-right: 4px;
+  }
+  
+  .oneticket-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+  }
+  
+  .oneticket-subtitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: #111;
+  }
+  
+  .oneticket-description {
+    font-size: 14px;
+    color: #333;
+  }
+  
+  .oneticket-longtext {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+    max-width: 600px;
+  }
+  
+  .oneticket-note {
+    font-size: 13px;
+    font-style: italic;
+    color: #666;
+  }
+  
+  .oneticket-button {
+    margin-top: 24px;
+    padding: 14px 32px;
+    background-color: #3e978f;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  .oneticket-button:hover {
+    background-color: #2b7c76;
+  }

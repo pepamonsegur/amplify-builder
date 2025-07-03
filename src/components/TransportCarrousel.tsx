@@ -1,0 +1,106 @@
+import { useEffect } from 'react';
+import { Button } from '../design-system';
+import { Icon } from '../design-system/Icons';
+import SliderWrapper from './SliderWrapper';
+import './TransportCarrousel.css'; // Optional: rename if needed
+
+type TransportData = {
+  title?: string;
+  transports?: any[];
+  footer?: string;
+};
+
+export default function TransportCarousel({ title, transports, footer }: TransportData) {
+  const defaultTitle = 'Plan your trip to the beach';
+
+  const defaultTransports = [
+    {
+      mode: 'Bus Shuttle',
+      icon: 'Bus',
+      price: 'From €5',
+      description: 'Frequent service between city and venue',
+      cta: 'Book now',
+    },
+    {
+      mode: 'Bike Rental',
+      icon: 'Bike',
+      price: 'From €10/day',
+      description: 'Eco-friendly option for local transport',
+      cta: 'Rent a bike',
+    },
+    {
+      mode: 'Train',
+      icon: 'Train',
+      price: 'See timetable',
+      description: 'Fast regional trains stop near the venue',
+      cta: 'Check schedule',
+    },
+  ];
+
+  const finalTitle = title ?? defaultTitle;
+  const finalTransports = Array.isArray(transports) && transports.length > 0
+    ? transports
+    : defaultTransports;
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const event = new CustomEvent('autoplayStop');
+      window.dispatchEvent(event);
+    };
+    window.addEventListener('scroll', handleScroll, { once: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+        <div className="transport-carousel">
+        <h2 className="TransportCarrousel-textBoxTitle">{finalTitle}</h2>
+        <div className="spacer-xl"></div>
+
+        <SliderWrapper
+            items={finalTransports}
+            renderItem={(transport, i) => (
+            <div key={i} className="transport-card">
+                <div className="spacer-sm"></div>
+                <div className="transport-card-inner">
+                <div className="transport-card-header">
+                    <div className="transport-card-icon">
+                    <Icon name={transport.icon} size={20} strokeWidth={3} className="transport-icon" />
+                    </div>
+                    <h3 className="transport-card-title">{transport.mode}</h3>
+                    {transport.price && (
+                    <p className="transport-card-price">{transport.price}</p>
+                    )}
+                </div>
+                <p className="transport-card-description">{transport.description}</p>
+                <div className="transport-card-footer">
+                    <Button
+                    variant="secondary"
+                    data-event-category="Transport"
+                    data-event-action="Click"
+                    data-event-label={`Transport: ${transport.mode}`}
+                    >
+                    {transport.cta}
+                    </Button>
+                </div>
+                </div>
+                <div className="spacer-sm"></div>
+            </div>
+            )}
+            slidesPerView={1.2}
+            loop={false}
+            breakpoints={{
+            640: { slidesPerView: 2.2 },
+            768: { slidesPerView: 3.2 },
+            1024: { slidesPerView: 3.3 },
+            }}
+        />
+
+        {footer && (
+            <>
+            <div className="spacer-md" />
+            <p className="transport-card-footer-note">{footer}</p>
+            </>
+        )}
+        </div>
+  );
+}

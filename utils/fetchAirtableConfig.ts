@@ -88,7 +88,7 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
 }
 
 function transformAirtableFieldsToConfig(fields: any, artistSlider: any[]) {
-  const parsedHighlights = safeParse("Highlights", fields["Highlights"]);
+  const parsedHighlights = safeParse("Highlights JSON", fields["Highlights JSON"]);
 
   return {
     hero: {
@@ -110,6 +110,7 @@ function transformAirtableFieldsToConfig(fields: any, artistSlider: any[]) {
       target: fields["Countdown Target"],
       labels: safeParse("Countdown Labels JSON", fields["Countdown Labels JSON"]),
     },
+    transport: safeParse("Transport JSON", fields["Transport JSON"]),
     map: safeParse("Map JSON", fields["Map JSON"]),
     tiktok: safeParse("TikTok JSON", fields["TikTok JSON"]),
     faqs: safeParse("FAQs JSON", fields["FAQs JSON"]),
@@ -120,7 +121,7 @@ function transformAirtableFieldsToConfig(fields: any, artistSlider: any[]) {
     },
     social: safeParse("Social JSON", fields["Social JSON"] || 'null'),
 
-    // 👇 Ahora sí se parsean bien los highlights
+
     highlights: parsedHighlights?.highlights ?? [],
     highlightsTitle: parsedHighlights?.title ?? '',
 

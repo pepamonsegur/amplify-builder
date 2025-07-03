@@ -1,0 +1,132 @@
+.swiper-slide {
+    height: 100% !important;
+    display: flex;
+  }
+  
+  .TransportCarrousel-textBoxTitle {
+    color: var(--color-content);
+    font-size: var(--font-h2);
+    font-weight: var(--font-weight-heading);
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-align: var(--var-title-text-align);
+  }
+  
+  .transport-card-inner {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* 📦 Transport Card */
+  .transport-card {
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    font-family: var(--font-body);
+    border: 1px solid var(--color-content-40);
+    background: var(--color-bg);
+    color: var(--color-text);
+    width: 100%;
+    max-width: 300px; /* Keeps design intention but allows responsiveness */
+    flex-shrink: 0; 
+    height: 100%;
+  }
+  
+  /* 🔷 Icon shape */
+  .transport-card-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-primary);
+    clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-sm);
+    box-shadow: inset 0 0 0 6px var(--color-action-60);
+  }
+  
+  .transport-icon {
+    color: var(--color-action-content);
+  }
+  
+  /* 🔤 Text styles */
+  .transport-card-title {
+    font-size: var(--font-body-lg);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    margin: 0;
+    color: var(--color-text);
+  }
+  
+  .transport-card-price {
+    font-size: var(--font-body);
+    font-weight: var(--font-weight-accent);
+    color: var(--color-content-80);
+  }
+  
+  .transport-card-description {
+    font-size: var(--font-caption);
+    font-weight: var(--font-weight-body);
+    color: var(--color-content-80);
+  }
+  
+  .transport-card-subtext {
+    font-size: var(--font-caption);
+    margin-top: auto;
+    color: var(--color-content-80);
+  }
+  
+  /* 📎 Footer */
+  .transport-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-md);
+    position: relative;
+    gap: var(--space-md);
+  }
+  
+  /* 💬 Tooltip */
+  .transport-tooltip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-size: var(--font-caption);
+    color: var(--color-content-60);
+  }
+  
+  .transport-tooltip-icon {
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    color: var(--color-action-60);
+  }
+  
+  .transport-tooltip-bubble {
+    position: absolute;
+    bottom: 125%;
+    left: 0;
+    background: var(--color-content);
+    color: var(--color-action-content);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-caption);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+  }
+  
+  .transport-tooltip:hover .transport-tooltip-bubble {
+    opacity: 1;
+  }
+  
+  /* 📦 Button in Footer */
+  .transport-card-footer button {
+    flex-grow: 1;
+    width: 100%;
+  }

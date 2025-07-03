@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build",
     "dev:trnsmt": "SITE_NAME=trnsmt vite",
     "build:trnsmt": "tsc -b && SITE_NAME=trnsmt vite build",
+    "dev:hospitality": "SITE_NAME=hospitality vite",
+    "build:hospitality": "tsc -b && SITE_NAME=hospitality vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "type-check": "tsc --noEmit"

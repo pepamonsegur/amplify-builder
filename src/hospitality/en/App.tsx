@@ -15,6 +15,7 @@ import Countdown from '../../components/Countdown';
 import { MapComponent } from '../../components/Map';
 import { SocialLinks } from '../../components/Social';
 import { LegalLinks } from '../../components/Legal';
+import AccommodationCarousel from '../../components/AccommodationsCarrousel';
 
 import { fetchAirtableConfig } from '../../../utils/fetchAirtableConfig';
 
@@ -73,6 +74,22 @@ useEffect(() => {
             data-event-label="Map"
           >
             {config.map && <MapComponent {...config.map} />}
+          </div>
+
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
+
+          <div
+            className="container"
+            data-event-category="Awareness"
+            data-event-action="View"
+            data-event-label="Accommodations"
+          >
+            <AccommodationCarousel
+               title={config.accommodations?.title}
+               accommodations={config.accommodations?.cards}
+               />
           </div>
   
           <div className="spacer-xxl" />

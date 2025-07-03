@@ -110,6 +110,7 @@ function transformAirtableFieldsToConfig(fields: unknown, artistSlider: unknown[
       target: fields["Countdown Target"],
       labels: safeParse("Countdown Labels JSON", fields["Countdown Labels JSON"]),
     },
+    accommodations: safeParse("Accommodations JSON", fields["Accommodations JSON"]),
     transport: safeParse("Transport JSON", fields["Transport JSON"]),
     map: safeParse("Map JSON", fields["Map JSON"]),
     tiktok: safeParse("TikTok JSON", fields["TikTok JSON"]),

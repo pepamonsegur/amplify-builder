@@ -17,7 +17,7 @@
 
 .highlight-stairs-card {
     flex: 0 0 auto;
-    width: auto; /* permite que Swiper calcule bien */
+    width: 350px;
     box-sizing: border-box;
     padding: var(--space-sm);
     display: flex;

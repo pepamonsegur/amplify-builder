@@ -23,7 +23,7 @@ const [config, setConfig] = useState(null);
 
 
 useEffect(() => {
-  const [_, festival, lang = 'en'] = location.pathname.split('/');
+  const [, festival, lang = 'en'] = location.pathname.split('/');
   fetchAirtableConfig(festival, lang).then(setConfig);
 }, []);
 

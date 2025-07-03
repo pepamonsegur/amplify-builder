@@ -4,9 +4,17 @@ import { Icon } from '../design-system/Icons';
 import SliderWrapper from './SliderWrapper';
 import './TransportCarrousel.css';
 
+type Transport = {
+  mode: string;
+  icon: string;
+  price?: string;
+  description: string;
+  cta: string;
+};
+
 type TransportData = {
   title?: string;
-  transports?: any[];
+  transports?: Transport[];
   footer?: string;
 };
 

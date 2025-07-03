@@ -6,11 +6,11 @@ const tableName = import.meta.env.VITE_AIRTABLE_TABLE_NAME;
 
 
 
-function safeParse(fieldName: string, json: any, fallback = null) {
+function safeParse(fieldName: string, json: unknown, fallback = null) {
   if (typeof json === 'object') return json; // ya está parseado
   try {
     return JSON.parse(json);
-  } catch (e) {
+  } catch (e: unknown)  {
     console.warn(`❗️Invalid JSON in field "${fieldName}":`, json);
     return fallback;
   }
@@ -55,7 +55,7 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
     // Fetch related artists
     const artistIds: string[] = fields.Artists ?? [];
 
-    let artistSlider: any[] = [];
+    let artistSlider: unknown[] = [];
     if (artistIds.length > 0) {
       const artistQuery = artistIds.map(id => `RECORD_ID()='${id}'`).join(', ');
       const artistUrl = `https://api.airtable.com/v0/${baseId}/Artists?filterByFormula=OR(${artistQuery})`;
@@ -71,7 +71,7 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
     
       // console.log('🎨 Artist response:', artistRes.data);
 
-      artistSlider = artistRes.data.records.map((artist: any) => ({
+      artistSlider = artistRes.data.records.map((artist: unknown) => ({
         name: artist.fields['Artist Name'],
         genre: artist.fields['Genre'],
         subtitle: artist.fields['Subtitle'],
@@ -81,13 +81,13 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
     }
 
     return transformAirtableFieldsToConfig(fields, artistSlider);
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('fetchAirtableConfig error:', err.response?.data || err.message);
     return null;
   }
 }
 
-function transformAirtableFieldsToConfig(fields: any, artistSlider: any[]) {
+function transformAirtableFieldsToConfig(fields: unknown, artistSlider: unknown[]) {
   const parsedHighlights = safeParse("Highlights JSON", fields["Highlights JSON"]);
 
   return {

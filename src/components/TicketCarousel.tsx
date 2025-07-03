@@ -47,40 +47,6 @@ export default function TicketCarousel({ title, tickets }: TicketCarouselProps) 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const renderTicketCard = (ticket: Ticket, i: number) => (
-    <div className="ticket-card" key={i}>
-      <div className="ticket-card-inner">
-      <div className="spacer-sm"></div>
-        <div className="ticket-card-header">
-          <div className="ticket-card-icon">
-            <Icon name="Ticket" size={20} strokeWidth={3} className="ticket-icon" />
-          </div>
-          <h3 className="ticket-card-title">{ticket.title}</h3>
-          <p className="ticket-card-price">{ticket.price}</p>
-        </div>
-
-        <p className="ticket-card-description">{ticket.description}</p>
-        <p className="ticket-card-subtext">{ticket.payment}</p>
-
-        <div className="ticket-card-footer">
-          <div className="ticket-tooltip">
-            <Icon name="Info" size={16} className="ticket-tooltip-icon" />
-            <div className="ticket-tooltip-bubble">{ticket.tooltip}</div>
-          </div>
-
-          <Button
-            variant="primary"
-            data-event-category="Purchase"
-            data-event-action="Click"
-            data-event-label={`Buy Ticket: ${ticket.title}`}
-          >
-            {ticket.cta}
-          </Button>
-        </div>
-      </div>
-      <div className="spacer-sm"></div>
-    </div>
-  );
 
   return (
       <div className="ticket-carousel">

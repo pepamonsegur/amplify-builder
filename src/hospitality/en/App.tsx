@@ -15,9 +15,9 @@ import { MapComponent } from '../../components/Map';
 import { SocialLinks } from '../../components/Social';
 import { LegalLinks } from '../../components/Legal';
 import AccommodationCarousel from '../../components/AccommodationsCarrousel';
-
+import type { FestivalConfig } from '../../types';
 import { fetchAirtableConfig } from '../../../utils/fetchAirtableConfig';
-import type { FestivalConfig } from '../../../utils/fetchAirtableConfig';
+
 
 export default function Hospitality() {
   const [config, setConfig] = useState<FestivalConfig | null>(null);

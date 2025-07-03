@@ -15,9 +15,8 @@ import Countdown from '../../components/Countdown';
 import { MapComponent } from '../../components/Map';
 import { SocialLinks } from '../../components/Social';
 import { LegalLinks } from '../../components/Legal';
-
+import type { FestivalConfig } from '../../types';
 import { fetchAirtableConfig } from '../../../utils/fetchAirtableConfig';
-import type { FestivalConfig } from '../../../utils/fetchAirtableConfig';
 
 export default function Template() {
   const [config, setConfig] = useState<FestivalConfig | null>(null);

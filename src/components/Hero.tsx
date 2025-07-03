@@ -4,7 +4,8 @@ import { Button } from '../design-system';
 import { Icon } from '../design-system/Icons';
 
 type HeroProps = {
-  image?: string;
+  image: string;
+  logo: string;
   videoSrc?: string;
   title?: string;
   subtitle?: string;
@@ -12,7 +13,6 @@ type HeroProps = {
   ctaLabelSecondary?: string;
   ctaLink?: string;
   ctaLinkSecondary?: string;
-  logo?: string;
   logoMobile?: string;
   festivalName?: string;
   festivalDates?: string; // ✅ agregado

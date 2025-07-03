@@ -2,6 +2,8 @@ import './Layout.css';
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
+import type { FestivalConfig } from '../types';
+
 
 type LayoutProps = {
   children: ReactNode;
@@ -19,6 +21,20 @@ type LayoutProps = {
   };
 };
 
+const safeString = (val: unknown): string | undefined => {
+  if (typeof val === 'string') return val;
+  if (Array.isArray(val) && typeof val[0] === 'string') return val[0];
+  if (
+    typeof val === 'object' &&
+    val !== null &&
+    'url' in val &&
+    typeof (val as { url: unknown }).url === 'string'
+  ) {
+    return (val as { url: string }).url;
+  }
+  return undefined;
+};
+
 export function Layout({ children, config }: LayoutProps) {
   const seo = config?.seo || {};
   const gtmId = config?.gtm?.id;
@@ -34,14 +50,14 @@ export function Layout({ children, config }: LayoutProps) {
   return (
     <HelmetProvider>
       <Helmet>
-        {seo.title && <title>{seo.title}</title>}
-        {seo.description && <meta name="description" content={seo.description} />}
-        {seo.image && <meta property="og:image" content={seo.image} />}
-        {seo.title && <meta property="og:title" content={seo.title} />}
-        {seo.description && <meta property="og:description" content={seo.description} />}
-        {seo.themeColor && <meta name="theme-color" content={seo.themeColor} />}
-        {seo.robots && <meta name="robots" content={seo.robots} />}
-        {seo.canonicalUrl && <link rel="canonical" href={seo.canonicalUrl} />}
+        {seo.title && <title>{safeString(seo.title)}</title>}
+        {seo.description && <meta name="description" content={safeString(seo.description)} />}
+        {seo.themeColor && <meta name="theme-color" content={safeString(seo.themeColor)} />}
+        {seo.robots && <meta name="robots" content={safeString(seo.robots)} />}
+        {seo.canonicalUrl && <link rel="canonical" href={safeString(seo.canonicalUrl)} />}
+        {seo.image && <meta property="og:image" content={safeString(seo.image)} />}
+        {seo.title && <meta property="og:title" content={safeString(seo.title)} />}
+        {seo.description && <meta property="og:description" content={safeString(seo.description)} />}
         {gtmId && (
           <script>
             {`

@@ -7,7 +7,7 @@ type Artist = {
   image: string;
 };
 
-type ArtistSlider = {
+export type ArtistSlider = {
   headline?: string;
   subtitle?: string;
   artists?: Artist[];

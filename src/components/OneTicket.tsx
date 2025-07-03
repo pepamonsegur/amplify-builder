@@ -10,8 +10,9 @@ type TicketCarouselProps = {
   cta: string;
   tooltip?: string;
   payment?: string;
-  description: string;
-  descriptionExtra?: string; // ✅ agregado
+  description?: string;
+  descriptionExtra?: string; 
+  tickets?: Ticket[];
 };
 
 export function OneTicket({ title, tickets }: TicketCarouselProps) {
@@ -25,12 +26,13 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
       payment: 'Payment plans available with PayPal & Klarna',
       description:
         'Join us on Sunday, 13th July! Enjoy access to the VIP area, bars and street food, chill out zone and seated areas, enhanced toilet facilities and extended hours to midnight.',
+      descriptionExtra: 'Payment plans available with PayPal & Klarna',
     },
   ];
 
   const finalTickets = tickets ?? defaultTickets;
   const finalTitle = title ?? defaultTitle;
-  const ticket = finalTickets[0]; // ✅ Limit to just the first ticket
+  const ticket = finalTickets[0];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,7 +64,7 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
 
             <p className="oneticket-description">{ticket.description}</p>
 
-            <p className="oneticket-longtext">{ticket.descriptionextra}</p>
+            <p className="oneticket-longtext">{ticket.descriptionExtra}</p>
 
             <p className="oneticket-note">{ticket.payment}</p>
 

@@ -11,6 +11,7 @@ type TicketCarouselProps = {
   tickets?: Ticket[];
 };
 
+
 export default function TicketCarousel({ title, tickets }: TicketCarouselProps) {
   const defaultTitle = 'Start with a Sunday Pass';
   const defaultTickets: Ticket[] = [

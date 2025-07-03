@@ -8,6 +8,7 @@
     loading?: boolean;
     children: ReactNode;
     className?: string;
+    disabled?: boolean; 
   };
 
   type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & {

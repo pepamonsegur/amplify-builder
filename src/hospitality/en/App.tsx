@@ -17,7 +17,7 @@ import { LegalLinks } from '../../components/Legal';
 import AccommodationCarousel from '../../components/AccommodationsCarrousel';
 
 import { fetchAirtableConfig } from '../../../utils/fetchAirtableConfig';
-import type { FestivalConfig } from '../../types';
+import type { FestivalConfig } from '../../../utils/fetchAirtableConfig';
 
 export default function Hospitality() {
   const [config, setConfig] = useState<FestivalConfig | null>(null);

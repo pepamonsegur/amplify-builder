@@ -14,9 +14,32 @@ function safeParse(fieldName: string, json: unknown, fallback = null) {
   }
 }
 
+function getUrl(value: unknown): string | null {
+  if (typeof value === 'string') return value;
+  if (
+    typeof value === 'object' &&
+    value !== null &&
+    'url' in value &&
+    typeof (value as { url: unknown }).url === 'string'
+  ) {
+    return (value as { url: string }).url;
+  }
+  return null;
+}
+
 type AirtableFields = {
   Artists?: string[];
   [key: `Hero ${string}` | `SEO ${string}` | `${string} JSON` | `${string}`]: string | string[] | { url: string }[] | undefined;
+};
+
+export type FestivalConfig = ReturnType<typeof transformAirtableFieldsToConfig>;
+
+export type ArtistSliderItem = {
+  name: string;
+  genre?: string;
+  subtitle?: string;
+  slug?: string;
+  image: string;
 };
 
 export async function fetchAirtableConfig(festival: string, lang: string = 'en') {
@@ -54,13 +77,13 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
     if (artistIds.length > 0) {
       const artistQuery = artistIds.map(id => `RECORD_ID()='${id}'`).join(', ');
       const artistUrl = `https://api.airtable.com/v0/${baseId}/Artists?filterByFormula=OR(${artistQuery})`;
-    
+
       const artistRes = await axios.get(artistUrl, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
-    
+
       type AirtableArtistRecord = {
         fields: {
           ['Artist Name']: string;
@@ -70,7 +93,7 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
           ['Image URL']?: { url: string }[];
         };
       };
-    
+
       artistSlider = (artistRes.data.records as AirtableArtistRecord[]).map((artist) => {
         const af = artist.fields;
         return {
@@ -78,7 +101,7 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
           genre: af['Genre'] ?? '',
           subtitle: af['Subtitle'] ?? '',
           slug: af['Slug'] ?? '',
-          image: af['Image URL']?.[0]?.url ?? '',
+          image: getUrl(af['Image URL']?.[0]) ?? '',
         };
       });
     }
@@ -103,15 +126,15 @@ function transformAirtableFieldsToConfig(fields: AirtableFields, artistSlider: A
 
   return {
     hero: {
-      image: fields["Hero Image"]?.[0]?.url ?? null,
+      image: getUrl(fields["Hero Image"]?.[0]) ?? null,
       title: fields["Hero Title"],
       subtitle: fields["Hero Subtitle"],
       ctaLabel: fields["Hero CTA Label"],
       ctaLabelSecondary: fields["Hero CTA Label Secondary"],
       ctaLink: fields["Hero CTA Link"],
       ctaLinkSecondary: fields["Hero CTA Link Secondary"],
-      logo: fields['Logo']?.[0]?.url || null,
-      logoMobile: fields['Logo Mobile']?.[0]?.url || null,
+      logo: getUrl(fields['Logo']?.[0]) ?? null,
+      logoMobile: getUrl(fields['Logo Mobile']?.[0]) ?? null,
       festivalName: fields["Festival Name"],
       festivalDates: fields["Festival Dates"],
       festivalLocation: fields["Festival Location"],
@@ -137,7 +160,7 @@ function transformAirtableFieldsToConfig(fields: AirtableFields, artistSlider: A
     seo: {
       title: fields["SEO Title"] ?? '',
       description: fields["SEO Description"] ?? '',
-      image: fields["SEO Image"]?.[0]?.url ?? '',
+      image: getUrl(fields["SEO Image"]?.[0]) ?? '',
       themeColor: fields["Theme Color"] ?? '',
       robots: fields["Robots"] ?? '',
       canonicalUrl: fields["Canonical URL"] ?? '',

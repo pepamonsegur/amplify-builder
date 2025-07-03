@@ -17,7 +17,7 @@ import { SocialLinks } from '../../components/Social';
 import { LegalLinks } from '../../components/Legal';
 
 import { fetchAirtableConfig } from '../../../utils/fetchAirtableConfig';
-import type { FestivalConfig } from '../../types';
+import type { FestivalConfig } from '../../../utils/fetchAirtableConfig';
 
 export default function Template() {
   const [config, setConfig] = useState<FestivalConfig | null>(null);

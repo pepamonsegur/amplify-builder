@@ -5,6 +5,7 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
 
 type LayoutProps = {
   children: ReactNode;
+  config: FestivalConfig; 
   seo?: {
     title?: string;
     description?: string;

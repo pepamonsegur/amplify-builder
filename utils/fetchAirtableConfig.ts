@@ -11,7 +11,7 @@ function safeParse(fieldName: string, json: unknown, fallback = null) {
   try {
     return JSON.parse(json);
   } catch (e: unknown)  {
-    console.warn(`❗️Invalid JSON in field "${fieldName}":`, json);
+    console.warn(`❗️Invalid JSON in field "${fieldName}":`, json, 'Error:', e);
     return fallback;
   }
 }

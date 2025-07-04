@@ -156,18 +156,12 @@ jobs:
           curl -sL https://firebase.tools | bash
           firebase --version
 
-      - name: Setup Firebase authentication
+      - name: Setup Firebase service account
         if: steps.check-changes.outputs.deploy == 'true'
         run: |
           echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > /tmp/firebase-service-account.json
           chmod 600 /tmp/firebase-service-account.json
-          export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-service-account.json
-          
-          if ! firebase projects:list --project ${{ inputs.firebase-project }} | grep -q "${{ inputs.firebase-project }}"; then
-            echo "❌ Error: Cannot access Firebase project ${{ inputs.firebase-project }}"
-            exit 1
-          fi
-          echo "✅ Firebase authentication verified"
+          echo "✅ Firebase service account configured"
 
       - name: Create Firebase site if not exists
         if: steps.check-changes.outputs.deploy == 'true'

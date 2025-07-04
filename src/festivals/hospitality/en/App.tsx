@@ -1,41 +1,52 @@
-import './hospitality.css';
-import '../../../styles/global.css';
-import '../../../components/Footer.css';
+import "./hospitality.css";
+import "../../../styles/global.css";
+import "../../../components/Footer.css";
+import { useState, useEffect } from "react";
+import { Layout } from "../../../components/Layout";
+import { Hero } from "../../../components/Hero";
+import { OneTicket } from "../../../components/OneTicket";
+import TikTokCarousel from "../../../components/TikTokCarrousel";
+import TransportCarousel from "../../../components/TransportCarrousel";
+import HighlightStairs from "../../../components/HighlightStairs";
+import Accordion from "../../../components/Accordion";
+import Countdown from "../../../components/Countdown";
+import { MapComponent } from "../../../components/Map";
+import { SocialLinks } from "../../../components/Social";
+import { LegalLinks } from "../../../components/Legal";
+import AccommodationCarousel from "../../../components/AccommodationsCarrousel";
+import { InfoBlock } from "../../../components/InfoBlock";
+import type { FestivalConfig } from "../../../types";
+import { fetchAirtableConfig } from "../../../../utils/fetchAirtableConfig";
 
-import { useState, useEffect } from 'react';
-import { Layout } from '../../../components/Layout';
-import { Hero } from '../../../components/Hero';
-import { OneTicket } from '../../../components/OneTicket';
-import TikTokCarousel from '../../../components/TikTokCarrousel';
-import TransportCarousel from '../../../components/TransportCarrousel';
-import HighlightStairs from '../../../components/HighlightStairs';
-import Accordion from '../../../components/Accordion';
-import Countdown from '../../../components/Countdown';
-import { MapComponent } from '../../../components/Map';
-import { SocialLinks } from '../../../components/Social';
-import { LegalLinks } from '../../../components/Legal';
-import AccommodationCarousel from '../../../components/AccommodationsCarrousel';
-import { InfoBlock } from '../../../components/InfoBlock'; 
-import type { FestivalConfig } from '../../../types';
-import { fetchAirtableConfig } from '../../../../utils/fetchAirtableConfig';
+const festival = "hospitality";
 
 export default function Hospitality() {
   const [config, setConfig] = useState<FestivalConfig | null>(null);
 
   useEffect(() => {
-    const [, festival, lang = 'en'] = location.pathname.split('/');
+    const lang =
+      location.pathname
+        .split("/")
+        .filter((p) => p !== festival)
+        .pop() || "en";
     fetchAirtableConfig(festival, lang).then(setConfig);
   }, []);
 
   if (!config) return null;
 
   return (
-    <div className="festival-theme-template hospitality" data-festival="hospitality">
+    <div
+      className={`festival-theme-template ${festival}`}
+      data-festival={festival}
+    >
       <Layout config={config}>
         <Hero {...config.hero} />
 
         <div className="container" data-event-label="Highlights">
-          <HighlightStairs title={config.highlightsTitle} highlights={config.highlights} />
+          <HighlightStairs
+            title={config.highlightsTitle}
+            highlights={config.highlights}
+          />
         </div>
 
         <div className="spacer-xxl" />
@@ -74,9 +85,9 @@ export default function Hospitality() {
         <div className="spacer-xxl" />
         {config.tiktok && (
           <div className="container" data-event-label="TikTok">
-            <TikTokCarousel 
-              headline={config.tiktok.headline} 
-              videos={config.tiktok.videos} 
+            <TikTokCarousel
+              headline={config.tiktok.headline}
+              videos={config.tiktok.videos}
             />
           </div>
         )}
@@ -130,7 +141,7 @@ export default function Hospitality() {
             data-event-label="Footer Links"
           >
             <div className="footer-grid">
-            <SocialLinks
+              <SocialLinks
                 socialLinks={config.social?.links ?? []}
                 label={config.social?.label}
               />

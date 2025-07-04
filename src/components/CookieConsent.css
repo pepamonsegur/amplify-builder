@@ -1,0 +1,186 @@
+/* Bottom sheet style */
+.cookie-banner,
+.cookie-preferences {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  max-width: 600px;
+  background: var(--color-background);
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--shadow-md);
+  z-index: 1000;
+  animation: slideUp 0.4s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--space-md);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+
+/* Typography and content */
+.cookie-title {
+  font-size: var(--font-h4);
+  font-weight: var(--font-weight-accent);
+  margin-bottom: var(--space-sm);
+}
+
+.cookie-description,
+.cookie-option p,
+.cookie-small {
+  font-size: var(--font-body-sm);
+  margin: var(--space-sm) 0;
+  color: var(--color-content);
+}
+
+.cookie-link {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.cookie-option {
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-content-10);
+  padding-bottom: var(--space-md);  
+  padding-top: var(--space-md);
+  width: 100%;
+}
+
+.cookie-option-group {
+    width: 100%;
+}
+
+.cookie-option-group:last-child {
+    border-bottom: none;
+}
+
+.cookie-actions {
+    display: flex;
+    gap: var(--space-sm);
+    width: 100%;
+}
+  
+.cookie-action-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    
+}
+  
+  /* Stack buttons on small screens */
+@media (max-width: 640px) {
+    .cookie-actions {
+      flex-direction: column;
+    }
+  
+    .cookie-action-button {
+      width: 100%;
+    }
+}
+
+/* Preferences panel override */
+.cookie-preferences {
+  max-height: 90vh;
+  overflow-y: auto;
+  display: none;
+}
+
+.cookie-preferences[fs-cc-show="true"] {
+  display: block;
+}
+
+.cookie-close {
+    position: absolute;
+    padding: var(--space-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: var(--space-md);
+    right: var(--space-md);
+    background: none;
+    border: none;
+    font-size: var(--font-body-lg);
+    color: var(--color-content-40);
+    cursor: pointer;
+}
+
+.cookie-close:hover {
+    color: var(--color-primary);
+}
+
+  /* Make checkboxes larger and prettier */
+.cookie-option input[type="checkbox"] {
+    width: var(--space-lg);
+    height: var(--space-lg);
+    accent-color: var(--color-primary); /* Custom teal color */
+    margin-right: var(--space-sm);
+    vertical-align: middle;
+    cursor: pointer;
+}
+  
+.cookie-option input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--color-content-40);
+    border-radius: var(--radius-sm);
+    width: var(--space-lg);
+    height: var(--space-lg);
+    cursor: pointer;
+    background-color: var(--color-action-content);
+    display: inline-block;
+    position: relative;
+    top: 5px;
+}
+  
+.cookie-option input[type="checkbox"]:checked {
+    background-color: var(--color-action);
+    border-color: var(--color-action);
+}
+
+
+.cookie-option label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+}
+  
+.cookie-option span {
+    line-height: var(--line-height-body);
+}
+
+.cookie-option input[type="checkbox"]::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 8px;
+    width: 10px;
+    height: 20px;
+    border: solid white;
+    border-width: 0 3px 2px 0;
+    transform: rotate(40deg);
+    display: none;
+    transition: opacity 0.2s ease-in-out;
+  }
+
+
+  .cookie-option input[type="checkbox"]:checked::after {
+    display: block;
+  }

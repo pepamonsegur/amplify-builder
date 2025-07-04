@@ -1,6 +1,6 @@
 import './Layout.css';
 import type { ReactNode } from 'react';
-import { useEffect } from 'react';
+import CookieConsentBanner from './CookieConsent';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import type { FestivalConfig, SEO, GTM } from '../types';
 
@@ -31,14 +31,6 @@ export function Layout({ children, config }: LayoutProps) {
   const seo: NonNullable<LayoutProps["seo"]> = config?.seo ?? {};
   const gtmId = config?.gtm?.id;
 
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/@finsweet/cookie-consent@1/fs-cc.js';
-    script.async = true;
-    script.setAttribute('fs-cc-mode', 'opt-in');
-    document.body.appendChild(script);
-  }, []);
-
   return (
     <HelmetProvider>
       <Helmet>
@@ -64,6 +56,7 @@ export function Layout({ children, config }: LayoutProps) {
       </Helmet>
 
       <div className="layout">{children}</div>
+      <CookieConsentBanner />
     </HelmetProvider>
   );
 }

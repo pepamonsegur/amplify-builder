@@ -13,27 +13,29 @@
 }
 
 .button:focus-visible {
-  outline: var(--border-width) solid var(--color-outline);
+  outline: var(--border-width) solid var(--button-outline);
   outline-offset: var(--space-xs);
 }
 
 .primary {
-  background-color: var(--color-action);
-  color: var(--color-action-content);
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
 }
 
 .primary:hover:not(.disabled) {
-  background-color: var(--color-action-hover);
+  background-color: var(--button-primary-hover-bg);
+  border-color: var(--button-primary-hover-border);
 }
 
 .secondary {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-content-40);
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border: var(--border-width) solid var(--button-secondary-border);
 }
 
 .secondary:hover:not(.disabled) {
-  background-color: var(--color-content-10);
+  background-color: var(--button-secondary-hover-bg);
+  border-color: var(--button-secondary-hover-border);
 }
 
 .disabled {

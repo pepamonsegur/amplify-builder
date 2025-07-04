@@ -61,6 +61,7 @@ export default function AccommodationCarousel({ title, accommodations }: Accommo
             <img src={item.image} alt={item.title} className="accommodation-image" />
             <h3 className="accommodation-title">{item.title}</h3>
             <p className="accommodation-distance">{item.distance}</p>
+            <div className="spacer-sm" />
             <p className="accommodation-price"><strong>{item.price}</strong></p>
           </div>
         )}

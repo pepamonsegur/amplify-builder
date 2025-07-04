@@ -85,12 +85,16 @@ export default function TransportCarousel({ title, transports, footer }: Transpo
                       className="transport-icon"
                     />
                   </div>
+                  
                   <h3 className="transport-card-title">{transport.mode}</h3>
+                  
                   {transport.price && (
                     <p className="transport-card-price">{transport.price}</p>
                   )}
                 </div>
+                <div className="spacer-xl" />
                 <p className="transport-card-description">{transport.description}</p>
+                <div className="spacer-md" />
                 <div className="transport-card-footer">
                   <Button
                     variant="secondary"

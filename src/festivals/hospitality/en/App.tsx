@@ -34,7 +34,6 @@ export default function Hospitality() {
       <Layout config={config}>
         <Hero {...config.hero} />
 
-        <div className="spacer-xxl" />
         <div className="container" data-event-label="Highlights">
           <HighlightStairs title={config.highlightsTitle} highlights={config.highlights} />
         </div>
@@ -49,17 +48,17 @@ export default function Hospitality() {
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
-        {config.map && <MapComponent {...config.map} />}
-
-        <div className="spacer-xxl" />
-        <div className="spacer-xxl" />
-        <div className="spacer-xxl" />
         <div className="container" data-event-label="Accommodations">
           <AccommodationCarousel
             title={config.accommodations?.title}
             accommodations={config.accommodations?.cards}
           />
         </div>
+
+        <div className="spacer-xxl" />
+        <div className="spacer-xxl" />
+        <div className="spacer-xxl" />
+        {config.map && <MapComponent {...config.map} />}
 
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />

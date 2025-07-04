@@ -5,7 +5,7 @@ export type Ticket = {
   tooltip?: string;
   payment?: string;
   description: string;
-  descriptionExtra?: string;
+  descriptionextra?: string; 
 };
 
 export interface SocialLink {
@@ -25,4 +25,12 @@ export type ArtistSlider = {
   title: string;
   subtitle?: string;
   artists: Artist[];
+};
+
+export type AirtableHighlightRecord = {
+  fields: {
+    Name?: string;
+    Description?: string;
+    Image?: { url: string }[];
+  };
 };

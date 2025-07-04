@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { Artist } from '../src/types';
+import type { Artist, AirtableHighlightRecord } from '../src/types';
 
 const token = import.meta.env.VITE_AIRTABLE_TOKEN;
 const baseId = import.meta.env.VITE_AIRTABLE_BASE_ID;
@@ -47,6 +47,8 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
   const filterFormula = `{Node ID}='${nodeId}'`;
   const url = `https://api.airtable.com/v0/${baseId}/${tableName}?filterByFormula=${encodeURIComponent(filterFormula)}&view=Grid%20view`;
 
+
+   
   if (!token || !baseId || !tableName) {
     console.error('❌ Missing Airtable environment variables');
     return null;
@@ -57,9 +59,12 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
       headers: {
         Authorization: `Bearer ${token}`,
       },
-    });
+    }); 
 
     const records = res.data.records;
+
+    console.log('🛬 Airtable response fields:', records[0]?.fields);
+
     if (!records || records.length === 0) {
       console.warn(`⚠️ No Airtable config found for nodeId: ${nodeId}`);
       return null;
@@ -103,7 +108,7 @@ export async function fetchAirtableConfig(festival: string, lang: string = 'en')
       });
     }
 
-    return transformAirtableFieldsToConfig(fields, artistSlider);
+    return await transformAirtableFieldsToConfig(nodeId, fields, artistSlider);
   } catch (err: unknown) {
     if (axios.isAxiosError(err)) {
       console.error('❌ Airtable Axios error:', err.response?.data || err.message);
@@ -118,9 +123,30 @@ function isAirtableFields(obj: unknown): obj is AirtableFields {
   return typeof obj === 'object' && obj !== null;
 }
 
-function transformAirtableFieldsToConfig(fields: AirtableFields, artistSlider: ArtistSliderItem[]) {
-  const parsedHighlights = safeParse("Highlights JSON", fields["Highlights JSON"]);
+async function transformAirtableFieldsToConfig(
+  nodeId: string,
+  fields: AirtableFields,
+  artistSlider: ArtistSliderItem[]
+) {
 
+  const highlightsUrl = `https://api.airtable.com/v0/${baseId}/Highlights?filterByFormula={Node ID}='${nodeId}'`;
+
+  const highlightsRes = await axios.get(highlightsUrl, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const parsedHighlights = (highlightsRes.data.records || []).map((record: AirtableHighlightRecord) => {
+    const f = record.fields;
+    return {
+      title: f['Name'] || '',
+      description: f['Description'] || '',
+      image: getUrl(f['Image']?.[0]) || '',
+    };
+  });
+
+  
   function extractString(value: unknown): string {
     if (typeof value === 'string') return value;
     if (Array.isArray(value) && typeof value[0] === 'string') return value[0];
@@ -140,7 +166,7 @@ function transformAirtableFieldsToConfig(fields: AirtableFields, artistSlider: A
     }
     return '';
   }
-  
+
 
   return {
     hero: {
@@ -173,8 +199,8 @@ function transformAirtableFieldsToConfig(fields: AirtableFields, artistSlider: A
       artists: artistSlider,
     },
     social: safeParse("Social JSON", fields["Social JSON"]),
-    highlights: parsedHighlights?.highlights ?? [],
-    highlightsTitle: normalizeText(parsedHighlights?.title),
+    highlights: parsedHighlights,
+    highlightsTitle: normalizeText(fields["Highlights Title"]),
     legal: safeParse("Legal JSON", fields["Legal JSON"]),
     seo: {
       title: normalizeText(fields["SEO Title"]),
@@ -190,4 +216,4 @@ function transformAirtableFieldsToConfig(fields: AirtableFields, artistSlider: A
   };
 }
 
-export type FestivalConfig = ReturnType<typeof transformAirtableFieldsToConfig>;
+export type FestivalConfig = Awaited<ReturnType<typeof transformAirtableFieldsToConfig>>;

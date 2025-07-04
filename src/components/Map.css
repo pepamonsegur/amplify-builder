@@ -4,6 +4,7 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   width: 100%;
+  box-shadow: var(--shadow-lg);
 }
 
 /* 📦 Section container */
@@ -32,6 +33,7 @@
   line-height: var(--leading-loose);
   color: var(--color-content-80);
   text-align: var(--var-title-text-align);
+  text-wrap: pretty;
 }
 
 /* 📍 Map DOM element */

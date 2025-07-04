@@ -11,7 +11,7 @@ type TicketCarouselProps = {
   tooltip?: string;
   payment?: string;
   description?: string;
-  descriptionExtra?: string; 
+  descriptionextra?: string; 
   tickets?: Ticket[];
 };
 
@@ -26,7 +26,7 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
       payment: 'Payment plans available with PayPal & Klarna',
       description:
         'Join us on Sunday, 13th July! Enjoy access to the VIP area, bars and street food, chill out zone and seated areas, enhanced toilet facilities and extended hours to midnight.',
-      descriptionExtra: 'Payment plans available with PayPal & Klarna',
+      descriptionextra: 'Payment plans available with PayPal & Klarna',
     },
   ];
 
@@ -59,12 +59,14 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
                 <span className="oneticket-old-price">{ticket.price}</span> sold out
             </p>
 
-            <h3 className="oneticket-title">{ticket.title}</h3>
-            <p className="oneticket-subtitle">{ticket.price}</p>
+            <p className="oneticket-selling">
+                <span className="oneticket-title">{ticket.title}</span>
+                <span className="oneticket-price">{ticket.price}</span>
+            </p>
 
             <p className="oneticket-description">{ticket.description}</p>
 
-            <p className="oneticket-longtext">{ticket.descriptionExtra}</p>
+            <p className="oneticket-longtext">{ticket.descriptionextra}</p>
 
             <p className="oneticket-note">{ticket.payment}</p>
 
@@ -74,10 +76,10 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
                 <div className="ticket-tooltip-bubble">{ticket.tooltip}</div>
                 </div>
                 <Button
-                variant="primary"
-                data-event-category="Purchase"
-                data-event-action="Click"
-                data-event-label={`Buy Ticket: ${ticket.title}`}
+                    variant="primary"
+                    data-event-category="Purchase"
+                    data-event-action="Click"
+                    data-event-label={`Buy Ticket: ${ticket.title}`}
                 >
                 {ticket.cta}
                 </Button>

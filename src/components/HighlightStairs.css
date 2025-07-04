@@ -17,7 +17,7 @@
 
 .highlight-stairs-card {
     flex: 0 0 auto;
-    width: 350px;
+    max-width: 350px;
     box-sizing: border-box;
     padding: var(--space-sm);
     display: flex;
@@ -33,6 +33,7 @@
     object-fit: cover;
     display: block;
     border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
   }
   
   .highlight-stairs-overlay {
@@ -74,7 +75,7 @@
   .highlight-stairs-description {
     font-size: var(--font-caption);
     font-weight: var(--font-weight-body);
-    color: var(--color-action-content-80);
+    color: var(--color-action-content);
   }
 
   .highlight-stairs-textBoxTitle {

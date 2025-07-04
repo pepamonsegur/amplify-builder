@@ -12,6 +12,15 @@
   margin-bottom: var(--space-lg);
 }
 
+.TransportCarrousel-textBoxTitle {
+  color: var(--color-content);
+  font-size: var(--font-h4);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--leading-loose);
+  text-transform: uppercase;
+  text-align: var(--var-title-text-align);
+}
+
 .swiper-slide-content {
   flex-shrink: 0;
   width: 100%;
@@ -29,7 +38,7 @@
   padding: var(--space-lg);
   box-sizing: border-box;
   background: var(--color-action-content);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-lg);
   height: 100%;
 }
 
@@ -39,14 +48,15 @@
 /* Card content */
 .transport-card-header {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.5rem;
+  flex-direction: column;
+  align-items: left;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
 }
 
 .transport-card-icon {
-  width: 40px;
-  height: 40px;
+  width: var(--space-lg);
+  height: var(--space-lg);
   background-color: var(--color-primary);
   clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
   display: flex;
@@ -56,7 +66,7 @@
 
 .transport-card-title {
   font-weight: var(--font-weight-accent);
-  font-size: var(--font-body-sm);
+  font-size: var(--font-h6);
   color: var(--color-content);
 }
 

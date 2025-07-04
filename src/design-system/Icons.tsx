@@ -7,6 +7,12 @@ import {
   ChevronDownIcon,
   Info,
   Ticket,
+  Plane,
+  Bus,
+  Train,
+  Car,
+  Bike,
+  Ship,
 } from 'lucide-react';
 
 const icons = {
@@ -18,6 +24,14 @@ const icons = {
   ChevronDownIcon,
   Info,
   Ticket,
+  Plane,
+  Bus,
+  Train,
+  Car,
+  Bike,
+  Ship,
+  Boat: Ship,
+  Shuttle: Bus,
 };
 
 type IconProps = {
@@ -28,6 +42,12 @@ type IconProps = {
   className?: string;
 };
 
+function normalizeName(name: string): keyof typeof icons {
+  const clean = name.trim().replace(/\s+/g, '');
+  const capitalized = clean.charAt(0).toUpperCase() + clean.slice(1);
+  return capitalized as keyof typeof icons;
+}
+
 export function Icon({
   name,
   size = 24,
@@ -35,10 +55,11 @@ export function Icon({
   color = 'currentColor',
   className = '',
 }: IconProps) {
-  const LucideIcon = icons[name];
+  const normalized = normalizeName(name);
+  const LucideIcon = icons[normalized];
   if (!LucideIcon) {
-    console.warn(`Icon "${String(name)}" not found in registry.`);
-    return null;
+    console.warn(`🚨 Icon "${String(name)}" not found in registry.`);
+    return <span title={`Missing icon: ${name}`}>❓</span>;
   }
 
   return (

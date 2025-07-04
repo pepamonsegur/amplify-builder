@@ -23,52 +23,73 @@ npm run dev
 	•	Swiper.js
 
 
-Deployment Guide
+Deployment guide
 
 Local Development
-
 To run a specific festival locally:
 
-- npm run dev:{site-name}
+npm run dev:{site-name}
 
 Example:
-
-- npm run dev:hospitality
+npm run dev:hospitality
 
 Visit the site at:
+http://localhost:3000/{site-name}/
 
-- http://localhost:3000/{site-name}/
 
-Local Build
+⸻
 
+🔨 Local Build
 To build a specific festival:
 
-- npm run build:{site-name} 
-
-Make sure is first added to package.json
+npm run build:{site-name}
 
 Example:
+npm run build:hospitality
 
-- npm run build:hospitality
+To preview the build output:
+npm run preview
 
+
+⸻
+
+Type Check & Lint
+
+Run the TypeScript check:
+npm run type-check
 
 Run the ESLint linter:
+npm run lint
 
-- npm run lint
+Modify Festival Content (JSON)
+
+The content for each language Airtable
 
 
 Deploy to Firebase (CI/CD)
 
-You don’t deploy manually — it's handled by GitHub Actions.
+You don’t deploy manually — it’s handled by GitHub Actions.
 
-Push to main git push origin main→ deploys to https://{site-name}-node.web.app
-
-Push to develop git push orugin develop→ deploys to https://{site-name}-node-staging.web.app
+	•	Push to main → deploys to https://{site-name}-node.web.app
+	•	Push to develop → deploys to https://{site-name}-node-staging.web.app
 
 Make sure:
-
-The site name exists in AppRouter.tsx
-
-package.json includes:
+	•	The site name exists in AppRouter.tsx
+	•	package.json includes:
 
 "build:{site-name}": "tsc -b && SITE_NAME={site-name} vite build"
+
+
+⸻
+
+Airtable not returning content?
+	•	Confirm the Node ID matches the {festival}-{lang} format in Airtable
+
+⸻
+
+Done Checklist Before Commit
+	•	Run npm run lint
+	•	Run npm run type-check
+	•	Build with npm run build:{site-name}
+	•	Verify locally at http://localhost:3000/{site-name}/
+

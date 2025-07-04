@@ -1,13 +1,8 @@
 import { useEffect } from 'react';
 import SliderWrapper from './SliderWrapper';
 import './AccommodationsCarrousel.css';
+import type { Accommodation } from '../types';
 
-type Accommodation = {
-  title: string;
-  image: string;
-  distance: string; // e.g., "12 min from event"
-  price: string;    // e.g., "€ 200 night"
-};
 
 type AccommodationCarouselProps = {
   title?: string;
@@ -37,7 +32,7 @@ export default function AccommodationCarousel({ title, accommodations }: Accommo
     },
   ];
 
-  const finalItems = accommodations ?? defaultAccommodations;
+  const finalItems = Array.isArray(accommodations) ? accommodations : defaultAccommodations;
   const finalTitle = title ?? defaultTitle;
 
   useEffect(() => {

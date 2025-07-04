@@ -1,0 +1,13 @@
+
+  .info-title {
+    font-size: var(--font-body);
+    font-weight: var(--font-weight-normal);
+    margin-bottom: var(--space-sm);
+    color: var(--color-content);
+  }
+  
+  .info-content {
+    font-size: var(--font-body-sm);
+    margin-bottom: var(--space-sm);
+    color: var(--color-content-80);
+  }

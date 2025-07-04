@@ -16,24 +16,27 @@ export default function TicketCarousel({ title, tickets }: TicketCarouselProps) 
   const defaultTitle = 'Start with a Sunday Pass';
   const defaultTickets: Ticket[] = [
     {
+      id: 1,
+      name: 'Sunday VIP Ticket',
       title: 'Sunday: VIP Ticket',
-      price: '£165.00 + fees',
+      price: '€ 150',
       cta: 'Get Tickets',
-      tooltip: 'Includes access to VIP area, bars & chill zone',
-      payment: 'Payment plans available with PayPal & Klarna',
-      description:
-        'Join us on Sunday, 13th July! Enjoy access to the VIP area, bars and street food, chill out zone and seated areas, enhanced toilet facilities and extended hours to midnight.',
-    },
+      tooltip: 'Includes VIP area',
+      payment: 'PayPal, Klarna',
+      description: 'Enjoy access to the VIP area...',
+      descriptionExtra: 'Payment plans available with PayPal & Klarna',
+        },
     {
-      title: 'Sunday: VIP+ Ticket',
-      price: '£260.00 + fees',
+      id: 2,
+      name: 'Sunday VIP Ticket',
+      title: 'Sunday: VIP Ticket',
+      price: '€ 150',
       cta: 'Get Tickets',
-      tooltip: 'Front of stage access and VIP+ bar',
-      payment: 'Payment plans available with PayPal & Klarna',
-      description:
-        'Everything in VIP plus a VIP+ Bar in the front pen and access near the main stage.',
-    },
-    // ...más si querés
+      tooltip: 'Includes VIP area',
+      payment: 'PayPal, Klarna',
+      description: 'Enjoy access to the VIP area...',
+      descriptionExtra: 'Payment plans available with PayPal & Klarna',
+        },
   ];
 
   const finalTickets = tickets ?? defaultTickets;

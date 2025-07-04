@@ -2,24 +2,16 @@ import './Layout.css';
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
-import type { FestivalConfig } from '../types';
-
+import type { FestivalConfig, SEO, GTM } from '../types';
 
 type LayoutProps = {
   children: ReactNode;
-  config: FestivalConfig; 
-  seo?: {
-    title?: string;
-    description?: string;
-    image?: string;
-    themeColor?: string;
-    robots?: string;
-    canonicalUrl?: string;
-  };
-  gtm?: {
-    id?: string;
-  };
+  config: FestivalConfig;
+  seo?: Partial<SEO>;
+  gtm?: GTM;
 };
+
+
 
 const safeString = (val: unknown): string | undefined => {
   if (typeof val === 'string') return val;
@@ -36,7 +28,7 @@ const safeString = (val: unknown): string | undefined => {
 };
 
 export function Layout({ children, config }: LayoutProps) {
-  const seo = config?.seo || {};
+  const seo: NonNullable<LayoutProps["seo"]> = config?.seo ?? {};
   const gtmId = config?.gtm?.id;
 
   useEffect(() => {

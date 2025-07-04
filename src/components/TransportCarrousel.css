@@ -55,14 +55,25 @@
 }
 
 .transport-card-icon {
-  width: var(--space-lg);
-  height: var(--space-lg);
-  background-color: var(--color-primary);
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-action);
   clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
+
+.transport-icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  color: var(--color-action-content);
+  text-decoration: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
 
 .transport-card-title {
   font-weight: var(--font-weight-accent);
@@ -89,3 +100,4 @@
 .transport-card-footer button {
   width: 100%;
 }
+

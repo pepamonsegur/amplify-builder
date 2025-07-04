@@ -18,6 +18,7 @@ type SliderWrapperProps = {
   slidesPerView?: number;
 };
 
+
 export default function SliderWrapper({
   items,
   renderItem,

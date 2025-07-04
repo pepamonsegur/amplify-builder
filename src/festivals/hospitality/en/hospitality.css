@@ -114,10 +114,10 @@
     --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
     --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.08);
-    --shadow-xl: 0 8px 30px rgba(0, 0, 0, 0.10);
+    --shadow-xl: 0 8px 30px rgba(0, 0, 0, 0.15);
 
       /* 📐 Spacing & Sizes */
-      --button-min-width: 140px;
+    --button-min-width: 140px;
 
       /* 🎯 Primary Button */
     --button-primary-bg: var(--color-action);

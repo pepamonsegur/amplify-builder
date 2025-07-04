@@ -33,6 +33,8 @@
   line-height: var(--leading-loose);
   color: var(--color-content-80);
   text-align: var(--var-title-text-align);
+  hyphens: auto;
+  word-break: break-word;
   text-wrap: pretty;
 }
 

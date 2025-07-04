@@ -15,9 +15,9 @@ import { MapComponent } from '../../../components/Map';
 import { SocialLinks } from '../../../components/Social';
 import { LegalLinks } from '../../../components/Legal';
 import AccommodationCarousel from '../../../components/AccommodationsCarrousel';
+import { InfoBlock } from '../../../components/InfoBlock'; 
 import type { FestivalConfig } from '../../../types';
 import { fetchAirtableConfig } from '../../../../utils/fetchAirtableConfig';
-
 
 export default function Hospitality() {
   const [config, setConfig] = useState<FestivalConfig | null>(null);
@@ -42,23 +42,25 @@ export default function Hospitality() {
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         <div className="container" data-event-label="Tickets">
-          <OneTicket {...config.tickets} />
+          {config.tickets && <OneTicket {...config.tickets} />}
         </div>
 
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         <div className="container" data-event-label="Accommodations">
-          <AccommodationCarousel
-            title={config.accommodations?.title}
-            accommodations={config.accommodations?.cards}
-          />
+          <AccommodationCarousel accommodations={config.accommodations} />
         </div>
 
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         {config.map && <MapComponent {...config.map} />}
+
+        <div className="spacer-xxl" />
+        <div className="container" data-event-label="Info Blocks">
+          {config.infoBlocks && <InfoBlock infoBlocks={config.infoBlocks} />}
+        </div>
 
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
@@ -72,7 +74,10 @@ export default function Hospitality() {
         <div className="spacer-xxl" />
         {config.tiktok && (
           <div className="container" data-event-label="TikTok">
-            <TikTokCarousel {...config.tiktok} />
+            <TikTokCarousel 
+              headline={config.tiktok.headline} 
+              videos={config.tiktok.videos} 
+            />
           </div>
         )}
 
@@ -94,12 +99,11 @@ export default function Hospitality() {
                 data-event-action="View"
                 data-event-label="Countdown"
               >
-                <div className="spacer-xxl"></div>
-                <h3 className="footer-title">DON’T MISS OUT</h3>
-                <div className="spacer-xl"></div>
                 <Countdown
                   target={config.countdown?.target}
                   labels={config.countdown?.labels}
+                  title={config.countdown?.title}
+                  logoMobile={config.hero?.logoMobile}
                 />
               </div>
 
@@ -126,8 +130,11 @@ export default function Hospitality() {
             data-event-label="Footer Links"
           >
             <div className="footer-grid">
-              <SocialLinks {...config.social} />
-              <LegalLinks {...config.legal} />
+            <SocialLinks
+                socialLinks={config.social?.links ?? []}
+                label={config.social?.label}
+              />
+              {config.legal && <LegalLinks legalLinks={config.legal} />}
             </div>
           </div>
 

@@ -1,20 +1,16 @@
 import './Social.css';
-
-type SocialLink = {
-  platform: 'instagram' | 'facebook' | 'tiktok';
-  url: string;
-};
-
-type SocialLinksProps = {
-  socialLinks?: SocialLink[];
-  label?: string;
-};
+import type { SocialLink } from '../types';
 
 const defaultSocialLinks: SocialLink[] = [
   { platform: 'instagram', url: 'https://www.instagram.com' },
   { platform: 'facebook', url: 'https://www.facebook.com' },
   { platform: 'tiktok', url: 'https://www.tiktok.com' },
 ];
+
+type SocialLinksProps = {
+  label?: string;
+  socialLinks: SocialLink[];
+};
 
 export function SocialLinks({
   socialLinks = defaultSocialLinks,
@@ -72,8 +68,8 @@ export function SocialLinks({
 
   return (
     <div className="footer-social">
-      <span className="footer-label">{label}</span>
-      <div className="spacer-md"></div>
+      {label && <span className="footer-label">{label}</span>}
+      {label && <div className="spacer-md" />}
       <div className="social-icons">
         {socialLinks.map((link, index) => (
           <a

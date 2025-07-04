@@ -1,19 +1,71 @@
+export type Hero = {
+  image: string;
+  logo: string;
+  logoMobile?: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  ctaLink: string;
+  ctaLabelSecondary?: string;
+  ctaLinkSecondary?: string;
+  festivalName?: string;
+  festivalDates?: string;
+  festivalLocation?: string;
+};
+
 export type Ticket = {
+  id: number;
+  name: string;
+  description: string;
+  descriptionExtra?: string;
+  tooltip?: string;
+  payment?: string;
+  title?: string;
+  price: string;
+  cta?: string;
+};
+
+export type TicketCarouselProps = {
   title: string;
   price: string;
   cta: string;
-  tooltip?: string;
-  payment?: string;
-  description: string;
-  descriptionextra?: string; 
+  tickets: Ticket[];
 };
 
-export interface SocialLink {
-  platform: 'instagram' | 'facebook' | 'tiktok';
-  url: string;
-} 
+export type Accommodation = {
+  title: string;
+  description?: string;
+  image?: string;
+  link?: string;
+  distance: string;
+  price: string;
+};
 
-export type { FestivalConfig } from '../../utils/fetchAirtableConfig';
+export type Transport = {
+  title: string;
+  subtitle?: string;
+  items: {
+    label: string;
+    description?: string;
+    image?: string;
+  }[];
+};
+
+export type MapData = {
+  url: string;
+  title?: string;
+  subtitle?: string;
+};
+
+export type TikTokBlock = {
+  headline: string;
+  videos: { embedUrl: string }[];
+};
+
+export type FAQ = {
+  question: string;
+  answer: string;
+};
 
 export type Artist = {
   name: string;
@@ -27,10 +79,107 @@ export type ArtistSlider = {
   artists: Artist[];
 };
 
+export type InfoBlock = {
+  title: string;
+  description?: string;
+  icon?: string;
+  content?: string;
+};
+
+export type SocialLinksProps = {
+  label?: string;
+  links?: SocialLink[];
+};
+
+export type LegalLinksProps = {
+  termsLink?: string;
+  privacyLink?: string;
+  cookiesLink?: string;
+};
+
+export type Highlight = {
+  title: string;
+  description: string;
+  image: string;
+};
+
+export type CountdownConfig = {
+  target?: string;
+  title?: string;
+  logoMobile?: string
+  labels?: {
+    days?: string;
+    hours?: string;
+    minutes?: string;
+    seconds?: string;
+  };
+};
+
+export type SEO = {
+  title: string;
+  description: string;
+  image: string;
+  themeColor?: string;
+  robots?: string;
+  canonicalUrl?: string;
+};
+
+export type GTM = {
+  id?: string;
+};
+
+type AirtableAttachment = {
+  id: string;
+  url: string;
+  filename: string;
+  size: number;
+  type: string;
+  thumbnails?: {
+    small?: { url: string; width: number; height: number };
+    large?: { url: string; width: number; height: number };
+    full?: { url: string; width: number; height: number };
+  };
+};
+
 export type AirtableHighlightRecord = {
   fields: {
-    Name?: string;
+    Name: string;
+    Subtitle?: string;
+    Slug?: string;
+    Image?: AirtableAttachment[]; // ✅ Tipado correcto
     Description?: string;
-    Image?: { url: string }[];
+  };
+};
+
+export type SocialLink = {
+  platform: string;
+  url: string;
+};
+
+export type LegalLink = {
+  label: string;
+  url: string;
+};
+
+export type FestivalConfig = {
+  hero: Hero;
+  tickets?: TicketCarouselProps;
+  accommodations?: Accommodation[];
+  transport?: Transport;
+  map?: MapData;
+  tiktok?: TikTokBlock;
+  faqs?: FAQ[];
+  oneTicket?: TicketCarouselProps;
+  artistSlider?: ArtistSlider;
+  infoBlocks: InfoBlock[];
+  legal?: LegalLink[];
+  highlights: Highlight[];
+  highlightsTitle?: string;
+  countdown?: CountdownConfig;
+  seo?: SEO;
+  gtm?: GTM;
+  social?: {
+    label?: string;
+    links: SocialLink[];
   };
 };

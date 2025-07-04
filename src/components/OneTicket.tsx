@@ -11,7 +11,7 @@ type TicketCarouselProps = {
   tooltip?: string;
   payment?: string;
   description?: string;
-  descriptionextra?: string; 
+  descriptionExtra?: string; 
   tickets?: Ticket[];
 };
 
@@ -19,14 +19,15 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
   const defaultTitle = 'Start with a Sunday Pass';
   const defaultTickets: Ticket[] = [
     {
+      id: 1,
+      name: 'VIP Sunday',
       title: 'Sunday: VIP Ticket',
-      price: '£165.00 + fees',
+      price: '€120',
       cta: 'Get Tickets',
-      tooltip: 'Includes access to VIP area, bars & chill zone',
-      payment: 'Payment plans available with PayPal & Klarna',
-      description:
-        'Join us on Sunday, 13th July! Enjoy access to the VIP area, bars and street food, chill out zone and seated areas, enhanced toilet facilities and extended hours to midnight.',
-      descriptionextra: 'Payment plans available with PayPal & Klarna',
+      tooltip: 'Includes VIP access',
+      payment: 'PayPal & Klarna available',
+      description: 'Full VIP access all day long',
+      descriptionExtra: 'Payment plans available with PayPal & Klarna',
     },
   ];
 
@@ -66,7 +67,7 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
 
             <p className="oneticket-description">{ticket.description}</p>
 
-            <p className="oneticket-longtext">{ticket.descriptionextra}</p>
+            <p className="oneticket-longtext">{ticket.descriptionExtra}</p>
 
             <p className="oneticket-note">{ticket.payment}</p>
 

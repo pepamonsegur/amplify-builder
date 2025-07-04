@@ -45,7 +45,7 @@ export default function Template() {
 
         <div className="spacer-xxl" />
         <div className="container" data-event-label="Tickets">
-          <TicketCarousel {...config.tickets} />
+          {config.tickets && <TicketCarousel {...config.tickets} />}
         </div>
 
         <div className="spacer-xxl" />
@@ -72,13 +72,7 @@ export default function Template() {
                 data-event-action="View"
                 data-event-label="Countdown"
               >
-                <div className="spacer-xxl"></div>
-                <h3 className="footer-title">DON’T MISS OUT</h3>
-                <div className="spacer-xl"></div>
-                <Countdown
-                  target={config.countdown?.target}
-                  labels={config.countdown?.labels}
-                />
+                <Countdown {...config.countdown} />
               </div>
 
               <div
@@ -104,8 +98,11 @@ export default function Template() {
             data-event-label="Footer Links"
           >
             <div className="footer-grid">
-              <SocialLinks {...config.social} />
-              <LegalLinks {...config.legal} />
+            <SocialLinks
+                socialLinks={config.social?.links ?? []}
+                label={config.social?.label}
+              />
+              {config.legal && <LegalLinks legalLinks={config.legal} />}
             </div>
           </div>
 

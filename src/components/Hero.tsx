@@ -17,6 +17,7 @@ type HeroProps = {
   festivalName?: string;
   festivalDates?: string; // ✅ agregado
   festivalLocation?: string;
+  favicon?: string;
 };
 
 const defaultHero = {
@@ -32,6 +33,7 @@ const defaultHero = {
   festivalName: 'Tomorrowland',
   festivalDates: '11 - 13 Aug', // ✅ default
   festivalLocation: 'GLASGOW GREEN',
+  favicon: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/theme/images/site/2024/header/trnsmt-header-logo.png',
 };
 
 export function Hero({
@@ -48,6 +50,7 @@ export function Hero({
   festivalName = defaultHero.festivalName,
   festivalDates = defaultHero.festivalDates,
   festivalLocation = defaultHero.festivalLocation,
+  favicon = defaultHero.favicon,
 }: HeroProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [gradientColor, setGradientColor] = useState('#000');
@@ -74,6 +77,11 @@ export function Hero({
   const renderFloatingPill = () => (
     <div className="floatingPill">
       <div className="floatingPillContainer">
+        {favicon && (
+          <div className="favicon-container">
+            <img src={favicon} alt="Favicon" className="favicon" />
+          </div>
+        )}
         <div className="floatingPillItem">
           <Icon name="Calendar" className="icon icon-body" />
           <div>{festivalDates}</div>

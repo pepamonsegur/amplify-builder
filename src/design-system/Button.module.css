@@ -1,5 +1,5 @@
 .button {
-  font-family: var(--font-button);
+  font-family: var(--font-family-button);
   font-weight: 700;
   font-size: var(--font-body-sm);
   padding: var(--space-md) var(--space-md);

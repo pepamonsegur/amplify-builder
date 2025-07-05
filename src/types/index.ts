@@ -172,11 +172,14 @@ export type FestivalConfig = {
   oneTicket?: TicketCarouselProps;
   artistSlider?: ArtistSlider;
   infoBlocks: InfoBlock[];
+  festivalName?: string;
+  favicon?: string;
   legal?: LegalLink[];
   highlights: Highlight[];
   highlightsTitle?: string;
   countdown?: CountdownConfig;
   seo?: SEO;
+  info?: InfoBlock[];
   gtm?: GTM;
   social?: {
     label?: string;

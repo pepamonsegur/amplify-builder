@@ -79,7 +79,7 @@
 }
 
 .textBoxTitle {
-  color: var(--color-action);
+  color: var(--color-content);
   font-size: var(--font-h1);
   font-weight: var(--font-weight-heading);
   line-height: var(--leading-normal);
@@ -103,6 +103,10 @@
   gap: var(--space-md);
 }
 
+.hero-mobile .button-group {
+  justify-content: flex-start;
+}
+
 /* 📱 Mobile overrides */
 .hero-mobile .media {
   margin: var(--space-sm);
@@ -121,7 +125,7 @@
 
 .hero-mobile .logoBox {
   position: absolute;
-  top: 30%;
+  top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
@@ -129,7 +133,9 @@
 .hero-mobile .textBox {
   padding: var(--space-sm);
   font-size: var(--font-h4);
-  color: var(--color-content); /* 🆕 para dark/light */
+  color: var(--color-content);
+  min-width: 100%;
+  text-align: left;
 }
 
 .hero-mobile .textBoxTitle {
@@ -137,12 +143,26 @@
   font-size: var(--font-h2);
   font-weight: var(--font-weight-heading);
   line-height: 1.2;
+  text-align: left;
 }
 
 .hero-mobile .textBoxSubtitle {
   color: var(--color-content-60);
+  text-align: left;
+}
+
+.favicon {
+  height: 24px;
+  width: 24px;
 }
 
 .heroGradient {
   background: linear-gradient(to bottom, var(--gradient-overlay-color), transparent);
+}
+
+@media (max-width: 640px) {
+  .hero-mobile .floatingPillContainer {
+    background: transparent;
+    box-shadow: none;
+  }
 }

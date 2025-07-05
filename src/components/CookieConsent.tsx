@@ -3,6 +3,13 @@ import './cookieConsent.css';
 import { Icon } from '../design-system/Icons';
 import { Button } from '../design-system';
 
+
+declare global {
+  interface Window {
+    fsAttributes?: any[];
+  }
+}
+
 export default function CookieConsentBanner() {
   const [mounted, setMounted] = useState(false);
 
@@ -15,10 +22,12 @@ export default function CookieConsentBanner() {
     script.async = true;
   
     script.onload = () => {
-      window.fsAttributes = window.fsAttributes || [];
-      window.fsAttributes.push([
+      if (typeof window !== 'undefined') {
+        window.fsAttributes = window.fsAttributes || [];
+      }
+      window.fsAttributes?.push([
         'cookie-consent',
-        (fscc) => {
+        (fscc: any) => {
           console.log('✅ Finsweet Cookie Consent initialized:', fscc);
   
           // Optional debug log

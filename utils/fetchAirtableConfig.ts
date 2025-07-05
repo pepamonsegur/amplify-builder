@@ -5,7 +5,6 @@ import type {
   TikTokBlock,
   FestivalConfig,
   CountdownConfig,
-  InfoBlock
 } from '../src/types';
 
 const token = import.meta.env.VITE_AIRTABLE_TOKEN;
@@ -15,7 +14,34 @@ const tableName = import.meta.env.VITE_AIRTABLE_TABLE_NAME;
 export function safeParse<T>(label: string, value: string | undefined): T | undefined {
   try {
     if (!value) return undefined;
+    if (typeof value === 'string') return JSON.parse(value);
+    if (typeof value === 'object') return value;
     return JSON.parse(value) as T;
+  } catch (error) {
+    console.error(`❌ Failed to parse ${label}:`, error);
+    return undefined;
+  }
+}
+
+export function safeParseField<T>(label: string, value: unknown): T | undefined {
+  try {
+    if (!value) return undefined;
+
+    // Si ya es un objeto (no string), lo devolvemos directo
+    if (typeof value === 'object') return value as T;
+
+    // Si es un array con un string (como suele venir de Airtable), usamos el primero
+    if (Array.isArray(value) && typeof value[0] === 'string') {
+      return JSON.parse(value[0]) as T;
+    }
+
+    // Si es un string plano, parseamos
+    if (typeof value === 'string') {
+      return JSON.parse(value) as T;
+    }
+
+    console.warn(`⚠️ ${label} has unrecognized type:`, value);
+    return undefined;
   } catch (error) {
     console.error(`❌ Failed to parse ${label}:`, error);
     return undefined;
@@ -37,6 +63,7 @@ function getUrl(value: unknown): string | null {
 
 type AirtableFields = {
   Artists?: string[];
+  Favicon?: { url: string }[];
   [key: `Hero ${string}` | `SEO ${string}` | `${string} JSON` | `${string}`]: string | string[] | { url: string }[] | undefined;
 };
 
@@ -139,9 +166,7 @@ async function transformAirtableFieldsToConfig(
     },
   });
 
-  const infoBlocks = safeParse<InfoBlock[]>("Info Blocks JSON", extractString(fields["Info Blocks JSON"])) ?? [];
-
-  const parsedHighlights = (highlightsRes.data.records || []).map((record: AirtableHighlightRecord) => {
+   const parsedHighlights = (highlightsRes.data.records || []).map((record: AirtableHighlightRecord) => {
     const f = record.fields;
     return {
       title: f['Name'] || '',
@@ -153,10 +178,7 @@ async function transformAirtableFieldsToConfig(
   const rawTikTok = extractString(fields['TikTok JSON']);
   const tiktok: TikTokBlock | undefined = safeParse("TikTok JSON", rawTikTok);
 
-  const countdownRaw = safeParse<CountdownConfig>("Countdown JSON", extractString(fields["Countdown JSON"]));
-
-  console.log("✅ CountdownRaw", countdownRaw);
-  console.log('Countdown title prop:', countdownRaw?.title);
+  const countdownRaw = safeParseField<CountdownConfig>("Countdown Labels JSON", fields["Countdown Labels JSON"]);
 
   function extractString(value: unknown): string {
     if (typeof value === 'string') return value;
@@ -193,10 +215,10 @@ async function transformAirtableFieldsToConfig(
       festivalDates: normalizeText(fields["Festival Dates"]),
       festivalLocation: normalizeText(fields["Festival Location"]),
     },
+    favicon: getUrl(fields['Favicon']?.[0]) ?? undefined, 
     tickets: safeParse("Tickets JSON", extractString(fields["Tickets JSON"])) ?? undefined,
     countdown: {
-      target: extractString(fields["Countdown Target"]),
-      title: countdownRaw?.title,
+      title: countdownRaw?.title ?? undefined,
       labels: countdownRaw?.labels,
     },
     accommodations: safeParse("Accommodations JSON", extractString(fields["Accommodations JSON"])) ?? [],
@@ -209,7 +231,7 @@ async function transformAirtableFieldsToConfig(
       subtitle: normalizeText(fields["Artist Slider Subtitle"]),
       artists: artistSlider,
     },
-    infoBlocks,
+    infoBlocks: safeParse("Info Block JSON", extractString(fields["Info Block JSON"])) || [],
     social: safeParse("Social JSON", extractString(fields["Social JSON"])),
     highlights: parsedHighlights,
     highlightsTitle: normalizeText(fields["Highlights Title"]),

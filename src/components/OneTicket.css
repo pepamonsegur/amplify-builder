@@ -50,6 +50,15 @@
     line-height: var(--leading-normal);
     text-align: var(--var-title-text-align);
   }
+
+  @media (max-width: 640px) {
+    .oneticket-container {
+      align-items: flex-start;
+    }
+    .oneticket-textBoxTitle {
+      text-align: left;
+    }
+  }
   
   .oneticket-content {
     display: flex;
@@ -81,14 +90,14 @@
   }
   
   .oneticket-title {
-    font-size: var(--font-h6);
+    font-size: var(--font-h4);
     font-weight: var(--font-weight-heading);
     margin-right: var(--space-sm);
   }
   
   .oneticket-subtitle {
     font-size: var(--font-h6);
-    font-weight: var(--font-weight-heading);
+    font-weight: var(--font-weight-accent);
     color: var(--color-content);
   }
 
@@ -101,18 +110,18 @@
   .oneticket-description {
     font-size: var(--font-body-sm);
     color: var(--color-content);
-    font-weight: var(--font-weight-accent);
+    font-weight: var(--font-weight-normal);
   }
   
   .oneticket-longtext {
     font-size: var(--font-body-sm);
     line-height: var(--leading-loose);
-    color: var(--color-content);
+    color: var(--color-content-80);
     max-width: 600px;
   }
   
   .oneticket-note {
     font-size: var(--font-caption);
-    color: var(--color-content);
+    color: var(--color-content-80);
   }
 

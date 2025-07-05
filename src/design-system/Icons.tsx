@@ -36,8 +36,10 @@ const icons = {
   Shuttle: Bus,
 };
 
+type IconName = keyof typeof icons;
+
 type IconProps = {
-  name: keyof typeof icons;
+  name: IconName | string;
   size?: number;
   strokeWidth?: number;
   color?: string;

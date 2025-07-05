@@ -34,7 +34,8 @@ export function Layout({ children, config }: LayoutProps) {
   return (
     <HelmetProvider>
       <Helmet>
-        {seo.title && <title>{safeString(seo.title)}</title>}
+        <title>{safeString(config.hero?.festivalName ?? 'Festival')}</title>
+        {config.favicon && <link rel="icon" type="image/svg+xml" href={safeString(config.favicon)} />}
         {seo.description && <meta name="description" content={safeString(seo.description)} />}
         {seo.themeColor && <meta name="theme-color" content={safeString(seo.themeColor)} />}
         {seo.robots && <meta name="robots" content={safeString(seo.robots)} />}
@@ -55,7 +56,7 @@ export function Layout({ children, config }: LayoutProps) {
         )}
       </Helmet>
 
-      <div className="layout">{children}</div>
+      <div className="layout" id="app-layout">{children}</div>
       <CookieConsentBanner />
     </HelmetProvider>
   );

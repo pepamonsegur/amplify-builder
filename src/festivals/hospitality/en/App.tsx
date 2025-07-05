@@ -17,11 +17,14 @@ import AccommodationCarousel from "../../../components/AccommodationsCarrousel";
 import { InfoBlock } from "../../../components/InfoBlock";
 import type { FestivalConfig } from "../../../types";
 import { fetchAirtableConfig } from "../../../../utils/fetchAirtableConfig";
+import { AccommodationModal } from "../../../components/AccommodationModal";
 
 const festival = "hospitality";
 
 export default function Hospitality() {
   const [config, setConfig] = useState<FestivalConfig | null>(null);
+
+  const [isAccommodationModalOpen, setIsAccommodationModalOpen] = useState(false);
 
   useEffect(() => {
     const lang =
@@ -40,7 +43,7 @@ export default function Hospitality() {
       data-festival={festival}
     >
       <Layout config={config}>
-        <Hero {...config.hero} />
+        <Hero {...config.hero} favicon={config.favicon} />
 
         <div className="container" data-event-label="Highlights">
           <HighlightStairs
@@ -72,6 +75,15 @@ export default function Hospitality() {
         <div className="container" data-event-label="Info Blocks">
           {config.infoBlocks && <InfoBlock infoBlocks={config.infoBlocks} />}
         </div>
+
+        {config.accommodations?.[0] && (
+        <AccommodationModal
+          isOpen={isAccommodationModalOpen}
+          onClose={() => setIsAccommodationModalOpen(false)}
+          onShopClick={() => window.open('https://yourshop.com', '_blank')}
+          accommodation={config.accommodations?.[0] ?? undefined}
+        />
+        )}
 
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />

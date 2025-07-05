@@ -1,15 +1,29 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import SliderWrapper from './SliderWrapper';
 import './AccommodationsCarrousel.css';
 import type { Accommodation } from '../types';
-
+import { AccommodationModal } from './AccommodationModal'; // create this component
 
 type AccommodationCarouselProps = {
   title?: string;
   accommodations?: Accommodation[];
+  accommodation?: Accommodation;
 };
 
 export default function AccommodationCarousel({ title, accommodations }: AccommodationCarouselProps) {
+  const [selectedAccommodation, setSelectedAccommodation] = useState<Accommodation | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleOpenModal = (acc: Accommodation) => {
+    setSelectedAccommodation(acc);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedAccommodation(null);
+  };
+
   const defaultTitle = 'Accommodations';
   const defaultAccommodations: Accommodation[] = [
     {
@@ -53,11 +67,15 @@ export default function AccommodationCarousel({ title, accommodations }: Accommo
         items={finalItems}
         renderItem={(item, i) => (
           <div key={i} className="accommodation-card">
-            <img src={item.image} alt={item.title} className="accommodation-image" />
-            <h3 className="accommodation-title">{item.title}</h3>
-            <p className="accommodation-distance">{item.distance}</p>
-            <div className="spacer-sm" />
-            <p className="accommodation-price"><strong>{item.price}</strong></p>
+            <a href="#" onClick={(e) => { e.preventDefault(); handleOpenModal(item); }}>
+              <div className="accommodation-image-container">
+                <img src={item.image} alt={item.title} className="accommodation-image" />
+              </div>
+              <h3 className="accommodation-title">{item.title}</h3>
+              <p className="accommodation-distance">{item.distance}</p>
+              <div className="spacer-sm" />
+              <p className="accommodation-price"><strong>{item.price}</strong></p>
+            </a>
           </div>
         )}
         slidesPerView={1.2}
@@ -66,6 +84,14 @@ export default function AccommodationCarousel({ title, accommodations }: Accommo
           1024: { slidesPerView: 3.3 },
         }}
       />
+
+      {selectedAccommodation && (
+        <AccommodationModal
+          accommodation={selectedAccommodation}
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+        />
+      )}
     </div>
   );
-}
+} 

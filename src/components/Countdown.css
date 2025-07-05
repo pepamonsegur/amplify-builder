@@ -25,23 +25,21 @@
 }
 
 .countdown-number {
-  font-family: var(--font-heading);
-  font-size: var(--font-h5);
+  font-size: var(--font-h3);
   color: var(--color-primary);
   line-height: var(--leading-tight);
+  font-weight: var(--font-weight-accent);
 }
 
 .countdown-label {
-  font-family: var(--font-body-sm);
   font-size: var(--font-caption);
   color: var(--color-content-60);
   margin-top: var(--space-xs);
 }
 
 .countdown-title {
-  font-family: var(--font-heading);
-  font-size: var(--font-h4);
-  color: var(--color-content-80);
+  font-size: var(--font-h3);
+  color: var(--color-content);
   text-align: var(--var-title-text-align);
   text-transform: uppercase;
   line-height: var(--leading-tight);

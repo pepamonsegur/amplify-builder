@@ -10,7 +10,6 @@ type TimeLeft = {
 };
 
 
-
 const defaultTarget = new Date('2025-07-13T00:00:00');
 const defaultLabels = {
   days: 'days',
@@ -70,7 +69,7 @@ export default function Countdown({
       )}
 
       <div className="spacer-xxl" />
-      <h3 className="countdown-title">{title || 'DON’T MISS OUT'}</h3>
+      {title && <h3 className="countdown-title">{title}</h3>}
       <div className="spacer-xl" />
 
       <div className="countdown">

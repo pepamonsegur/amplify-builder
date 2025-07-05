@@ -4,7 +4,7 @@
   min-height: 100vh;
   background-color: var(--color-background); /* fondo dinámico */
   color: var(--color-text);                  /* texto dinámico */
-  font-family: var(--font-body);             /* fuente global */
+  font-family: var(--font-family-body);             /* fuente global */
 }
 
 .main {

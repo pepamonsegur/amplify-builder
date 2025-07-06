@@ -6,7 +6,7 @@ import { Button } from '../design-system';
 
 declare global {
   interface Window {
-    fsAttributes?: any[];
+    fsAttributes?: unknown[];
   }
 }
 
@@ -20,6 +20,10 @@ export default function CookieConsentBanner() {
     const script = document.createElement('script');
     script.src = 'https://cdn.jsdelivr.net/npm/@finsweet/cookie-consent@1/fs-cc.js';
     script.async = true;
+
+    interface FsCookieConsent {
+      on: (event: 'accept' | 'save', callback: () => void) => void;
+    }
   
     script.onload = () => {
       if (typeof window !== 'undefined') {
@@ -27,12 +31,12 @@ export default function CookieConsentBanner() {
       }
       window.fsAttributes?.push([
         'cookie-consent',
-        (fscc: any) => {
-          console.log('✅ Finsweet Cookie Consent initialized:', fscc);
-  
-          // Optional debug log
-          fscc.on('accept', () => console.log('🍪 Accepted'));
-          fscc.on('save', () => console.log('💾 Preferences saved'));
+        (fscc: unknown) => {
+          const consent = fscc as FsCookieConsent;
+          console.log('✅ Finsweet Cookie Consent initialized:', consent);
+        
+          consent.on('accept', () => console.log('🍪 Accepted'));
+          consent.on('save', () => console.log('💾 Preferences saved'));
         }
       ]);
     };

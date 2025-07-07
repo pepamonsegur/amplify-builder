@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import './cookieConsent.css';
+import './CookieConsent.css';
 import { Icon } from '../design-system/Icons';
 import { Button } from '../design-system';
 

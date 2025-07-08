@@ -24,6 +24,7 @@
     z-index: 2;
   }
   
+  
   .oneticket::before {
     left: -12px;
     box-shadow: inset -10px 0 4px rgba(0, 0, 0, 0.08);
@@ -90,7 +91,7 @@
   }
   
   .oneticket-title {
-    font-size: var(--font-h4);
+    font-size: var(--font-h5);
     font-weight: var(--font-weight-heading);
     margin-right: var(--space-sm);
   }
@@ -125,3 +126,6 @@
     color: var(--color-content-80);
   }
 
+  .oneticket_button {
+    width: 100%;
+  }

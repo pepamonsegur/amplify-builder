@@ -24,17 +24,6 @@
   gap: var(--space-md);
 }
 
-/* .navButton {
-  position: static !important;
-  flex: none;
-  padding: var(--space-xs);
-  background: transparent;
-  color: var(--color-content);
-  border: none;
-  cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
-} */
-
 .navButton {
   background-color: var(--color-content-10);
   border-radius: 50%;
@@ -65,4 +54,16 @@
   color: var(--color-content-40);
   cursor: default;
   opacity: 0.5;
+}
+
+.ghost-slide {
+  width: 10px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+@media (min-width: 768px) {
+  .ghost-slide {
+    display: none !important;
+  }
 }

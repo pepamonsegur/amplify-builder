@@ -74,25 +74,51 @@ export function Hero({
     }
   }, []);
 
-  const renderFloatingPill = () => (
-    <div className="floatingPill">
-      <div className="floatingPillContainer">
-        {favicon && (
-          <div className="favicon-container">
-            <img src={favicon} alt="Favicon" className="favicon" />
+  const renderFloatingPill = () => {
+    const handleScrollToMap = () => {
+      const target = document.querySelector('#map');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+  
+    return (
+      <div className="floatingPill">
+        <div className="floatingPillContainer">
+          {favicon && (
+            <div className="favicon-container">
+              <img src={favicon} alt="Favicon" className="favicon" />
+            </div>
+          )}
+          <div className="floatingPillItem">
+            <Icon name="Calendar" className="icon icon-body" />
+            <div>{festivalDates}</div>
           </div>
-        )}
-        <div className="floatingPillItem">
-          <Icon name="Calendar" className="icon icon-body" />
-          <div>{festivalDates}</div>
-        </div>
-        <div className="floatingPillItem">
-          <Icon name="MapPin" className="icon icon-body" />
-          <div className="font-bold">{festivalLocation}</div>
+  
+          {/* Just enhance this div without changing structure */}
+          <div
+            className="floatingPillItem"
+            role="button"
+            tabIndex={0}
+            onClick={handleScrollToMap}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleScrollToMap();
+              }
+            }}
+            style={{ cursor: 'pointer' }}
+            data-event-category="Navigation"
+            data-event-action="Click"
+            data-event-label="FloatingPill: Location"
+          >
+            <Icon name="MapPin" className="icon icon-body" />
+            <div className="font-bold">{festivalLocation}</div>
+          </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   const renderMedia = () =>
     videoSrc ? (
@@ -118,7 +144,6 @@ export function Hero({
             data-event-category="CTA"
             data-event-action="Click"
             data-event-label={ctaLabelSecondary}
-            target="_blank"
             rel="noopener noreferrer"
           >
             {ctaLabelSecondary}
@@ -131,7 +156,6 @@ export function Hero({
           data-event-category="CTA"
           data-event-action="Click"
           data-event-label={ctaLabel}
-          target="_blank"
           rel="noopener noreferrer"
         >
           {ctaLabel}

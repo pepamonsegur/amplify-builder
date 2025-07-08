@@ -32,6 +32,7 @@
     overflow: visible;
     text-align: left;
     transition: transform 0.2s ease;
+    margin-top: var(--space-md);
   }
   
   .accommodation-image-container {

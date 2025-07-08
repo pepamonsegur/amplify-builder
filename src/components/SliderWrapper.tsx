@@ -1,39 +1,51 @@
-import { useRef, useState, useLayoutEffect } from 'react';
+import { useRef, useState, useLayoutEffect, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import { Icon } from '../design-system/Icons';
+import SwiperCore from 'swiper';
+import type { SwiperOptions } from 'swiper/types';
 
 import 'swiper/css';
 import 'swiper/css/pagination';
 import './SliderWrapper.css';
 
-type SliderWrapperProps = {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  items: any[];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  renderItem: (item: any, index: number) => React.ReactNode;
+type SliderWrapperProps<T> = {
+  items: T[];
+  renderItem: (item: T, index: number) => React.ReactNode;
   autoplay?: boolean;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  breakpoints?: any;
+  breakpoints?: SwiperOptions['breakpoints'];
   slidesPerView?: number;
+  swiperRef?: React.MutableRefObject<SwiperCore | null>;
+  includeMobileSpacer?: boolean;
 };
 
-
-export default function SliderWrapper({
+export default function SliderWrapper<T>({
   items,
   renderItem,
   autoplay = false,
   breakpoints = {},
   slidesPerView = 1.2,
-}: SliderWrapperProps) {
+  swiperRef,
+  includeMobileSpacer = false,
+}: SliderWrapperProps<T>) {
   const prevRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const paginationRef = useRef<HTMLDivElement>(null);
+  const internalSwiperRef = useRef<SwiperCore | null>(null);
   const [isReady, setIsReady] = useState(false);
 
   useLayoutEffect(() => {
-    setIsReady(true); // 🔧 Esperamos a que los refs estén montados
+    setIsReady(true);
   }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const swiperInstance = swiperRef?.current || internalSwiperRef.current;
+      swiperInstance?.update();
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [swiperRef]);
 
   return (
     <div className="sliderSection">
@@ -42,8 +54,18 @@ export default function SliderWrapper({
           modules={[Navigation, Pagination, Autoplay]}
           slidesPerView={slidesPerView}
           spaceBetween={16}
-          // loop={Array.isArray(items) && items.length > 3}
           breakpoints={breakpoints}
+          watchSlidesProgress={true}
+          watchOverflow={true}
+          observer={true}
+          observeParents={true}
+          onSwiper={(swiper) => {
+            if (swiperRef) {
+              swiperRef.current = swiper;
+            } else {
+              internalSwiperRef.current = swiper;
+            }
+          }}
           navigation={{
             prevEl: prevRef.current!,
             nextEl: nextRef.current!,
@@ -71,37 +93,45 @@ export default function SliderWrapper({
             }
           }}
         >
-          {items.map((item, i) => (
-            <SwiperSlide key={i}>{renderItem(item, i)}</SwiperSlide>
-          ))}
+        {items.map((item, i) => (
+          <SwiperSlide key={i}>{renderItem(item, i)}</SwiperSlide>
+        ))}
+
+        {includeMobileSpacer && items.length > 1 && (
+          <SwiperSlide
+            className="ghost-slide"
+            aria-hidden="true"
+            data-swiper-slide-index="-1"
+          />
+        )}
         </Swiper>
       )}
 
-        <div className="navWrapper">
-          <div className="navWrapperPagination">
-            <div ref={paginationRef} className="custom-pagination" />
-          </div>
-          <div className="navWrapperButtons">
-            <button
-              ref={prevRef}
-              className="navButton swiper-button-prev"
-              data-event-category="Engagement"
-              data-event-action="Click"
-              data-event-label="Slider Previous"
-            >
-              <Icon name="ChevronLeft" />
-            </button>
-            <button
-              ref={nextRef}
-              className="navButton swiper-button-next"
-              data-event-category="Engagement"
-              data-event-action="Click"
-              data-event-label="Slider Next"
-            >
-              <Icon name="ChevronRight" />
-            </button>
-          </div>
+      <div className="navWrapper">
+        <div className="navWrapperPagination">
+          <div ref={paginationRef} className="custom-pagination" />
         </div>
+        <div className="navWrapperButtons">
+          <button
+            ref={prevRef}
+            className="navButton swiper-button-prev"
+            data-event-category="Engagement"
+            data-event-action="Click"
+            data-event-label="Slider Previous"
+          >
+            <Icon name="ChevronLeft" />
+          </button>
+          <button
+            ref={nextRef}
+            className="navButton swiper-button-next"
+            data-event-category="Engagement"
+            data-event-action="Click"
+            data-event-label="Slider Next"
+          >
+            <Icon name="ChevronRight" />
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

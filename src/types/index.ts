@@ -23,6 +23,7 @@ export type Ticket = {
   title?: string;
   price: string;
   cta?: string;
+  url?: string;
 };
 
 export type TicketCarouselProps = {

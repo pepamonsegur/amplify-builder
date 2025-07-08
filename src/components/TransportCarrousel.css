@@ -44,8 +44,9 @@
   padding: var(--space-lg);
   box-sizing: border-box;
   background: var(--color-background);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-xl);
   height: 100%;
+  margin-top: var(--space-md);
 }
 
 .transport-card:hover {

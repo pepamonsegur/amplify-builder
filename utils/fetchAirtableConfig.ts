@@ -225,7 +225,7 @@ async function transformAirtableFieldsToConfig(
     transport: safeParse("Transport JSON", extractString(fields["Transport JSON"])),
     map: safeParse("Map JSON", extractString(fields["Map JSON"])),
     tiktok,
-    faqs: safeParse("FAQs JSON", extractString(fields["FAQs JSON"])),
+    faqs: safeParse("FAQs JSON", JSON.parse(extractString(fields["FAQs JSON"]))),
     artistSlider: {
       title: normalizeText(fields["Artist Slider Title"]),
       subtitle: normalizeText(fields["Artist Slider Subtitle"]),

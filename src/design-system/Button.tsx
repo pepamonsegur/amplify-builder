@@ -1,59 +1,81 @@
-  import styles from './Button.module.css';
-  import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from 'react';
+import styles from './Button.module.css';
+import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from 'react';
 
-  type Variant = 'primary' | 'secondary';
+type Variant = 'primary' | 'secondary';
 
-  type CommonProps = {
-    variant?: Variant;
-    loading?: boolean;
-    children: ReactNode;
-    className?: string;
-    disabled?: boolean; 
-  };
+type CommonProps = {
+  variant?: Variant;
+  loading?: boolean;
+  children: ReactNode;
+  className?: string;
+  disabled?: boolean;
+};
 
-  type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
-    href: string;
-  } & CommonProps;
+type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+  href: string;
+} & CommonProps;
 
-  type NativeButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & CommonProps;
+type NativeButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & CommonProps;
 
-  type ButtonProps = AnchorProps | NativeButtonProps;
+type ButtonProps = AnchorProps | NativeButtonProps;
 
-  export function Button(props: ButtonProps) {
-    const {
-      variant = 'primary',
-      loading = false,
-      disabled,
-      children,
-      className = '',
-      ...rest
-    } = props as ButtonProps; // will narrow below
+export function Button(props: ButtonProps) {
+  const {
+    variant = 'primary',
+    loading = false,
+    disabled,
+    children,
+    className = '',
+    ...rest
+  } = props as ButtonProps;
 
-    const isDisabled = disabled || loading;
-    const classes = `${styles.button} ${styles[variant]} ${isDisabled ? styles.disabled : ''} ${className}`;
+  const isDisabled = disabled || loading;
+  const classes = `${styles.button} ${styles[variant]} ${isDisabled ? styles.disabled : ''} ${className}`;
 
-    if ('href' in props) {
-      return (
-        <a
-          className={classes}
-          aria-disabled={isDisabled}
-          aria-busy={loading}
-          {...(rest as AnchorProps)}
-        >
-          {loading ? '⏳' : children}
-        </a>
-      );
-    }
+  // Anchor button with smooth scroll
+  if ('href' in props) {
+    const isAnchorLink = props.href.startsWith('#');
+
+    const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+      if (isAnchorLink) {
+        e.preventDefault();
+        const target = document.querySelector(props.href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      // Allow optional custom onClick
+      if (props.onClick) {
+        props.onClick(e);
+      }
+    };
 
     return (
-      <button
+      <a
         className={classes}
-        disabled={isDisabled}
         aria-disabled={isDisabled}
         aria-busy={loading}
-        {...(rest as NativeButtonProps)}
+        onClick={handleClick}
+        target={isAnchorLink ? undefined : props.target ?? '_blank'}
+        rel={isAnchorLink ? undefined : props.rel ?? 'noopener noreferrer'}
+        {...(rest as AnchorProps)}
       >
         {loading ? '⏳' : children}
-      </button>
+      </a>
     );
   }
+
+  // Native button
+  return (
+    <button
+      className={classes}
+      disabled={isDisabled}
+      aria-disabled={isDisabled}
+      aria-busy={loading}
+      {...(rest as NativeButtonProps)}
+    >
+      {loading ? '⏳' : children}
+    </button>
+  );
+}

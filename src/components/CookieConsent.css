@@ -18,6 +18,7 @@
   align-items: flex-start;
   justify-content: flex-start;
   gap: var(--space-md);
+  font-family: var(--font-family-body);
 }
 
 @keyframes slideUp {
@@ -38,6 +39,7 @@
   font-size: var(--font-h4);
   font-weight: var(--font-weight-accent);
   margin-bottom: var(--space-sm);
+  font-family: var(--font-family-heading);
 }
 
 .cookie-description,

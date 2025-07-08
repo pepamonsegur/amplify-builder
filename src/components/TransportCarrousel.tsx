@@ -95,16 +95,18 @@ export default function TransportCarousel({ title, transports, footer }: Transpo
                 <div className="spacer-xl" />
                 <p className="transport-card-description">{transport.description}</p>
                 <div className="spacer-md" />
-                <div className="transport-card-footer">
-                  <Button
-                    variant="secondary"
-                    data-event-category="Transport"
-                    data-event-action="Click"
-                    data-event-label={`Transport: ${transport.mode}`}
-                  >
-                    {transport.cta}
-                  </Button>
-                </div>
+                {transport.cta?.trim() && (
+                    <div className="transport-card-footer">
+                      <Button
+                        variant="secondary"
+                        data-event-category="Transport"
+                        data-event-action="Click"
+                        data-event-label={`Transport: ${transport.mode}`}
+                      >
+                        {transport.cta}
+                      </Button>
+                    </div>
+                  )}
               </div>
             </div>
           </div>

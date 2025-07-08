@@ -93,7 +93,6 @@
   font-size: var(--font-body);
   font-weight: var(--font-weight-body);
   text-align: var(--hero-text-align);
-  display: var(--hero-subtitle-display);
 }
 
 .button-group {

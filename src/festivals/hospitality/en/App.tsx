@@ -17,14 +17,12 @@ import AccommodationCarousel from "../../../components/AccommodationsCarrousel";
 import { InfoBlock } from "../../../components/InfoBlock";
 import type { FestivalConfig } from "../../../types";
 import { fetchAirtableConfig } from "../../../../utils/fetchAirtableConfig";
-import { AccommodationModal } from "../../../components/AccommodationModal";
+import FloatingCTA from "../../../components/FloatingCTA";
 
 const festival = "hospitality";
 
 export default function Hospitality() {
   const [config, setConfig] = useState<FestivalConfig | null>(null);
-
-  const [isAccommodationModalOpen, setIsAccommodationModalOpen] = useState(false);
 
   useEffect(() => {
     const lang =
@@ -34,6 +32,30 @@ export default function Hospitality() {
         .pop() || "en";
     fetchAirtableConfig(festival, lang).then(setConfig);
   }, []);
+  
+
+  useEffect(() => {
+    if (!config) return;
+  
+    const tickets =
+      config.tickets?.tickets || config.oneTicket?.tickets || [];
+  
+    const hasVivenuTicket =
+      Array.isArray(tickets) &&
+      tickets.some(ticket => !!ticket.url);
+  
+    if (!hasVivenuTicket) return;
+  
+    const script = document.createElement('script');
+    script.src = 'https://vivenu.com/web/deliver/js/v1/embed.js';
+    script.type = 'text/javascript';
+    script.async = true;
+    document.body.appendChild(script);
+  
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, [config]);
 
   if (!config) return null;
 
@@ -41,11 +63,12 @@ export default function Hospitality() {
     <div
       className={`festival-theme-template ${festival}`}
       data-festival={festival}
+      id="app-layout"
     >
       <Layout config={config}>
         <Hero {...config.hero} favicon={config.favicon} />
 
-        <div className="container" data-event-label="Highlights">
+        <div className="container" data-event-label="Highlights" id="highlights">
           <HighlightStairs
             title={config.highlightsTitle}
             highlights={config.highlights}
@@ -55,40 +78,33 @@ export default function Hospitality() {
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
-        <div className="container" data-event-label="Tickets">
+        <div className="container" data-event-label="Tickets" id="tickets">
           {config.tickets && <OneTicket {...config.tickets} />}
         </div>
 
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
-        <div className="container" data-event-label="Accommodations">
+        <div className="container" data-event-label="Accommodations" id="accommodations">
           <AccommodationCarousel accommodations={config.accommodations} />
         </div>
 
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
-        {config.map && <MapComponent {...config.map} />}
+        <div id="map" data-event-label="Map">
+          {config.map && <MapComponent {...config.map} />}
+        </div>
 
         <div className="spacer-xxl" />
-        <div className="container" data-event-label="Info Blocks">
+        <div className="container" data-event-label="Info Blocks" id="info-blocks">
           {config.infoBlocks && <InfoBlock infoBlocks={config.infoBlocks} />}
         </div>
 
-        {config.accommodations?.[0] && (
-        <AccommodationModal
-          isOpen={isAccommodationModalOpen}
-          onClose={() => setIsAccommodationModalOpen(false)}
-          onShopClick={() => window.open('https://yourshop.com', '_blank')}
-          accommodation={config.accommodations?.[0] ?? undefined}
-        />
-        )}
-
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
-        <div className="container" data-event-label="Transport">
+        <div className="container" data-event-label="Transport" id="transport">
           <TransportCarousel {...config.transport} />
         </div>
 
@@ -96,7 +112,7 @@ export default function Hospitality() {
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         {config.tiktok && (
-          <div className="container" data-event-label="TikTok">
+          <div className="container" data-event-label="TikTok" id="tiktok">
             <TikTokCarousel
               headline={config.tiktok.headline}
               videos={config.tiktok.videos}
@@ -160,6 +176,8 @@ export default function Hospitality() {
               {config.legal && <LegalLinks legalLinks={config.legal} />}
             </div>
           </div>
+
+          <FloatingCTA />
 
           <div className="spacer-xxl" />
         </footer>

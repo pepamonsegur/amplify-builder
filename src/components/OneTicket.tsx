@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Button } from '../design-system';
-import { Icon } from '../design-system/Icons';
+import { Button } from '@/design-system';
+import { Icon } from '@/design-system/Icons';
 import './OneTicket.css';
-import type { Ticket } from '../types';
+import type { Ticket } from '@/types';
 import { TicketModal } from './VivenuModal';
 
 type TicketCarouselProps = {

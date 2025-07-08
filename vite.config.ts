@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import configPlugin from './vite-plugin-config'
 import { fileURLToPath } from 'url'
 import { dirname, resolve } from 'path'
 
@@ -11,7 +12,12 @@ export default defineConfig(({ command }) => {
   
   if (isServe) {
     return {
-      plugins: [react()],
+      plugins: [react(), configPlugin()],
+      resolve: {
+        alias: {
+          '@': resolve(__dirname, 'src')
+        }
+      },
       define: {
         'process.env.SITE_NAME': JSON.stringify(site || 'all'),
         'process.env.NODE_ENV': JSON.stringify('development')
@@ -23,7 +29,12 @@ export default defineConfig(({ command }) => {
     }
   } else {
     return {
-      plugins: [react()],
+      plugins: [react(), configPlugin()],
+      resolve: {
+        alias: {
+          '@': resolve(__dirname, 'src')
+        }
+      },
       build: {
         outDir: site ? `dist/${site}` : 'dist',
         rollupOptions: {

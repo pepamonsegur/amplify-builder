@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Icon } from '../design-system/Icons';
+import { Icon } from '@/design-system/Icons';
 import './Map.css';
 
 export type MapComponentProps = {

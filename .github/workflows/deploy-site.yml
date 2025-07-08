@@ -13,10 +13,14 @@ on:
         required: true
       SLACK_WEBHOOK_URL:
         required: false
+      AIRTABLE_TOKEN:
+        required: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

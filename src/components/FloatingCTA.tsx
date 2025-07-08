@@ -1,6 +1,6 @@
 // components/FloatingCTA.tsx
 import './FloatingCTA.css';
-import { Button } from '../design-system'; // Update this path if needed
+import { Button } from '@/design-system'; // Update this path if needed
 
 export default function FloatingCTA() {
   return (

@@ -1,63 +1,50 @@
 import "./hospitality.css";
-import "../../../styles/global.css";
-import "../../../components/Footer.css";
-import { useState, useEffect } from "react";
-import { Layout } from "../../../components/Layout";
-import { Hero } from "../../../components/Hero";
-import { OneTicket } from "../../../components/OneTicket";
-import TikTokCarousel from "../../../components/TikTokCarrousel";
-import TransportCarousel from "../../../components/TransportCarrousel";
-import HighlightStairs from "../../../components/HighlightStairs";
-import Accordion from "../../../components/Accordion";
-import Countdown from "../../../components/Countdown";
-import { MapComponent } from "../../../components/Map";
-import { SocialLinks } from "../../../components/Social";
-import { LegalLinks } from "../../../components/Legal";
-import AccommodationCarousel from "../../../components/AccommodationsCarrousel";
-import { InfoBlock } from "../../../components/InfoBlock";
-import type { FestivalConfig } from "../../../types";
-import { fetchAirtableConfig } from "../../../../utils/fetchAirtableConfig";
-import FloatingCTA from "../../../components/FloatingCTA";
+import "@/styles/global.css";
+import "@/components/Footer.css";
+import { useEffect } from "react";
+import { Layout } from "@/components/Layout";
+import { Hero } from "@/components/Hero";
+import { OneTicket } from "@/components/OneTicket";
+import TikTokCarousel from "@/components/TikTokCarrousel";
+import TransportCarousel from "@/components/TransportCarrousel";
+import HighlightStairs from "@/components/HighlightStairs";
+import Accordion from "@/components/Accordion";
+import Countdown from "@/components/Countdown";
+import { MapComponent } from "@/components/Map";
+import { SocialLinks } from "@/components/Social";
+import { LegalLinks } from "@/components/Legal";
+import AccommodationCarousel from "@/components/AccommodationsCarrousel";
+import { InfoBlock } from "@/components/InfoBlock";
+import FloatingCTA from "@/components/FloatingCTA";
+import configJson from "@/configs/hospitality-en.json";
+import type { FestivalConfig } from "@/types";
 
+const config = configJson as unknown as FestivalConfig;
 const festival = "hospitality";
 
 export default function Hospitality() {
-  const [config, setConfig] = useState<FestivalConfig | null>(null);
-
   useEffect(() => {
-    const lang =
-      location.pathname
-        .split("/")
-        .filter((p) => p !== festival)
-        .pop() || "en";
-    fetchAirtableConfig(festival, lang).then(setConfig);
-  }, []);
-  
-
-  useEffect(() => {
-    if (!config) return;
-  
     const tickets =
-      config.tickets?.tickets || config.oneTicket?.tickets || [];
-  
+      (config.tickets && Array.isArray(config.tickets.tickets) ? config.tickets.tickets : []) ||
+      (config.oneTicket && Array.isArray(config.oneTicket.tickets) ? config.oneTicket.tickets : []) ||
+      [];
+
     const hasVivenuTicket =
       Array.isArray(tickets) &&
-      tickets.some(ticket => !!ticket.url);
-  
+      tickets.some((ticket: { url?: string }) => ticket && typeof ticket === 'object' && 'url' in ticket && !!ticket.url);
+
     if (!hasVivenuTicket) return;
-  
+
     const script = document.createElement('script');
     script.src = 'https://vivenu.com/web/deliver/js/v1/embed.js';
     script.type = 'text/javascript';
     script.async = true;
     document.body.appendChild(script);
-  
+
     return () => {
       document.body.removeChild(script);
     };
-  }, [config]);
-
-  if (!config) return null;
+  }, []);
 
   return (
     <div

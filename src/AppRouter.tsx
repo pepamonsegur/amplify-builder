@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import GeneralApp from "./GeneralApp";
-import Template from "./festivals/template/App";
+import Template from "./festivals/template/en/App";
 import Hospitality from "./festivals/hospitality/en/App";
 // import more festivals as needed
 

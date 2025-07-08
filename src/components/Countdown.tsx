@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import './Countdown.css';
-import type { CountdownConfig } from '../types';
+import type { CountdownConfig } from '@/types';
 
 type TimeLeft = {
   days: number;

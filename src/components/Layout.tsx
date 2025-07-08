@@ -2,7 +2,7 @@ import './Layout.css';
 import type { ReactNode } from 'react';
 import CookieConsentBanner from './CookieConsent';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
-import type { FestivalConfig, SEO, GTM } from '../types';
+import type { FestivalConfig, SEO, GTM } from '@/types';
 
 type LayoutProps = {
   children: ReactNode;

@@ -1,36 +1,25 @@
-import { useEffect, useState } from "react";
-import { fetchAirtableConfig } from "../../../utils/fetchAirtableConfig";
-import Accordion from "../../components/Accordion";
-import ArtistCarousel from "../../components/ArtistCarrousel";
-import Countdown from "../../components/Countdown";
-import "../../components/Footer.css";
-import { Hero } from "../../components/Hero";
-import HighlightsCarousel from "../../components/HighlightsCarrousel";
-import { Layout } from "../../components/Layout";
-import { LegalLinks } from "../../components/Legal";
-import { MapComponent } from "../../components/Map";
-import { SocialLinks } from "../../components/Social";
-import TicketCarousel from "../../components/TicketCarousel";
-import TikTokCarousel from "../../components/TikTokCarrousel";
-import "../../styles/global.css";
-import type { FestivalConfig } from "../../types";
+import Accordion from "@/components/Accordion";
+import ArtistCarousel from "@/components/ArtistCarrousel";
+import Countdown from "@/components/Countdown";
+import "@/components/Footer.css";
+import { Hero } from "@/components/Hero";
+import HighlightsCarousel from "@/components/HighlightsCarrousel";
+import { Layout } from "@/components/Layout";
+import { LegalLinks } from "@/components/Legal";
+import { MapComponent } from "@/components/Map";
+import { SocialLinks } from "@/components/Social";
+import TicketCarousel from "@/components/TicketCarousel";
+import TikTokCarousel from "@/components/TikTokCarrousel";
+import "@/styles/global.css";
+import type { FestivalConfig } from "@/types";
 import "./tokens_light.css";
+import configJson from "@/configs/template-en.json";
+
+const config = configJson as unknown as FestivalConfig;
 
 const festival = "template";
 
 export default function Template() {
-  const [config, setConfig] = useState<FestivalConfig | null>(null);
-
-  useEffect(() => {
-    const lang =
-      location.pathname
-        .split("/")
-        .filter((p) => p !== festival)
-        .pop() || "en";
-    fetchAirtableConfig(festival, lang).then(setConfig);
-  }, []);
-
-  if (!config) return null;
 
   return (
     <div

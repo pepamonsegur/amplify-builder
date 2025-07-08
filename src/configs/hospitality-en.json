@@ -1,0 +1,59 @@
+{
+  "hero": {
+    "image": "",
+    "logo": "",
+    "title": "Hospitality Festival",
+    "subtitle": "Experience the best in hospitality",
+    "ctaLabel": "Get Tickets",
+    "ctaLabelSecondary": "Learn More",
+    "ctaLink": "#tickets",
+    "ctaLinkSecondary": "#about",
+    "festivalName": "Hospitality",
+    "festivalDates": "2024",
+    "festivalLocation": "Amsterdam",
+    "logoMobile": ""
+  },
+  "favicon": "",
+  "tickets": {
+    "tickets": []
+  },
+  "oneTicket": {
+    "tickets": []
+  },
+  "countdown": {
+    "title": "Countdown to Hospitality",
+    "labels": {}
+  },
+  "accommodations": [],
+  "transport": {},
+  "map": {},
+  "tiktok": {
+    "headline": "",
+    "videos": []
+  },
+  "faqs": [],
+  "artistSlider": {
+    "title": "Featured Artists",
+    "subtitle": "Discover amazing talent",
+    "artists": []
+  },
+  "infoBlocks": [],
+  "social": {
+    "links": [],
+    "label": ""
+  },
+  "highlights": [],
+  "highlightsTitle": "Highlights",
+  "legal": [],
+  "seo": {
+    "title": "Hospitality Festival",
+    "description": "Experience the best in hospitality",
+    "image": "",
+    "themeColor": "#000000",
+    "robots": "index,follow",
+    "canonicalUrl": ""
+  },
+  "gtm": {
+    "id": ""
+  }
+}

@@ -1,7 +1,7 @@
 import './Hero.css';
 import { useEffect, useState } from 'react';
-import { Button } from '../design-system';
-import { Icon } from '../design-system/Icons';
+import { Button } from '@/design-system';
+import { Icon } from '@/design-system/Icons';
 
 type HeroProps = {
   image: string;

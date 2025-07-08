@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './CookieConsent.css';
-import { Icon } from '../design-system/Icons';
-import { Button } from '../design-system';
+import { Icon } from '@/design-system/Icons';
+import { Button } from '@/design-system';
 
 
 declare global {

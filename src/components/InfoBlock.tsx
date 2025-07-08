@@ -1,4 +1,4 @@
-import type { InfoBlock as InfoBlockType } from '../types';
+import type { InfoBlock as InfoBlockType } from '@/types';
 
 type InfoBlockProps = {
   infoBlocks: InfoBlockType[];

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { Button } from '../design-system';
-import { Icon } from '../design-system/Icons';
+import { Button } from '@/design-system';
+import { Icon } from '@/design-system/Icons';
 import SliderWrapper from './SliderWrapper';
 import './TransportCarrousel.css';
 

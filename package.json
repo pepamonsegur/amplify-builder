@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build",
     "dev:hospitality": "SITE_NAME=hospitality vite",
     "build:hospitality": "tsc -b && SITE_NAME=hospitality vite build",
+    "generate-configs": "tsx scripts/generate-configs.ts --all",
+    "generate-configs:hospitality": "SITE_NAME=hospitality tsx scripts/generate-configs.ts",
     "lint": "eslint .",
     "preview": "vite preview",
     "type-check": "tsc --noEmit"
@@ -32,11 +34,13 @@
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.4.1",
+    "dotenv": "^17.1.0",
     "eslint": "^9.30.1",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^16.0.0",
     "terser": "^5.43.1",
+    "tsx": "^4.20.3",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.30.1",
     "vite": "^6.3.5"

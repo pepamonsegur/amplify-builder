@@ -128,33 +128,37 @@
     color: var(--color-primary);
 }
 
-.cookie-option input[type="checkbox"] {
-  width: var(--space-lg);
-  height: var(--space-lg);
-  accent-color: var(--color-primary);
-  margin-right: var(--space-sm);
-  vertical-align: middle;
-  appearance: none;
-  -webkit-appearance: none;
-  border: 1px solid var(--color-content-40);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-action-content);
-  cursor: pointer;
-  position: relative;
-}
   
 .cookie-option input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
     border: 1px solid var(--color-content-40);
     border-radius: var(--radius-sm);
-    width: var(--space-lg);
-    height: var(--space-lg);
     cursor: pointer;
     background-color: var(--color-action-content);
-    display: inline-block;
+    width: var(--space-lg);
+    height: var(--space-lg);
+    min-width: var(--space-lg);
+    min-height: var(--space-lg); 
+    accent-color: var(--color-primary);
+    margin-right: var(--space-sm);
+    vertical-align: middle;
+    appearance: none;
+    border: 1px solid var(--color-content-40);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-action-content);
+    cursor: pointer;
     position: relative;
     top: 5px;
+}
+
+@media (max-width: 768px) {
+  .cookie-option input[type="checkbox"] {
+    width: var(--space-lg);
+    height: var(--space-lg);
+    min-width: var(--space-lg);
+    min-height: var(--space-lg);
+  }
 }
   
 .cookie-option input[type="checkbox"]:checked {

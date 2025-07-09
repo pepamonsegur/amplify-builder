@@ -47,6 +47,8 @@ export default function Hospitality() {
   }, []);
 
   return (
+
+    
     <div
       className={`festival-theme-template ${festival}`}
       data-festival={festival}

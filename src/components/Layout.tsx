@@ -1,8 +1,8 @@
 import './Layout.css';
-import type { ReactNode } from 'react';
-import CookieConsentBanner from './CookieConsent';
+import type { ReactNode } from 'react';   
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import type { FestivalConfig, SEO, GTM } from '@/types';
+import CookieConsentBanner from './CookieConsent';
 
 type LayoutProps = {
   children: ReactNode;
@@ -60,8 +60,6 @@ export function Layout({ children, config }: LayoutProps) {
             />
           )}
       </Helmet>
-
-
       <div
           className="layout"
           id="app-layout"
@@ -71,7 +69,7 @@ export function Layout({ children, config }: LayoutProps) {
         >
           {children}
         </div>
-      <CookieConsentBanner />
+        <CookieConsentBanner />
     </HelmetProvider>
   );
 }

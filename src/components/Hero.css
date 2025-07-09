@@ -9,7 +9,6 @@
   z-index: 1;
 }
 
-/* 🎥 Media background */
 .media {
   mix-blend-mode: saturation;
   background-position: 0 0, 50%;
@@ -27,7 +26,7 @@
 }
 
 .content {
-  display: flex;
+  display:flex;
   justify-content: space-between; 
   flex-direction: var(--hero-direction);
   align-items: center;   
@@ -106,7 +105,6 @@
   justify-content: flex-start;
 }
 
-/* 📱 Mobile overrides */
 .hero-mobile .media {
   margin: var(--space-sm);
   border-radius: var(--radius-md);

@@ -1,14 +1,14 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/Wj_48SGuyE8ugO4kq2JuKQ/zsEYWeh4VYDjI_fYCLGJY_7UaVD0xdBHiICbA07O7QlNyR8aNZytGLD9t4Qr8_XBcdBkQe_xcbPQp9ns0LqHBU822eFLHJrd0G204gwyiedKwv_qV0fghkBmZELwSkv0k8Mx9ntANDtX7kT09EEL8Q/uniirlgUoM7yyF1fdB623Ho4tTLm9AQ5dn9CSrGtEz8",
-    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/W6XvHV9XX3Hput-y53LDJA/Um9cuELNpD3U1lCXkCBEdWRp9mvDaJebN5_nWXkPzXmBx6MLaQFVs9YAO2cQkuYNb3QlEOTzGyZdJCbOY3FHiM3BY7DR3ui0bcZt_hdvo2swbORFdSxso1tH3C-5DDu14hdFF5NNMAC_-ryOf3JrFA/pJW6DRN9INRSG69pxWVNVv9X_PKBZo1_TtQ-XqgVwFY",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/OAjebMFDrUyMcH81K4Zr9A/Z52Rl00algXus7W7q7aq4PD45-l23WxbILwXButvcURXyyYm2Lv7LfKAbJZP8mpYlIqTgFdq24ohDYaYvRhL6hUo5cKAVdC-Rj_LuaWTqeU2LpkRq6P9jnL7sm4tm0vYxkQoCsNTuyRzp55wuy6WJw/xuvXdU0HCWfVBzWhF3AfD2y7siQBR5UXmt0TkbiTXOY",
+    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/yEhPUJtERDVwjl2TD9U3Iw/8wW7ZvIQsjxsrrtEz8-UOy4lYn6HAGBc1jcKoh0D6en5iQcRR53j9eztcfBVbWp6pMX5flcbfgLj3oIsxPk2TcOaHnaZE54CLWxVgPpkfkPRtrgZAsx_zyinZ_XrptJ53P4rEBud-PQ0m7jFqQ-Qzw/31QdyYU45Cq4QEIpWDd-YOTfA3j31XntQvyoT4VzfLU",
     "title": "Your Sound Adventure Starts Here – Grab Your Full Pass to Festival",
     "subtitle": "Tickets on sale from €69.99. Until 27/05 or end of stock.",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "Full LineUp",
     "ctaLink": "http://www.google.com",
     "ctaLinkSecondary": "http://www.google.com",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/1lZ5mpxnYcDInKnz1SvWzg/3_y_EZpkX_NtmN08UEl85F14EMkJyHzi89VQf9_ZRq1ACYngPhCoU_IThZvw26JWCHYXNvq-d3beNCeksA5NmENAlfU2bYU1wxDvC3JkgXZvLR0PpdhvdPttbt8duj5PnuSNI9899T7DKNdc3YJEfBECDs2_u7jAM_wMgORlWOA/OdZIcJScNCAuE-7mgF9a76d9DwZInpuTGNZQzdYVuGo",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/o8OIOYZQF-PFx96z3-cTow/g6Y_yKLur5rqyxWEzJ1rSb0sHEF2bYZkQKadQ4lf84hzqSNOZaRJ7xtQFP0x3iX8v4ebZ4-kvrT3HDQKIz608B2lqBqzmKaFQ4FMKR1EqGXtKb_rCrpnngNmdrQmUsSBS955buq6u673Nr_RzEem63JU-Ki6ZHycLHKtfIWNMZY/jwngUVNYcftcTQa4PWeYRl2932bfSxMiU6rST3Z6oJI",
     "festivalName": "Festival.com",
     "festivalDates": "11 - 24 Aug",
     "festivalLocation": "Buenos Aires"
@@ -98,24 +98,69 @@
   },
   "faqs": [
     {
-      "question": "Where is the festival?",
-      "answer": "Beekse Bergen, Netherlands"
+      "question": "What’s HOTB all about?",
+      "answer": "Hospitality On The Beach is a 7 day drum & bass holiday uniting like-minded ravers from around the world to the beautiful shores of Tisno in Croatia. Why choose between a festival and a holiday when you can have both?\n\nNestled along the stunning Adriatic coast, the festival takes place at The Garden Resort, a breathtaking venue with a private beach and an intimate festival setting. With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro — soundtracked by all your favourite artists.\n",
+      "order": 1
     },
     {
-      "question": "What are the festival dates?",
-      "answer": "The festival takes place from August 15th to 18th."
+      "question": "When and where is the 2026 event?",
+      "answer": "Hospitality On The Beach is from the 30th–6th July 2026. The music will end in the early hours of the 6th.\n\nHospitality On The Beach takes place in Tisno, Croatia, a coastal town on the Adriatic sea. The Garden is a gorgeous self-contained festival site a few minutes walk from the lovely fishing town of Tisno, which has all the restaurants, bars, shops and beaches you could wish to enjoy on holiday!\n\nThe Garden Resort\nUl. Petrića Glava 34, Tisno\n",
+      "order": 2
     },
     {
-      "question": "Are there camping options?",
-      "answer": "Yes, multiple camping packages are available on our tickets page."
+      "question": "What’s the age limit?",
+      "answer": "This event is 18+.\n",
+      "order": 3
     },
     {
-      "question": "Can I bring my own food and drinks?",
-      "answer": "Bringing your own food is allowed in camping areas but not inside the festival grounds."
+      "question": " What does the ticket include?",
+      "answer": "With a Festival Ticket customers have access to the main festival site (The Garden Resort).\n\nCampsite accommodation tickets (Camping, Boutique Camping, Mobile Home, Hostel) get you access to the campsite and the campsite facilities. Customers must also have a festival ticket to access the campsite areas.\n\nTo get on a Boat Party you must have a festival ticket and the boat party ticket of your choice.\\*\n\nAfter Parties are sold separately – you do not need a festival wristband to access the parties.\n\n\\*You will also need an ID – this must be in your name – as you will likely be handing your passport into your accommodation, we advise you bring a photocopy with you.\n",
+      "order": 4
     },
     {
-      "question": "Is the festival accessible for people with disabilities?",
-      "answer": "Yes, we provide accessible entrances, viewing platforms, and facilities."
+      "question": "Do I have to stay for the full week?",
+      "answer": "Once you have purchased your festival ticket, the rest of your holiday is in your hands! You are welcome to join us for as long or as short as you like.\n",
+      "order": 5
+    },
+    {
+      "question": "Do you offer carer tickets?",
+      "answer": "We do. Please email us at info@hospitalityonthebeach.com with proof of you requiring assistance and the name + email of your carer.\n",
+      "order": 6
+    },
+    {
+      "question": "What is the best route to get to HOTB?",
+      "answer": "Tisno is accessible via several airports, meaning more frequent and affordable journey options from whatever your destination! Zadar is the nearest airport (45 mins), followed by Split (90 mins) and Zagreb (4 hours). These journey times are for the highway route and will take a little longer by bus or coach. We recommend leaving 2 hrs for Split and 1.5 hrs for Zadar transfers. Alternatively you can arrange your own travel via local taxis or bus services. We recommend booking this in advance for ease.\n",
+      "order": 7
+    },
+    {
+      "question": "Who performs at Hospitality on the Beach?",
+      "answer": "EXPERIENCE A DRUM & BASS HOLIDAY LIKE NO OTHER\n\nHospitality On The Beach features a wide range of drum & bass artists. Some of the performers have included Camo & Krooked, Danny Byrd, Hybrid Minds, Kings of the Rollers, Netsky, P Money, S.P.Y., and Serum. Other artists include A.M.C, Alix Perez, DJ Marky, Fabio & Grooverider, Flava D, Lens, LTJ Bukem, Metrik, and Sub Focus.\n",
+      "order": 8
+    },
+    {
+      "question": "How can I stay updated on lineup announcements and ticket sales?",
+      "answer": "Follow Hospitality on the Beach on social media and regularly check the website for the latest news!\n",
+      "order": 9
+    },
+    {
+      "question": "How can I get in contact if I have more questions?",
+      "answer": "Feel free to email us with any question: info@hospitalityonthebeach.com\n",
+      "order": 10
+    },
+    {
+      "question": "Do you offer carer tickets?",
+      "answer": "We do. Please email us at info@hospitalityonthebeach.com with proof of you requiring assistance and the name + email of your carer.\n",
+      "order": 11
+    },
+    {
+      "question": "What is the best route to get to HOTB?",
+      "answer": "Tisno is accessible via several airports, meaning more frequent and affordable journey options from whatever your destination! Zadar is the nearest airport (45 mins), followed by Split (90 mins) and Zagreb (4 hours). These journey times are for the highway route and will take a little longer by bus or coach. We recommend leaving 2 hrs for Split and 1.5 hrs for Zadar transfers. Alternatively you can arrange your own travel via local taxis or bus services. We recommend booking this in advance for ease.\n",
+      "order": 12
+    },
+    {
+      "question": "Who performs at Hospitality on the Beach?",
+      "answer": "EXPERIENCE A DRUM & BASS HOLIDAY LIKE NO OTHER\n\nHospitality On The Beach features a wide range of drum & bass artists. Some of the performers have included Camo & Krooked, Danny Byrd, Hybrid Minds, Kings of the Rollers, Netsky, P Money, S.P.Y., and Serum. Other artists include A.M.C, Alix Perez, DJ Marky, Fabio & Grooverider, Flava D, Lens, LTJ Bukem, Metrik, and Sub Focus.\n",
+      "order": 13
     }
   ],
   "artistSlider": {
@@ -125,37 +170,37 @@
       {
         "name": "Mora",
         "genre": "Reggaeton",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/C-iA4IGd5XBY2hS82c5shQ/VuE9E5-batw1cFelvB-LCkSmNyzmZZPitM0wCokuvY6sWu91jAjgZL9-goYtFgQfefE3TOpF2h3P-XgJXbLlU8ILAf2k5E8HKsiKNnncHrvwWAodff76MuXzWJd3NMwMwzu0OKV2x663v68povBM8w/NtbMQVEPkjhOIDh5B-7QYgcmNm7sdGmtajrqM852ER0"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/MvAtkX6sevZATZX9ZzzQQA/aoGJ_ZKHaO26oFWLYBajoQVh-sEv6qnHp7QNbvumqBPGqtSPzS0-JS_IPe1GhxdmkQTuE5sPXEW7khOiPI6mzTnpABtwZ2CPtkPT2rSesn3CBQNzPCXP3ci9vr3QPKkuYHUcjslI0f4IbGlzcMLP3w/UrAWkBw8iKzhpXHjSpD8aHexlueZ7PiJCPIfJVkyOVg"
       },
       {
         "name": "Fred Again",
         "genre": "Electronic",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/C-iA4IGd5XBY2hS82c5shQ/VuE9E5-batw1cFelvB-LCkSmNyzmZZPitM0wCokuvY6sWu91jAjgZL9-goYtFgQfefE3TOpF2h3P-XgJXbLlU8ILAf2k5E8HKsiKNnncHrvwWAodff76MuXzWJd3NMwMwzu0OKV2x663v68povBM8w/NtbMQVEPkjhOIDh5B-7QYgcmNm7sdGmtajrqM852ER0"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/MvAtkX6sevZATZX9ZzzQQA/aoGJ_ZKHaO26oFWLYBajoQVh-sEv6qnHp7QNbvumqBPGqtSPzS0-JS_IPe1GhxdmkQTuE5sPXEW7khOiPI6mzTnpABtwZ2CPtkPT2rSesn3CBQNzPCXP3ci9vr3QPKkuYHUcjslI0f4IbGlzcMLP3w/UrAWkBw8iKzhpXHjSpD8aHexlueZ7PiJCPIfJVkyOVg"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/1K9D0wzXfFT4ktxzXdlUbw/e_dViznEMvnR2UPRm6pd1ZoJbAeCbPMMoistHAKXOY6N9rutG-ymwkXmpjlvk0ZlfgK7hFnoPnzPmt9-O_5g0A66kgSyH7cFnyx-njNwaQKvZn8KckmqV2kElO6ppW0kxN3wsPXj0m-bIAC1OqZKR4EIq7CYwXTSgopRwgRWSmM/EKXxH9G4672nDb8Lt5uLBYHLo9EgYhxaT8RiXbtFV6M"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/byWj_L62x4GuzmVKYAyRiA/ekDNhLRQDmGOMVzvcBnmOoBIzYftflGgDDYtOTKIDGsLIKGp_7he8_g71h1Elx7NYMTogA6SDn7HKkZxxtsgES0lyYMNiuGw689nzTIoXLyUQwY7fMLd0KXj8VToYZ9ZzSqpMkHq3SWL-w-AY3QiiNJXCy7IaxV3ILUWA1BQcAs/fnx-vX99HE1UaPNTH_ZMXJH3zhCfk9xATfAaZ7Xhz6E"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/1K9D0wzXfFT4ktxzXdlUbw/e_dViznEMvnR2UPRm6pd1ZoJbAeCbPMMoistHAKXOY6N9rutG-ymwkXmpjlvk0ZlfgK7hFnoPnzPmt9-O_5g0A66kgSyH7cFnyx-njNwaQKvZn8KckmqV2kElO6ppW0kxN3wsPXj0m-bIAC1OqZKR4EIq7CYwXTSgopRwgRWSmM/EKXxH9G4672nDb8Lt5uLBYHLo9EgYhxaT8RiXbtFV6M"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/byWj_L62x4GuzmVKYAyRiA/ekDNhLRQDmGOMVzvcBnmOoBIzYftflGgDDYtOTKIDGsLIKGp_7he8_g71h1Elx7NYMTogA6SDn7HKkZxxtsgES0lyYMNiuGw689nzTIoXLyUQwY7fMLd0KXj8VToYZ9ZzSqpMkHq3SWL-w-AY3QiiNJXCy7IaxV3ILUWA1BQcAs/fnx-vX99HE1UaPNTH_ZMXJH3zhCfk9xATfAaZ7Xhz6E"
       },
       {
         "name": "Peggy Gou",
         "genre": "House",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/C-iA4IGd5XBY2hS82c5shQ/VuE9E5-batw1cFelvB-LCkSmNyzmZZPitM0wCokuvY6sWu91jAjgZL9-goYtFgQfefE3TOpF2h3P-XgJXbLlU8ILAf2k5E8HKsiKNnncHrvwWAodff76MuXzWJd3NMwMwzu0OKV2x663v68povBM8w/NtbMQVEPkjhOIDh5B-7QYgcmNm7sdGmtajrqM852ER0"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/MvAtkX6sevZATZX9ZzzQQA/aoGJ_ZKHaO26oFWLYBajoQVh-sEv6qnHp7QNbvumqBPGqtSPzS0-JS_IPe1GhxdmkQTuE5sPXEW7khOiPI6mzTnpABtwZ2CPtkPT2rSesn3CBQNzPCXP3ci9vr3QPKkuYHUcjslI0f4IbGlzcMLP3w/UrAWkBw8iKzhpXHjSpD8aHexlueZ7PiJCPIfJVkyOVg"
       },
       {
         "name": "Bizarrap",
         "genre": "Trap",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/C-iA4IGd5XBY2hS82c5shQ/VuE9E5-batw1cFelvB-LCkSmNyzmZZPitM0wCokuvY6sWu91jAjgZL9-goYtFgQfefE3TOpF2h3P-XgJXbLlU8ILAf2k5E8HKsiKNnncHrvwWAodff76MuXzWJd3NMwMwzu0OKV2x663v68povBM8w/NtbMQVEPkjhOIDh5B-7QYgcmNm7sdGmtajrqM852ER0"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/MvAtkX6sevZATZX9ZzzQQA/aoGJ_ZKHaO26oFWLYBajoQVh-sEv6qnHp7QNbvumqBPGqtSPzS0-JS_IPe1GhxdmkQTuE5sPXEW7khOiPI6mzTnpABtwZ2CPtkPT2rSesn3CBQNzPCXP3ci9vr3QPKkuYHUcjslI0f4IbGlzcMLP3w/UrAWkBw8iKzhpXHjSpD8aHexlueZ7PiJCPIfJVkyOVg"
       },
       {
         "name": "The Blessed Madonna",
         "genre": "Techno",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/C-iA4IGd5XBY2hS82c5shQ/VuE9E5-batw1cFelvB-LCkSmNyzmZZPitM0wCokuvY6sWu91jAjgZL9-goYtFgQfefE3TOpF2h3P-XgJXbLlU8ILAf2k5E8HKsiKNnncHrvwWAodff76MuXzWJd3NMwMwzu0OKV2x663v68povBM8w/NtbMQVEPkjhOIDh5B-7QYgcmNm7sdGmtajrqM852ER0"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/MvAtkX6sevZATZX9ZzzQQA/aoGJ_ZKHaO26oFWLYBajoQVh-sEv6qnHp7QNbvumqBPGqtSPzS0-JS_IPe1GhxdmkQTuE5sPXEW7khOiPI6mzTnpABtwZ2CPtkPT2rSesn3CBQNzPCXP3ci9vr3QPKkuYHUcjslI0f4IbGlzcMLP3w/UrAWkBw8iKzhpXHjSpD8aHexlueZ7PiJCPIfJVkyOVg"
       }
     ]
   },

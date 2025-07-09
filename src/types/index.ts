@@ -127,6 +127,14 @@ export type SEO = {
   canonicalUrl?: string;
 };
 
+export type UTMParams = {
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+  landing_tag?: string;
+};
+
 export type GTM = {
   id?: string;
 };
@@ -184,6 +192,7 @@ export type FestivalConfig = {
   seo?: SEO;
   info?: InfoBlock[];
   gtm?: GTM;
+  utmParams?: UTMParams;
   fontFamily?: {
     name: string;
     weights: string;

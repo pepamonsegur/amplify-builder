@@ -85,6 +85,13 @@ type FestivalConfig = {
   highlights: unknown[];
   highlightsTitle: string;
   legal?: unknown[];
+  utmParams?: {
+    utm_source?: string;
+    utm_medium?: string;
+    utm_campaign?: string;
+    utm_content?: string;
+    landing_tag?: string;
+  };
   seo: {
     title: string;
     description: string;
@@ -241,6 +248,24 @@ async function transformAirtableFieldsToConfig(
     };
   });
 
+  const faqUrl = `https://api.airtable.com/v0/${baseId}/FAQ?sort[0][field]=faq_order&sort[0][direction]=asc`;  
+  console.log(`📤 Fetching FAQs with URL: ${faqUrl}`);
+
+  const faqRes = await axios.get(faqUrl, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const parsedFaqs = (faqRes.data.records || []).map((record: AirtableHighlightRecord) => {
+    const f = record.fields;
+    return {
+      question: f['Question'] || '',
+      answer: f['Answer'] || '',
+      order: f['faq_order'] || 0,
+    };
+  });
+
   const rawTikTok = extractString(fields['TikTok JSON']);
   const tiktok: unknown = safeParse("TikTok JSON", rawTikTok);
 
@@ -292,7 +317,7 @@ async function transformAirtableFieldsToConfig(
     transport: safeParse("Transport JSON", extractString(fields["Transport JSON"])),
     map: safeParse("Map JSON", extractString(fields["Map JSON"])),
     tiktok: tiktok as Record<string, unknown> | undefined,
-    faqs: safeParse("FAQs JSON", JSON.parse(extractString(fields["FAQs JSON"]))),
+    faqs: parsedFaqs,
     artistSlider: {
       title: normalizeText(fields["Artist Slider Title"]),
       subtitle: normalizeText(fields["Artist Slider Subtitle"]),
@@ -403,6 +428,13 @@ async function generateSampleConfig(festival: string): Promise<boolean> {
     highlights: [],
     highlightsTitle: "Highlights",
     legal: [],
+    utmParams: {
+      utm_source: "",
+      utm_medium: "",
+      utm_campaign: "",
+      utm_content: "",
+      landing_tag: "",
+      },
     seo: {
       title: `${festival.charAt(0).toUpperCase() + festival.slice(1)} Festival`,
       description: `Experience the best in ${festival}`,

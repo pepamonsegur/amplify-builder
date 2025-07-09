@@ -42,6 +42,7 @@ export type Accommodation = {
   link?: string;
   distance: string;
   price: string;
+  url?: string;
 };
 
 export type Transport = {

@@ -87,7 +87,7 @@ export function Hero({
         <div className="floatingPillContainer">
           {favicon && (
             <div className="favicon-container">
-              <img src={favicon} alt="Favicon" className="favicon" />
+              <img loading="lazy" src={favicon} alt="Favicon" className="favicon" />
             </div>
           )}
           <div className="floatingPillItem">
@@ -186,6 +186,7 @@ export function Hero({
       <div className={isMobile ? 'textBox' : 'content'}>
         <div className="logoBox">
           <img
+            loading="lazy"
             src={isMobile && logoMobile ? logoMobile : logo}
             alt={festivalName}
             className="logo"

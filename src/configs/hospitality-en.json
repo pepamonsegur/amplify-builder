@@ -1,19 +1,19 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/73L6CLN4RjK6SYMXFO0vdA/aFCDGjmHivlDn1Jzwj-PbRJtQ5Os7W8H_HkPpw0ex-qaGP-y6hsroJhnUV4TE-3g3h9VfNTgnvDE57X3RyMamDdZicm7ZaeNetMCg_vD_fezlfyVfWFS7PTBG8vqj1sapP7kmHxAyianoWPfa4Rjiw/sYac4i_J3cDNg3vrulZUOcu_3vOlhuKjo5g_ik6q-5c",
-    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/iFyyRi221fkwm0SDs-PmzQ/4cxjAPEPx_1F6xvs8EQCbHhhYHWpDu6CV2QOsjVjvdGds7Q2Xcr4r7K4199F_zm4lrizF2qE0RqLFtGL--cqojjx2OfpKzTb8VMXSlqNq6f2qVSdXcaJZP4_E2AQQI9JUX5NMs3tLCYzGOiHoUyifQ/CjPNcmjQGh4OKpBd2G2zRyd7CTfFPeOd0xxbSrYDgWA",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752098400000/j4pMsvPoUAEiKs_f-hnv9Q/vBgwyLHIFZ3pFvrooNVyq0qZdEDrY6wdOXdWayoisBW0P1xMUEtWnCx4pEktHkHkfhc5nDctbxX-5Ecj8PSkPoTTUhJg8uRuRQfC3qCRAMnozHpyjrOnire1jPg5mNnvwSlm1lQV-PUESqS4AldMUA/x2OkWTlh6kp1UlPusB23fZo3rrCmL66C0JI7HYGOzbs",
+    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1752098400000/CVGyjx38wmMUaRdjDdUcLA/vMwRViAs3Wofqdz1YmjFmH5PZCKXRAcRlNiAVymq3aY26vK8YLgNzH76R4WyUBFZ6aLXeHrCc3GVqMzeL0RnKR53u8xri15PT3g038tuiADRYhvM-6QMG943Uoodhx_NMnoZE7H_ZXOnxGKOgavPwA/GGaWhOTARmUEgVovmU-sYiAF4k4Lwi8TpeeRBoUzPnk",
     "title": "A Drum & Bass Holiday",
     "subtitle": "",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "How to get there",
     "ctaLink": "#tickets",
     "ctaLinkSecondary": "#map",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/oJkP1CJWvNngTeKofvouew/nj75u68MXBOxTfY41Il5Gi_ZQ7-IjbGybmgDUmEo260lq4wnMgtb4LuHbwnQQlyf_3KszQ21zHKSymaJduva6Oc9Z4zYYFj7eWKkOsCqRW0ZzIu4T7-n4B19PX5W6rdjLuOheR1PdY3Dj7skG84O3Q/KP3mAmAE_w4ekbSPn8vU0CqN5q4HP9Yfp6NCiS2emVg",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1752098400000/B7cHO8HmGmfIYIkCdDvVyg/5hTq2cC4sZvqncewrtKz0NXXoGWKdo-fljwSd5m6ykNofmIy2L7-DTC-fK5zsaxT3Iivd93cRQwwydT5j54KyPw3SDPFr7JR8h52MzNSFrHKZ8sRu6ZdtzoaTsYDEMqfFafwlWXR0VQxxCUIl9ai0A/1gjxHbw0fUaX4dShjZpJvdtEcCvusy9mAbEz9ENyUUU",
     "festivalName": "Hospitality on The Beach",
     "festivalDates": "30 - 6 Jul 2026",
     "festivalLocation": "Tisno, Croatia"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/FfxsyV8N4d35G09TcLyzAw/GFDVC1XKyxEpozQrqb2-dK2Pn0ZmQYMMASxczyMrw00IDprNOFtEpTbGDrZysa2CYDuDgS4zajdVBba7XZHHB9L7LAaBUZYSg69QPA3FnTySEz5oqt5snPwSTLnkr_p3eE_hZoE-imzZi2uEJXaJFbrFvNqM3FfAmWh9Dqqc1g0/k8ip1nNLDnAv63veA3eMNblTrDjXhdBhVTCIdRMtfbk",
+  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1752098400000/qZitcraeq-Gp5fgq42G7xg/-x3oNGZCiH52m9vPeP1xhkIn8ulZp5QtbApiCiHOd5G4ntam9xO4y1DytDfljDHIIY6Li8dev_Cmiz7pFeBiiU4l5F6lYf0CGlCuWYxu42j3eNw0-BzDZ5mkRF9CnANsJilcWAL91S24XJKYVjkaTg4uCrg3b_7NUQaThTyGsX8/d85YPdd1IyMsSJ9I-kZ4CKUkq0aKMN62orERjJ2sP2I",
   "tickets": {
     "title": "Tickets",
     "tickets": [
@@ -42,7 +42,7 @@
     "target": "2026-06-30T00:00:00.000Z",
     "title": "",
     "labels": {
-      "title": "Get ready for your D&B vacation!",
+      "title": "Get ready for your D&B holiday",
       "labels": {
         "days": "Days",
         "hours": "Hours",
@@ -54,26 +54,29 @@
   "accommodations": [
     {
       "title": "Hotel Miran",
-      "image": "https://drive.google.com/file/d/1TfdvOhhf-fcIFWxrWg2779PQv6-BCa2h/view?usp=sharing",
+      "image": "https://drive.google.com/uc?export=view&id=1TfdvOhhf-fcIFWxrWg2779PQv6-BCa2h",
       "distance": "12 min to festival site",
       "price": "Starting from £157 night",
-      "description": "Official Hospitality On The Beach accommodation. Hotel Miran features two swimming pools, a private beach, Hospitality resident DJs + more. There are also 3 person Beach Cabin’s available, amongst other options. Address: Hotel Miran Pirovac, Zagrebačka ul, 22133, Pirovac. Purchase in full or via payment plan."
+      "description": "Official Hospitality On The Beach accommodation. Hotel Miran features two swimming pools, a private beach, Hospitality resident DJs + more. There are also 3 person Beach Cabin’s available, amongst other options. Address: Hotel Miran Pirovac, Zagrebačka ul, 22133, Pirovac. Purchase in full or via payment plan.",
+      "url": "https://shop.hospitalityonthebeach.com/hotel-miran"
     },
     {
       "title": "The Garden Resort",
-      "image": "https://drive.google.com/file/d/1CeGygs7r1Bc2nUavMBpEDTdkK9ZYJ22o/view?usp=sharing",
+      "image": "https://drive.google.com/uc?export=view&id=1CeGygs7r1Bc2nUavMBpEDTdkK9ZYJ22o",
       "distance": "On-site",
-      "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels!  This will be onsale later this year!"
+      "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels!  This will be onsale later this year!",
+      "url": "https://shop.hospitalityonthebeach.com/garden-resort"
     },
     {
       "title": "Off-site Accommodation",
-      "image": "https://drive.google.com/file/d/1AN7BWrvfXtgargesO5Yllix3nQR2H4ws/view?usp=sharing",
+      "image": "https://drive.google.com/uc?export=view&id=1AN7BWrvfXtgargesO5Yllix3nQR2H4ws",
       "distance": "Off-site",
-      "description": "There are also a great range of local accommodation options including apartments and villas available via The Garden site team. More information will follow."
+      "description": "There are also a great range of local accommodation options including apartments and villas available via The Garden site team. More information will follow.",
+      "url": "https://shop.hospitalityonthebeach.com/offsite"
     }
   ],
   "transport": {
-    "title": "Plan your trip to the beach",
+    "title": "Plan your trip",
     "transports": [
       {
         "mode": "Plane",
@@ -129,12 +132,12 @@
   "faqs": [
     {
       "question": "What’s HOTB all about?",
-      "answer": "Hospitality On The Beach is a 7 day drum & bass holiday uniting like-minded ravers from around the world to the beautiful shores of Tisno in Croatia. Why choose between a festival and a holiday when you can have both?\n\nNestled along the stunning Adriatic coast, the festival takes place at The Garden Resort, a breathtaking venue with a private beach and an intimate festival setting. With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro — soundtracked by all your favourite artists.\n",
+      "answer": "Hospitality On The Beach is a 5 day drum & bass holiday uniting like-minded ravers from around the world to the beautiful shores of Tisno in Croatia. Why choose between a festival and a holiday when you can have both?\n\nNestled along the stunning Adriatic coast, the festival takes place at The Garden Resort, a breathtaking venue with a private beach and an intimate festival setting. With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro —  soundtracked by all your favourite artists.\n",
       "order": 1
     },
     {
       "question": "When and where is the 2026 event?",
-      "answer": "Hospitality On The Beach is from the 30th–6th July 2026. The music will end in the early hours of the 6th.\n\nHospitality On The Beach takes place in Tisno, Croatia, a coastal town on the Adriatic sea. The Garden is a gorgeous self-contained festival site a few minutes walk from the lovely fishing town of Tisno, which has all the restaurants, bars, shops and beaches you could wish to enjoy on holiday!\n\nThe Garden Resort\nUl. Petrića Glava 34, Tisno\n",
+      "answer": "Hospitality On The Beach is from the 1st-6th July 2026. The music will end in the early hours of the 6th.\n\nHospitality On The Beach takes place in Tisno, Croatia, a coastal town on the Adriatic sea. The Garden is a gorgeous self-contained festival site a few minutes walk from the lovely fishing town of Tisno, which has all the restaurants, bars, shops and beaches you could wish to enjoy on holiday!\n\nThe Garden Resort\nUl. Petrića Glava 34, Tisno\n",
       "order": 2
     },
     {
@@ -144,7 +147,7 @@
     },
     {
       "question": " What does the ticket include?",
-      "answer": "With a Festival Ticket customers have access to the main festival site (The Garden Resort).\n\nCampsite accommodation tickets (Camping, Boutique Camping, Mobile Home, Hostel) get you access to the campsite and the campsite facilities. Customers must also have a festival ticket to access the campsite areas.\n\nTo get on a Boat Party you must have a festival ticket and the boat party ticket of your choice.\\*\n\nAfter Parties are sold separately – you do not need a festival wristband to access the parties.\n\n\\*You will also need an ID – this must be in your name – as you will likely be handing your passport into your accommodation, we advise you bring a photocopy with you.\n",
+      "answer": "With a Festival Ticket customers have access to the main festival site (The Garden Resort).\n\nCampsite accommodation tickets (Camping, Boutique Camping, Mobile Home, Hostel) get you access to the campsite and the campsite facilities, Customers must also have a festival ticket to access the campsite areas.\n\nTo get on a Boat Party you must have a festival ticket and the boat party ticket of your choice. \\*\n\nAfter Parties are sold separately – you do not need a festival wristband to access the parties.\n\n\\*You will also need an ID – this must be in your name – as you will likely be handing your passport into your accommodation, we advise you bring a photocopy with you.\n",
       "order": 4
     },
     {
@@ -154,27 +157,27 @@
     },
     {
       "question": "Do you offer carer tickets?",
-      "answer": "We do. Please email us at info@hospitalityonthebeach.com with proof of you requiring assistance and the name + email of your carer.\n",
+      "answer": "We do. Please email us at [info@hospitalityonthebeach.com](mailto:info@hospitalityonthebeach.com) with proof of you requiring assistance and the name + email of your carer. \n",
       "order": 6
     },
     {
       "question": "What is the best route to get to HOTB?",
-      "answer": "Tisno is accessible via several airports, meaning more frequent and affordable journey options from whatever your destination! Zadar is the nearest airport (45 mins), followed by Split (90 mins) and Zagreb (4 hours). These journey times are for the highway route and will take a little longer by bus or coach. We recommend leaving 2 hrs for Split and 1.5 hrs for Zadar transfers. Alternatively you can arrange your own travel via local taxis or bus services. We recommend booking this in advance for ease.\n",
+      "answer": "Tisno is accessible via several airports, meaning more frequent and affordable journey options from whatever your destination!\n\nZadar is the nearest airport (45 mins), followed by Split (90 mins) and Zagreb (4 hours). These journey times are for the highway route and will take a little longer by bus / coach.\n\nWe recommend leaving 2hrs for split and 1.5hrs for Zadar transfers.\n\nWe will be running official airport transfers at both airports - these will be released in 2026 so keep an eye on the website and our socials! A full list of transfer times will be available to view during the booking process. \n\nAlternatively you can arrange your own travel via local taxis or bus services. We recommend booking this in advance for ease.\n",
       "order": 7
     },
     {
       "question": "Who performs at Hospitality on the Beach?",
-      "answer": "EXPERIENCE A DRUM & BASS HOLIDAY LIKE NO OTHER\n\nHospitality On The Beach features a wide range of drum & bass artists. Some of the performers have included Camo & Krooked, Danny Byrd, Hybrid Minds, Kings of the Rollers, Netsky, P Money, S.P.Y., and Serum. Other artists include A.M.C, Alix Perez, DJ Marky, Fabio & Grooverider, Flava D, Lens, LTJ Bukem, Metrik, and Sub Focus.\n",
+      "answer": "EXPERIENCE A DRUM & BASS HOLIDAY LIKE NO OTHER\n\nHospitality On The Beach features a wide range of drum & bass artists. Some of the performers have included Hybrid Minds, Sub Focus, Netsky, A Little Sound, Kings of the Rollers, P Money, S.P.Y., and Serum. Other artists include A.M.C, Alix Perez, DJ Marky, Fabio & Grooverider, Flava D, Lens, LTJ Bukem and Metrik.\n",
       "order": 8
     },
     {
       "question": "How can I stay updated on lineup announcements and ticket sales?",
-      "answer": "Follow Hospitality on the Beach on social media and regularly check the website for the latest news!\n",
+      "answer": "Follow [Hospitality on the Beach](https://www.instagram.com/hospitalityonthebeach?utm_source=ig_web_button_share_sheet&igsh=eDg3MWIybzVldjh2) on social media and regularly check the website for the latest news!\n",
       "order": 9
     },
     {
       "question": "How can I get in contact if I have more questions?",
-      "answer": "Feel free to email us with any question: info@hospitalityonthebeach.com\n",
+      "answer": "Feel free to email us with any question: [info@hospitalityonthebeach.com](http://info@hospitalityonthebeach.com/)\n",
       "order": 10
     },
     {
@@ -213,27 +216,19 @@
     "links": [
       {
         "platform": "instagram",
-        "url": "https://instagram.com/festival"
+        "url": "https://www.instagram.com/hospitalityonthebeach?utm_source=ig_web_button_share_sheet&igsh=eDg3MWIybzVldjh2"
       },
       {
         "platform": "facebook",
-        "url": "https://facebook.com/festival"
+        "url": "https://www.facebook.com/hospitalityonthebeach/"
       },
       {
         "platform": "youtube",
-        "url": "https://youtube.com/festival"
+        "url": "https://www.youtube.com/@hospitalrecords"
       },
       {
         "platform": "tiktok",
-        "url": "https://tiktok.com/@festival"
-      },
-      {
-        "platform": "spotify",
-        "url": "https://open.spotify.com/user/festival"
-      },
-      {
-        "platform": "x",
-        "url": "https://x.com/festival"
+        "url": "https://www.tiktok.com/@hospitalitydnb"
       }
     ]
   },
@@ -241,28 +236,24 @@
     {
       "title": "More Than a Festival",
       "description": "This is more than just raving. Spend your days dancing on the beach, sailing across the Adriatic on boat parties, or partying 'til sunrise at Barbarella’s. Or take time to relax under the Croatian sun or explore the town of Tisno, or unwind by the sea. ",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/suQMlq3eIw5QJrQgMfIJ_A/VX8FF_e2_Jw1iELbduRAlmfZUCFujvSWckWNjDIuHvPelX1CSurrU4-_AibV_gtX7xgkyNK1mlOC1i8EeA5bxmaj74s21R0Ji9wLzHamRnUVy-YNTHz6KwnZGK-1cRkwJG4cvJ9INZbvGTJFCDtg685nOc0xGzsXfvtNZXlQaNM/iqVOMUhgMW35fvoBZcGS5aI6iVxKAQnMFVz3dIq5nzg"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752098400000/Cr3IDyltI75rwbwPDlqApQ/yJOvVB05BSxwE-wYMrLjQZqcB2vMJncgZ0LEXhTtslJ4In8yt2OCaRq6TMCO2SW__pqFA920JLC2srflCQpmdzHkkgiXWk5O47HFL2twrjIaXcL1BZcYE80VjijNHeFABV4PATy6rkLLeURbD-mmU77tWyHsEmDkCR9KvUb7fo0/VTc9C5FLV_SSLdvUGc3MbS590fWkReQcsz0HCRDr2c4"
     },
     {
       "title": "A Global Community",
       "description": "Every year we reunite in this special slice of paradise with a global community of like-minded ravers, all celebrating the music we love. Guided by our “Spread Love” motto, the festival is a welcoming, inclusive space for all ages and backgrounds.",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/yl_S4HlUrvd0VVABUYLyrw/yRCBZEgGRVri-e0zP9fMmMGu5yxGHU4-mG-ADMHaQxfuwLklfRs9gl8NXjDbDRG6Hls6B0XXE4oi5brvW1AKk7qNf8_1XkOObvK54lN0ddZaCw3WwMllt00U-VxHl7PtFbE4Kb43DQYy0iPXswUcjIW_XmWH5OBSNzDRLzweECo/LaIHujCVnePqPTStwrPOy1kOGsvcTxWteKoCCZMAPMM"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752098400000/6kTE8AW1AMSl8tMOknPcvA/bOLHTu1Qvrv0lY6YzKOyafCXB3J-1LHOH8l4s2GHdOd3lEWrrK94cXd9pAPOHuiBNbsN__y7IPiJ1UC8bMHL24_4RRYmJeQSkSC8ETJNneX33K7edYC9uRFy7hSQfAVTAwVWU3aMIse_7YHJLu-Gz_d9PAS0niWDwt3OyQp5Y8Q/v8fxjo6OdvnE0VolJotjih_fXW6q7z81E65LjJjtHuU"
     },
     {
       "title": "A Full Spectrum of DnB",
       "description": "With four unique stages just steps apart, you can fully immerse yourself in every corner of the drum & bass spectrum  from liquid and rollers to jungle, jump-up, and neuro. Expect big takeovers from your favourite brands, artists, and labels, all soundtracking your dream week in the sun.",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/ChcqNgaBElwWqgtwphk4IA/obDz0hap9AISyuEmTpUE3800uTigHQLl8x_LLSpCms_X0sm--CT-9oiWbUVJpwmhd81T8zt5h4DKV7aIpxMqBNsN9aVnNXZP9EEQM9GTYYbev5ydjEXKGmyW3sLM-Qc1nuqtyX6qimap9LSYaciQgK5IRip93Z5eUNbsYTWrnqI/6yVGs8No9zyL1xVbpZxcmfU_OSMvV0Tt_nJYjAqttYM"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752098400000/-nZASZxfWngM9j4oOvDf6w/nmP_LrInYrt5gzj_r14TEVoDD0xBeaGA3pmIp06D4VI60n-_zr1EAS-WFqk5MawJf2ySr_3ddnmi8WhU0ClMvd96c9pPa3oemn4OB7TbiYpj1WHqfS8yOpliVs7DQDvuY6Ng4Gzag-60zAaKPL9SpzK7SdazU3BHrExTMdKDXlo/xLNsskTs6nk0EM8GmMd2eDmxO84UcfVgBJ4H9A2IXbc"
     }
   ],
   "highlightsTitle": "",
   "legal": [
     {
       "label": "Privacy Policy",
-      "url": "https://hospitalityfestival.com/privacy?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
-    },
-    {
-      "label": "Terms & Conditions",
-      "url": "https://hospitalityfestival.com/terms?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
+      "url": "https://www.hospitalityonthebeach.com/privacy?_gl=1*yd498f*_up*MQ..*_ga*MTA0MjM5NDM4NS4xNzUyMDgzMjA1*_ga_9X36Z3N1T7*czE3NTIwODMyMDQkbzEkZzAkdDE3NTIwODMyMDQkajYwJGwwJGgw?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
     },
     {
       "label": "Cookies",

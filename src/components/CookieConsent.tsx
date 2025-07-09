@@ -100,7 +100,7 @@ export default function CookieConsentBanner() {
 
             <div className="cookie-option">
                 <label>
-                    <input type="checkbox" fs-cc-checkbox="marketing" />
+                    <input type="checkbox" fs-cc-checkbox="essential" />
                     <span>
                         <strong>Essentials</strong><br />
                         <span className="cookie-small">Always active. Necessary for the site to function. Always on.</span>
@@ -110,7 +110,7 @@ export default function CookieConsentBanner() {
 
             <div className="cookie-option">
                 <label>
-                    <input type="checkbox" fs-cc-checkbox="marketing" />
+                    <input type="checkbox" fs-cc-checkbox="personalization" />
                     <span>
                         <strong>Personalization</strong><br />
                         <span className="cookie-small">Remembers your preferences and provides enhanced features.</span>
@@ -120,7 +120,7 @@ export default function CookieConsentBanner() {
 
             <div className="cookie-option">
                 <label>
-                    <input type="checkbox" fs-cc-checkbox="marketing" />
+                    <input type="checkbox" fs-cc-checkbox="analytics" />
                     <span>
                         <strong>Analytics</strong><br />
                         <span className="cookie-small">Measures usage and improves your experience.</span>

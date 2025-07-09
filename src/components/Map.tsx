@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Icon } from '@/design-system/Icons';
 import './Map.css';
 
 export type MapComponentProps = {
@@ -63,10 +62,6 @@ export function MapComponent({
 
       <div className="map-image-wrapper">
         <div ref={mapRef} style={{ height: '400px', width: '100%' }} />
-        <div id="map" className="map-label">
-          <Icon name="MapPin" className="icon icon-body" />
-          {locationName}
-        </div>
       </div>
     </div>
   );

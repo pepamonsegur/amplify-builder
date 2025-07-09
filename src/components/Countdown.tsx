@@ -52,15 +52,11 @@ export default function Countdown({
   useEffect(() => {
     const interval = setInterval(() => {
       const newTimeLeft = getTimeLeft(targetDate);
-      console.log('[⏳ Countdown]', newTimeLeft); // ← Live log every second
       setTimeLeft(newTimeLeft);
     }, 1000);
     return () => clearInterval(interval);
   }, [targetDate]);
   const format = (value: number) => String(value).padStart(2, '0');
-
-  console.log("[⏱ Countdown target]:", target); 
-  console.log("[⏱ Countdown targetDate]:", targetDate); 
 
   return (
     <div className="countdown-container">

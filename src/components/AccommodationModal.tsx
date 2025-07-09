@@ -32,7 +32,7 @@ export function AccommodationModal({ accommodation, isOpen, onClose, onShopClick
         </div>
         <div className="accommodation-modal-container">
           <div className="accommodation-modal-media">
-            <img src={accommodation.image} alt={accommodation.title} className="accommodation-modal-image" />
+            <img loading="lazy" src={accommodation.image} alt={accommodation.title} className="accommodation-modal-image" />
           </div>
           <div className="accommodation-modal-content">
             <div className="accommodation-modal-title-container">
@@ -42,7 +42,7 @@ export function AccommodationModal({ accommodation, isOpen, onClose, onShopClick
             </div>
             <p className="accommodation-modal-description">{accommodation.description}</p>
             <div className="spacer-md"></div>
-            <Button onClick={onShopClick} className="accommodation-book-btn">
+            <Button onClick={onShopClick} href={accommodation.url} className="accommodation-book-btn">
               Go to shop
             </Button>
           </div>

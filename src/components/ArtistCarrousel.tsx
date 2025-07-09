@@ -89,7 +89,7 @@ export default function ArtistCarousel({
             data-event-action="View"
             data-event-label={`Artist ${artist.name}`}
           >
-            <img src={artist.image} alt={artist.name} />
+            <img loading="lazy" src={artist.image} alt={artist.name} />
             <div className="spacer-md"></div>
             <p className="ArtistCarrousel-artistName">{artist.name}</p>
             <p>{artist.genre}</p>

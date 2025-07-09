@@ -140,7 +140,7 @@ export default function Hospitality() {
                 data-event-label="FAQs"
               >
                 <div className="spacer-xxl"></div>
-                <h3 className="footer-title">FAQ</h3>
+                <h3 className="footer-title">FAQS</h3>
                 <div className="spacer-xl"></div>
                 <Accordion faqs={config.faqs} />
               </div>
@@ -166,6 +166,8 @@ export default function Hospitality() {
 
           <FloatingCTA />
 
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
           <div className="spacer-xxl" />
         </footer>
       </Layout>

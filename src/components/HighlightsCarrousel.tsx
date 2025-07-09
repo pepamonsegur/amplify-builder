@@ -75,6 +75,7 @@ export default function HighlightsCarousel({
             data-event-label={`Highlight - ${highlight.title}`}
           >
             <img
+              loading="lazy"
               src={highlight.image}
               alt={highlight.title}
               className="highlight-image"

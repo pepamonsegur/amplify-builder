@@ -69,7 +69,7 @@ export default function AccommodationCarousel({ title, accommodations }: Accommo
           <div key={i} className="accommodation-card">
             <a href="#" onClick={(e) => { e.preventDefault(); handleOpenModal(item); }}>
               <div className="accommodation-image-container">
-                <img src={item.image} alt={item.title} className="accommodation-image" />
+                <img loading="lazy" src={item.image} alt={item.title} className="accommodation-image" />
               </div>
               <h3 className="accommodation-title">{item.title}</h3>
               <p className="accommodation-distance">{item.distance}</p>

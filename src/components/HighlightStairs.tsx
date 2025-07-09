@@ -81,6 +81,7 @@ export default function HighlightsCarousel({
               <img
                 src={highlight.image}
                 alt={highlight.title}
+                loading="lazy"
                 className="highlight-stairs-image"
               />
               <div className="highlight-stairs-overlay">
@@ -101,6 +102,7 @@ export default function HighlightsCarousel({
               data-event-label={`Highlight - ${highlight.title}`}
             >
               <img
+                loading="lazy"
                 src={highlight.image}
                 alt={highlight.title}
                 className="highlight-stairs-image"

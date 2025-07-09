@@ -42,16 +42,16 @@
     left: var(--space-sm);
     right: var(--space-sm);
     padding: var(--space-lg);
-    /* background: linear-gradient(180deg, rgba(249, 249, 249, 0) 0%, #457170 30%); */
-    /* backdrop-filter: blur(8px); */
-    /* border-bottom-left-radius: var(--radius-md); */
-    /* border-bottom-right-radius: var(--radius-md); */
+    background: linear-gradient(180deg, rgba(249, 249, 249, 0) 0%, #457170 30%);
+    backdrop-filter: blur(8px);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
     color: white;
-    /* opacity: 0.8; */
-    height: 60%;
+    opacity: 0.8;
+    height: 30%;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end; /* 👈 pushes text to bottom */
+    justify-content: flex-end;
   }
 
   .highlight-stairs-card:nth-child(1) .highlight-stairs-overlay {

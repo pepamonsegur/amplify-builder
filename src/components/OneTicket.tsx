@@ -9,6 +9,8 @@ type TicketCarouselProps = {
   title: string;
   price: string;
   cta: string;
+  oldTitle?: string;
+  oldPrice?: string;
   tooltip?: string;
   payment?: string;
   description?: string;
@@ -26,6 +28,8 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
       name: 'VIP Sunday',
       title: 'Sunday: VIP Ticket',
       price: '€120',
+      oldTitle: 'VIP Sunday',
+      oldPrice: '€120',
       cta: 'Get Tickets',
       tooltip: 'Includes VIP access',
       payment: 'PayPal & Klarna available',
@@ -68,8 +72,8 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
     <div className="oneticket">
         <div className="oneticket-content">
             <p className="oneticket-soldout">
-                <span className="oneticket-old-title">{ticket.title}</span>
-                <span className="oneticket-old-price">{ticket.price}</span> sold out
+                <span className="oneticket-old-title">{ticket.oldTitle}</span>
+                <span className="oneticket-old-price">{ticket.oldPrice}</span> sold out
             </p>
 
             <p className="oneticket-selling">

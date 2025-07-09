@@ -45,8 +45,9 @@ export function SocialLinks({
         );
       case 'youtube':
         return (
-          <svg viewBox="0 0 24 24" className="icon" fill="currentColor">
-            <path d="M10 15.5l6-3.5-6-3.5v7zm12-6.2s-.2-1.6-.8-2.3c-.8-.8-1.7-.8-2.1-.9-3-.2-7.5-.2-7.5-.2s-4.5 0-7.5.2c-.4 0-1.3.1-2.1.9C1.2 7.7 1 9.3 1 9.3S1 10.9 1 12.5v1.1c0 1.6.2 3.2.8 3.9.8.8 1.8.8 2.3.9 1.7.2 7.1.2 7.1.2s4.5 0 7.5-.2c.4 0 1.3-.1 2.1-.9.6-.6.8-2.2.8-3.8v-1.2c.1-1.5-.1-3.1-.1-3.1z" />
+          <svg viewBox="0 0 24 24" fill="currentColor" className="icon" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 15.5V8.5L16 12L10 15.5Z" />
+            <path fillRule="evenodd" clipRule="evenodd" d="M23 12C23 6.48 17.52 1 12 1C6.48 1 1 6.48 1 12C1 17.52 6.48 23 12 23C17.52 23 23 17.52 23 12ZM3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12Z" />
           </svg>
         );
       case 'telegram':

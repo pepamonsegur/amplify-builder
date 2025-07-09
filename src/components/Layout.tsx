@@ -12,7 +12,6 @@ type LayoutProps = {
 };
 
 
-
 const safeString = (val: unknown): string | undefined => {
   if (typeof val === 'string') return val;
   if (Array.isArray(val) && typeof val[0] === 'string') return val[0];
@@ -54,9 +53,24 @@ export function Layout({ children, config }: LayoutProps) {
             `}
           </script>
         )}
+          {config?.fontFamily?.name && (
+            <link
+              rel="stylesheet"
+              href={`https://fonts.googleapis.com/css2?family=${config.fontFamily.name.replace(/ /g, '+')}:wght@${config.fontFamily.weights || '400;600;700'}&display=swap`}
+            />
+          )}
       </Helmet>
 
-      <div className="layout" id="app-layout">{children}</div>
+
+      <div
+          className="layout"
+          id="app-layout"
+          style={{
+            ['--font-family-body' as string]: `'${config.fontFamily?.name}', sans-serif`
+          }}
+        >
+          {children}
+        </div>
       <CookieConsentBanner />
     </HelmetProvider>
   );

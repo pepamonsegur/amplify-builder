@@ -22,6 +22,8 @@ export type Ticket = {
   payment?: string;
   title?: string;
   price: string;
+  oldTitle?: string;
+  oldPrice?: string;
   cta?: string;
   url?: string;
 };
@@ -182,6 +184,10 @@ export type FestivalConfig = {
   seo?: SEO;
   info?: InfoBlock[];
   gtm?: GTM;
+  fontFamily?: {
+    name: string;
+    weights: string;
+  };
   social?: {
     label?: string;
     links: SocialLink[];

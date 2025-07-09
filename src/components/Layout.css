@@ -14,21 +14,20 @@
   margin: 0 auto;
 }
 
-/* Cada sección debe tener z-index base */
 section {
   position: relative;
   z-index: 0;
 }
 
 .container {
-  width: 100%; /* NEW: ensures it can shrink/grow */
+  width: 100%;
   max-width: 1200px;
   padding: 0 var(--space-md);
   margin: 0 auto;
 
   display: flex;
   flex-direction: column;
-  align-items: stretch;  /* ✅ Ensures children like Swiper expand properly */
+  align-items: stretch;
   justify-content: flex-start;
   position: relative;
   z-index: 0;

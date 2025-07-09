@@ -1,56 +1,217 @@
 {
   "hero": {
-    "image": "",
-    "logo": "",
-    "title": "Hospitality Festival",
-    "subtitle": "Experience the best in hospitality",
-    "ctaLabel": "Get Tickets",
-    "ctaLabelSecondary": "Learn More",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/dExeBe_Uz85ydzFitysLoA/0xhOniluxzmP3eRP28D6BtMFioS9gX6z5ufN-_C2yGAVsjZZvI3YlzASaw1MM7jpSsxM2LDkMazrwK2Ex9Pn7onryELFiucW1aHBKgpAGykrzCCW-mpCz22DeBn_waH-RE9ncJ-f295UopnhGI-oSQ/vw9nka8fwUDG1ZglGwOAXrGF_pyL8OfNKElXEEh3Wb0",
+    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/aOSaahNb4HuMb6o5f5Cp7w/DulKJiAL4oFHKl1G7PtiKDdm1QmR544Rv_Bx1UYNjruFH_97_BAOZxkhveHpNeSopNBynPGtGmvuSkqVSYE8aidYxnlKMEwiK59s3OgGYZH-L41T1lfea1JBp5DhfepePIT8u465jOjAxkRMQS2_XQ/lIsseWtCRxW0IrEiJHAeIXqlVtyJnXgHDdba5YqbNWo",
+    "title": "A Drum & Bass Holiday",
+    "subtitle": "",
+    "ctaLabel": "Buy Tickets",
+    "ctaLabelSecondary": "How to get there",
     "ctaLink": "#tickets",
-    "ctaLinkSecondary": "#about",
-    "festivalName": "Hospitality",
-    "festivalDates": "2024",
-    "festivalLocation": "Amsterdam",
-    "logoMobile": ""
+    "ctaLinkSecondary": "#map",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/5GqwxhlUsCaRYoXbKTjEzA/_LY1mH6I9bD5nKR57i_wW5-Xuy02LtzmhSS8RAQEmXjbT6bkkWyLFCsYftqz0HRb5xprKoZajUVpsj86btmjCcg1dL5pBgXCZNzNGmr3iQuyd8ySj70eUeB5-kfqtQwKjN0x2OV69LgV8lJAxKONpw/B7iQQZ7wrgF3D1sPtcQB_jmeLcITmSKYHUWfXk4vdus",
+    "festivalName": "Hospitality on The Beach",
+    "festivalDates": "30 - 6 Jul 2026",
+    "festivalLocation": "Tisno, Croatia"
   },
-  "favicon": "",
+  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/AO3-ady3pXN4urmglbBQfA/wJEIHmgliXHQKmhr6LHX9jSuZ1yimFhXBdT3VH3Z8enpSBDcK52V1wwDBkMBdxF3Egp9oaBnHRvVW2PHOGkwvolQiOkHZEqe7ydMZtxlKt60D17qgqjFahDHtCaNKlyLzBc2wfTox9vHcL3EmnAommeBGhsmaB3h6ZCc7rSlJz8/TOo1ER6eOzN9RotJTMEG4DagdCn78JUiqWP8lNrqqPM",
   "tickets": {
-    "tickets": []
-  },
-  "oneTicket": {
-    "tickets": []
+    "title": "Tickets",
+    "tickets": [
+      {
+        "title": "The Beach Club Loyalty Offer • General",
+        "price": "£160",
+        "oldTitle": "The Beach Club Loyalty Offer",
+        "oldPrice": "£150",
+        "soldout": "sold out",
+        "cta": "Get ticket",
+        "url": "https://vivenu.com/event/hospitality-on-the-beach-r2o8zq?useEmbed=true.",
+        "tooltip": "Includes all 7 days of the festival",
+        "payment": "Payment plans available from £14.55pp/per month!",
+        "description": "Includes all 7 days of the festival. Boat & Afterparties not included.",
+        "descriptionExtra": "With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro soundtracked by all your favourite artists."
+      }
+    ]
   },
   "countdown": {
-    "title": "Countdown to Hospitality",
-    "labels": {}
+    "title": "Get ready for your D&B vacation!",
+    "labels": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds"
+    }
   },
-  "accommodations": [],
-  "transport": {},
-  "map": {},
+  "accommodations": [
+    {
+      "title": "Hotel Miran",
+      "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80...",
+      "distance": "12 min to festival site",
+      "price": "Starting from €157 night",
+      "description": "Official off-site accommodation. Hotel Miran features two swimming pools, a private beach, Hospitality resident DJs + more. There are also 3 person Beach Cabin’s available, amongst other options. Address: Hotel Miran Pirovac, Zagrebačka ul, 22133, Pirovac. Purchase in full or via payment plan."
+    },
+    {
+      "title": "The Garden Resort",
+      "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80...",
+      "distance": "On-site",
+      "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels!"
+    },
+    {
+      "title": "Off-site Accommodation",
+      "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80...",
+      "distance": "-",
+      "price": "-",
+      "description": "There are also a great range of local accommodation options including apartments and villas available via The Garden site team. More information will follow."
+    }
+  ],
+  "transport": {
+    "title": "Plan your trip to the beach",
+    "transports": [
+      {
+        "mode": "Plane",
+        "price": null,
+        "description": "Tisno is accessible via several airports, meaning more frequent and affordable journey options from whatever your destination! Zadar is the nearest airport (45 mins), followed by Split (90 mins) and Zagreb (4 hours)!",
+        "icon": "Plane"
+      },
+      {
+        "mode": "Car",
+        "price": null,
+        "description": "You can arrange your own travel and drive to the Garden Resort for about one hour from Zadar.",
+        "icon": "Car"
+      },
+      {
+        "mode": "Taxis",
+        "price": null,
+        "description": "Affordable taxis or Ubers are readily available from the hotel to The Garden site when you're ready to rave! Located in Pirovac, the hotel is just an 8 min taxi  from Barbarellas or a quick 10-15 min from the festival site, meaning travel is easy.",
+        "icon": "Car"
+      },
+      {
+        "mode": "Bus Services",
+        "price": null,
+        "description": "You can take a bus from Split or Zadar for about 1-2 hours. We recommend booking this in advance.",
+        "icon": "Bus"
+      }
+    ]
+  },
+  "map": {
+    "title": "Location",
+    "description": "HOTB takes place in Tisno, Croatia, a coastal town on the Adriatic sea. The Garden is a gorgeous self-contained festival site a few minutes walk from the lovely fishing town of Tisno, which has all the restaurants, bars, shops and beaches you could wish to enjoy on holiday!",
+    "locationName": "Tisno, Croatia",
+    "coordinates": [
+      43.8003,
+      15.6458
+    ],
+    "zoom": 15,
+    "tileLayer": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+  },
   "tiktok": {
-    "headline": "",
-    "videos": []
+    "headline": "The vibe",
+    "videos": [
+      {
+        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7523240457694874902"
+      },
+      {
+        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7496178535371967766"
+      },
+      {
+        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7426093410924170529"
+      }
+    ]
   },
-  "faqs": [],
+  "faqs": [
+    {
+      "question": "What’s HOTB all about?",
+      "answer": "Hospitality On The Beach is a 7 day drum & bass holiday uniting like-minded ravers from around the world to the beautiful shores of Tisno in Croatia. Why choose between a festival and a holiday when you can have both?\\n\\nNestled along the stunning Adriatic coast, the festival takes place at The Garden Resort, a breathtaking venue with a private beach and an intimate festival setting. With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro — soundtracked by all your favourite artists."
+    },
+    {
+      "question": "When and where is the 2026 event?",
+      "answer": "Hospitality On The Beach is from the 30th–6th July 2026. The music will end in the early hours of the 6th.\\n\\nHospitality On The Beach takes place in Tisno, Croatia, a coastal town on the Adriatic sea. The Garden is a gorgeous self-contained festival site a few minutes walk from the lovely fishing town of Tisno, which has all the restaurants, bars, shops and beaches you could wish to enjoy on holiday!\\n\\nThe Garden Resort\\nUl. Petrića Glava 34, Tisno"
+    },
+    {
+      "question": "What’s the age limit?",
+      "answer": "This event is 18+."
+    },
+    {
+      "question": "What does the ticket include?",
+      "answer": "With a Festival Ticket customers have access to the main festival site (The Garden Resort).\\n\\nCampsite accommodation tickets (Camping, Boutique Camping, Mobile Home, Hostel) get you access to the campsite and the campsite facilities. Customers must also have a festival ticket to access the campsite areas.\\n\\nTo get on a Boat Party you must have a festival ticket and the boat party ticket of your choice.*\\n\\nAfter Parties are sold separately – you do not need a festival wristband to access the parties.\\n\\n*You will also need an ID – this must be in your name – as you will likely be handing your passport into your accommodation, we advise you bring a photocopy with you."
+    },
+    {
+      "question": "Do I have to stay for the full week?",
+      "answer": "Once you have purchased your festival ticket, the rest of your holiday is in your hands! You are welcome to join us for as long or as short as you like."
+    },
+    {
+      "question": "Do you offer carer tickets?",
+      "answer": "We do. Please email us at info@hospitalityonthebeach.com with proof of you requiring assistance and the name + email of your carer."
+    },
+    {
+      "question": "What is the best route to get to HOTB?",
+      "answer": "Tisno is accessible via several airports, meaning more frequent and affordable journey options from whatever your destination! Zadar is the nearest airport (45 mins), followed by Split (90 mins) and Zagreb (4 hours). These journey times are for the highway route and will take a little longer by bus or coach. We recommend leaving 2 hrs for Split and 1.5 hrs for Zadar transfers. Alternatively you can arrange your own travel via local taxis or bus services. We recommend booking this in advance for ease."
+    },
+    {
+      "question": "Who performs at Hospitality on the Beach?",
+      "answer": "EXPERIENCE A DRUM & BASS HOLIDAY LIKE NO OTHER\\n\\nHospitality On The Beach features a wide range of drum & bass artists. Some of the performers have included Camo & Krooked, Danny Byrd, Hybrid Minds, Kings of the Rollers, Netsky, P Money, S.P.Y., and Serum. Other artists include A.M.C, Alix Perez, DJ Marky, Fabio & Grooverider, Flava D, Lens, LTJ Bukem, Metrik, and Sub Focus."
+    },
+    {
+      "question": "How can I stay updated on lineup announcements and ticket sales?",
+      "answer": "Follow Hospitality on the Beach on social media and regularly check the website for the latest news!"
+    },
+    {
+      "question": "How can I get in contact if I have more questions?",
+      "answer": "Feel free to email us with any question: info@hospitalityonthebeach.com"
+    }
+  ],
   "artistSlider": {
-    "title": "Featured Artists",
-    "subtitle": "Discover amazing talent",
+    "title": "Watch your favorite artists and make the most of the moment",
+    "subtitle": "Sunday 24",
     "artists": []
   },
-  "infoBlocks": [],
-  "social": {
-    "links": [],
-    "label": ""
+  "fontFamily": {
+    "name": "Barlow",
+    "weights": ""
   },
-  "highlights": [],
-  "highlightsTitle": "Highlights",
-  "legal": [],
+  "infoBlocks": [
+    {
+      "title": "Distances from major cities",
+      "content": "London: ~5 hours , Manchester: ~7 hours, Vienna: ~3 hours, Berlin: ~4 hours, Amsterdam: ~4.5 hours"
+    }
+  ],
+  "highlights": [
+    {
+      "title": "More Than a Festival",
+      "description": "This is more than just raving. Spend your days dancing on the beach, sailing across the Adriatic on boat parties, or partying 'til sunrise at Barbarella’s. Or take time to relax under the Croatian sun or explore the town of Tisno, or unwind by the sea. ",
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/adljvu1uv4Io5w4Oot71bA/vedNW9do53hwARbLrpWfZnRKZjZDCsa_lahwcC7CFwGtmSHxoGPTr-veJkFYcMYvmRhPaYaCq02B_KXmRvlJKEulR-UXjGobvz9l28_sdXOQuAhHdj8aRbOqPTFFhhuYdESQgbXijrWekX5L6SUSX1AxzHJOWwCagIF6LQRRtRU/hydbF890KsneFU9FpqqB2iWQGuE41VFsyJelyxAGrBs"
+    },
+    {
+      "title": "A Global Community",
+      "description": "Every year we reunite in this special slice of paradise with a global community of like-minded ravers, all celebrating the music we love. Guided by our “Spread Love” motto, the festival is a welcoming, inclusive space for all ages and backgrounds.",
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/M_eVRkkRlF0eTRxf3Z6nEA/8MIsRob0I_YqUs0h8CJeKMm3TnEThHwwCH4PWC72KcHl-CPH8MBkHtwVPvvwxmbIYxVQIpYPTHZ4N8K1HgkLgp2NBJn3wXmYu9yOHGSsC_U8_t3ENSgA_dNYpoT4igUff3M6Dch8dpOlalp7r2WABnIsWP1ZwDBz-0nsZnYBeOk/h072Dv314b4v7HXkuemU1NVjtiNbGpab1upA_FUSLkc"
+    },
+    {
+      "title": "A Full Spectrum of DnB",
+      "description": "With four unique stages just steps apart, you can fully immerse yourself in every corner of the drum & bass spectrum  from liquid and rollers to jungle, jump-up, and neuro. Expect big takeovers from your favourite brands, artists, and labels, all soundtracking your dream week in the sun.",
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752076800000/tVIAr3-AV_EE7G30FPklVA/2eOw6wzV2wYeBqqoIyL9GTE8uv5FEdLI7alXZIImkyQ8cOMmZU3SJH1-U8l-t_nlMOJSaj2MG5E-p14bQurWwI_aiufpkBT7QW7mRZX9r_JPgZEyv0dcdbN4gLKyy9K0FAWP-_LceSKDZdDuz_X32AbuJDw0qmQy-3berZKCcI0/v243hF_xhOShIScrnRlxElpgQR2oA93J2vJUTgfH9tg"
+    }
+  ],
+  "highlightsTitle": "",
+  "legal": [
+    {
+      "label": "Privacy Policy",
+      "url": "https://hospitalityfestival.com/privacy?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
+    },
+    {
+      "label": "Terms & Conditions",
+      "url": "https://hospitalityfestival.com/terms?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
+    },
+    {
+      "label": "Cookies",
+      "url": "https://hospitalityfestival.com/cookies?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
+    }
+  ],
   "seo": {
-    "title": "Hospitality Festival",
-    "description": "Experience the best in hospitality",
+    "title": "",
+    "description": "",
     "image": "",
-    "themeColor": "#000000",
-    "robots": "index,follow",
+    "themeColor": "",
+    "robots": "",
     "canonicalUrl": ""
   },
   "gtm": {

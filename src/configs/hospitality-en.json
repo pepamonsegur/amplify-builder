@@ -1,65 +1,74 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/mAqX2idZjsY215Yva9i80g/a8nXWvdzoc1DCpcxskZaebxnLQYl-k1PXfBmeE0qQpa08MYwTsRoDI1sXw8iRe7CZvjZBjhR2Vo94f5TrJlwjqu4oRLWm0vpzsHMx3ZbbMn_iL_3J4PhhMxdGe1nh-wDsJPZup2VlvYVgD-3DRfd3Q/I7_uZZ7k2D1_AOtcpBWbWVzobhlgt79fR5jGN5DrlXo",
-    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/H_f84kdbhQDCkgYhvfoaYA/BVNlvjZuMHMOIoS88I6aLfkfrredxdGPwesfLTaD9uI4m2cW7VmeZUNmHfjw5yD0PfvpzZ3tsWjXHvhnRPIFGWsez-jUkSB2hwHfOCFIEeBGgGc6DA3CRD2l6GUUXhwGOs3sQb_1Aj2lrNM7McGmcw/OrnFznwF1b1hOXiO7-QNp7KXOrAMF405Ull0bcOn_Vc",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/73L6CLN4RjK6SYMXFO0vdA/aFCDGjmHivlDn1Jzwj-PbRJtQ5Os7W8H_HkPpw0ex-qaGP-y6hsroJhnUV4TE-3g3h9VfNTgnvDE57X3RyMamDdZicm7ZaeNetMCg_vD_fezlfyVfWFS7PTBG8vqj1sapP7kmHxAyianoWPfa4Rjiw/sYac4i_J3cDNg3vrulZUOcu_3vOlhuKjo5g_ik6q-5c",
+    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/iFyyRi221fkwm0SDs-PmzQ/4cxjAPEPx_1F6xvs8EQCbHhhYHWpDu6CV2QOsjVjvdGds7Q2Xcr4r7K4199F_zm4lrizF2qE0RqLFtGL--cqojjx2OfpKzTb8VMXSlqNq6f2qVSdXcaJZP4_E2AQQI9JUX5NMs3tLCYzGOiHoUyifQ/CjPNcmjQGh4OKpBd2G2zRyd7CTfFPeOd0xxbSrYDgWA",
     "title": "A Drum & Bass Holiday",
     "subtitle": "",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "How to get there",
     "ctaLink": "#tickets",
     "ctaLinkSecondary": "#map",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/buGtzN0nJ1YKebnfSejsgA/QB0VJJGgaOX1b1yuHJ5ACV_9XixCCsaWsA6JQuYC3lECjZGmm1iJSknE6nNRBVKS7OYYcF2-mBF9r6QtOmL6Q8x9OOtXztsEhb7TWhgMCALaC2_1LtopYHzfZcie2A9xIqU3WlfBmOzvcPnvmqwiUA/6zt5KL8AfVDwDcOabI17N5ud8V08xg052KmAqTuDXMY",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/oJkP1CJWvNngTeKofvouew/nj75u68MXBOxTfY41Il5Gi_ZQ7-IjbGybmgDUmEo260lq4wnMgtb4LuHbwnQQlyf_3KszQ21zHKSymaJduva6Oc9Z4zYYFj7eWKkOsCqRW0ZzIu4T7-n4B19PX5W6rdjLuOheR1PdY3Dj7skG84O3Q/KP3mAmAE_w4ekbSPn8vU0CqN5q4HP9Yfp6NCiS2emVg",
     "festivalName": "Hospitality on The Beach",
     "festivalDates": "30 - 6 Jul 2026",
     "festivalLocation": "Tisno, Croatia"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/nqw24KPgQZZn-EkFxYk1CQ/ZOFH43ZneIDcumtytYPYCaJCGWGVixAZF0JYGh3PQFgUqKUjiPlZl6JTgem4924GUmTWjiiSnLnI_F307R8qFviK_QOWx02lI08ZdE7JEnad80ldGn_i96dL9nKoLwnmQxtlmB1g_9LmNUFxjnl8Ic1AA1a31jyRjXpU7GrW3Nw/02IrxEPVjG3IbH19QIvPOKOhP5joQdvlZMmyDmCPf0Y",
+  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/FfxsyV8N4d35G09TcLyzAw/GFDVC1XKyxEpozQrqb2-dK2Pn0ZmQYMMASxczyMrw00IDprNOFtEpTbGDrZysa2CYDuDgS4zajdVBba7XZHHB9L7LAaBUZYSg69QPA3FnTySEz5oqt5snPwSTLnkr_p3eE_hZoE-imzZi2uEJXaJFbrFvNqM3FfAmWh9Dqqc1g0/k8ip1nNLDnAv63veA3eMNblTrDjXhdBhVTCIdRMtfbk",
   "tickets": {
     "title": "Tickets",
     "tickets": [
       {
-        "title": "The Beach Club Loyalty Offer • General",
-        "price": "£160",
-        "oldTitle": "The Beach Club Loyalty Offer",
-        "oldPrice": "£150",
-        "soldout": "sold out",
+        "title": "'The Beach Club' Loyalty Offer",
+        "price": "£150 incl. VAT",
         "cta": "Get ticket",
         "url": "https://vivenu.com/event/hospitality-on-the-beach-r2o8zq?useEmbed=true.",
         "tooltip": "Includes all 7 days of the festival",
         "payment": "Payment plans available from £14.55pp/per month!",
         "description": "Includes all 7 days of the festival. Boat & Afterparties not included.",
         "descriptionExtra": "With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro soundtracked by all your favourite artists."
+      },
+      {
+        "title": "1st Release - Group Of 5 Offer - Presale",
+        "price": "£150 incl. VAT",
+        "cta": "Get ticket",
+        "url": "https://vivenu.com/event/hospitality-on-the-beach-r2o8zq?useEmbed=true.",
+        "payment": "Payment plans available from £13.64pp/per month!",
+        "description": "Includes all 7 days of the festival. Boat & Afterparties not included.",
+        "descriptionExtra": "Group saves £50!"
       }
     ]
   },
   "countdown": {
-    "title": "Get ready for your D&B vacation!",
+    "target": "2026-06-30T00:00:00.000Z",
+    "title": "",
     "labels": {
-      "days": "Days",
-      "hours": "Hours",
-      "minutes": "Minutes",
-      "seconds": "Seconds"
+      "title": "Get ready for your D&B vacation!",
+      "labels": {
+        "days": "Days",
+        "hours": "Hours",
+        "minutes": "Minutes",
+        "seconds": "Seconds"
+      }
     }
   },
   "accommodations": [
     {
       "title": "Hotel Miran",
-      "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80...",
+      "image": "https://drive.google.com/file/d/1TfdvOhhf-fcIFWxrWg2779PQv6-BCa2h/view?usp=sharing",
       "distance": "12 min to festival site",
-      "price": "Starting from €157 night",
-      "description": "Official off-site accommodation. Hotel Miran features two swimming pools, a private beach, Hospitality resident DJs + more. There are also 3 person Beach Cabin’s available, amongst other options. Address: Hotel Miran Pirovac, Zagrebačka ul, 22133, Pirovac. Purchase in full or via payment plan."
+      "price": "Starting from £157 night",
+      "description": "Official Hospitality On The Beach accommodation. Hotel Miran features two swimming pools, a private beach, Hospitality resident DJs + more. There are also 3 person Beach Cabin’s available, amongst other options. Address: Hotel Miran Pirovac, Zagrebačka ul, 22133, Pirovac. Purchase in full or via payment plan."
     },
     {
       "title": "The Garden Resort",
-      "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80...",
+      "image": "https://drive.google.com/file/d/1CeGygs7r1Bc2nUavMBpEDTdkK9ZYJ22o/view?usp=sharing",
       "distance": "On-site",
-      "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels!"
+      "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels!  This will be onsale later this year!"
     },
     {
       "title": "Off-site Accommodation",
-      "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80...",
-      "distance": "-",
-      "price": "-",
+      "image": "https://drive.google.com/file/d/1AN7BWrvfXtgargesO5Yllix3nQR2H4ws/view?usp=sharing",
+      "distance": "Off-site",
       "description": "There are also a great range of local accommodation options including apartments and villas available via The Garden site team. More information will follow."
     }
   ],
@@ -199,21 +208,50 @@
       "content": "London: ~5 hours , Manchester: ~7 hours, Vienna: ~3 hours, Berlin: ~4 hours, Amsterdam: ~4.5 hours"
     }
   ],
+  "social": {
+    "label": "Follow us and stay in touch",
+    "links": [
+      {
+        "platform": "instagram",
+        "url": "https://instagram.com/festival"
+      },
+      {
+        "platform": "facebook",
+        "url": "https://facebook.com/festival"
+      },
+      {
+        "platform": "youtube",
+        "url": "https://youtube.com/festival"
+      },
+      {
+        "platform": "tiktok",
+        "url": "https://tiktok.com/@festival"
+      },
+      {
+        "platform": "spotify",
+        "url": "https://open.spotify.com/user/festival"
+      },
+      {
+        "platform": "x",
+        "url": "https://x.com/festival"
+      }
+    ]
+  },
   "highlights": [
     {
       "title": "More Than a Festival",
       "description": "This is more than just raving. Spend your days dancing on the beach, sailing across the Adriatic on boat parties, or partying 'til sunrise at Barbarella’s. Or take time to relax under the Croatian sun or explore the town of Tisno, or unwind by the sea. ",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/y6X7SsclLIvmsQkEBok2pw/j-UwjRNxQqz4M4epj_hBtlO1dhb1abK1rsY-3nxmrKtRECbcMACP3yGJmVBvnXmyNfn-dqt2myGoSEuYI3Iey1asncP86dEGtcNvIz3tvQoyjPKGoCKzsHb_k75C5pr7lm87EFlbvYYMSTPEXsCa14xQeojB_r8yvpSnN4z0Xpo/JH2goeu0QMiiyF-Hk8mC8w1n2ffkr_pou7UFgwfy-e8"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/suQMlq3eIw5QJrQgMfIJ_A/VX8FF_e2_Jw1iELbduRAlmfZUCFujvSWckWNjDIuHvPelX1CSurrU4-_AibV_gtX7xgkyNK1mlOC1i8EeA5bxmaj74s21R0Ji9wLzHamRnUVy-YNTHz6KwnZGK-1cRkwJG4cvJ9INZbvGTJFCDtg685nOc0xGzsXfvtNZXlQaNM/iqVOMUhgMW35fvoBZcGS5aI6iVxKAQnMFVz3dIq5nzg"
     },
     {
       "title": "A Global Community",
       "description": "Every year we reunite in this special slice of paradise with a global community of like-minded ravers, all celebrating the music we love. Guided by our “Spread Love” motto, the festival is a welcoming, inclusive space for all ages and backgrounds.",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/rq_Rmx7BG40uI9wBRmlicg/w_1jqFLxAp4ElwzKpeLrQdbDQDXMdChkgJxHhgJbEvcz3xprEg50KOpYvYmmh9IYbEid6OeZua5YSdkgvCS8dkln2Ai770ItegtmJ5Pj_BDU3eTExg6KgiElf7_k0Fic6UGpf5oB4bq1oQHJQN6OS9INjSOfJDQWJnTFWwn-E-k/tWaybBxoK0ui1ibKYbF58m-iluIsTPXWZU9l1rd_GX4"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/yl_S4HlUrvd0VVABUYLyrw/yRCBZEgGRVri-e0zP9fMmMGu5yxGHU4-mG-ADMHaQxfuwLklfRs9gl8NXjDbDRG6Hls6B0XXE4oi5brvW1AKk7qNf8_1XkOObvK54lN0ddZaCw3WwMllt00U-VxHl7PtFbE4Kb43DQYy0iPXswUcjIW_XmWH5OBSNzDRLzweECo/LaIHujCVnePqPTStwrPOy1kOGsvcTxWteKoCCZMAPMM"
     },
     {
       "title": "A Full Spectrum of DnB",
       "description": "With four unique stages just steps apart, you can fully immerse yourself in every corner of the drum & bass spectrum  from liquid and rollers to jungle, jump-up, and neuro. Expect big takeovers from your favourite brands, artists, and labels, all soundtracking your dream week in the sun.",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752084000000/_sOKy5oqNt3U54pGeDYa1A/dok_txnMiYfOkGwcTjn8ewucGJwBxlC2Fp2bfs0_FBsU2UHgfRZODTrUE8tT3RmIBY-ZyWTdMOaUa-cl_6L_bUvKJx8SKr9nixDNP2m9Ks-Xrn8mbzNTngqv1IY81EGf_kHcV5TvjEtA1sMLtQI5gMhQ4Qoh3VIgBz-KV4XFAAk/s-RcgjpbOiTDkX4B0JpR2lFuJdEKMG_aBVolTUedpIo"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752091200000/ChcqNgaBElwWqgtwphk4IA/obDz0hap9AISyuEmTpUE3800uTigHQLl8x_LLSpCms_X0sm--CT-9oiWbUVJpwmhd81T8zt5h4DKV7aIpxMqBNsN9aVnNXZP9EEQM9GTYYbev5ydjEXKGmyW3sLM-Qc1nuqtyX6qimap9LSYaciQgK5IRip93Z5eUNbsYTWrnqI/6yVGs8No9zyL1xVbpZxcmfU_OSMvV0Tt_nJYjAqttYM"
     }
   ],
   "highlightsTitle": "",

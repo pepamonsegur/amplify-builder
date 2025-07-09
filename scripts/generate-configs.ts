@@ -67,6 +67,7 @@ type FestivalConfig = {
   tickets?: Record<string, unknown>;
   oneTicket?: Record<string, unknown>;
   countdown: {
+    target?: string;
     title?: string;
     labels?: unknown;
   };
@@ -269,11 +270,38 @@ async function transformAirtableFieldsToConfig(
   const rawTikTok = extractString(fields['TikTok JSON']);
   const tiktok: unknown = safeParse("TikTok JSON", rawTikTok);
 
-  const countdownRaw = safeParseField<unknown>("Countdown Labels JSON", fields["Countdown Labels JSON"]);
+  
+  const rawTarget = fields['Countdown Target'];
+  console.log('⏳ [Countdown Target RAW]', rawTarget);
+  
+  let countdownTarget: string | undefined = undefined;
+  
+  if (typeof rawTarget === 'string') {
+    countdownTarget = new Date(rawTarget).toISOString();
+  } else if (Array.isArray(rawTarget) && typeof rawTarget[0] === 'string') {
+    countdownTarget = new Date(rawTarget[0]).toISOString();
+  } else if (rawTarget instanceof Date) {
+    countdownTarget = rawTarget.toISOString();
+  } else if (
+    typeof rawTarget === 'object' &&
+    rawTarget !== null &&
+    'date' in rawTarget &&
+    typeof (rawTarget as { date: unknown }).date === 'string'
+  ) {
+    countdownTarget = new Date((rawTarget as { date: string }).date).toISOString();
+  }
 
   function extractString(value: unknown): string {
     if (typeof value === 'string') return value;
     if (Array.isArray(value) && typeof value[0] === 'string') return value[0];
+    if (
+      typeof value === 'object' &&
+      value !== null &&
+      'date' in value &&
+      typeof (value as { date: unknown }).date === 'string'
+    ) {
+      return (value as { date: string }).date;
+    }
     return '';
   }
 
@@ -310,8 +338,9 @@ async function transformAirtableFieldsToConfig(
     tickets: safeParse<Record<string, unknown>>("Tickets JSON", extractString(fields["Tickets JSON"])) as Record<string, unknown> | undefined,
     oneTicket: safeParse<Record<string, unknown>>("One Ticket JSON", extractString(fields["One Ticket JSON"])) as Record<string, unknown> | undefined,
     countdown: {
-      title: (countdownRaw && typeof countdownRaw === 'object' && 'title' in countdownRaw) ? (countdownRaw as { title?: string }).title : undefined,
-      labels: (countdownRaw && typeof countdownRaw === 'object' && 'labels' in countdownRaw) ? (countdownRaw as { labels?: unknown }).labels : undefined,
+      target: countdownTarget,
+      title: normalizeText(fields["Countdown Title"]),
+      labels: safeParseField<unknown>("Countdown Labels JSON", fields["Countdown Labels JSON"]),
     },
     accommodations: safeParse("Accommodations JSON", extractString(fields["Accommodations JSON"])) ?? [],
     transport: safeParse("Transport JSON", extractString(fields["Transport JSON"])),
@@ -404,6 +433,7 @@ async function generateSampleConfig(festival: string): Promise<boolean> {
       tickets: []
     },
     countdown: {
+      target: "",
       title: `Countdown to ${festival.charAt(0).toUpperCase() + festival.slice(1)}`,
       labels: {}
     },

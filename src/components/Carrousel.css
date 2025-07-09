@@ -37,12 +37,10 @@
   text-align: var(--var-title-text-align);
 }
 
-/* 🧭 Swiper slide adaptado */
 .swiper-slide {
   width: auto !important;
-  flex-shrink: 0;
-  overflow: visible;
 }
+
 
 .ArtistCarrousel-textBoxTitle, .TikTokCarrousel-textBoxTitle, .HighlightsCarrousel-textBoxTitle {
   color: var(--color-content);

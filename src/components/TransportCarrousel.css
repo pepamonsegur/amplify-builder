@@ -4,9 +4,6 @@
   padding: 0 1rem;
 }
 
-.swiper {
-  width: 100%;
-}
 
 .transport-carousel .swiper-slide {
   margin-bottom: var(--space-lg);
@@ -27,12 +24,12 @@
   }
 }
 
-.swiper-slide-content {
+/* .swiper-slide-content {
   flex-shrink: 0;
   width: 100%;
   max-width: 320px;
   margin: 0 auto;
-}
+} */
 
 /* Core card layout */
 .transport-card {

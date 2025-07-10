@@ -3,12 +3,13 @@ on:
   workflow_dispatch:
     inputs:
       festival:
-        description: "Specific festival to deploy (leave empty for all)"
+        description: "Festival to deploy"
         required: false
         type: choice
         options:
+          - "all" # All festivals
           - hospitality # Hospitality
-        default: ""
+        default: "all"
   push:
     branches:
       - main
@@ -29,9 +30,9 @@ jobs:
         id: festivals
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if [ -n "${{ github.event.inputs.festival }}" ]; then
-              FESTIVALS="${{ github.event.inputs.festival }}"
-            else
+                      if [ -n "${{ github.event.inputs.festival }}" ] && [ "${{ github.event.inputs.festival }}" != "all" ]; then
+            FESTIVALS="${{ github.event.inputs.festival }}"
+          else
               FESTIVALS=$(find src/festivals -maxdepth 1 -mindepth 1 -type d -not -name template -exec basename {} \; | tr '\n' ' ')
             fi
           else
@@ -55,8 +56,8 @@ jobs:
           if [ -z "$FESTIVALS" ]; then
             echo "festivals=[]" >> $GITHUB_OUTPUT
           else
-            FESTIVALS_JSON=$(echo "$FESTIVALS" | tr ' ' '\n' | jq -R . | jq -s .)
-            echo "festivals=$FESTIVALS_JSON" >> $GITHUB_OUTPUT
+            FESTIVALS_JSON=$(echo "$FESTIVALS" | tr ' ' '\n' | grep -v '^$' | sed 's/^/"/;s/$/"/' | tr '\n' ',' | sed 's/,$//')
+            echo "festivals=[$FESTIVALS_JSON]" >> $GITHUB_OUTPUT
           fi
           
           echo "Festivals to deploy: $FESTIVALS"
@@ -86,16 +87,10 @@ jobs:
       - name: Lint code
         run: npm run lint
 
-      - name: Cache node_modules
-        uses: actions/upload-artifact@v4
-        with:
-          name: node_modules
-          path: node_modules/
-          retention-days: 1
-
   deploy-festival:
     needs: [get-festivals, setup]
     runs-on: ubuntu-latest
+    if: needs.get-festivals.outputs.festivals != '[]'
     strategy:
       matrix:
         festival: ${{ fromJson(needs.get-festivals.outputs.festivals) }}
@@ -112,13 +107,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+          cache: "npm"
 
-      - name: Restore node_modules
-        uses: actions/download-artifact@v4
-        with:
-          name: node_modules
-          path: node_modules/
-
+      - name: Install dependencies
+        run: npm ci
+  
       - name: Deploy festival
         run: |
           FESTIVAL="${{ matrix.festival }}"

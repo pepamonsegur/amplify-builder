@@ -36,9 +36,12 @@ function updateWorkflowDropdown(): void {
 
     // Find the options block under workflow_dispatch
     const optionsRegex = /(options:\n)([\s\S]*?)(\n\s*default:)/m;
-    const dropdownOptions = festivals.map(festival =>
-        `          - ${festival.name} # ${festival.displayName}`
-    ).join('\n');
+    const dropdownOptions = [
+        '          - "all" # All festivals',
+        ...festivals.map(festival =>
+            `          - ${festival.name} # ${festival.displayName}`
+        )
+    ].join('\n');
 
     if (optionsRegex.test(workflowContent)) {
         workflowContent = workflowContent.replace(optionsRegex, `$1${dropdownOptions}$3`);

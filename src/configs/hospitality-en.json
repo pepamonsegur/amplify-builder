@@ -1,6 +1,6 @@
 {
   "hero": {
-    "image": "/assets/hospitality/cf791f84.webp",
+    "image": "/assets/hospitality/c76b908e.webp",
     "logo": "/assets/hospitality/02bbadaa.svg",
     "title": "A Drum & Bass Holiday",
     "subtitle": "",
@@ -19,7 +19,7 @@
     "tickets": [
       {
         "title": "The Beach Club Loyalty Offer • General",
-        "price": "£160",
+        "price": "£160 incl. VAT",
         "oldTitle": "The Beach Club Loyalty Offer",
         "oldPrice": "£150 incl. VAT",
         "soldout": "sold out",

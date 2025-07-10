@@ -59,6 +59,7 @@ export default function SliderWrapper<T>({
           watchOverflow={true}
           observer={true}
           observeParents={true}
+          centerInsufficientSlides={true}
           onSwiper={(swiper) => {
             if (swiperRef) {
               swiperRef.current = swiper;

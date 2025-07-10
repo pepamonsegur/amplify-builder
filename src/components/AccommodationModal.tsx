@@ -42,9 +42,15 @@ export function AccommodationModal({ accommodation, isOpen, onClose, onShopClick
             </div>
             <p className="accommodation-modal-description">{accommodation.description}</p>
             <div className="spacer-md"></div>
-            <Button onClick={onShopClick} href={accommodation.url} className="accommodation-book-btn">
-              Go to shop
-            </Button>
+            {accommodation.url?.trim() && (
+              <Button
+                onClick={onShopClick}
+                href={accommodation.url}
+                className="accommodation-book-btn"
+              >
+                Go to shop
+              </Button>
+            )}
           </div>
         </div>
       

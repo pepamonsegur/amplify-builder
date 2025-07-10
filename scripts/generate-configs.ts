@@ -317,6 +317,13 @@ async function transformAirtableFieldsToConfig(
     return '';
   }
 
+  function extractAttachmentUrl(field: unknown): string | undefined {
+    if (Array.isArray(field) && field.length > 0 && typeof field[0]?.url === 'string') {
+      return field[0].url;
+    }
+    return undefined;
+  }
+
   return {
     hero: {
       image: getUrl(fields["Hero Image"]?.[0]) ?? '',
@@ -337,7 +344,7 @@ async function transformAirtableFieldsToConfig(
     oneTicket: safeParse<Record<string, unknown>>("One Ticket JSON", extractString(fields["One Ticket JSON"])) as Record<string, unknown> | undefined,
     countdown: {
       target: countdownTarget,
-      title: normalizeText(fields["Countdown Title"]),
+      title: normalizeText(fields["Countdown Title"]) || undefined,
       labels: safeParseField<unknown>("Countdown Labels JSON", fields["Countdown Labels JSON"]),
     },
     accommodations: safeParse("Accommodations JSON", extractString(fields["Accommodations JSON"])) ?? [],
@@ -358,7 +365,7 @@ async function transformAirtableFieldsToConfig(
     seo: {
       title: normalizeText(fields["SEO Title"]),
       description: normalizeText(fields["SEO Description"]),
-      image: getUrl(fields["SEO Image"]?.[0]) ?? '',
+      image: extractAttachmentUrl(fields["ogImageUrl"]) ?? '',
       themeColor: normalizeText(fields["Theme Color"]),
       robots: normalizeText(fields["Robots"]),
       canonicalUrl: normalizeText(fields["Canonical URL"]),

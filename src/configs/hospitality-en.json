@@ -18,11 +18,10 @@
     "title": "Tickets",
     "tickets": [
       {
-        "title": "The Beach Club Loyalty Offer • General",
-        "price": "£160 incl. VAT",
-        "oldTitle": "The Beach Club Loyalty Offer",
-        "oldPrice": "£150 incl. VAT",
-        "soldout": "sold out",
+        "title": "The Beach Club Loyalty Offer",
+        "price": "£150 incl. VAT",
+        "oldTitle": "The Beach Club Loyalty Offer • General",
+        "oldPrice": "£160 incl. VAT",
         "cta": "Get ticket",
         "url": "https://vivenu.com/event/hospitality-on-the-beach-r2o8zq?useEmbed=true.",
         "tooltip": "Includes all 7 days of the festival",
@@ -34,9 +33,8 @@
   },
   "countdown": {
     "target": "2026-06-30T00:00:00.000Z",
-    "title": "",
+    "title": "Get ready for your D&B holiday",
     "labels": {
-      "title": "Get ready for your D&B holiday",
       "labels": {
         "days": "Days",
         "hours": "Hours",
@@ -48,20 +46,20 @@
   "accommodations": [
     {
       "title": "Hotel Miran",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752105600000/JEg6ZMc80NCITziDAfyrvw/wK3oePwnzeAKaKOUaNaglB57aOomzBEVHAalLIIuo3YnW4Jv6xPZy8aSQuI-o-nl0QmRzW9bz0QKELCBUUbqUOcEWDwE15TpaPwNWVxMnvG0-XXHHk0Lrn_FhycLZhYnl1sgXKxazPow11Zqcu1fzg/CwU3ZeNMp86IiK6qqHuCY5w--3u4vsxd3k5AO6BcLtc",
+      "image": "https://i.imgur.com/r31WlwM.png",
       "distance": "12 min to festival site",
       "price": "Starting from £157 night",
       "description": "Official Hospitality On The Beach accommodation. Hotel Miran features two swimming pools, a private beach, Hospitality resident DJs + more. There are also 3 person Beach Cabin’s available, amongst other options. Address: Hotel Miran Pirovac, Zagrebačka ul, 22133, Pirovac. Purchase in full or via payment plan."
     },
     {
       "title": "The Garden Resort",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752105600000/VUrGK-X82rjJ1fAsZFCi7g/GZxU6hQr2AS1N8eAPTRzZCOmj8UtL9TQ3E6ht3M1aDSaG_eotK0ltGyLqx8PpTix8nHR2Vny_A_C3-ZPwRxgx-tfKUUrFGmAhlmcp0kQ43gC-oX-TXnUaQk297mDG4vfOyAZPaSX0BOwmOXDHamNyQ/G5elWlq9pTNebll5oPRwJUXnUzWS8egDhyLY7yGd4zI",
+      "image": "https://i.imgur.com/ylK5BoW.png",
       "distance": "On-site",
-      "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels!  This will be onsale later this year!"
+      "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels! This will be onsale later this year!"
     },
     {
       "title": "Off-site Accommodation",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752105600000/rILmuSAnrQ7hP43xXH-dpQ/zPRlbWMtXS-noz532uAFiP93lnhfHLZEjlNGKBy4SLqfPldUTsMG8dKewd1A1Hd26SIGll5b8BtPp4DpaJym6jAPGdw0o1w3EWf5_VhVWqFkdf8Uiur6AYNdXbVhkBgmcT438RNmsD84NFDYsqGCcA/1ZUrWDAMHupX5sicLe5Nll6Lu7Oz7BddRgbko6xleeM",
+      "image": "https://i.imgur.com/OaQXiQk.png",
       "distance": "Off-site",
       "description": "There are also a great range of local accommodation options including apartments and villas available via The Garden site team. More information will follow."
     }
@@ -170,16 +168,6 @@
       "question": "How can I get in contact if I have more questions?",
       "answer": "Feel free to email us with any question: [info@hospitalityonthebeach.com](http://info@hospitalityonthebeach.com/)\n",
       "order": 10
-    },
-    {
-      "question": "What is the best route to get to HOTB?",
-      "answer": "Tisno is accessible via several airports, meaning more frequent and affordable journey options from whatever your destination! Zadar is the nearest airport (45 mins), followed by Split (90 mins) and Zagreb (4 hours). These journey times are for the highway route and will take a little longer by bus or coach. We recommend leaving 2 hrs for Split and 1.5 hrs for Zadar transfers. Alternatively you can arrange your own travel via local taxis or bus services. We recommend booking this in advance for ease.\n",
-      "order": 12
-    },
-    {
-      "question": "Who performs at Hospitality on the Beach?",
-      "answer": "EXPERIENCE A DRUM & BASS HOLIDAY LIKE NO OTHER\n\nHospitality On The Beach features a wide range of drum & bass artists. Some of the performers have included Camo & Krooked, Danny Byrd, Hybrid Minds, Kings of the Rollers, Netsky, P Money, S.P.Y., and Serum. Other artists include A.M.C, Alix Perez, DJ Marky, Fabio & Grooverider, Flava D, Lens, LTJ Bukem, Metrik, and Sub Focus.\n",
-      "order": 13
     }
   ],
   "artistSlider": {
@@ -231,7 +219,7 @@
     },
     {
       "title": "A Full Spectrum of DnB",
-      "description": "With four unique stages just steps apart, you can fully immerse yourself in every corner of the drum & bass spectrum  from liquid and rollers to jungle, jump-up, and neuro. Expect big takeovers from your favourite brands, artists, and labels, all soundtracking your dream week in the sun.",
+      "description": "With four unique stages just steps apart, you can fully immerse yourself in every corner of the drum & bass spectrum from liquid and rollers to jungle, jump-up, and neuro. Expect big takeovers from your favourite brands, artists, and labels, all soundtracking your dream week in the sun.",
       "image": "/assets/hospitality/0dbb1502.webp"
     }
   ],
@@ -243,13 +231,13 @@
     },
     {
       "label": "Cookies",
-      "url": "https://hospitalityfestival.com/cookies?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
+      "url": "cookie banner"
     }
   ],
   "seo": {
     "title": "",
     "description": "",
-    "image": "",
+    "image": "/assets/hospitality/ec602dcb.webp",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

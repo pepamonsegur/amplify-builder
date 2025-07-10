@@ -31,6 +31,8 @@ export type Ticket = {
 export type TicketCarouselProps = {
   title: string;
   price: string;
+  oldTitle?: string;
+  oldPrice?: string;
   cta: string;
   tickets: Ticket[];
 };

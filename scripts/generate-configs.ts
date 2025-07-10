@@ -352,10 +352,6 @@ async function transformAirtableFieldsToConfig(
       subtitle: normalizeText(fields["Artist Slider Subtitle"]),
       artists: artistSlider,
     },
-    fontFamily: {
-      name: normalizeText(fields["Font Family"]),
-      weights: normalizeText(fields["Font Weights"]),
-    },
     infoBlocks: safeParse("Info Block JSON", extractString(fields["Info Block JSON"])) || [],
     social: safeParse("Social JSON", extractString(fields["Social JSON"])),
     highlights: parsedHighlights,

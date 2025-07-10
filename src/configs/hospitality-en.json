@@ -8,7 +8,7 @@
     "ctaLabelSecondary": "How to get there",
     "ctaLink": "#tickets",
     "ctaLinkSecondary": "#map",
-    "logoMobile": "/assets/hospitality/d526f5c5.svg",
+    "logoMobile": "/assets/hospitality/04c0928f.webp",
     "festivalName": "Hospitality on The Beach",
     "festivalDates": "30 - 6 Jul 2026",
     "festivalLocation": "Tisno, Croatia"
@@ -33,7 +33,7 @@
   },
   "countdown": {
     "target": "2026-06-30T00:00:00.000Z",
-    "title": "Get ready for your D&B holiday",
+    "title": "Get ready for your DNB holiday",
     "labels": {
       "labels": {
         "days": "Days",

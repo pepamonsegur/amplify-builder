@@ -3,10 +3,18 @@ import type { ReactNode } from "react";
 import { COOKIE_KEY, defaultPreferences, type CookiePreferences } from "./CookieConsentTypes";
 import { CookieConsentContext } from "./CookieConsentContext";
 
+declare global {
+  interface Window {
+    dataLayer: Record<string, unknown>[];
+  }
+}
+
 export function CookieConsentProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState<CookiePreferences>(defaultPreferences);
   const [visible, setVisible] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+
+
 
   useEffect(() => {
     const saved = localStorage.getItem(COOKIE_KEY);
@@ -27,6 +35,21 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(COOKIE_KEY, JSON.stringify(preferences));
     setVisible(false);
     setShowSettings(false);
+  
+    const payload = {
+      event: "cookie_consent_update",
+      consent: {
+        preferences: {
+          marketing: preferences.marketing,
+          analytics: preferences.analytics,
+          personalization: preferences.personalization,
+        }
+      }
+    };
+  
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
+    
   };
 
   const acceptAll = () => {

@@ -120,6 +120,11 @@
   position: relative;
 }
 
+.hero-mobile .floatingPillContainer {
+  background: transparent;  
+  box-shadow: none;
+}
+
 .hero-mobile .logoBox {
   position: absolute;
   top: 40%;

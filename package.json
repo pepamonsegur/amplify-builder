@@ -10,6 +10,7 @@
     "build:hospitality": "tsc -b && SITE_NAME=hospitality vite build",
     "generate-configs": "tsx scripts/generate-configs.ts --all",
     "generate-configs:hospitality": "SITE_NAME=hospitality tsx scripts/generate-configs.ts",
+    "update-workflow": "tsx scripts/update-workflow.ts",
     "lint": "eslint .",
     "preview": "vite preview",
     "type-check": "tsc --noEmit"
@@ -26,6 +27,7 @@
     "react-helmet-async": "^2.0.5",
     "react-leaflet": "^4.2.1",
     "react-router-dom": "^7.6.2",
+    "sharp": "^0.34.3",
     "swiper": "^11.2.8"
   },
   "devDependencies": {

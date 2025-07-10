@@ -3,6 +3,7 @@ import { writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'fs'
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
+import { AssetManager } from './asset-manager.js';
 
 dotenv.config();
 
@@ -179,7 +180,6 @@ async function fetchAirtableConfig(festival: string, lang: string = 'en'): Promi
     }
 
     const fields = records[0].fields;
-    console.log(`🧾 Raw Airtable fields for ${nodeId}:`, fields);
     if (!isAirtableFields(fields)) {
       console.error('❌ Invalid fields format received from Airtable');
       return null;
@@ -249,8 +249,7 @@ async function transformAirtableFieldsToConfig(
     };
   });
 
-  const faqUrl = `https://api.airtable.com/v0/${baseId}/FAQ?sort[0][field]=faq_order&sort[0][direction]=asc`;  
-  console.log(`📤 Fetching FAQs with URL: ${faqUrl}`);
+  const faqUrl = `https://api.airtable.com/v0/${baseId}/FAQ?sort[0][field]=faq_order&sort[0][direction]=asc`;
 
   const faqRes = await axios.get(faqUrl, {
     headers: {
@@ -272,7 +271,6 @@ async function transformAirtableFieldsToConfig(
 
   
   const rawTarget = fields['Countdown Target'];
-  console.log('⏳ [Countdown Target RAW]', rawTarget);
   
   let countdownTarget: string | undefined = undefined;
   
@@ -351,10 +349,6 @@ async function transformAirtableFieldsToConfig(
       title: normalizeText(fields["Artist Slider Title"]),
       subtitle: normalizeText(fields["Artist Slider Subtitle"]),
       artists: artistSlider,
-    },
-    fontFamily: {
-      name: normalizeText(fields["Font Family"]),
-      weights: normalizeText(fields["Font Weights"]),
     },
     infoBlocks: safeParse("Info Block JSON", extractString(fields["Info Block JSON"])) || [],
     social: safeParse("Social JSON", extractString(fields["Social JSON"])),
@@ -495,12 +489,33 @@ async function generateConfig(festival: string, lang: string = 'en'): Promise<bo
   console.log(`📦 Generating config for ${festival}-${lang}...`);
   
   if (hasAirtableConfig) {
-    const config = await fetchAirtableConfig(festival, lang);
-    console.log(`🧩 Final config object for ${festival}-${lang}:`, config);
+    let config = await fetchAirtableConfig(festival, lang);
     
     if (!config) {
       console.error(`❌ Failed to generate config for ${festival}-${lang}`);
       return false;
+    }
+
+    const assetManager = new AssetManager(festival);
+    
+    const urls = assetManager.extractUrlsFromConfig(config);
+    console.log(`🔍 Found ${urls.length} Airtable URLs in config`);
+    
+    if (urls.length > 0) {
+      console.log(`📥 Processing static assets for ${festival}...`);
+      const urlMappings = await assetManager.processUrls(urls);
+      
+      if (Object.keys(urlMappings).length > 0) {
+        console.log(`🔄 Replacing URLs in config...`);
+        const updatedConfig = assetManager.replaceUrlsInConfig(config, urlMappings);
+        
+        const stats = assetManager.getStats();
+        console.log(`📊 Asset stats: ${stats.totalFiles} files, ${(stats.totalSize / 1024 / 1024).toFixed(1)}MB total`);
+        
+        config = updatedConfig;
+      }
+      
+      assetManager.cleanupOrphanedFiles();
     }
 
     const configsDir = join(__dirname, '..', 'src', 'configs');

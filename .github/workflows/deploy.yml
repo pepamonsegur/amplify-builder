@@ -1,0 +1,232 @@
+name: Deploy Nodes
+on:
+  workflow_dispatch:
+    inputs:
+      festival:
+        description: "Specific festival to deploy (leave empty for all)"
+        required: false
+        type: choice
+        options:
+          - hospitality # Hospitality
+        default: ""
+  push:
+    branches:
+      - main
+      - develop
+      
+jobs:
+  get-festivals:
+    runs-on: ubuntu-latest
+    outputs:
+      festivals: ${{ steps.festivals.outputs.festivals }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Get festivals to deploy
+        id: festivals
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ -n "${{ github.event.inputs.festival }}" ]; then
+              FESTIVALS="${{ github.event.inputs.festival }}"
+            else
+              FESTIVALS=$(find src/festivals -maxdepth 1 -mindepth 1 -type d -not -name template -exec basename {} \; | tr '\n' ' ')
+            fi
+          else
+            CHANGED_FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null || echo "")
+            if [ -z "$CHANGED_FILES" ]; then
+              FESTIVALS=$(find src/festivals -maxdepth 1 -mindepth 1 -type d -not -name template -exec basename {} \; | tr '\n' ' ')
+            else
+              ALL_FESTIVALS=$(find src/festivals -maxdepth 1 -mindepth 1 -type d -not -name template -exec basename {} \;)
+              RELEVANT_FESTIVALS=""
+              
+              for festival in $ALL_FESTIVALS; do
+                if echo "$CHANGED_FILES" | grep -q "src/festivals/$festival\|src/components\|src/design-system"; then
+                  RELEVANT_FESTIVALS="$RELEVANT_FESTIVALS $festival"
+                fi
+              done
+              
+              FESTIVALS=$(echo "$RELEVANT_FESTIVALS" | xargs)
+            fi
+          fi
+          
+          if [ -z "$FESTIVALS" ]; then
+            echo "festivals=[]" >> $GITHUB_OUTPUT
+          else
+            FESTIVALS_JSON=$(echo "$FESTIVALS" | tr ' ' '\n' | jq -R . | jq -s .)
+            echo "festivals=$FESTIVALS_JSON" >> $GITHUB_OUTPUT
+          fi
+          
+          echo "Festivals to deploy: $FESTIVALS"
+
+  setup:
+    needs: get-festivals
+    runs-on: ubuntu-latest
+    if: needs.get-festivals.outputs.festivals != '[]'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run type-check
+
+      - name: Lint code
+        run: npm run lint
+
+      - name: Cache node_modules
+        uses: actions/upload-artifact@v4
+        with:
+          name: node_modules
+          path: node_modules/
+          retention-days: 1
+
+  deploy-festival:
+    needs: [get-festivals, setup]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        festival: ${{ fromJson(needs.get-festivals.outputs.festivals) }}
+      fail-fast: false
+    env:
+      AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Restore node_modules
+        uses: actions/download-artifact@v4
+        with:
+          name: node_modules
+          path: node_modules/
+
+      - name: Deploy festival
+        run: |
+          FESTIVAL="${{ matrix.festival }}"
+          echo "🚀 Deploying festival: $FESTIVAL"
+          
+          FIREBASE_PROJECT="amplify-$FESTIVAL"
+          
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            ENVIRONMENT="production"
+            SITE_SUFFIX=""
+          elif [ "${{ github.ref }}" = "refs/heads/develop" ]; then
+            ENVIRONMENT="staging"
+            SITE_SUFFIX="-staging"
+          else
+            echo "❌ Error: Deployment only allowed from main or develop branches"
+            exit 1
+          fi
+          
+          BASE_SITE_NAME="$FESTIVAL"
+          FIREBASE_SITE_NAME="$FESTIVAL-node$SITE_SUFFIX"
+          
+          echo "✅ Environment configured for $FESTIVAL"
+          echo "🌐 Site: $FIREBASE_SITE_NAME"
+          echo "📁 Project: $FIREBASE_PROJECT"
+          echo "🏭 Environment: $ENVIRONMENT"
+          
+          echo "Building $BASE_SITE_NAME..."
+          npm run build:$BASE_SITE_NAME
+          
+          if [ $? -eq 0 ]; then
+            echo "✅ Build completed for $BASE_SITE_NAME"
+          else
+            echo "❌ Build failed for $BASE_SITE_NAME"
+            exit 1
+          fi
+          
+          BUILD_DIR="dist/$BASE_SITE_NAME"
+          if [ ! -d "$BUILD_DIR" ]; then
+            echo "❌ Error: Build output not found for $BASE_SITE_NAME"
+            exit 1
+          fi
+          
+          if [ ! -f "$BUILD_DIR/index.html" ]; then
+            echo "❌ Error: Build output incomplete for $BASE_SITE_NAME (missing index.html)"
+            exit 1
+          fi
+          
+          echo "✅ Build verified for $BASE_SITE_NAME"
+          
+          cat > firebase.json << EOF
+          {
+            "hosting": [
+              {
+                "target": "$FIREBASE_SITE_NAME",
+                "public": "dist/$BASE_SITE_NAME",
+                "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+                "i18n": {
+                  "root": "/"
+                },
+                "rewrites": [
+                  {
+                    "source": "**",
+                    "destination": "/index.html"
+                  }
+                ]
+              }
+            ]
+          }
+          EOF
+          
+          echo "Generated firebase.json for target: $FIREBASE_SITE_NAME"
+          
+          curl -sL https://firebase.tools | bash
+          firebase --version
+          
+          echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > /tmp/firebase-service-account.json
+          chmod 600 /tmp/firebase-service-account.json
+          echo "✅ Firebase service account configured"
+          
+          export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-service-account.json
+          firebase hosting:sites:create $FIREBASE_SITE_NAME --project $FIREBASE_PROJECT || echo "Site already exists"
+          
+          firebase target:apply hosting $FIREBASE_SITE_NAME $FIREBASE_SITE_NAME --project $FIREBASE_PROJECT
+          
+          firebase deploy --only hosting:$FIREBASE_SITE_NAME --project $FIREBASE_PROJECT
+          
+          rm -f /tmp/firebase-service-account.json
+          
+          echo "✅ Site '$FIREBASE_SITE_NAME' deployed successfully!"
+          echo "🌐 Site: $FIREBASE_SITE_NAME"
+          echo "📁 Project: $FIREBASE_PROJECT"
+          echo "🏭 Environment: $ENVIRONMENT"
+
+          if [ -n "${{ secrets.SLACK_WEBHOOK_URL }}" ]; then
+            curl -s -X POST -H 'Content-type: application/json' \
+              --data "{
+                \"text\": \"🚀 *Deployment Successful*\n*Festival:* $FESTIVAL\n*Environment:* $ENVIRONMENT\n*Branch:* ${{ github.ref_name }}\n*URL:* https://$FIREBASE_SITE_NAME.web.app\n*Triggered by:* ${{ github.actor }}\"
+              }" \
+              ${{ secrets.SLACK_WEBHOOK_URL }}
+          fi
+
+      - name: Notify Slack - Failure
+        if: failure()
+        run: |
+          if [ -n "${{ secrets.SLACK_WEBHOOK_URL }}" ]; then
+            curl -s -X POST -H 'Content-type: application/json' \
+              --data "{
+                \"text\": \"❌ *Deployment Failed*\n*Festival:* ${{ matrix.festival }}\n*Environment:* ${{ github.ref == 'refs/heads/main' && 'Production' || 'Staging' }}\n*Branch:* ${{ github.ref_name }}\n*Job:* https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\n*Triggered by:* ${{ github.actor }}\"
+              }" \
+              ${{ secrets.SLACK_WEBHOOK_URL }}
+          fi

@@ -1,14 +1,14 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/XOJUN3DnqaowX12RopG9aA/mgKFGZ7SOV27m6c6qeJcl8WWuEUxhG_g0R25ln0oFYPOGPyad3M8elp1BNrxAaE-GY7IfNckcgo2AdsG5OUWQVTXPrZ8Ztti3RZgrcfwmJzfFy-6Go__2h7u7wui_8wFE1jxyD694pPw80Q9D_rzwA/KoSks7Bayh7NO2u8Tv_jsoCaMUB7_rqd3xjHAIrLf-M",
-    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/6KYeNiSodqniuKidnKCJbA/1eOdL2wld2X_of98Bm-k9rxAZ_Pj3oD8ciKwiWpldreVyuU9PfX_UrVAzE3Gy8dNm5SVFLSzKM5U2McdIAVLX6nEuCDwzGAotnC4GJD_qeFA-RqQCuNagjzw_NWvJs3pmU4MkT2Ewj8xfZsuPftBgg/BCNgQxYRuQFRJVTiQDrDVrVARWOmp2cRp3vcEpDKTq8",
+    "image": "/assets/template/4cbc481f.webp",
+    "logo": "/assets/template/ca7cea6b.webp",
     "title": "Your Sound Adventure Starts Here – Grab Your Full Pass to Festival",
     "subtitle": "Tickets on sale from €69.99. Until 27/05 or end of stock.",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "Full LineUp",
     "ctaLink": "http://www.google.com",
     "ctaLinkSecondary": "http://www.google.com",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/v2xpCpVmpt2fs2EzkKUadg/YhTkdY_aVYhwUc30klgqgP6mZxb6q6OLwSv39tPQJ1uAjJ3CeHQPxz9oqD6WwMsapw08DtQlf_X2d0-_qFPSBO9MGtTb0xZDFCo7WOJzgTn3A2Ju5sOYGUV9yFqNJ0ptKPDS0F08XNgBvgMn-6g9SOywIZKckA6QkWhsd3zzgSs/vlHM6mHHAXiq6jCYomZthYTx_qkhs5fOR8pwsqmSWaY",
+    "logoMobile": "/assets/template/4a2ad5c4.webp",
     "festivalName": "Festival.com",
     "festivalDates": "11 - 24 Aug",
     "festivalLocation": "Buenos Aires"
@@ -152,11 +152,6 @@
       "order": 10
     },
     {
-      "question": "Do you offer carer tickets?",
-      "answer": "We do. Please email us at info@hospitalityonthebeach.com with proof of you requiring assistance and the name + email of your carer.\n",
-      "order": 11
-    },
-    {
       "question": "What is the best route to get to HOTB?",
       "answer": "Tisno is accessible via several airports, meaning more frequent and affordable journey options from whatever your destination! Zadar is the nearest airport (45 mins), followed by Split (90 mins) and Zagreb (4 hours). These journey times are for the highway route and will take a little longer by bus or coach. We recommend leaving 2 hrs for Split and 1.5 hrs for Zadar transfers. Alternatively you can arrange your own travel via local taxis or bus services. We recommend booking this in advance for ease.\n",
       "order": 12
@@ -174,43 +169,39 @@
       {
         "name": "Mora",
         "genre": "Reggaeton",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/SHiVgs1E5etxnDM9kIfmUQ/bKcSkEK7-nj6N9dwBOA0ZKIeSDzS0V5ibQtXS2Qg2fbaLM7oXru77d8UTObwK4Gf9bCxc0luB7LlLxwveOgRkUmCJtFma3lKJNkDHL8rwnFGIu2liRHVLLdEbuNUpMAOgQWWCvl8_xjgHTJLRXj5rQ/wmAgTaqhE8o6OpapfH1uSbhUubqJGO4Ru1Gvr3xT3p0"
+        "image": "/assets/template/5180319b.webp"
       },
       {
         "name": "Fred Again",
         "genre": "Electronic",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/SHiVgs1E5etxnDM9kIfmUQ/bKcSkEK7-nj6N9dwBOA0ZKIeSDzS0V5ibQtXS2Qg2fbaLM7oXru77d8UTObwK4Gf9bCxc0luB7LlLxwveOgRkUmCJtFma3lKJNkDHL8rwnFGIu2liRHVLLdEbuNUpMAOgQWWCvl8_xjgHTJLRXj5rQ/wmAgTaqhE8o6OpapfH1uSbhUubqJGO4Ru1Gvr3xT3p0"
+        "image": "/assets/template/5180319b.webp"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/sc3cR24aGtfOMn4hv98hHg/aMdwg1Bby7VioVi8ivEsji7hyRSqXIFki7MvLEdsF9YT456JUuIiBtxl0Gm7rGXK5Y3Plr6N1KW9uC8TrwCOjGqAcQMmzvljNYdlJdJTNy7tGnf2tv55PMMNFdllI3O58IpsVkrzIdCuWpuuKW4S5xJgWVz4st0smDOjMneWvqI/vhurJoY96IK03bZdmLjccARVQPboOGoLNrZhbgJeVJc"
+        "image": "/assets/template/d55d6c1c.webp"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/sc3cR24aGtfOMn4hv98hHg/aMdwg1Bby7VioVi8ivEsji7hyRSqXIFki7MvLEdsF9YT456JUuIiBtxl0Gm7rGXK5Y3Plr6N1KW9uC8TrwCOjGqAcQMmzvljNYdlJdJTNy7tGnf2tv55PMMNFdllI3O58IpsVkrzIdCuWpuuKW4S5xJgWVz4st0smDOjMneWvqI/vhurJoY96IK03bZdmLjccARVQPboOGoLNrZhbgJeVJc"
+        "image": "/assets/template/d55d6c1c.webp"
       },
       {
         "name": "Peggy Gou",
         "genre": "House",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/SHiVgs1E5etxnDM9kIfmUQ/bKcSkEK7-nj6N9dwBOA0ZKIeSDzS0V5ibQtXS2Qg2fbaLM7oXru77d8UTObwK4Gf9bCxc0luB7LlLxwveOgRkUmCJtFma3lKJNkDHL8rwnFGIu2liRHVLLdEbuNUpMAOgQWWCvl8_xjgHTJLRXj5rQ/wmAgTaqhE8o6OpapfH1uSbhUubqJGO4Ru1Gvr3xT3p0"
+        "image": "/assets/template/5180319b.webp"
       },
       {
         "name": "Bizarrap",
         "genre": "Trap",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/SHiVgs1E5etxnDM9kIfmUQ/bKcSkEK7-nj6N9dwBOA0ZKIeSDzS0V5ibQtXS2Qg2fbaLM7oXru77d8UTObwK4Gf9bCxc0luB7LlLxwveOgRkUmCJtFma3lKJNkDHL8rwnFGIu2liRHVLLdEbuNUpMAOgQWWCvl8_xjgHTJLRXj5rQ/wmAgTaqhE8o6OpapfH1uSbhUubqJGO4Ru1Gvr3xT3p0"
+        "image": "/assets/template/5180319b.webp"
       },
       {
         "name": "The Blessed Madonna",
         "genre": "Techno",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/SHiVgs1E5etxnDM9kIfmUQ/bKcSkEK7-nj6N9dwBOA0ZKIeSDzS0V5ibQtXS2Qg2fbaLM7oXru77d8UTObwK4Gf9bCxc0luB7LlLxwveOgRkUmCJtFma3lKJNkDHL8rwnFGIu2liRHVLLdEbuNUpMAOgQWWCvl8_xjgHTJLRXj5rQ/wmAgTaqhE8o6OpapfH1uSbhUubqJGO4Ru1Gvr3xT3p0"
+        "image": "/assets/template/5180319b.webp"
       }
     ]
-  },
-  "fontFamily": {
-    "name": "",
-    "weights": ""
   },
   "infoBlocks": [],
   "social": {
@@ -257,6 +248,6 @@
     "canonicalUrl": ""
   },
   "gtm": {
-    "id": ""
+    "id": "xxxxxx"
   }
 }

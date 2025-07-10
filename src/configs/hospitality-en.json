@@ -1,40 +1,34 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/z51_TfdbC0al7eHrqTABKQ/hGQfaE3SZR0mQjk3SnAJSTBrjYMx5zhlYIwMybgr0db_y-TkmfMzgTofOS-47ZWpue9PL8ow3S-KyK79b9L8bZ8EZK5PLqRjYLLuRvJodf_4e1lhlAd9ux2J3FSgtFZOEB89TGP_UfgQiMI4Rxhdyw/hIlBZC1zHWO0Bz8b8em45wRkI9AD99SZu1hcO2RawwM",
-    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/vAoPnfRUcdvTm6yMqwna2Q/dWw28UugMzr0KkWunarDZo1-AbCUDzUNQbT4AGnsZplJWRwQKMfg1Twv6z_ibtEYurbHL_dIImcAEWP2HywB5cUN4hn7cVXiqK8UBc968zn_MWlpTnMO-XCUz_ZFink46GlXRVs6zWzT75z8y9PYFw/Pn2-TynubUVRVBdozb8JtYdWjlUWfROVI8vI4eaB9TI",
+    "image": "/assets/hospitality/c76b908e.webp",
+    "logo": "/assets/hospitality/02bbadaa.svg",
     "title": "A Drum & Bass Holiday",
     "subtitle": "",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "How to get there",
     "ctaLink": "#tickets",
     "ctaLinkSecondary": "#map",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/Kvg5HwgWIpRTeyarthk0SA/ip7yGoAbUUettJshDuMfpLCds4-PySBMqMesWvrVG7apyOAEQoUrllqpB9WMGnur7Uvm1clNlbWUlZZxGSQGm47VScWaLkzUwB0jOLQlGDIve7l7PSWgUiZ3mlL-RJ5rvNUSTLzJNCWUvQRpDCDtNA/nSms8Pe7CUAnkO2cIwkiQUtfdEVT1w5gZ210vyUU02Q",
+    "logoMobile": "/assets/hospitality/d526f5c5.svg",
     "festivalName": "Hospitality on The Beach",
     "festivalDates": "30 - 6 Jul 2026",
     "festivalLocation": "Tisno, Croatia"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/j54RIQyg7LecLHg43ZZIOQ/onW8-3s_ipFNZIFwsXZ7WEgEGt5YXqBzYJwEocpQWk0dqJnK9KWijsPsZKXV1DnNy1lwNSU0Vg3jM2_-NwD7cFgfnotB6EX5sJPabkR84iDLLpQ-Q5YoaGv4sq8aV6rzwTxnfmBlj4EIiAqlsnUaJx0jQuAks-e3e2IhTH4vqZA/Z-TaTWRuUQdIvYYCAVhGaK3GzN9LJ3mrsYEkiUgvpLs",
+  "favicon": "/assets/hospitality/c49f9b8b.svg",
   "tickets": {
     "title": "Tickets",
     "tickets": [
       {
-        "title": "'The Beach Club' Loyalty Offer",
-        "price": "£150 incl. VAT",
+        "title": "The Beach Club Loyalty Offer • General",
+        "price": "£160 incl. VAT",
+        "oldTitle": "The Beach Club Loyalty Offer",
+        "oldPrice": "£150 incl. VAT",
+        "soldout": "sold out",
         "cta": "Get ticket",
         "url": "https://vivenu.com/event/hospitality-on-the-beach-r2o8zq?useEmbed=true.",
         "tooltip": "Includes all 7 days of the festival",
-        "payment": "Payment plans available from £14.55pp/per month!",
+        "payment": "Payment plans available from £13.64pp/per month! Payment plan price will appear after account has been created.",
         "description": "Includes all 7 days of the festival. Boat & Afterparties not included.",
         "descriptionExtra": "With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro soundtracked by all your favourite artists."
-      },
-      {
-        "title": "1st Release - Group Of 5 Offer - Presale",
-        "price": "£150 incl. VAT",
-        "cta": "Get ticket",
-        "url": "https://vivenu.com/event/hospitality-on-the-beach-r2o8zq?useEmbed=true.",
-        "payment": "Payment plans available from £13.64pp/per month!",
-        "description": "Includes all 7 days of the festival. Boat & Afterparties not included.",
-        "descriptionExtra": "Group saves £50!"
       }
     ]
   },
@@ -57,22 +51,19 @@
       "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752105600000/JEg6ZMc80NCITziDAfyrvw/wK3oePwnzeAKaKOUaNaglB57aOomzBEVHAalLIIuo3YnW4Jv6xPZy8aSQuI-o-nl0QmRzW9bz0QKELCBUUbqUOcEWDwE15TpaPwNWVxMnvG0-XXHHk0Lrn_FhycLZhYnl1sgXKxazPow11Zqcu1fzg/CwU3ZeNMp86IiK6qqHuCY5w--3u4vsxd3k5AO6BcLtc",
       "distance": "12 min to festival site",
       "price": "Starting from £157 night",
-      "description": "Official Hospitality On The Beach accommodation. Hotel Miran features two swimming pools, a private beach, Hospitality resident DJs + more. There are also 3 person Beach Cabin’s available, amongst other options. Address: Hotel Miran Pirovac, Zagrebačka ul, 22133, Pirovac. Purchase in full or via payment plan.",
-      "url": "https://shop.hospitalityonthebeach.com/offsite"
+      "description": "Official Hospitality On The Beach accommodation. Hotel Miran features two swimming pools, a private beach, Hospitality resident DJs + more. There are also 3 person Beach Cabin’s available, amongst other options. Address: Hotel Miran Pirovac, Zagrebačka ul, 22133, Pirovac. Purchase in full or via payment plan."
     },
     {
       "title": "The Garden Resort",
       "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752105600000/VUrGK-X82rjJ1fAsZFCi7g/GZxU6hQr2AS1N8eAPTRzZCOmj8UtL9TQ3E6ht3M1aDSaG_eotK0ltGyLqx8PpTix8nHR2Vny_A_C3-ZPwRxgx-tfKUUrFGmAhlmcp0kQ43gC-oX-TXnUaQk297mDG4vfOyAZPaSX0BOwmOXDHamNyQ/G5elWlq9pTNebll5oPRwJUXnUzWS8egDhyLY7yGd4zI",
       "distance": "On-site",
-      "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels!  This will be onsale later this year!",
-      "url": "https://shop.hospitalityonthebeach.com/offsite"
+      "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels!  This will be onsale later this year!"
     },
     {
       "title": "Off-site Accommodation",
       "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752105600000/rILmuSAnrQ7hP43xXH-dpQ/zPRlbWMtXS-noz532uAFiP93lnhfHLZEjlNGKBy4SLqfPldUTsMG8dKewd1A1Hd26SIGll5b8BtPp4DpaJym6jAPGdw0o1w3EWf5_VhVWqFkdf8Uiur6AYNdXbVhkBgmcT438RNmsD84NFDYsqGCcA/1ZUrWDAMHupX5sicLe5Nll6Lu7Oz7BddRgbko6xleeM",
       "distance": "Off-site",
-      "description": "There are also a great range of local accommodation options including apartments and villas available via The Garden site team. More information will follow.",
-      "url": "https://shop.hospitalityonthebeach.com/offsite"
+      "description": "There are also a great range of local accommodation options including apartments and villas available via The Garden site team. More information will follow."
     }
   ],
   "transport": {
@@ -181,11 +172,6 @@
       "order": 10
     },
     {
-      "question": "Do you offer carer tickets?",
-      "answer": "We do. Please email us at info@hospitalityonthebeach.com with proof of you requiring assistance and the name + email of your carer.\n",
-      "order": 11
-    },
-    {
       "question": "What is the best route to get to HOTB?",
       "answer": "Tisno is accessible via several airports, meaning more frequent and affordable journey options from whatever your destination! Zadar is the nearest airport (45 mins), followed by Split (90 mins) and Zagreb (4 hours). These journey times are for the highway route and will take a little longer by bus or coach. We recommend leaving 2 hrs for Split and 1.5 hrs for Zadar transfers. Alternatively you can arrange your own travel via local taxis or bus services. We recommend booking this in advance for ease.\n",
       "order": 12
@@ -201,10 +187,6 @@
     "subtitle": "Sunday 24",
     "artists": []
   },
-  "fontFamily": {
-    "name": "Barlow",
-    "weights": ""
-  },
   "infoBlocks": [
     {
       "title": "Distances from major cities",
@@ -219,6 +201,10 @@
         "url": "https://www.instagram.com/hospitalityonthebeach?utm_source=ig_web_button_share_sheet&igsh=eDg3MWIybzVldjh2"
       },
       {
+        "platform": "tiktok",
+        "url": "https://www.tiktok.com/@hospitalitydnb"
+      },
+      {
         "platform": "facebook",
         "url": "https://www.facebook.com/hospitalityonthebeach/"
       },
@@ -227,8 +213,8 @@
         "url": "https://www.youtube.com/@hospitalrecords"
       },
       {
-        "platform": "tiktok",
-        "url": "https://www.tiktok.com/@hospitalitydnb"
+        "platform": "spotify",
+        "url": "https://open.spotify.com/playlist/6tlRHSvzXGvmOwLgV2XMHj?si=G8-TVmOPREKaaoCRhy8NbA&pi=D5nIkfQAQyayf"
       }
     ]
   },
@@ -236,17 +222,17 @@
     {
       "title": "More Than a Festival",
       "description": "This is more than just raving. Spend your days dancing on the beach, sailing across the Adriatic on boat parties, or partying 'til sunrise at Barbarella’s. Or take time to relax under the Croatian sun or explore the town of Tisno, or unwind by the sea. ",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/3pCifaAeR7I_YfVQ3PBLvg/e6ajWz1RfzhLZ3zHwO9m4QBJK9dmHW7Tdb_W5GrUVkB2r-VdRozMOPTZQcYyGazcoRTHlqlOPhhmfjfzhNMEf-vtqdNWLVrFr8v_spCBjKVkUCkNmOFCXAe0BaPeSdrPl4O91XH4pX93SLNfqRYRCY8dV0bUCNXI1vbkchXGeMfnR0AOFvvSK33dWeYwuzdn/Aoz6kl49C6kyv0vk44hFreHtpmE7vfb4wpPk-irzY7c"
+      "image": "/assets/hospitality/5f79a262.webp"
     },
     {
       "title": "A Global Community",
       "description": "Every year we reunite in this special slice of paradise with a global community of like-minded ravers, all celebrating the music we love. Guided by our “Spread Love” motto, the festival is a welcoming, inclusive space for all ages and backgrounds.",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/rHykGWrDVARZjJF3oD_YhA/O33nJsgjz3lMen7uoIun_U3QoYg7mizUboPgANky7r9qz5xrn-pCS_9lrWX0ZQdvSDKruCKNzJjq9Urqu69V1ATKOomEod2lMvJfIcTswQ8BtH7dpKpxK_g4sSltztPG9GnKpggh-y8RFTJZE-Rpymxk3TvoCD-83sFz8OPfASy-K5KXSVmCLZ-bVXnWTVmE/RgMYYIiO7ysh9JlVSfocuJYV6L6MdmQFnFTnXQZezhE"
+      "image": "/assets/hospitality/5eece498.webp"
     },
     {
       "title": "A Full Spectrum of DnB",
       "description": "With four unique stages just steps apart, you can fully immerse yourself in every corner of the drum & bass spectrum  from liquid and rollers to jungle, jump-up, and neuro. Expect big takeovers from your favourite brands, artists, and labels, all soundtracking your dream week in the sun.",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1752112800000/gTihaxbwvTLRSvcvlNaRsQ/M0N_VropKbFf-qvw7DJ2PFLSHP_5sZGDAkaMj-sLIIXfgFlvGHyqGGV6vxsbMt9V0Q_SjP8tdiQlATk-Hv58hoLkXOVXElmatopmWm2NAY5yF8ilWTrsseGqPCtfqhupFIk-9kHIHftrpbvSHLmjmwf9INhRyk1x47Jyiceh8YJKr3AVjyO_FwAR7bVqjXF3/qz_j-to1NwZ2shxxHxPnnmBJxNYvQ6MSOPF3t3-3loc"
+      "image": "/assets/hospitality/0dbb1502.webp"
     }
   ],
   "highlightsTitle": "",
@@ -269,6 +255,6 @@
     "canonicalUrl": ""
   },
   "gtm": {
-    "id": ""
+    "id": "GTM-NHRCR5PZ"
   }
 }

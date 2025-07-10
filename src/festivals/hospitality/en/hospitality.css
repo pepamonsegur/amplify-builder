@@ -45,12 +45,11 @@
     --color-outline-bg-hover: #EEEEEE;
   
     /* 🔤 Typography */
-    --font-heading: 'AG Headline', sans-serif;
-    --font-body: 'Inter', sans-serif;
-    --font-button: 'Helvetica Neue', sans-serif;
+    --font-family-heading: 'Barlow', sans-serif;
+    --font-family-body: 'Barlow', sans-serif;
+    --font-family-button: 'Barlow', sans-serif;
   
-    /* 📐 Spacing & Sizes */
-    --button-min-width: 140px;
+  
   
     --radius-sm: 0.25rem;
     --radius-md: 0.5rem;
@@ -66,18 +65,18 @@
     --space-xl: 2rem;
     --space-xxl: 3rem;
   
- /* 🧠 Headings */
- --font-h1: clamp(2rem, 5vw, 3rem);       /* 32px → 48px */
- --font-h2: clamp(1.75rem, 4.5vw, 2.5rem);/* 28px → 40px */
- --font-h3: clamp(1.5rem, 4vw, 2rem);     /* 24px → 32px */
- --font-h4: clamp(1.375rem, 3vw, 1.75rem);/* 22px → 28px */
- --font-h5: clamp(1.25rem, 2.5vw, 1.5rem);/* 20px → 24px */
- --font-h6: clamp(1.125rem, 2vw, 1.375rem);/* 18px → 22px */
+   /* 🧠 Headings */
+   --font-h1: clamp(2rem, 5vw, 3rem);       /* 32px → 48px */
+   --font-h2: clamp(1.75rem, 4.5vw, 2.5rem);/* 28px → 40px */
+   --font-h3: clamp(1.5rem, 4vw, 2rem);     /* 24px → 32px */
+   --font-h4: clamp(1.375rem, 3vw, 1.75rem);/* 22px → 28px */
+   --font-h5: clamp(1.25rem, 2.5vw, 1.5rem);/* 20px → 24px */
+   --font-h6: clamp(1.125rem, 2vw, 1.375rem);/* 18px → 22px */
 
- --font-body-lg: clamp(1.125rem, 1.8vw, 1.375rem); /* 18px → 22px */
- --font-body: clamp(1rem, 1.5vw, 1.125rem);        /* 16px → 18px */
- --font-body-sm: clamp(0.9375rem, 1.2vw, 1rem);    /* 15px → 16px */
- --font-caption: clamp(0.8125rem, 1vw, 0.9375rem);/* 13px → 15px */
+   --font-body-lg: clamp(1.125rem, 1.8vw, 1.375rem); /* 18px → 22px */
+   --font-body: clamp(1rem, 1.5vw, 1.125rem);        /* 16px → 18px */
+   --font-body-sm: clamp(0.9375rem, 1.2vw, 1rem);    /* 15px → 16px */
+   --font-caption: clamp(0.8125rem, 1vw, 0.9375rem);/* 13px → 15px */
   
     --leading-tight: 1;
     --leading-normal: 1.2;
@@ -102,12 +101,36 @@
 
     --hero-text-align: center; /* center, left, right */
     --hero-direction: column; /* column, row */
-    --hero-title-display: none;
-    --hero-subtitle-display: flex;
+    --hero-title-display: flex;
+    --hero-subtitle-display: center;
     --logo-flex-basis: 150px;
     --hero-button-justify: center;
 
     --highlight-title-display: none;
 
     --var-title-text-align: center;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.08);
+    --shadow-xl: 0px 10px 40px rgba(0, 0, 0, 0.15);
+
+
+      /* 📐 Spacing & Sizes */
+    --button-min-width: 140px;
+
+      /* 🎯 Primary Button */
+    --button-primary-bg: var(--color-action);
+    --button-primary-border: var(--color-action);
+    --button-primary-text: var(--color-action-content);
+    --button-primary-hover-bg: var(--color-action-hover);
+    --button-primary-hover-border: var(--color-action-hover);
+
+    /* ✨ Secondary Button */
+    --button-secondary-bg: rgba(0, 0, 0, 0.05);
+    --button-secondary-border: transparent;
+    --button-secondary-text: var(--color-content);
+    --button-secondary-hover-bg: rgba(0, 0, 0, 0.1);
+    --button-secondary-hover-border: transparent;
   }

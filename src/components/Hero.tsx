@@ -1,10 +1,11 @@
 import './Hero.css';
 import { useEffect, useState } from 'react';
-import { Button } from '../design-system';
-import { Icon } from '../design-system/Icons';
+import { Button } from '@/design-system';
+import { Icon } from '@/design-system/Icons';
 
 type HeroProps = {
-  image?: string;
+  image: string;
+  logo: string;
   videoSrc?: string;
   title?: string;
   subtitle?: string;
@@ -12,11 +13,11 @@ type HeroProps = {
   ctaLabelSecondary?: string;
   ctaLink?: string;
   ctaLinkSecondary?: string;
-  logo?: string;
   logoMobile?: string;
   festivalName?: string;
-  festivalDate?: string;
+  festivalDates?: string; // ✅ agregado
   festivalLocation?: string;
+  favicon?: string;
 };
 
 const defaultHero = {
@@ -30,8 +31,9 @@ const defaultHero = {
   logo: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/theme/images/site/2024/header/trnsmt-header-logo.png',
   logoMobile: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/theme/images/site/2024/header/trnsmt-header-logo.png',
   festivalName: 'Tomorrowland',
-  festivalDates: '11 - 13 Aug',
+  festivalDates: '11 - 13 Aug', // ✅ default
   festivalLocation: 'GLASGOW GREEN',
+  favicon: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/theme/images/site/2024/header/trnsmt-header-logo.png',
 };
 
 export function Hero({
@@ -40,7 +42,7 @@ export function Hero({
   title = defaultHero.title,
   subtitle = defaultHero.subtitle,
   logo = defaultHero.logo,
-  logoMobile = defaultHero.logoMobile,
+  logoMobile,
   ctaLabel = defaultHero.ctaLabel,
   ctaLabelSecondary = defaultHero.ctaLabelSecondary,
   ctaLink = defaultHero.ctaLink,
@@ -48,9 +50,10 @@ export function Hero({
   festivalName = defaultHero.festivalName,
   festivalDates = defaultHero.festivalDates,
   festivalLocation = defaultHero.festivalLocation,
+  favicon = defaultHero.favicon,
 }: HeroProps) {
   const [isMobile, setIsMobile] = useState(false);
-  const [gradientColor, setGradientColor] = useState('#000'); // fallback
+  const [gradientColor, setGradientColor] = useState('#000');
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 767px)');
@@ -63,39 +66,63 @@ export function Hero({
   useEffect(() => {
     const root = document.querySelector('.festival-theme-template') as HTMLElement;
     if (root) {
-      const festivalId = root.dataset.festival?.toLowerCase(); // "hospitality"
-      root.classList.add(festivalId); // agrega "hospitality" como clase dinámica
+      const festivalId = root.dataset.festival?.toLowerCase();
+      root.classList.add(festivalId || '');
       const computedStyle = getComputedStyle(root);
       const tokenColor = computedStyle.getPropertyValue('--gradient-overlay-color').trim();
       if (tokenColor) setGradientColor(tokenColor);
     }
   }, []);
 
-  const renderFloatingPill = () => (
-    <div className="floatingPill">
-      <div className="floatingPillContainer">
-        <div className="floatingPillItem">
-          <Icon name="Calendar" className="icon icon-body" />
-          <div>{festivalDates}</div>
-        </div>
-        <div className="floatingPillItem">
-          <Icon name="MapPin" className="icon icon-body" />
-          <div className="font-bold">{festivalLocation}</div>
+  const renderFloatingPill = () => {
+    const handleScrollToMap = () => {
+      const target = document.querySelector('#map');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+  
+    return (
+      <div className="floatingPill">
+        <div className="floatingPillContainer">
+          {favicon && (
+            <div className="favicon-container">
+              <img loading="lazy" src={favicon} alt="Favicon" className="favicon" />
+            </div>
+          )}
+          <div className="floatingPillItem">
+            <Icon name="Calendar" className="icon icon-body" />
+            <div>{festivalDates}</div>
+          </div>
+  
+          {/* Just enhance this div without changing structure */}
+          <div
+            className="floatingPillItem"
+            role="button"
+            tabIndex={0}
+            onClick={handleScrollToMap}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleScrollToMap();
+              }
+            }}
+            style={{ cursor: 'pointer' }}
+            data-event-category="Navigation"
+            data-event-action="Click"
+            data-event-label="FloatingPill: Location"
+          >
+            <Icon name="MapPin" className="icon icon-body" />
+            <div className="font-bold">{festivalLocation}</div>
+          </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   const renderMedia = () =>
     videoSrc ? (
-      <video
-        className="video"
-        src={videoSrc}
-        autoPlay
-        muted
-        loop
-        playsInline
-      />
+      <video className="video" src={videoSrc} autoPlay muted loop playsInline />
     ) : (
       <div
         className="media"
@@ -107,38 +134,34 @@ export function Hero({
       />
     );
 
-  const renderButtons = () => (
-    <div className="button-group">
-      {ctaLabelSecondary && ctaLinkSecondary && (
+    const renderButtons = () => (
+      <div className="button-group">
+        {ctaLabelSecondary && ctaLinkSecondary && (
+          <Button
+            href={ctaLinkSecondary}
+            variant="secondary"
+            id="cta-learn-more"
+            data-event-category="CTA"
+            data-event-action="Click"
+            data-event-label={ctaLabelSecondary}
+            rel="noopener noreferrer"
+          >
+            {ctaLabelSecondary}
+          </Button>
+        )}
         <Button
-          as="a"
-          href={ctaLinkSecondary}
-          variant="secondary"
-          id="cta-learn-more"
+          href={ctaLink}
+          variant="primary"
+          id="cta-get-tickets"
           data-event-category="CTA"
           data-event-action="Click"
-          data-event-label={ctaLabelSecondary}
-          target="_blank"
+          data-event-label={ctaLabel}
           rel="noopener noreferrer"
         >
-          {ctaLabelSecondary}
+          {ctaLabel}
         </Button>
-      )}
-      <Button
-        as="a"
-        href={ctaLink}
-        variant="primary"
-        id="cta-get-tickets"
-        data-event-category="CTA"
-        data-event-action="Click"
-        data-event-label={ctaLabel}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {ctaLabel}
-      </Button>
-    </div>
-  );
+      </div>
+    );
 
   return (
     <section
@@ -163,7 +186,8 @@ export function Hero({
       <div className={isMobile ? 'textBox' : 'content'}>
         <div className="logoBox">
           <img
-            src={isMobile ? logoMobile || logo : logo}
+            loading="lazy"
+            src={isMobile && logoMobile ? logoMobile : logo}
             alt={festivalName}
             className="logo"
             data-event-category="Awareness"

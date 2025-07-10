@@ -4,7 +4,6 @@
 // ---------------------------------------------
 
 export default function GeneralApp() {
-
   return (
     <div style={{ padding: '4rem', textAlign: 'center', fontFamily: 'sans-serif' }}>
       <h1>Welcome to Amplify Festival Landings</h1>

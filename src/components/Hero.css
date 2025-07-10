@@ -9,7 +9,6 @@
   z-index: 1;
 }
 
-/* 🎥 Media background */
 .media {
   mix-blend-mode: saturation;
   background-position: 0 0, 50%;
@@ -27,7 +26,7 @@
 }
 
 .content {
-  display: flex;
+  display:flex;
   justify-content: space-between; 
   flex-direction: var(--hero-direction);
   align-items: center;   
@@ -79,7 +78,7 @@
 }
 
 .textBoxTitle {
-  color: var(--color-action);
+  color: var(--color-content);
   font-size: var(--font-h1);
   font-weight: var(--font-weight-heading);
   line-height: var(--leading-normal);
@@ -93,7 +92,6 @@
   font-size: var(--font-body);
   font-weight: var(--font-weight-body);
   text-align: var(--hero-text-align);
-  display: var(--hero-subtitle-display);
 }
 
 .button-group {
@@ -103,12 +101,15 @@
   gap: var(--space-md);
 }
 
-/* 📱 Mobile overrides */
+.hero-mobile .button-group {
+  justify-content: flex-start;
+}
+
 .hero-mobile .media {
   margin: var(--space-sm);
   border-radius: var(--radius-md);
   position: relative;
-  max-height: 450px;
+  max-height: 400px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -121,7 +122,7 @@
 
 .hero-mobile .logoBox {
   position: absolute;
-  top: 30%;
+  top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
@@ -129,20 +130,36 @@
 .hero-mobile .textBox {
   padding: var(--space-sm);
   font-size: var(--font-h4);
-  color: var(--color-content); /* 🆕 para dark/light */
+  color: var(--color-content);
+  min-width: 100%;
+  text-align: left;
 }
 
 .hero-mobile .textBoxTitle {
   color: var(--color-content);
-  font-size: var(--font-h2);
+  font-size: var(--font-h1);
   font-weight: var(--font-weight-heading);
   line-height: 1.2;
+  text-align: left;
 }
 
 .hero-mobile .textBoxSubtitle {
   color: var(--color-content-60);
+  text-align: left;
+}
+
+.favicon {
+  height: 24px;
+  width: 24px;
 }
 
 .heroGradient {
   background: linear-gradient(to bottom, var(--gradient-overlay-color), transparent);
+}
+
+@media (max-width: 640px) {
+  .hero-mobile .floatingPillContainer {
+    background: transparent;
+    box-shadow: none;
+  }
 }

@@ -1,5 +1,5 @@
 import * as Accordion from '@radix-ui/react-accordion';
-import { Icon } from '../design-system/Icons';
+import { Icon } from '@/design-system/Icons';
 import './Accordion.css';
 
 type Faq = {

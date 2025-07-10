@@ -1,6 +1,7 @@
+import { useRef, useEffect } from 'react';
+import { Swiper as SwiperType } from 'swiper';
 import SliderWrapper from './SliderWrapper';
 import './HighlightsCarrousel.css';
-
 
 type Highlight = {
   title: string;
@@ -40,8 +41,16 @@ export default function HighlightsCarousel({
   title = 'Lineup Highlights',
   highlights,
 }: HighlightsCarouselProps) {
+  const swiperRef = useRef<SwiperType | null>(null);
+
   const highlightsToRender =
     Array.isArray(highlights) && highlights.length > 0 ? highlights : defaultHighlights;
+
+  useEffect(() => {
+    if (swiperRef.current) {
+      swiperRef.current.update(); // 🧼 Ajuste post-mount
+    }
+  }, [highlightsToRender]);
 
   return (
     <div className="highlights-carousel">
@@ -49,11 +58,13 @@ export default function HighlightsCarousel({
       <div className="spacer-xl" />
       <SliderWrapper
         items={highlightsToRender}
-        slidesPerView={1.2}
+        slidesPerView={1}
+        swiperRef={swiperRef}
         breakpoints={{
-          640: { slidesPerView: 2.2 },
-          768: { slidesPerView: 3.2 },
-          1024: { slidesPerView: 3.3 },
+          320: { slidesPerView: 1 },
+          480: { slidesPerView: 1.2 },
+          768: { slidesPerView: 2 },
+          1024: { slidesPerView: 3 },
         }}
         renderItem={(highlight, index) => (
           <div
@@ -64,6 +75,7 @@ export default function HighlightsCarousel({
             data-event-label={`Highlight - ${highlight.title}`}
           >
             <img
+              loading="lazy"
               src={highlight.image}
               alt={highlight.title}
               className="highlight-image"

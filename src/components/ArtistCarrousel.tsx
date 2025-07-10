@@ -7,15 +7,14 @@ type Artist = {
   image: string;
 };
 
-type ArtistSlider = {
-  title?: string;
+export type ArtistSlider = {
+  headline?: string;
   subtitle?: string;
   artists?: Artist[];
 };
 
 type ArtistCarouselProps = ArtistSlider;
 
-// Default fallback artists
 const defaultArtists: Artist[] = [
   {
     name: 'Default Artist 1',
@@ -50,7 +49,7 @@ const defaultArtists: Artist[] = [
 ];
 
 export default function ArtistCarousel({
-  title = 'Watch your favorite artists and make the most of the moment',
+  headline = 'Watch your favorite artists and make the most of the moment',
   subtitle = 'Lineup Highlights',
   artists,
 }: ArtistCarouselProps) {
@@ -58,17 +57,16 @@ export default function ArtistCarousel({
 
   return (
     <div className="artist-carousel">
-      {title && (
+      {headline && (
         <h2 className="ArtistCarrousel-textBoxTitle">
-          {title}
+          {headline}
         </h2>
       )}
 
       <div className="spacer-xxl"></div>
 
       {subtitle && (
-        <p
-          className="ArtistCarrousel-textBoxSubtitle">
+        <p className="ArtistCarrousel-textBoxSubtitle">
           {subtitle}
         </p>
       )}
@@ -83,7 +81,7 @@ export default function ArtistCarousel({
           768: { slidesPerView: 3.2 },
           1024: { slidesPerView: 3.3 },
         }}
-        renderItem={(artist, index) => (
+        renderItem={(artist: Artist, index: number) => (
           <div
             key={index}
             className="card"
@@ -91,7 +89,7 @@ export default function ArtistCarousel({
             data-event-action="View"
             data-event-label={`Artist ${artist.name}`}
           >
-            <img src={artist.image} alt={artist.name} />
+            <img loading="lazy" src={artist.image} alt={artist.name} />
             <div className="spacer-md"></div>
             <p className="ArtistCarrousel-artistName">{artist.name}</p>
             <p>{artist.genre}</p>

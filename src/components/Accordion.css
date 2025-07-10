@@ -3,27 +3,23 @@
 }
 
 .faq-item {
-  border-bottom: 1px solid var(--color-content-40);
-  font-family: var(--font-caption);
+  border-bottom: 1px solid var(--color-content-20);
 }
 
 .faq-trigger {
   all: unset;
   width: 100%;
   padding: var(--space-md) 0;
-  font-weight: 600;
+  font-weight: var(--font-weight-accent);
   cursor: pointer;
   color: var(--color-content-80);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: var(--font-caption);
+  font-size: var(--font-body-sm);
   transition: color 0.2s ease;
 }
 
-.faq-trigger:hover {
-
-}
 
 .faq-content {
   padding-bottom: var(--space-md);
@@ -36,6 +32,8 @@
 .faq-icon {
   transition: transform 0.2s ease;
   transform: rotate(0deg);
+  margin-right: var(--space-sm);
+  margin-left: var(--space-sm);
 }
 
 [data-state='open'] .faq-icon {

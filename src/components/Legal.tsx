@@ -1,11 +1,11 @@
 import './Legal.css';
 
-type LegalLink = {
+export type LegalLink = {
   label: string;
   url: string;
 };
 
-type LegalLinksProps = {
+export type LegalLinksProps = {
   legalLinks?: LegalLink[];
 };
 

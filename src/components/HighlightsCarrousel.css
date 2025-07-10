@@ -1,14 +1,14 @@
 .highlight-card {
     flex: 0 0 auto;
-    width: auto; /* permite que Swiper calcule bien */
+    width: auto;
     box-sizing: border-box;
-    padding: var(--space-sm);
     display: flex;
     flex-direction: column;
     align-items: start;
     text-align: left;
     color: var(--color-content);
     position: relative;
+    margin: 0;
   }
   
   .highlight-image {

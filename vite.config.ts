@@ -1,24 +1,71 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import configPlugin from './vite-plugin-config'
+import { fileURLToPath } from 'url'
+import { dirname, resolve } from 'path'
 
-// Get the SITE_NAME and LANG env vars
-const siteName = process.env.SITE_NAME;
-const lang = process.env.LANG;
+const site = process.env.SITE_NAME
+const __dirname = dirname(fileURLToPath(import.meta.url))
 
-if (!siteName) {
-  throw new Error('Missing SITE_NAME env variable. Please run with e.g. SITE_NAME=hospitality');
-}
-
-if (!lang) {
-  throw new Error('Missing LANG env variable. Please run with e.g. LANG=en');
-}
-
-export default defineConfig({
-  plugins: [react()],
-  root: path.resolve(__dirname, `src/${siteName}/${lang}`),
-  build: {
-    outDir: path.resolve(__dirname, `dist/${siteName}`),
-    emptyOutDir: true,
-  },
-});
+export default defineConfig(({ command }) => {
+  const isServe = command === 'serve'
+  
+  if (isServe) {
+    return {
+      plugins: [react(), configPlugin()],
+      resolve: {
+        alias: {
+          '@': resolve(__dirname, 'src')
+        }
+      },
+      define: {
+        'process.env.SITE_NAME': JSON.stringify(site || 'all'),
+        'process.env.NODE_ENV': JSON.stringify('development')
+      },
+      server: {
+        port: 3000,
+        open: true
+      }
+    }
+  } else {
+    return {
+      plugins: [react(), configPlugin()],
+      resolve: {
+        alias: {
+          '@': resolve(__dirname, 'src')
+        }
+      },
+      build: {
+        outDir: site ? `dist/${site}` : 'dist',
+        rollupOptions: {
+          input: {
+            main: resolve(__dirname, 'index.html')
+          },
+          output: {
+            manualChunks: (id) => {
+              if (id.includes('node_modules')) {
+                if (id.includes('react') || id.includes('react-dom')) {
+                  return 'vendor';
+                }
+                if (id.includes('react-router-dom')) {
+                  return 'router';
+                }
+                return 'ui';
+              }
+              if (id.includes('festivals/') && !id.includes(`festivals/${site}`)) {
+                return null;
+              }
+            }
+          }
+        },
+        sourcemap: false,
+        minify: 'terser',
+        target: 'es2015'
+      },
+      define: {
+        'process.env.SITE_NAME': JSON.stringify(site),
+        'process.env.NODE_ENV': JSON.stringify('production')
+      }
+    }
+  }
+})

@@ -16,7 +16,6 @@ html, body, #root {
 
 /* Set default font, background, color */
 body {
-  font-family: system-ui, sans-serif;
   background-color: white;
   color: black;
   line-height: 1.5;

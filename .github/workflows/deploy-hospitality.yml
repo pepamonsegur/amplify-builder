@@ -1,0 +1,23 @@
+name: Deploy Hospitality Node
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - "src/festivals/hospitality/**"
+      - "src/components/**"
+      - "src/design-system/**"
+      - ".github/workflows/deploy-hospitality.yml"
+      - ".github/workflows/deploy-site.yml"
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site-name: hospitality
+      firebase-project: amplify-hospitality
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}

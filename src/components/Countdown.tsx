@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import './Countdown.css';
-
+import type { CountdownConfig } from '@/types';
 
 type TimeLeft = {
   days: number;
@@ -9,23 +9,16 @@ type TimeLeft = {
   seconds: number;
 };
 
-type CountdownProps = {
-  target?: string; // ISO date
-  labels?: {
-    days: string;
-    hours: string;
-    minutes: string;
-    seconds: string;
-  };
-};
 
 const defaultTarget = new Date('2025-07-13T00:00:00');
 const defaultLabels = {
   days: 'days',
   hours: 'hours',
   minutes: 'min',
-  seconds: 'sec'
+  seconds: 'sec',
 };
+
+
 
 function getTimeLeft(targetDate: Date): TimeLeft {
   const now = new Date();
@@ -39,40 +32,55 @@ function getTimeLeft(targetDate: Date): TimeLeft {
   };
 }
 
-export default function Countdown({ target, labels }: CountdownProps) {
-  const targetDate = target ? new Date(target) : defaultTarget;
+export default function Countdown({
+  target,
+  labels,
+  title,
+  logoMobile,
+}: CountdownConfig) {
+  const targetDate = useMemo(
+    () => (target ? new Date(target) : defaultTarget),
+    [target]
+  );
+
   const mergedLabels = { ...defaultLabels, ...labels };
 
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => getTimeLeft(targetDate));
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() =>
+    getTimeLeft(targetDate)
+  );
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setTimeLeft(getTimeLeft(targetDate));
+      const newTimeLeft = getTimeLeft(targetDate);
+      setTimeLeft(newTimeLeft);
     }, 1000);
     return () => clearInterval(interval);
   }, [targetDate]);
-
   const format = (value: number) => String(value).padStart(2, '0');
 
   return (
-    <div>
+    <div className="countdown-container">
+      {logoMobile && (
+        <div className="countdown-mobile-logo-wrapper">
+          <img
+            src={logoMobile}
+            alt="Festival mobile logo"
+            className="mobile-logo"
+          />
+        </div>
+      )}
+
+      <div className="spacer-xxl" />
+      {title && <h3 className="countdown-title">{title}</h3>}
+      <div className="spacer-xl" />
+
       <div className="countdown">
-        <div className="countdown-item">
-          <span className="countdown-number">{format(timeLeft.days)}</span>
-          <span className="countdown-label">{mergedLabels.days}</span>
-        </div>
-        <div className="countdown-item">
-          <span className="countdown-number">{format(timeLeft.hours)}</span>
-          <span className="countdown-label">{mergedLabels.hours}</span>
-        </div>
-        <div className="countdown-item">
-          <span className="countdown-number">{format(timeLeft.minutes)}</span>
-          <span className="countdown-label">{mergedLabels.minutes}</span>
-        </div>
-        <div className="countdown-item">
-          <span className="countdown-number">{format(timeLeft.seconds)}</span>
-          <span className="countdown-label">{mergedLabels.seconds}</span>
-        </div>
+        {(['days', 'hours', 'minutes', 'seconds'] as const).map((key) => (
+          <div className="countdown-item" key={key}>
+            <span className="countdown-number">{format(timeLeft[key])}</span>
+            <span className="countdown-label">{mergedLabels[key]}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

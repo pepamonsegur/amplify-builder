@@ -4,6 +4,7 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   width: 100%;
+  box-shadow: var(--shadow-xl);
 }
 
 /* 📦 Section container */
@@ -26,12 +27,27 @@
   text-align: var(--var-title-text-align);
 }
 
+@media (max-width: 640px) {
+  .Map-textBoxTitle {
+    text-align: left;
+  }
+}
+
 .Map-textBoxSubtitle {
   font-size: var(--font-body);
   font-weight: var(--font-weight-body);
   line-height: var(--leading-loose);
   color: var(--color-content-80);
   text-align: var(--var-title-text-align);
+  hyphens: auto;
+  word-break: break-word;
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  .Map-textBoxSubtitle {
+    text-align: left;
+  }
 }
 
 /* 📍 Map DOM element */

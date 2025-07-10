@@ -1,62 +1,75 @@
 import './Layout.css';
-import { ReactNode } from 'react';
-import { HelmetProvider } from 'react-helmet-async';
+import type { ReactNode } from 'react';   
+import { Helmet, HelmetProvider } from 'react-helmet-async';
+import type { FestivalConfig, SEO, GTM } from '@/types';
+import CookieConsentBanner from './CookieConsent';
 
 type LayoutProps = {
   children: ReactNode;
-  config: any; // podés tiparlo mejor si tenés un tipo definido
+  config: FestivalConfig;
+  seo?: Partial<SEO>;
+  gtm?: GTM;
+};
+
+
+const safeString = (val: unknown): string | undefined => {
+  if (typeof val === 'string') return val;
+  if (Array.isArray(val) && typeof val[0] === 'string') return val[0];
+  if (
+    typeof val === 'object' &&
+    val !== null &&
+    'url' in val &&
+    typeof (val as { url: unknown }).url === 'string'
+  ) {
+    return (val as { url: string }).url;
+  }
+  return undefined;
 };
 
 export function Layout({ children, config }: LayoutProps) {
-  const seo = config?.seo || {};
+  const seo: NonNullable<LayoutProps["seo"]> = config?.seo ?? {};
   const gtmId = config?.gtm?.id;
 
   return (
-    <>
-      {/* SEO HEAD TAGS */}
-      <HelmetProvider>
-        {seo.title && <title>{seo.title}</title>}
-        {seo.description && (
-          <meta name="description" content={seo.description} />
-        )}
-        {seo.image && (
-          <meta property="og:image" content={seo.image} />
-        )}
-        {seo.title && (
-          <meta property="og:title" content={seo.title} />
-        )}
-        {seo.description && (
-          <meta property="og:description" content={seo.description} />
-        )}
-        {seo.themeColor && (
-          <meta name="theme-color" content={seo.themeColor} />
-        )}
-        {seo.robots && (
-          <meta name="robots" content={seo.robots} />
-        )}
-        {seo.canonicalUrl && (
-          <link rel="canonical" href={seo.canonicalUrl} />
-        )}
-      </HelmetProvider>
-
-      {/* Google Tag Manager */}
-      {gtmId && (
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
+    <HelmetProvider>
+      <Helmet>
+        <title>{safeString(config.hero?.festivalName ?? 'Festival')}</title>
+        {config.favicon && <link rel="icon" type="image/svg+xml" href={safeString(config.favicon)} />}
+        {seo.description && <meta name="description" content={safeString(seo.description)} />}
+        {seo.themeColor && <meta name="theme-color" content={safeString(seo.themeColor)} />}
+        {seo.robots && <meta name="robots" content={safeString(seo.robots)} />}
+        {seo.canonicalUrl && <link rel="canonical" href={safeString(seo.canonicalUrl)} />}
+        {seo.image && <meta property="og:image" content={safeString(seo.image)} />}
+        {seo.title && <meta property="og:title" content={safeString(seo.title)} />}
+        {seo.description && <meta property="og:description" content={safeString(seo.description)} />}
+        {gtmId && (
+          <script>
+            {`
               (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
               new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
               j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
               })(window,document,'script','dataLayer','${gtmId}');
-            `,
+            `}
+          </script>
+        )}
+          {config?.fontFamily?.name && (
+            <link
+              rel="stylesheet"
+              href={`https://fonts.googleapis.com/css2?family=${config.fontFamily.name.replace(/ /g, '+')}:wght@${config.fontFamily.weights || '400;600;700'}&display=swap`}
+            />
+          )}
+      </Helmet>
+      <div
+          className="layout"
+          id="app-layout"
+          style={{
+            ['--font-family-body' as string]: `'${config.fontFamily?.name}', sans-serif`
           }}
-        />
-      )}
-
-      <div className="layout">
-        {children}
-      </div>
-    </>
+        >
+          {children}
+        </div>
+        <CookieConsentBanner />
+    </HelmetProvider>
   );
 }

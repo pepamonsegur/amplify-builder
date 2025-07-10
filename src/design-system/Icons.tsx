@@ -5,11 +5,18 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDownIcon,
+  X,
   Info,
   Ticket,
+  Plane,
+  Bus,
+  Train,
+  Car,
+  Bike,
+  Ship,
 } from 'lucide-react';
 
-export const icons = {
+const icons = {
   Calendar,
   MapPin,
   ArrowRight,
@@ -18,15 +25,32 @@ export const icons = {
   ChevronDownIcon,
   Info,
   Ticket,
+  Plane,
+  X,
+  Bus,
+  Train,
+  Car,
+  Bike,
+  Ship,
+  Boat: Ship,
+  Shuttle: Bus,
 };
 
+type IconName = keyof typeof icons;
+
 type IconProps = {
-  name: keyof typeof icons;
+  name: IconName | string;
   size?: number;
   strokeWidth?: number;
   color?: string;
   className?: string;
 };
+
+function normalizeName(name: string): keyof typeof icons {
+  const clean = name.trim().replace(/\s+/g, '');
+  const capitalized = clean.charAt(0).toUpperCase() + clean.slice(1);
+  return capitalized as keyof typeof icons;
+}
 
 export function Icon({
   name,
@@ -35,10 +59,11 @@ export function Icon({
   color = 'currentColor',
   className = '',
 }: IconProps) {
-  const LucideIcon = icons[name];
+  const normalized = normalizeName(name);
+  const LucideIcon = icons[normalized];
   if (!LucideIcon) {
-    console.warn(`Icon "${name}" not found in registry.`);
-    return null;
+    console.warn(`🚨 Icon "${String(name)}" not found in registry.`);
+    return <span title={`Missing icon: ${name}`}>❓</span>;
   }
 
   return (

@@ -364,7 +364,7 @@ async function transformAirtableFieldsToConfig(
       canonicalUrl: normalizeText(fields["Canonical URL"]),
     },
     gtm: {
-      id: normalizeText(fields["GTM ID"]),
+      id: normalizeText(fields["gtmId"]),
     }
   };
 }

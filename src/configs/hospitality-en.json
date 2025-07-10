@@ -26,7 +26,7 @@
         "cta": "Get ticket",
         "url": "https://vivenu.com/event/hospitality-on-the-beach-r2o8zq?useEmbed=true.",
         "tooltip": "Includes all 7 days of the festival",
-        "payment": "Payment plans available from £14.55pp/per month!",
+        "payment": "Payment plans available from £13.64pp/per month! Payment plan price will appear after account has been created.",
         "description": "Includes all 7 days of the festival. Boat & Afterparties not included.",
         "descriptionExtra": "With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro soundtracked by all your favourite artists."
       }
@@ -255,6 +255,6 @@
     "canonicalUrl": ""
   },
   "gtm": {
-    "id": ""
+    "id": "GTM-NHRCR5PZ"
   }
 }

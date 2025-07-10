@@ -74,7 +74,7 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
           {ticket.oldTitle && ticket.oldPrice && (
           <p className="oneticket-soldout">
             <span className="oneticket-old-title">{ticket.oldTitle}</span>
-            <span className="oneticket-old-price">{ticket.oldPrice}</span> sold out
+            <span className="oneticket-old-price">{ticket.oldPrice}</span>
           </p>
           )}
 

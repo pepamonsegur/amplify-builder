@@ -73,6 +73,14 @@
     padding: var(--space-md);
   }
   
+  .oneticket-selling-container {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-content: left;
+  }
+
+  
   .oneticket-soldout {
     font-size: var(--font-h6);
     color: var(--color-content-40);

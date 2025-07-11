@@ -37,10 +37,6 @@
   text-align: var(--var-title-text-align);
 }
 
-.swiper-slide {
-  width: auto !important;
-}
-
 
 .ArtistCarrousel-textBoxTitle, .TikTokCarrousel-textBoxTitle, .HighlightsCarrousel-textBoxTitle {
   color: var(--color-content);

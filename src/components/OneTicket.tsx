@@ -71,15 +71,18 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
 
     <div className="oneticket">
         <div className="oneticket-content">
-            <p className="oneticket-soldout">
-                <span className="oneticket-old-title">{ticket.oldTitle}</span>
-                <span className="oneticket-old-price">{ticket.oldPrice}</span> sold out
-            </p>
+          {ticket.oldTitle && ticket.oldPrice && (
+          <p className="oneticket-soldout">
+            <span className="oneticket-old-title">{ticket.oldTitle}</span>
+            <span className="oneticket-old-price">{ticket.oldPrice}</span>
+          </p>
+          )}
 
-            <p className="oneticket-selling">
-                <span className="oneticket-title">{ticket.title}</span>
-                <span className="oneticket-price">{ticket.price}</span>
-            </p>
+            <div className="oneticket-selling-container">
+                <p className="oneticket-title">{ticket.title}</p>
+                <p className="oneticket-price">{ticket.price}</p>
+            </div>
+
 
             <p className="oneticket-description">{ticket.description}</p>
 

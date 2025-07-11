@@ -11,18 +11,21 @@ type TicketModalProps = {
 
 export function TicketModal({ url, onClose }: TicketModalProps) {
 
-useEffect(() => {
+  useEffect(() => {
     const originalOverflow = document.body.style.overflow;
     const originalPosition = document.body.style.position;
-    
+    const originalWidth = document.body.style.width;
+  
     document.body.style.overflow = 'hidden';
-    document.body.style.position = 'fixed'; // evita scroll “por debajo” en mobile
-    
+    document.body.style.position = 'fixed';
+    document.body.style.width = '100%'; // <--- Add this
+  
     return () => {
-        document.body.style.overflow = originalOverflow;
-        document.body.style.position = originalPosition;
+      document.body.style.overflow = originalOverflow;
+      document.body.style.position = originalPosition;
+      document.body.style.width = originalWidth;
     };
-    }, []);
+  }, []);
 
   return createPortal(
     <div className="ticket-modal-backdrop" onClick={onClose}>

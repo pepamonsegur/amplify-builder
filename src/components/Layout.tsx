@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import type { FestivalConfig, SEO, GTM } from '@/types';
 import CookieConsentBanner from './CookieConsent';
+import { CookieConsentProvider } from "@/components/CookieConsentProvider";
 
 type LayoutProps = {
   children: ReactNode;
@@ -26,11 +27,13 @@ const safeString = (val: unknown): string | undefined => {
   return undefined;
 };
 
+
 export function Layout({ children, config }: LayoutProps) {
   const seo: NonNullable<LayoutProps["seo"]> = config?.seo ?? {};
   const gtmId = config?.gtm?.id;
 
   return (
+    <CookieConsentProvider> 
     <HelmetProvider>
       <Helmet>
         <title>{safeString(config.hero?.festivalName ?? 'Festival')}</title>
@@ -71,5 +74,6 @@ export function Layout({ children, config }: LayoutProps) {
         </div>
         <CookieConsentBanner />
     </HelmetProvider>
+    </CookieConsentProvider>
   );
 }

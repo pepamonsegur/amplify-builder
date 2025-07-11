@@ -1,7 +1,9 @@
 import { Button } from "@/design-system";
 import { Icon } from "@/design-system/Icons";
-import { useCookieConsent, type CookiePreferences } from "./useCookieConsent";
+import { useCookieConsent } from "@/components/useCookieConsent";
+import type { CookiePreferences } from "@/components/CookieConsentTypes";
 import './CookieConsent.css';
+
 
 export default function CookieConsentBanner() {
   const {
@@ -33,7 +35,7 @@ export default function CookieConsentBanner() {
             onClick={() => setVisible(false)}
             aria-label="Close banner"
           >
-            <Icon name="x" size={32} strokeWidth={2} />
+            <Icon name="X" size={32} strokeWidth={2} />
           </button>
           <h3 className="cookie-title">COOKIES</h3>
           <p className="cookie-description">

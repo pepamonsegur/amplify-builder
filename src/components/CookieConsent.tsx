@@ -118,10 +118,10 @@ export default function CookieConsentBanner() {
 
           <div className="cookie-actions">
             <Button
-              className="cookie-action-button"
-              variant="secondary"
-              onClick={savePreferences}
-            >
+                className="cookie-action-button"
+                variant="secondary"
+                onClick={savePreferences} 
+              >
               Save preferences
             </Button>
           </div>

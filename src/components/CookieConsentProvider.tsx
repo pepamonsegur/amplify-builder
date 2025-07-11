@@ -15,24 +15,36 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
   const [showSettings, setShowSettings] = useState(false);
 
 
-
   useEffect(() => {
     const saved = localStorage.getItem(COOKIE_KEY);
     if (!saved) {
       setVisible(true);
       return;
     }
-
+  
     try {
       const parsed = JSON.parse(saved);
-      setPreferences({ ...defaultPreferences, ...parsed });
+      const restored = { ...defaultPreferences, ...parsed };
+      setPreferences(restored);
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "cookie_consent_update",
+        consent: {
+          preferences: {
+            marketing: restored.marketing,
+            analytics: restored.analytics,
+            personalization: restored.personalization,
+          }
+        }
+      });
     } catch {
       setVisible(true);
     }
   }, []);
 
-  const savePreferences = () => {
-    localStorage.setItem(COOKIE_KEY, JSON.stringify(preferences));
+  const internalSavePreferences = (prefs: CookiePreferences) => {
+    localStorage.setItem(COOKIE_KEY, JSON.stringify(prefs));
     setVisible(false);
     setShowSettings(false);
   
@@ -40,36 +52,41 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       event: "cookie_consent_update",
       consent: {
         preferences: {
-          marketing: preferences.marketing,
-          analytics: preferences.analytics,
-          personalization: preferences.personalization,
+          marketing: prefs.marketing,
+          analytics: prefs.analytics,
+          personalization: prefs.personalization,
         }
       }
     };
   
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(payload);
-    
+  };
+
+  const savePreferences = () => {
+    internalSavePreferences(preferences);
   };
 
   const acceptAll = () => {
-    setPreferences({
+    const updatedPrefs = {
       marketing: true,
       analytics: true,
       personalization: true,
       essential: true,
-    });
-    savePreferences();
+    };
+    setPreferences(updatedPrefs);
+    internalSavePreferences(updatedPrefs);
   };
-
+  
   const rejectAll = () => {
-    setPreferences({
+    const updatedPrefs = {
       marketing: false,
       analytics: false,
       personalization: false,
       essential: true,
-    });
-    savePreferences();
+    };
+    setPreferences(updatedPrefs);
+    internalSavePreferences(updatedPrefs);
   };
 
   return (

@@ -101,11 +101,20 @@
   color: var(--color-content-80);
 }
 
+.accommodation-modal-subhead {
+  font-size: var(--font-body-sm);
+  font-family: var(--font-family-heading);
+  color: var(--color-content-60);
+  font-weight: var(--font-weight-heading);
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
 .accommodation-modal-close-btn-container {
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
   width: 100%;
+  justify-content: space-between;
+  align-items: center;
 }
 
 

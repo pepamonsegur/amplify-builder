@@ -26,6 +26,11 @@ export function AccommodationModal({ accommodation, isOpen, onClose, onShopClick
     <div className="accommodation-modal-backdrop" onClick={onClose}>
       <div className="accommodation-modal" onClick={(e) => e.stopPropagation()}>
         <div className="accommodation-modal-close-btn-container"> 
+
+            <div className="accommodation-modal-subhead">
+            {accommodation.subhead && <p>{accommodation.subhead}</p>}
+            </div>
+
           <button className="accommodation-modal-close-btn" onClick={onClose} aria-label="Close modal">
             <Icon name="X" size={24} strokeWidth={2.5} color="var(--color-content-60)" />
           </button>

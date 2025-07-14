@@ -22,9 +22,9 @@
         "price": "£160 incl. VAT",
         "cta": "Get ticket",
         "url": "https://vivenu.com/event/hospitality-on-the-beach-r2o8zq?useEmbed=true.",
-        "tooltip": "Includes all 7 days of the festival",
+        "tooltip": "Includes all 5 days of the festival",
         "payment": "Payment plans available from £14.55pp/per month! Payment plan price will appear after account has been created.",
-        "description": "Includes all 7 days of the festival. Boat & Afterparties not included.",
+        "description": "Includes all 5 days of the festival. Boat & Afterparties not included.",
         "descriptionExtra": "With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro soundtracked by all your favourite artists."
       }
     ]
@@ -46,13 +46,15 @@
       "title": "Hotel Miran",
       "image": "https://i.imgur.com/r31WlwM.png",
       "distance": "12 min to festival site",
-      "price": "Starting from £157 night",
+      "price": "Starting from £157/night",
+      "subhead": "On Sale Soon",
       "description": "Official Hospitality On The Beach accommodation. Hotel Miran features two swimming pools, a private beach, Hospitality resident DJs + more. There are also 3 person Beach Cabin’s available, amongst other options. Address: Hotel Miran Pirovac, Zagrebačka ul, 22133, Pirovac. Purchase in full or via payment plan."
     },
     {
       "title": "The Garden Resort",
       "image": "https://i.imgur.com/ylK5BoW.png",
       "distance": "On-site",
+      "subhead": "On Sale Soon",
       "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels! This will be onsale later this year!"
     },
     {
@@ -225,7 +227,7 @@
   "legal": [
     {
       "label": "Privacy Policy",
-      "url": "https://www.hospitalityonthebeach.com/privacy?_gl=1*yd498f*_up*MQ..*_ga*MTA0MjM5NDM4NS4xNzUyMDgzMjA1*_ga_9X36Z3N1T7*czE3NTIwODMyMDQkbzEkZzAkdDE3NTIwODMyMDQkajYwJGwwJGgw?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
+      "url": "https://www.hospitalityonthebeach.com/privacy?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
     },
     {
       "label": "Cookies",

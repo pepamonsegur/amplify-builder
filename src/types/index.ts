@@ -41,6 +41,7 @@ export type Accommodation = {
   title: string;
   description?: string;
   image?: string;
+  subhead?: string;
   link?: string;
   distance: string;
   price: string;

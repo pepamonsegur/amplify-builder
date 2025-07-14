@@ -72,7 +72,8 @@ export function Layout({ children, config }: LayoutProps) {
         >
           {children}
         </div>
-        <CookieConsentBanner />
+        {/* TODO: Add a specific privacy policy url to the config */}
+        <CookieConsentBanner privacyPolicyUrl={config.legal?.[0]?.url} />
     </HelmetProvider>
     </CookieConsentProvider>
   );

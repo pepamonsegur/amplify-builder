@@ -5,7 +5,7 @@ import type { CookiePreferences } from "@/components/CookieConsentTypes";
 import './CookieConsent.css';
 
 
-export default function CookieConsentBanner() {
+export default function CookieConsentBanner({ privacyPolicyUrl }: { privacyPolicyUrl?: string }) {
   const {
     preferences,
     setPreferences,
@@ -41,7 +41,7 @@ export default function CookieConsentBanner() {
           <p className="cookie-description">
             We use cookies to ensure our website functions properly, to collect statistics, and to show you relevant content.
             You can choose which cookies you allow. More info in our{" "}
-            <a href="/privacy" target="_blank" className="cookie-link">privacy policy</a>.
+            <a href={privacyPolicyUrl || "/privacy"} target="_blank" className="cookie-link">privacy policy</a>.
           </p>
           <div className="spacer-md" />
           <div className="cookie-actions">
@@ -118,10 +118,10 @@ export default function CookieConsentBanner() {
 
           <div className="cookie-actions">
             <Button
-              className="cookie-action-button"
-              variant="secondary"
-              onClick={savePreferences}
-            >
+                className="cookie-action-button"
+                variant="secondary"
+                onClick={savePreferences} 
+              >
               Save preferences
             </Button>
           </div>

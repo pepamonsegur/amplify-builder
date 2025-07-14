@@ -10,7 +10,7 @@
     "ctaLinkSecondary": "#map",
     "logoMobile": "/assets/hospitality/04c0928f.webp",
     "festivalName": "Hospitality on The Beach",
-    "festivalDates": "30 - 6 Jul 2026",
+    "festivalDates": "1 - 6 Jul 2026",
     "festivalLocation": "Tisno, Croatia"
   },
   "favicon": "/assets/hospitality/c49f9b8b.svg",
@@ -18,21 +18,19 @@
     "title": "Tickets",
     "tickets": [
       {
-        "title": "The Beach Club Loyalty Offer",
-        "price": "£150 incl. VAT",
-        "oldTitle": "The Beach Club Loyalty Offer • General",
-        "oldPrice": "£160 incl. VAT",
+        "title": "Super Earlybird",
+        "price": "£160 incl. VAT",
         "cta": "Get ticket",
         "url": "https://vivenu.com/event/hospitality-on-the-beach-r2o8zq?useEmbed=true.",
-        "tooltip": "Includes all 7 days of the festival",
-        "payment": "Payment plans available from £13.64pp/per month! Payment plan price will appear after account has been created.",
-        "description": "Includes all 7 days of the festival. Boat & Afterparties not included.",
+        "tooltip": "Includes all 5 days of the festival",
+        "payment": "Payment plans available from £14.55pp/per month! Payment plan price will appear after account has been created.",
+        "description": "Includes all 5 days of the festival. Boat & Afterparties not included.",
         "descriptionExtra": "With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro soundtracked by all your favourite artists."
       }
     ]
   },
   "countdown": {
-    "target": "2026-06-30T00:00:00.000Z",
+    "target": "2026-07-01T00:00:00.000Z",
     "title": "Get ready for your DNB holiday",
     "labels": {
       "labels": {
@@ -227,7 +225,7 @@
   "legal": [
     {
       "label": "Privacy Policy",
-      "url": "https://www.hospitalityonthebeach.com/privacy?_gl=1*yd498f*_up*MQ..*_ga*MTA0MjM5NDM4NS4xNzUyMDgzMjA1*_ga_9X36Z3N1T7*czE3NTIwODMyMDQkbzEkZzAkdDE3NTIwODMyMDQkajYwJGwwJGgw?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
+      "url": "https://www.hospitalityonthebeach.com/privacy?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
     },
     {
       "label": "Cookies",

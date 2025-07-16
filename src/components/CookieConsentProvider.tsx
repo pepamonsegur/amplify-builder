@@ -27,26 +27,32 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         console.warn("⚠️ Failed to parse saved cookie preferences", e);
       }
+    } else {
+      setVisible(true);
     }
   
     setPreferences(restored);
-    setVisible(true);
   
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
+    const payload = {
       event: "cookie_consent_update",
       consent: {
         preferences: {
           marketing: restored.marketing,
           analytics: restored.analytics,
           personalization: restored.personalization,
+          essential: restored.essential,
         },
       },
-    });
+    };
+  
+  
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
   }, []);
 
   const internalSavePreferences = (prefs: CookiePreferences) => {
     localStorage.setItem(COOKIE_KEY, JSON.stringify(prefs));
+    setPreferences(prefs);
     setVisible(false);
     setShowSettings(false);
   
@@ -57,8 +63,9 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
           marketing: prefs.marketing,
           analytics: prefs.analytics,
           personalization: prefs.personalization,
-        }
-      }
+          essential: prefs.essential,
+        },
+      },
     };
   
     window.dataLayer = window.dataLayer || [];

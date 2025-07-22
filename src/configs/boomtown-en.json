@@ -1,0 +1,242 @@
+{
+  "hero": {
+    "image": "/assets/boomtown/4cbc481f.webp",
+    "logo": "/assets/boomtown/ca7cea6b.webp",
+    "title": "Your Sound Adventure Starts Here – Grab Your Full Pass to Festival",
+    "subtitle": "Tickets on sale from €69.99. Until 27/05 or end of stock.",
+    "ctaLabel": "Get Tickets",
+    "ctaLabelSecondary": "Full LineUp",
+    "ctaLink": "http://www.google.com",
+    "ctaLinkSecondary": "http://www.google.com",
+    "logoMobile": "/assets/boomtown/4a2ad5c4.webp",
+    "festivalName": "Festival.com",
+    "festivalDates": "11 - 24 Aug",
+    "festivalLocation": "Buenos Aires"
+  },
+  "tickets": {
+    "title": "Ticket options",
+    "tickets": [
+      {
+        "title": "Full Pass",
+        "price": "€89.99",
+        "cta": "Get Tickets",
+        "tooltip": "Access all days",
+        "payment": "Pay in 3 with Klarna",
+        "description": "Join us from Thursday 31st - Sunday 3rd August 2025!"
+      },
+      {
+        "title": "1-Day Pass",
+        "price": "€39.99",
+        "cta": "Buy Now",
+        "tooltip": "Just for Sunday",
+        "payment": "PayPal available",
+        "description": "Join us from Thursday 31st - Sunday 3rd August 2025!"
+      },
+      {
+        "title": "VIP Pass",
+        "price": "€149.99",
+        "cta": "Get VIP",
+        "tooltip": "Includes backstage access",
+        "payment": "Pay later with Klarna",
+        "description": "Experience the festival with premium perks and VIP lounges."
+      },
+      {
+        "title": "Group Bundle",
+        "price": "€299.99",
+        "cta": "Grab Bundle",
+        "tooltip": "4 people pass",
+        "payment": "Split with friends",
+        "description": "Perfect for groups — access for 4 people at a discount."
+      },
+      {
+        "title": "Camping Add-On",
+        "price": "€29.99",
+        "cta": "Add Camping",
+        "tooltip": "Bring your tent",
+        "payment": "Card only",
+        "description": "Stay overnight and enjoy the full festival experience."
+      }
+    ]
+  },
+  "countdown": {
+    "target": "2025-08-24T00:00:00.000Z",
+    "labels": {
+      "title": "Hello, short time to go",
+      "labels": {
+        "days": "Days",
+        "hours": "Hours",
+        "minutes": "Minutes",
+        "seconds": "Seconds"
+      }
+    }
+  },
+  "accommodations": [],
+  "map": {
+    "title": "Getting there is easy",
+    "locationName": "Glasgow Green",
+    "coordinates": [
+      55.858,
+      -4.259
+    ]
+  },
+  "tiktok": {
+    "headline": "This is how it looks",
+    "videos": [
+      {
+        "embedUrl": "https://www.tiktok.com/@ddlovato/video/7481747639336176939"
+      },
+      {
+        "embedUrl": "https://www.tiktok.com/@sambucha/video/7306188735383620906"
+      },
+      {
+        "embedUrl": "https://www.tiktok.com/@sambucha/video/7306188735383620906"
+      },
+      {
+        "embedUrl": "https://www.tiktok.com/@someuser/video/6718335390845095173"
+      },
+      {
+        "embedUrl": "https://www.tiktok.com/@scout2015/video/6718335390845095173"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "What’s HOTB all about?",
+      "answer": "Hospitality On The Beach is a 5 day drum & bass holiday uniting like-minded ravers from around the world to the beautiful shores of Tisno in Croatia. Why choose between a festival and a holiday when you can have both?\n\nNestled along the stunning Adriatic coast, the festival takes place at The Garden Resort, a breathtaking venue with a private beach and an intimate festival setting. With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro —  soundtracked by all your favourite artists.\n",
+      "order": 1
+    },
+    {
+      "question": "When and where is the 2026 event?",
+      "answer": "Hospitality On The Beach is from the 1st-6th July 2026. The music will end in the early hours of the 6th.\n\nHospitality On The Beach takes place in Tisno, Croatia, a coastal town on the Adriatic sea. The Garden is a gorgeous self-contained festival site a few minutes walk from the lovely fishing town of Tisno, which has all the restaurants, bars, shops and beaches you could wish to enjoy on holiday!\n\nThe Garden Resort\nUl. Petrića Glava 34, Tisno\n",
+      "order": 2
+    },
+    {
+      "question": "What’s the age limit?",
+      "answer": "This event is 18+.\n",
+      "order": 3
+    },
+    {
+      "question": " What does the ticket include?",
+      "answer": "With a Festival Ticket customers have access to the main festival site (The Garden Resort).\n\nCampsite accommodation tickets (Camping, Boutique Camping, Mobile Home, Hostel) get you access to the campsite and the campsite facilities, Customers must also have a festival ticket to access the campsite areas.\n\nTo get on a Boat Party you must have a festival ticket and the boat party ticket of your choice. \\*\n\nAfter Parties are sold separately – you do not need a festival wristband to access the parties.\n\n\\*You will also need an ID – this must be in your name – as you will likely be handing your passport into your accommodation, we advise you bring a photocopy with you.\n",
+      "order": 4
+    },
+    {
+      "question": "Do I have to stay for the full week?",
+      "answer": "Once you have purchased your festival ticket, the rest of your holiday is in your hands! You are welcome to join us for as long or as short as you like.\n",
+      "order": 5
+    },
+    {
+      "question": "Do you offer carer tickets?",
+      "answer": "We do. Please email us at [info@hospitalityonthebeach.com](mailto:info@hospitalityonthebeach.com) with proof of you requiring assistance and the name + email of your carer. \n",
+      "order": 6
+    },
+    {
+      "question": "What is the best route to get to HOTB?",
+      "answer": "Tisno is accessible via several airports, meaning more frequent and affordable journey options from whatever your destination!\n\nZadar is the nearest airport (45 mins), followed by Split (90 mins) and Zagreb (4 hours). These journey times are for the highway route and will take a little longer by bus / coach.\n\nWe recommend leaving 2hrs for split and 1.5hrs for Zadar transfers.\n\nWe will be running official airport transfers at both airports - these will be released in 2026 so keep an eye on the website and our socials! A full list of transfer times will be available to view during the booking process. \n\nAlternatively you can arrange your own travel via local taxis or bus services. We recommend booking this in advance for ease.\n",
+      "order": 7
+    },
+    {
+      "question": "Who performs at Hospitality on the Beach?",
+      "answer": "EXPERIENCE A DRUM & BASS HOLIDAY LIKE NO OTHER\n\nHospitality On The Beach features a wide range of drum & bass artists. Some of the performers have included Hybrid Minds, Sub Focus, Netsky, A Little Sound, Kings of the Rollers, P Money, S.P.Y., and Serum. Other artists include A.M.C, Alix Perez, DJ Marky, Fabio & Grooverider, Flava D, Lens, LTJ Bukem and Metrik.\n",
+      "order": 8
+    },
+    {
+      "question": "How can I stay updated on lineup announcements and ticket sales?",
+      "answer": "Follow [Hospitality on the Beach](https://www.instagram.com/hospitalityonthebeach?utm_source=ig_web_button_share_sheet&igsh=eDg3MWIybzVldjh2) on social media and regularly check the website for the latest news!\n",
+      "order": 9
+    },
+    {
+      "question": "How can I get in contact if I have more questions?",
+      "answer": "Feel free to email us with any question: [info@hospitalityonthebeach.com](http://info@hospitalityonthebeach.com/)\n",
+      "order": 10
+    }
+  ],
+  "artistSlider": {
+    "title": "Watch your favorite artists and make the most of the moment",
+    "subtitle": "Sunday 24",
+    "artists": [
+      {
+        "name": "Mora",
+        "genre": "Reggaeton",
+        "image": "/assets/boomtown/5180319b.webp"
+      },
+      {
+        "name": "Fred Again",
+        "genre": "Electronic",
+        "image": "/assets/boomtown/5180319b.webp"
+      },
+      {
+        "name": "Arca",
+        "genre": "Avant-garde",
+        "image": "/assets/boomtown/d55d6c1c.webp"
+      },
+      {
+        "name": "Arca",
+        "genre": "Avant-garde",
+        "image": "/assets/boomtown/d55d6c1c.webp"
+      },
+      {
+        "name": "Peggy Gou",
+        "genre": "House",
+        "image": "/assets/boomtown/5180319b.webp"
+      },
+      {
+        "name": "Bizarrap",
+        "genre": "Trap",
+        "image": "/assets/boomtown/5180319b.webp"
+      },
+      {
+        "name": "The Blessed Madonna",
+        "genre": "Techno",
+        "image": "/assets/boomtown/5180319b.webp"
+      }
+    ]
+  },
+  "infoBlocks": [],
+  "social": {
+    "label": "Follow us and stay in touch",
+    "socialLinks": [
+      {
+        "platform": "instagram",
+        "url": "https://instagram.com/festival"
+      },
+      {
+        "platform": "facebook",
+        "url": "https://facebook.com/festival"
+      },
+      {
+        "platform": "youtube",
+        "url": "https://youtube.com/festival"
+      },
+      {
+        "platform": "tiktok",
+        "url": "https://tiktok.com/@festival"
+      },
+      {
+        "platform": "twitter",
+        "url": "https://twitter.com/festival"
+      },
+      {
+        "platform": "spotify",
+        "url": "https://open.spotify.com/user/festival"
+      },
+      {
+        "platform": "x",
+        "url": "https://x.com/festival"
+      }
+    ]
+  },
+  "highlights": [],
+  "highlightsTitle": "",
+  "seo": {
+    "title": "",
+    "description": "",
+    "image": "",
+    "themeColor": "",
+    "robots": "",
+    "canonicalUrl": ""
+  },
+  "gtm": {
+    "id": "xxxxxx"
+  }
+}

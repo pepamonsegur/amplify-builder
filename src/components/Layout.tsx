@@ -10,6 +10,9 @@ type LayoutProps = {
   config: FestivalConfig;
   seo?: Partial<SEO>;
   gtm?: GTM;
+  ogVideo?: {
+    playbackId: string;
+  };
 };
 
 
@@ -28,7 +31,7 @@ const safeString = (val: unknown): string | undefined => {
 };
 
 
-export function Layout({ children, config }: LayoutProps) {
+export function Layout({ children, config, ogVideo }: LayoutProps) {
   const seo: NonNullable<LayoutProps["seo"]> = config?.seo ?? {};
   const gtmId = config?.gtm?.id;
 
@@ -62,6 +65,16 @@ export function Layout({ children, config }: LayoutProps) {
               href={`https://fonts.googleapis.com/css2?family=${config.fontFamily.name.replace(/ /g, '+')}:wght@${config.fontFamily.weights || '400;600;700'}&display=swap`}
             />
           )}
+          {ogVideo?.playbackId && (
+              <>
+                <meta property="og:type" content="video.other" />
+                <meta property="og:video" content={`https://stream.mux.com/${ogVideo.playbackId}.m3u8`} />
+                <meta property="og:video:type" content="video/mp4" />
+                <meta property="og:image" content={`https://image.mux.com/${ogVideo.playbackId}/thumbnail.jpg`} />
+                <meta name="twitter:card" content="player" />
+                <meta name="twitter:image" content={`https://image.mux.com/${ogVideo.playbackId}/thumbnail.jpg`} />
+              </>
+            )}
       </Helmet>
       <div
           className="layout"

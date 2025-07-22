@@ -52,10 +52,11 @@
     /* 📐 Spacing & Sizes */
     --button-min-width: 140px;
   
-    --radius-sm: 0.25rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 1rem;
-    --radius-xl: 1.5rem;
+      --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-button: 999px; /* Pill shape for buttons */
   
     --border-width: 2px;
   
@@ -112,11 +113,13 @@
     
     --var-title-text-align: left;
 
-    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
-    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
-    --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.08);
-    --shadow-xl: 0 8px 30px rgba(0, 0, 0, 0.10);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 8px 30px rgba(0, 0, 0, 0.10);
+  --shadow-button: var(--shadow-sm); /* Default button shadow */
+  --shadow-button-hover: var(--shadow-md); /* Button shadow on hover */
 
       /* 🎯 Primary Button */
   --button-primary-bg: var(--color-action);

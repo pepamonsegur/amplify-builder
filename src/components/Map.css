@@ -20,6 +20,7 @@
 .Map-textBoxTitle {
   margin-bottom: var(--space-sm);
   font-size: var(--font-h2);
+  font-family: var(--font-family-heading);
   font-weight: var(--font-weight-heading);
   color: var(--color-content);
   text-transform: uppercase;
@@ -64,7 +65,7 @@
   left: var(--space-sm);
   background: var(--color-action-content);
   color: var(--color-action);
-  border-radius: 99999px;
+  border-radius: var(--radius-button);
   padding: var(--space-md);
   font-size: var(--font-caption);
   font-weight: var(--font-weight-accent);

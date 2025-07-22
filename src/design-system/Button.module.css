@@ -6,10 +6,11 @@
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   min-width: var(--button-min-width);
-  border-radius: 999px;
+  border-radius: var(--radius-button);
   border: none;
   outline: none;
   text-align: center;
+  box-shadow: var(--shadow-button);
 }
 
 .button:focus-visible {
@@ -25,6 +26,7 @@
 .primary:hover:not(.disabled) {
   background-color: var(--button-primary-hover-bg);
   border-color: var(--button-primary-hover-border);
+  box-shadow: var(--shadow-button-hover);
 }
 
 .secondary {
@@ -36,6 +38,7 @@
 .secondary:hover:not(.disabled) {
   background-color: var(--button-secondary-hover-bg);
   border-color: var(--button-secondary-hover-border);
+  box-shadow: var(--shadow-button-hover);
 }
 
 .disabled {

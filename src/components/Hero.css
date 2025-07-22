@@ -57,9 +57,9 @@
   background: var(--color-action-content);
   color: var(--color-text); /* 🆕 para el texto dentro del pill */
   padding: var(--space-md);
-  border-radius: 99999px;
+  border-radius: var(--radius-button);
   backdrop-filter: blur(6px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-button);
 }
 
 .floatingPillItem {

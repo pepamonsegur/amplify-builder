@@ -60,7 +60,6 @@
   },
   "countdown": {
     "target": "2025-08-24T00:00:00.000Z",
-    "title": "",
     "labels": {
       "title": "Hello, short time to go",
       "labels": {
@@ -150,16 +149,6 @@
       "question": "How can I get in contact if I have more questions?",
       "answer": "Feel free to email us with any question: [info@hospitalityonthebeach.com](http://info@hospitalityonthebeach.com/)\n",
       "order": 10
-    },
-    {
-      "question": "What is the best route to get to HOTB?",
-      "answer": "Tisno is accessible via several airports, meaning more frequent and affordable journey options from whatever your destination! Zadar is the nearest airport (45 mins), followed by Split (90 mins) and Zagreb (4 hours). These journey times are for the highway route and will take a little longer by bus or coach. We recommend leaving 2 hrs for Split and 1.5 hrs for Zadar transfers. Alternatively you can arrange your own travel via local taxis or bus services. We recommend booking this in advance for ease.\n",
-      "order": 12
-    },
-    {
-      "question": "Who performs at Hospitality on the Beach?",
-      "answer": "EXPERIENCE A DRUM & BASS HOLIDAY LIKE NO OTHER\n\nHospitality On The Beach features a wide range of drum & bass artists. Some of the performers have included Camo & Krooked, Danny Byrd, Hybrid Minds, Kings of the Rollers, Netsky, P Money, S.P.Y., and Serum. Other artists include A.M.C, Alix Perez, DJ Marky, Fabio & Grooverider, Flava D, Lens, LTJ Bukem, Metrik, and Sub Focus.\n",
-      "order": 13
     }
   ],
   "artistSlider": {

@@ -13,6 +13,7 @@
 
 .footer-title {
   font-size: var(--font-h1);
+  font-family: var(--font-family-heading);
   color: var(--color-content);
   font-weight: var(--font-weight-heading);
 }

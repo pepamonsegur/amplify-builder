@@ -10,17 +10,36 @@ export default function AppRouter() {
   const isDevelopment = process.env.NODE_ENV === "development";
   const siteName = process.env.SITE_NAME;
 
-  switch (siteName) {
-    case "hospitality":
-      return (
-        <Routes>
-          <Route path="/*" element={<Hospitality />} />
-        </Routes>
-      );
-    default:
-      if (!isDevelopment) throw new Error("Site not found");
+  // If a specific site is requested, return only that site
+  if (siteName) {
+    switch (siteName) {
+      case "hospitality":
+        return (
+          <Routes>
+            <Route path="/*" element={<Hospitality />} />
+          </Routes>
+        );
+      case "boomtown":
+        return (
+          <Routes>
+            <Route path="/*" element={<Boomtown />} />
+          </Routes>
+        );
+      case "template":
+        return (
+          <Routes>
+            <Route path="/*" element={<Template />} />
+          </Routes>
+        );
+      default:
+        if (!isDevelopment) {
+          console.error(`Unknown site: ${siteName}`);
+          throw new Error("Site not found");
+        }
+    }
   }
 
+  // Default multi-site router for development or when no specific site is set
   return (
     <Routes>
       <Route path="/" element={<GeneralApp />} />

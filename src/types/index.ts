@@ -66,6 +66,7 @@ export type MapData = {
 
 export type TikTokBlock = {
   headline: string;
+  subtitle?: string;
   videos: { embedUrl: string }[];
 };
 
@@ -203,6 +204,7 @@ export type FestivalConfig = {
   };
   social?: {
     label?: string;
-    links: SocialLink[];
+    links?: SocialLink[];
+    socialLinks?: SocialLink[];
   };
 };

@@ -41,6 +41,7 @@
   font-size: var(--font-h3);
   color: var(--color-content);
   text-align: var(--var-title-text-align);
+  font-family: var(--font-family-heading);
   text-transform: uppercase;
   line-height: var(--leading-tight);
 }

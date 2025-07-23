@@ -72,7 +72,12 @@ export function Layout({ children, config, ogVideo }: LayoutProps) {
                 <meta property="og:video:type" content="video/mp4" />
                 <meta property="og:image" content={`https://image.mux.com/${ogVideo.playbackId}/thumbnail.jpg`} />
                 <meta name="twitter:card" content="player" />
+                <meta name="twitter:title" content={safeString(seo.title)} />
+                <meta name="twitter:description" content={safeString(seo.description)} />
                 <meta name="twitter:image" content={`https://image.mux.com/${ogVideo.playbackId}/thumbnail.jpg`} />
+                <meta name="twitter:player" content={`https://stream.mux.com/${ogVideo.playbackId}.m3u8`} />
+                <meta name="twitter:player:width" content="1280" />
+                <meta name="twitter:player:height" content="720" />
               </>
             )}
       </Helmet>

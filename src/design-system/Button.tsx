@@ -2,9 +2,11 @@ import styles from './Button.module.css';
 import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from 'react';
 
 type Variant = 'primary' | 'secondary';
+type Size = 'small' | 'default';
 
 type CommonProps = {
   variant?: Variant;
+  size?: Size;
   loading?: boolean;
   children: ReactNode;
   className?: string;
@@ -25,12 +27,14 @@ export function Button(props: ButtonProps) {
     loading = false,
     disabled,
     children,
+    size,
     className = '',
     ...rest
   } = props as ButtonProps;
 
   const isDisabled = disabled || loading;
-  const classes = `${styles.button} ${styles[variant]} ${isDisabled ? styles.disabled : ''} ${className}`;
+  const sizeClass = size === 'small' ? styles.small : '';
+  const classes = `${styles.button} ${styles[variant]} ${sizeClass} ${isDisabled ? styles.disabled : ''} ${className}`;
 
   // Anchor button with smooth scroll
   if ('href' in props) {

@@ -8,11 +8,12 @@ import type { Ticket } from '@/types';
 
 type TicketCarouselProps = {
   title?: string;
+  subtitle?: string;
   tickets?: Ticket[];
 };
 
 
-export default function TicketCarousel({ title, tickets }: TicketCarouselProps) {
+export default function TicketCarousel({ title, subtitle, tickets }: TicketCarouselProps) {
   const defaultTitle = 'Start with a Sunday Pass';
   const defaultTickets: Ticket[] = [
     {
@@ -55,7 +56,9 @@ export default function TicketCarousel({ title, tickets }: TicketCarouselProps) 
   return (
       <div className="ticket-carousel">
         <h2 className="TicketCarrousel-textBoxTitle">{finalTitle}</h2>
-
+        {subtitle && (
+          <p className="TicketCarrousel-textBoxSubtitle">{subtitle}</p>
+        )}
         <div className="spacer-xl"></div>
 
         <SliderWrapper

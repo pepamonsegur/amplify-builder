@@ -8,6 +8,7 @@ type TikTokItem = {
 
 type TikTokCarouselProps = {
   headline?: string;
+  subtitle?: string;
   videos?: TikTokItem[];
 };
 
@@ -21,6 +22,7 @@ const defaultVideos: TikTokItem[] = [
 
 export default function TikTokCarousel({
   headline = 'Festival Moments from TikTok',
+  subtitle,
   videos
 }: TikTokCarouselProps) {
   const videosToRender = videos?.length ? videos : defaultVideos;
@@ -39,7 +41,9 @@ export default function TikTokCarousel({
       <div className="spacer-xxl" />
 
       {headline && <h2 className="TikTokCarrousel-textBoxTitle">{headline}</h2>}
-
+      {subtitle && (
+        <p className="TikTokCarrousel-textBoxSubtitle">{subtitle}</p>
+      )}
       <div className="spacer-xxl" />
 
       <SliderWrapper

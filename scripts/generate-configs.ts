@@ -249,7 +249,7 @@ async function transformAirtableFieldsToConfig(
     };
   });
 
-  const faqUrl = `https://api.airtable.com/v0/${baseId}/FAQ?sort[0][field]=faq_order&sort[0][direction]=asc`;
+  const faqUrl = `https://api.airtable.com/v0/${baseId}/FAQ?filterByFormula={Node ID}='${nodeId}'&sort[0][field]=faq_order&sort[0][direction]=asc`;
 
   const faqRes = await axios.get(faqUrl, {
     headers: {

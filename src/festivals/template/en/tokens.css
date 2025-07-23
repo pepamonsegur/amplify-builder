@@ -56,6 +56,7 @@
   --radius-md: 0.5rem;  /* 8px */
   --radius-lg: 1rem;    /* 16px */
   --radius-xl: 1.5rem;  /* 24px */
+  --radius-button: 999px; /* Pill shape for buttons */
 
   --border-width: 2px;
 
@@ -117,6 +118,8 @@
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
   --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.08);
   --shadow-xl: 0 8px 30px rgba(0, 0, 0, 0.10);
+  --shadow-button: var(--shadow-sm); /* Default button shadow */
+  --shadow-button-hover: var(--shadow-md); /* Button shadow on hover */
 
     /* 🎯 Primary Button */
     --button-primary-bg: var(--color-action);

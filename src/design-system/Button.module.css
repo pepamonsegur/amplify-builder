@@ -6,10 +6,36 @@
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   min-width: var(--button-min-width);
-  border-radius: 999px;
+  border-radius: var(--radius-button);
   border: none;
   outline: none;
   text-align: center;
+  box-shadow: var(--shadow-button);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.button.small {
+  font-size: var(--font-body-sm);
+  padding: var(--space-xs) var(--space-md);
+  min-width: auto;
+  line-height: 1;
+  gap: var(--space-xs);
+  height: 36px;
+  box-sizing: border-box;
+}
+
+.button.small:only-child {
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  min-width: unset;
+}
+
+.button.small svg {
+  margin: 0;
 }
 
 .button:focus-visible {
@@ -25,6 +51,7 @@
 .primary:hover:not(.disabled) {
   background-color: var(--button-primary-hover-bg);
   border-color: var(--button-primary-hover-border);
+  box-shadow: var(--shadow-button-hover);
 }
 
 .secondary {
@@ -36,6 +63,7 @@
 .secondary:hover:not(.disabled) {
   background-color: var(--button-secondary-hover-bg);
   border-color: var(--button-secondary-hover-border);
+  box-shadow: var(--shadow-button-hover);
 }
 
 .disabled {

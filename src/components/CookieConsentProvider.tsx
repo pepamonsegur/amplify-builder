@@ -17,34 +17,42 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem(COOKIE_KEY);
-    if (!saved) {
+  
+    let restored: CookiePreferences = defaultPreferences;
+  
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        restored = { ...defaultPreferences, ...parsed };
+      } catch (e) {
+        console.warn("⚠️ Failed to parse saved cookie preferences", e);
+      }
+    } else {
       setVisible(true);
-      return;
     }
   
-    try {
-      const parsed = JSON.parse(saved);
-      const restored = { ...defaultPreferences, ...parsed };
-      setPreferences(restored);
-
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: "cookie_consent_update",
-        consent: {
-          preferences: {
-            marketing: restored.marketing,
-            analytics: restored.analytics,
-            personalization: restored.personalization,
-          }
-        }
-      });
-    } catch {
-      setVisible(true);
-    }
+    setPreferences(restored);
+  
+    const payload = {
+      event: "cookie_consent_update",
+      consent: {
+        preferences: {
+          marketing: restored.marketing,
+          analytics: restored.analytics,
+          personalization: restored.personalization,
+          essential: restored.essential,
+        },
+      },
+    };
+  
+  
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
   }, []);
 
   const internalSavePreferences = (prefs: CookiePreferences) => {
     localStorage.setItem(COOKIE_KEY, JSON.stringify(prefs));
+    setPreferences(prefs);
     setVisible(false);
     setShowSettings(false);
   
@@ -55,8 +63,9 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
           marketing: prefs.marketing,
           analytics: prefs.analytics,
           personalization: prefs.personalization,
-        }
-      }
+          essential: prefs.essential,
+        },
+      },
     };
   
     window.dataLayer = window.dataLayer || [];

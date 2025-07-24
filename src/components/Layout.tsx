@@ -40,6 +40,8 @@ export function Layout({ children, config, ogVideo }: LayoutProps) {
     <HelmetProvider>
       <Helmet>
         <title>{safeString(config.hero?.festivalName ?? 'Festival')}</title>
+        <meta property="og:title" content={`${safeString(config.hero?.festivalName ?? 'Festival')} 2025 - This is what it felt like`} />
+        <meta property="og:description" content="One-of-a-kind recap of your festival experience. This wasn't just a festival — it was a story I got to live." />
         {config.favicon && <link rel="icon" type="image/svg+xml" href={safeString(config.favicon)} />}
         {seo.description && <meta name="description" content={safeString(seo.description)} />}
         {seo.themeColor && <meta name="theme-color" content={safeString(seo.themeColor)} />}
@@ -71,6 +73,10 @@ export function Layout({ children, config, ogVideo }: LayoutProps) {
                 <meta property="og:video" content={`https://stream.mux.com/${ogVideo.playbackId}.m3u8`} />
                 <meta property="og:video:type" content="video/mp4" />
                 <meta property="og:image" content={`https://image.mux.com/${ogVideo.playbackId}/thumbnail.jpg`} />
+                <meta property="og:image:width" content="1280" />
+                <meta property="og:image:height" content="720" />
+                <meta property="og:site_name" content={`${safeString(config.hero?.festivalName ?? 'Festival')} Festival`} />
+                <meta property="og:url" content={window.location.href} />
                 <meta name="twitter:card" content="player" />
                 <meta name="twitter:title" content={safeString(seo.title)} />
                 <meta name="twitter:description" content={safeString(seo.description)} />

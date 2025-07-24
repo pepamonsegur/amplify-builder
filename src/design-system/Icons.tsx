@@ -14,6 +14,12 @@ import {
   Car,
   Bike,
   Ship,
+  Download,
+  Facebook,
+  Twitter,
+  Copy,
+  Play,
+  Check,
 } from 'lucide-react';
 
 const icons = {
@@ -34,6 +40,12 @@ const icons = {
   Ship,
   Boat: Ship,
   Shuttle: Bus,
+  Download,
+  Facebook,
+  Twitter,
+  Copy,
+  Play,
+  Check,
 };
 
 type IconName = keyof typeof icons;

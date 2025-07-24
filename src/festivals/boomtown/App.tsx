@@ -11,7 +11,7 @@ import Countdown from "@/components/Countdown";
 import { SocialLinks } from "@/components/Social";
 import { LegalLinks } from "@/components/Legal";
 // import { InfoBlock } from "@/components/InfoBlock";
-import FloatingCTA from "@/components/FloatingCTA";
+
 import configJson from "@/configs/boomtown-en.json";
 import type { FestivalConfig } from "@/types";
 import { ShareVideo } from "@/components/ShareVideo";
@@ -52,14 +52,14 @@ export default function Boomtown() {
       data-festival={festival}
       id="app-layout"
     >
-      <Layout config={config} ogVideo={{ playbackId: 'TkHkvWLD0099Ut1EWje02JJ3w3cePHNhfS8Kt9qeyMc00o' }}>
+      <Layout config={config} ogVideo={{ playbackId: 'JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU' }}>
       <ShareVideo
-          playbackId="TkHkvWLD0099Ut1EWje02JJ3w3cePHNhfS8Kt9qeyMc00o"
+          playbackId="JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU"
           day="6–10th August 2026"
           title="This is what it felt like… Ready to return?"
           subtitle="One-of-a-kind recap of your Boomtown 2025"
           share={{
-            url: "https://stream.mux.com/TkHkvWLD0099Ut1EWje02JJ3w3cePHNhfS8Kt9qeyMc00o",
+            url: "https://stream.mux.com/JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU",
             default: {
               text: "Boomtown 2025. This wasn’t just a festival — it was a story I got to live. This is what it felt like. 🎥",
               hashtags: [
@@ -72,7 +72,7 @@ export default function Boomtown() {
             },
             short: {
               text: "This is what Boomtown 2025 felt like. 🎥 Watch it:",
-              hashtags: ["Boomtown2025", "Unboxed"]
+              hashtags: ["Boomtown2025", "RipplesBecomeAWave"]
             }
           }}
         />
@@ -156,7 +156,7 @@ export default function Boomtown() {
             </div>
           </div>
 
-          <FloatingCTA />
+          {/* <FloatingCTA /> */}
 
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />

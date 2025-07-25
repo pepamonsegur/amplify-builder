@@ -16,6 +16,7 @@
   text-transform: uppercase;
   text-align: var(--var-title-text-align);
   margin-bottom: var(--space-sm);
+  text-align: var(--var-title-text-align);
 }
 
 .TicketCarrousel-textBoxSubtitle {
@@ -24,6 +25,7 @@
   font-family: var(--font-family-heading);
   font-weight: var(--font-weight-body);
   line-height: var(--leading-loose);
+  text-align: var(--var-title-text-align);
 }
 
 .ticket-card-inner {
@@ -39,7 +41,7 @@
   flex-direction: column;
   gap: var(--space-md);
   border: 1px solid var(--color-content-40);
-  background: var(--color-bg);
+  background: var(--color-background);
   color: var(--color-text);
   height: 100%;
 }

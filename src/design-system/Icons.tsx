@@ -20,6 +20,7 @@ import {
   Copy,
   Play,
   Check,
+  Share,
 } from 'lucide-react';
 
 const icons = {
@@ -46,6 +47,7 @@ const icons = {
   Copy,
   Play,
   Check,
+  Share,
 };
 
 type IconName = keyof typeof icons;

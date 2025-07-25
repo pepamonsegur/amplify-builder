@@ -25,6 +25,14 @@
   font-display: swap;
 }
 
+.color-foreground {
+  background-color: var(--color-foreground);
+}
+
+.color-background {
+  background-color: var(--color-background);
+}
+
 .festival-theme-template.boomtown {
   /* 🎨 Brand */
   --color-primary: #444444;
@@ -59,12 +67,11 @@
   --color-action-content-20: rgba(255, 255, 255, 0.2);
 
   /* ⬜ Backgrounds */
-  --color-bg: #FBFAED;
-  --color-background: #FBFAED;
+  --color-background: #E8DECE;
   --color-background-transparent: rgba(255, 255, 255, 0);
 
   /* 🧊 Foregrounds */
-  --color-foreground: #FBFAED;
+  --color-foreground: #F4EAD9;
   --color-foreground-transparent: rgba(240, 240, 240, 0);
 
   /* 🧩 Misc */
@@ -134,9 +141,8 @@
   --logo-flex-basis: 150px;
   --hero-button-justify: left;
 
-  --highlight-title-display: none;
-
-  --var-title-text-align: left;
+  --highlight-title-display: block;
+  --var-title-text-align: center;
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);

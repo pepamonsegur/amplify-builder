@@ -55,9 +55,10 @@ export default function Boomtown() {
       <Layout config={config} ogVideo={{ playbackId: 'JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU' }}>
       <ShareVideo
           playbackId="JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU"
-          day="6–10th August 2026"
+          day="Visitor 2.821/60.000"
           title="This is what it felt like… Ready to return?"
-          subtitle="One-of-a-kind recap of your Boomtown 2025"
+          subtitle="Your one-of-a-kind recap of Boomtown 2025 is here! You didn’t just attend Boomtown—you helped create it.
+                We’ve crafted a cinematic snapshot of your journey"
           share={{
             url: "https://stream.mux.com/JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU",
             default: {
@@ -71,19 +72,22 @@ export default function Boomtown() {
               ]
             },
             short: {
-              text: "This is what Boomtown 2025 felt like. 🎥 Watch it:",
+              text: "This is what Boomtown 2025 felt like. Watch it:",
               hashtags: ["Boomtown2025", "RipplesBecomeAWave"]
             }
           }}
         />
 
-        <div className="spacer-xxl" />
-        <div className="spacer-xxl" />
-        <div className="spacer-xxl" />
-        <div className="container" data-event-label="Tickets" id="tickets">
-          {config.tickets && <TicketCarousel {...config.tickets} />}
+        <div className="color-foreground">
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
+          <div className="container" data-event-label="Tickets" id="tickets">
+            {config.tickets && <TicketCarousel {...config.tickets} />}
+          </div>
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
         </div>
-
 
 
         <div className="spacer-xxl" />

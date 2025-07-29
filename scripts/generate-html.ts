@@ -56,13 +56,30 @@ const generateMetaTags = (config: Record<string, unknown>, siteName: string) => 
     if (!url) return url;
     if (url.startsWith('http')) return url;
     
-    // Use environment variable for domain or fallback to localhost for development
-    const domain = process.env.NGROK_URL || process.env.DOMAIN || 'http://localhost:3001';
+    // Detect domain automatically based on environment
+    let domain: string;
     
-    if (url.startsWith('/')) {
-      return `${domain}${url}`;
+    if (process.env.NGROK_URL) {
+      // Use ngrok URL if available (for development)
+      domain = process.env.NGROK_URL;
+    } else if (process.env.DOMAIN) {
+      // Use explicit domain if provided
+      domain = process.env.DOMAIN;
+    } else if (process.env.NODE_ENV === 'production') {
+      // In production, try to detect from environment or use a default
+      domain = process.env.VERCEL_URL || process.env.RAILWAY_STATIC_URL || process.env.NETLIFY_URL || 'https://boomtown-node-staging.web.app';
+    } else {
+      // Development fallback
+      domain = 'http://localhost:3001';
     }
-    return `${domain}/${siteName}${url.startsWith('/') ? '' : '/'}${url}`;
+    
+    // Ensure domain doesn't end with slash and url starts with slash
+    const cleanDomain = domain.endsWith('/') ? domain.slice(0, -1) : domain;
+    const cleanUrl = url.startsWith('/') ? url : `/${url}`;
+    
+    // Remove any double slashes except for http(s)://
+    const result = `${cleanDomain}${cleanUrl}`;
+    return result.replace(/([^:])\/+/g, '$1/');
   };
 
   return {
@@ -141,13 +158,16 @@ const processHtml = () => {
     html = html.replace(new RegExp(placeholder, 'g'), value);
   });
   
+  // Only apply path transformations for local development
+  if (isDevelopment) {
     // Convert absolute paths to relative paths for local serving
-  html = html.replace(new RegExp(`/${siteName}/`, 'g'), './');
-  
-  // Fix common assets paths (images, fonts)
-  html = html.replace(/url\(\.\.\/images\//g, 'url(../../images/');
-  html = html.replace(/url\(\.\.\/fonts\//g, 'url(../../fonts/');
-  html = html.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
+    html = html.replace(new RegExp(`/${siteName}/`, 'g'), './');
+    
+    // Fix common assets paths (images, fonts)
+    html = html.replace(/url\(\.\.\/images\//g, 'url(../../images/');
+    html = html.replace(/url\(\.\.\/fonts\//g, 'url(../../fonts/');
+    html = html.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
+  }
   
   // Also process CSS files directly to fix asset paths
   const cssFiles = fs.readdirSync(path.resolve(`dist/${siteName}/assets`))
@@ -157,13 +177,16 @@ const processHtml = () => {
     const cssPath = path.resolve(`dist/${siteName}/assets/${cssFile}`);
     let cssContent = fs.readFileSync(cssPath, 'utf8');
     
-        // Convert absolute paths to relative paths for local serving
-    cssContent = cssContent.replace(new RegExp(`/${siteName}/`, 'g'), './');
-    
-    // Fix common assets paths (images, fonts)
-    cssContent = cssContent.replace(/url\(\.\.\/images\//g, 'url(../../images/');
-    cssContent = cssContent.replace(/url\(\.\.\/fonts\//g, 'url(../../fonts/');
-    cssContent = cssContent.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
+    // Only apply path transformations for local development
+    if (isDevelopment) {
+      // Convert absolute paths to relative paths for local serving
+      cssContent = cssContent.replace(new RegExp(`/${siteName}/`, 'g'), './');
+      
+      // Fix common assets paths (images, fonts)
+      cssContent = cssContent.replace(/url\(\.\.\/images\//g, 'url(../../images/');
+      cssContent = cssContent.replace(/url\(\.\.\/fonts\//g, 'url(../../fonts/');
+      cssContent = cssContent.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
+    }
     
     fs.writeFileSync(cssPath, cssContent);
   }

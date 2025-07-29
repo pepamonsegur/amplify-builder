@@ -27,16 +27,18 @@ export const ShareVideo = ({
     };
   };
 }) => {
-  
-  // ===== URL CONFIGURATION =====
+  // Defensive checks to avoid empty tokens
+  const safeHashtags = (arr: string[] = []) => Array.isArray(arr) ? arr.filter(Boolean) : [];
+  const encodeHashtags = (arr: string[]) => encodeURIComponent(safeHashtags(arr).map(tag => `#${tag}`).join(' '));
+
   const videoUrls = {
     highQualityVideo: `https://stream.mux.com/${playbackId}/high.mp4`,
     animatedGif: `https://image.mux.com/${playbackId}/animated.gif?width=320`,
     thumbnailImage: `https://image.mux.com/${playbackId}/thumbnail.jpg`,
     shareUrl: share.url,
-    currentPageWithText: `${window.location.href}?text=${encodeURIComponent(share.short.text)}&hashtags=${encodeURIComponent(share.short.hashtags.map(tag => `#${tag}`).join(' '))}`,
-    longFormMessage: `${share.default.text}\n\n${share.url}\n\n${share.default.hashtags.map(tag => `#${tag}`).join(' ')}`,
-    shortFormMessage: `${share.short.text}\n${window.location.href}\n${share.short.hashtags.map(tag => `#${tag}`).join(' ')}`
+    currentPageWithText: `${window.location.href}?text=${encodeURIComponent(share.short?.text || '')}&hashtags=${encodeHashtags(share.short?.hashtags)}`,
+    longFormMessage: `${share.default?.text || ''}\n\n${share.url}\n\n${safeHashtags(share.default?.hashtags).map(tag => `#${tag}`).join(' ')}`,
+    shortFormMessage: `${share.short?.text || ''}\n${window.location.href}\n${safeHashtags(share.short?.hashtags).map(tag => `#${tag}`).join(' ')}`
   };
 
   const [showStartOverlay, setShowStartOverlay] = useState(true);
@@ -123,6 +125,24 @@ export const ShareVideo = ({
     };
   }, []);
 
+  // ===== Close dropdown when clicking outside =====
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Element;
+      if (showBottomSheet && !target.closest('.bottom-sheet-overlay')) {
+        setShowBottomSheet(false);
+      }
+    };
+
+    if (showBottomSheet) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showBottomSheet]);
+
   // ===== Share Handlers for Sharing the video =====
   const handleShareVideo = async () => {
     if (navigator.share && navigator.canShare) {
@@ -168,21 +188,24 @@ export const ShareVideo = ({
       const encodedMessage = encodeURIComponent(videoUrls.shortFormMessage);
       
       const currentUrl = window.location.href;
-      const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}&quote=${encodeURIComponent(share.short.text)}`;
-      const timestamp = Date.now();
-      const facebookUrlWithCacheBust = `${facebookShareUrl}&t=${timestamp}&refresh=1`;
+      const facebookUrl = encodeURIComponent(currentUrl);
+      const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${facebookUrl}`;
       
       switch (platform) {
-        case 'whatsapp':
-          window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+        case 'whatsapp': {
+          // WhatsApp with URL included
+          const whatsappText = `${videoUrls.shortFormMessage}\n\n${window.location.href}`;
+          const encodedWhatsappText = encodeURIComponent(whatsappText);
+          window.open(`https://wa.me/?text=${encodedWhatsappText}`, '_blank');
           break;
+        }
         case 'twitter':
         case 'x':
           window.open(`https://twitter.com/intent/tweet?text=${encodedMessage}`, '_blank');
           break;
         case 'facebook':
-          // Facebook needs a proper URL to share, so we'll use a fixed Boomtown URL
-          window.open(facebookUrlWithCacheBust, '_blank');
+          // Facebook share - only URL parameter works reliably
+          window.open(facebookShareUrl, '_blank', 'width=600,height=400');
           break;
         case 'instagram':
           // Instagram doesn't support direct sharing via URL, so we'll copy to clipboard
@@ -197,10 +220,6 @@ export const ShareVideo = ({
           }
       }
     }
-  };
-
-  const handleShareButtonClick = () => {
-    setShowBottomSheet(true);
   };
 
   const handleCloseBottomSheet = () => {
@@ -284,7 +303,7 @@ export const ShareVideo = ({
       {showStartOverlay && (
         <div className="overlay start" onClick={handlePlayClick}>
           <img 
-            src="/assets/images/boomtown_video_bg.png" 
+            src="/images/boomtown_video_bg.png" 
             alt="Boomtown" 
             className="overlay-image"
           />
@@ -308,16 +327,44 @@ export const ShareVideo = ({
   const ShareActions = () => (
     <div className="share-actions-container">
       <div className="share-actions-inner-buttons">
-        <Button variant="primary" size="small" onClick={() => handleUnifiedShare()}>
-          <Icon name="Share" />
-        </Button>
+        <div className="share-dropdown-container">
+          <Button variant="primary" size="small" onClick={(e: React.MouseEvent) => {
+            const isMobileDevice = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            if (isMobileDevice) {
+              // Mobile: open bottom sheet and prevent default
+              e.preventDefault();
+              e.stopPropagation();
+              setShowBottomSheet(true);
+            }
+            // Desktop: let the hover work normally (no action)
+          }}>
+            <Icon name="Share" />
+          </Button>
+          {/* Hidden element to prevent :only-child rule */}
+          <div style={{ display: 'none' }}></div>
+          <div className="share-dropdown">
+            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('facebook')}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+                  strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </div>
+            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('x')}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7a1 1 0 1 0-1.41 1.42L10.59 12l-4.89 4.88a1 1 0 0 0 1.41 1.42L12 13.41l4.88 4.89a1 1 0 0 0 1.42-1.41L13.41 12l4.89-4.88a1 1 0 0 0 0-1.41z"/>
+            </svg>
+            </div>
+            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('whatsapp')}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+                strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                <path d="M21 11.5a9.5 9.5 0 1 0-17.6 5.7L3 21l3.9-1a9.5 9.5 0 0 0 14.1-8.5z" />
+                <path d="M16.5 15.5c-.3-.2-1.7-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a7.5 7.5 0 0 1-2.2-2 8.7 8.7 0 0 1-1.2-2c-.1-.3 0-.4.1-.6.1-.1.2-.3.4-.5s.2-.4.3-.6c.1-.2 0-.4-.1-.6l-1-2.4c-.1-.3-.3-.3-.6-.3h-.8c-.3 0-.7.1-1 .4s-.8.9-.8 2.1.9 2.5 1.1 2.7c.1.2 1.9 3 4.5 4.1.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5 0 1.5-.6 1.7-1.1s.2-1 0-1.1z" />
+              </svg>
+            </div>
+          </div>
+        </div>
         <Button variant="secondary" size="small" onClick={handleDownload} id="cta-share-download">
           <Icon name="Download" />
-        </Button>
-        <Button variant="secondary" size="small" onClick={() => handleUnifiedShare('whatsapp')} id="cta-share-whatsapp">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 32 32">
-            <path d="M16.001 3.2a12.8 12.8 0 0 0-11.04 19.2L3.2 28.8l6.48-1.76A12.8 12.8 0 1 0 16 3.2zm0 23.04a10.24 10.24 0 0 1-5.184-1.408l-.368-.208-3.84 1.056 1.056-3.712-.24-.384a10.242 10.242 0 1 1 8.576 4.656zm5.92-7.36c-.32-.16-1.888-.928-2.176-1.04-.288-.112-.496-.16-.704.16s-.8 1.04-.992 1.248c-.176.192-.352.224-.672.064a8.286 8.286 0 0 1-2.448-1.504 9.374 9.374 0 0 1-1.76-2.112c-.176-.32 0-.496.128-.656.128-.128.288-.32.448-.48.16-.192.224-.32.32-.512.096-.192.032-.384-.016-.544-.064-.16-.704-1.76-.96-2.416-.256-.64-.512-.544-.704-.544H10.4c-.192 0-.512.064-.8.384-.288.32-1.056 1.04-1.056 2.528s1.08 2.944 1.232 3.136c.16.192 2.08 3.168 5.04 4.448.704.304 1.248.48 1.68.608.704.224 1.344.192 1.856.128.576-.064 1.792-.736 2.048-1.44.256-.704.256-1.312.192-1.44-.064-.128-.288-.224-.608-.384z"/>
-          </svg>
         </Button>
         <Button
           variant="secondary"
@@ -351,17 +398,17 @@ export const ShareVideo = ({
               </div>
               <div className='bottom-sheet-content-inner'>
                 <div className='bottom-sheet-title-box'>
-                  <img src="/assets/images/boomtown_logo_eye.png" alt="Boomtown" className='bottom-sheet-title-box-image' />
+                  <img src="/images/boomtown_logo_eye.png" alt="Boomtown" className='bottom-sheet-title-box-image' />
                   <h1 className='bottom-sheet-title-box-title'>Your Boomtown story is ready to ripple across the world!</h1> 
                  </div>
+                 <p className='bottom-sheet-download-box-text'>
+                  Tag <span>@boomtownfair</span> and use <span>#Boomtown2025 #Unbox</span> so we can find you —the most epic shares might just ripple back your way…
+                  </p>
                 <div className='bottom-sheet-download-box'>
                   <Button variant="secondary" onClick={() => handleUnifiedShare()}>
                     Go for it!
                   </Button>
                   <div className='spacer-md'></div>
-                  <p className='bottom-sheet-download-box-text'>
-                  Tag <span>@boomtownfair</span> and use <span>#Boomtown2025</span> so we can find you —the most epic shares might just ripple back your way…
-                  </p>
                 </div>
               </div>
             </div>
@@ -395,14 +442,6 @@ export const ShareVideo = ({
       </div>
       <div className="hero-inner">
         <HeroContent />
-      </div>
-      <div className="share-actions">
-        {/* <Button 
-          variant="primary" 
-          onClick={handleShareButtonClick} 
-        >
-          Share
-        </Button> */}
       </div>
       <BottomSheet />
     </div>

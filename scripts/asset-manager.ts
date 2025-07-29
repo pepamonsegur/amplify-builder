@@ -116,7 +116,7 @@ export class AssetManager {
       const filePath = join(this.baseDir, existingFile);
       if (existsSync(filePath)) {
         console.log(`✅ File already exists: ${existingFile}`);
-        return `/assets/${this.registry.festival}/${existingFile}`;
+        return `/${this.registry.festival}/assets/${existingFile}`;
       } else {
         console.warn(`⚠️ Registry entry exists but file missing: ${existingFile}`);
         delete this.registry.files[url];
@@ -133,7 +133,7 @@ export class AssetManager {
       this.registry.files[url] = filename;
       this.saveRegistry();
       console.log(`✅ Processed: ${filename} (${(outBuffer.length / 1024 / 1024).toFixed(1)}MB)`);
-      return `/assets/${this.registry.festival}/${filename}`;
+      return `/${this.registry.festival}/assets/${filename}`;
     } catch (error) {
       console.error(`❌ Failed to process ${url}: ${error instanceof Error ? error.message : 'Unknown error'}`);
       return null;

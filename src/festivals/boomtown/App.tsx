@@ -16,12 +16,14 @@ import configJson from "@/configs/boomtown-en.json";
 import type { FestivalConfig } from "@/types";
 import { ShareVideo } from "@/components/ShareVideo";
 import TicketCarousel from "@/components/TicketCarousel";
+import { adjustImagePathsInConfig } from "@/utils/imagePaths";
 
-const config = configJson as unknown as FestivalConfig;
+const config = adjustImagePathsInConfig(configJson) as unknown as FestivalConfig;
 const festival = "boomtown";
 
 export default function Boomtown() {
   useEffect(() => {
+
     const tickets =
       (config.tickets && Array.isArray(config.tickets.tickets) ? config.tickets.tickets : []) ||
       (config.oneTicket && Array.isArray(config.oneTicket.tickets) ? config.oneTicket.tickets : []) ||
@@ -65,15 +67,14 @@ export default function Boomtown() {
               text: "Boomtown 2025. This wasn’t just a festival — it was a story I got to live. This is what it felt like. 🎥",
               hashtags: [
                 "Boomtown2025",
-                "TheRipple",
-                "RipplesBecomeAWave",
+                "Unbox2025",
                 "ThisWasMyMoment",
                 "NotJustAMusicFestival"
               ]
             },
             short: {
               text: "This is what Boomtown 2025 felt like. Watch it:",
-              hashtags: ["Boomtown2025", "RipplesBecomeAWave"]
+              hashtags: ["Boomtown2025", "Unbox2025"]
             }
           }}
         />

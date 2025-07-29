@@ -4,6 +4,15 @@
 // ---------------------------------------------
 
 export default function GeneralApp() {
+  const linkStyle = {
+    padding: '1rem 2rem',
+    backgroundColor: '#222',
+    color: '#fff',
+    borderRadius: '6px',
+    textDecoration: 'none',
+    fontWeight: 'bold'
+  };
+
   return (
     <div style={{ padding: '4rem', textAlign: 'center', fontFamily: 'sans-serif' }}>
       <h1>Welcome to Amplify Festival Landings</h1>
@@ -19,13 +28,4 @@ export default function GeneralApp() {
       </div>
     </div>
   );
-}
-
-const linkStyle = {
-  padding: '1rem 2rem',
-  backgroundColor: '#222',
-  color: '#fff',
-  borderRadius: '6px',
-  textDecoration: 'none',
-  fontWeight: 'bold'
-};
+} 

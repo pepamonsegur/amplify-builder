@@ -1,7 +1,7 @@
 @font-face {
   font-family: 'Gotham';
-  src: url('/assets/fonts/Gotham-Book.woff2') format('woff2'),
-       url('/assets/fonts/Gotham-Book.woff') format('woff');
+  src: url('./assets/fonts/Gotham-Book.woff2') format('woff2'),
+       url('./assets/fonts/Gotham-Book.woff') format('woff');
   font-weight: 400; /* Book */
   font-style: normal;
   font-display: swap;
@@ -9,8 +9,8 @@
 
 @font-face {
   font-family: 'Gotham';
-  src: url('/assets/fonts/Gotham-Medium.woff2') format('woff2'),
-       url('/assets/fonts/Gotham-Medium.woff') format('woff');
+  src: url('./assets/fonts/Gotham-Medium.woff2') format('woff2'),
+       url('./assets/fonts/Gotham-Medium.woff') format('woff');
   font-weight: 500; /* Medium */
   font-style: normal;
   font-display: swap;
@@ -18,8 +18,8 @@
 
 @font-face {
   font-family: 'Storica';
-  src: url('/assets/fonts/Storica-SemiBold.woff2') format('woff2'),
-       url('/assets/fonts/Storica-SemiBold.woff') format('woff');
+  src: url('./assets/fonts/Storica-SemiBold.woff2') format('woff2'),
+       url('./assets/fonts/Storica-SemiBold.woff') format('woff');
   font-weight: 600; /* SemiBold */
   font-style: normal;
   font-display: swap;
@@ -143,6 +143,7 @@
 
   --highlight-title-display: block;
   --var-title-text-align: center;
+  --var-mobile-title-text-align: center;
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);

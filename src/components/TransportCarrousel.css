@@ -20,7 +20,7 @@
 
 @media (max-width: 640px) {
   .TransportCarrousel-textBoxTitle {
-    text-align: left;
+    text-align: var(--var-mobile-title-text-align);
   }
 }
 

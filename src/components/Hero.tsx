@@ -67,7 +67,9 @@ export function Hero({
     const root = document.querySelector('.festival-theme-template') as HTMLElement;
     if (root) {
       const festivalId = root.dataset.festival?.toLowerCase();
-      root.classList.add(festivalId || '');
+      if (festivalId) {
+        root.classList.add(festivalId);
+      }
       const computedStyle = getComputedStyle(root);
       const tokenColor = computedStyle.getPropertyValue('--gradient-overlay-color').trim();
       if (tokenColor) setGradientColor(tokenColor);

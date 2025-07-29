@@ -12,6 +12,7 @@ export default defineConfig(({ command }) => {
   
   if (isServe) {
     return {
+      base: './',
       plugins: [react(), configPlugin()],
       resolve: {
         alias: {
@@ -24,11 +25,16 @@ export default defineConfig(({ command }) => {
       },
       server: {
         port: 3000,
-        open: true
-      }
+        open: true,
+        fs: {
+          allow: ['..']
+        }
+      },
+      publicDir: 'public'
     }
   } else {
     return {
+      base: './',
       plugins: [react(), configPlugin()],
       resolve: {
         alias: {
@@ -59,7 +65,7 @@ export default defineConfig(({ command }) => {
           }
         },
         sourcemap: false,
-        minify: 'terser',
+        minify: true,
         target: 'es2015'
       },
       define: {

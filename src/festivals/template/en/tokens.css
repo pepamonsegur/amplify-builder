@@ -109,10 +109,12 @@
   --hero-subtitle-display: flex;
   --logo-flex-basis: 400px;
   --hero-button-justify: flex-start;
-  
+
   --highlight-title-display: flex;
-  
+
   --var-title-text-align: left;
+  --var-mobile-title-text-align: left;
+  
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);

@@ -1,14 +1,14 @@
 {
   "hero": {
-    "image": "/assets/template/4cbc481f.webp",
-    "logo": "/assets/template/ca7cea6b.webp",
+    "image": "/template/assets/4cbc481f.webp",
+    "logo": "/template/assets/ca7cea6b.webp",
     "title": "Your Sound Adventure Starts Here – Grab Your Full Pass to Festival",
     "subtitle": "Tickets on sale from €69.99. Until 27/05 or end of stock.",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "Full LineUp",
     "ctaLink": "http://www.google.com",
     "ctaLinkSecondary": "http://www.google.com",
-    "logoMobile": "/assets/template/4a2ad5c4.webp",
+    "logoMobile": "/template/assets/4a2ad5c4.webp",
     "festivalName": "Festival.com",
     "festivalDates": "11 - 24 Aug",
     "festivalLocation": "Buenos Aires"
@@ -107,37 +107,37 @@
       {
         "name": "Mora",
         "genre": "Reggaeton",
-        "image": "/assets/template/5180319b.webp"
+        "image": "/template/assets/5180319b.webp"
       },
       {
         "name": "Fred Again",
         "genre": "Electronic",
-        "image": "/assets/template/5180319b.webp"
+        "image": "/template/assets/5180319b.webp"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "/assets/template/d55d6c1c.webp"
+        "image": "/template/assets/d55d6c1c.webp"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "/assets/template/d55d6c1c.webp"
+        "image": "/template/assets/d55d6c1c.webp"
       },
       {
         "name": "Peggy Gou",
         "genre": "House",
-        "image": "/assets/template/5180319b.webp"
+        "image": "/template/assets/5180319b.webp"
       },
       {
         "name": "Bizarrap",
         "genre": "Trap",
-        "image": "/assets/template/5180319b.webp"
+        "image": "/template/assets/5180319b.webp"
       },
       {
         "name": "The Blessed Madonna",
         "genre": "Techno",
-        "image": "/assets/template/5180319b.webp"
+        "image": "/template/assets/5180319b.webp"
       }
     ]
   },

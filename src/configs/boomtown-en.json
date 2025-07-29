@@ -1,14 +1,14 @@
 {
   "hero": {
-    "image": "/assets/boomtown/4cbc481f.webp",
-    "logo": "/assets/boomtown/ca7cea6b.webp",
+    "image": "/boomtown/assets/4cbc481f.webp",
+    "logo": "/boomtown/assets/ca7cea6b.webp",
     "title": "Your Sound Adventure Starts Here – Grab Your Full Pass to Festival",
     "subtitle": "Tickets on sale from €69.99. Until 27/05 or end of stock.",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "Full LineUp",
     "ctaLink": "",
     "ctaLinkSecondary": "",
-    "logoMobile": "/assets/boomtown/faa614e1.webp",
+    "logoMobile": "/boomtown/assets/faa614e1.webp",
     "festivalName": "Boomtown",
     "festivalDates": "11 - 24 Aug",
     "festivalLocation": "Hampshire, England"
@@ -141,37 +141,37 @@
       {
         "name": "Mora",
         "genre": "Reggaeton",
-        "image": "/assets/boomtown/5180319b.webp"
+        "image": "/boomtown/assets/5180319b.webp"
       },
       {
         "name": "Fred Again",
         "genre": "Electronic",
-        "image": "/assets/boomtown/5180319b.webp"
+        "image": "/boomtown/assets/5180319b.webp"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "/assets/boomtown/d55d6c1c.webp"
+        "image": "/boomtown/assets/d55d6c1c.webp"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "/assets/boomtown/d55d6c1c.webp"
+        "image": "/boomtown/assets/d55d6c1c.webp"
       },
       {
         "name": "Peggy Gou",
         "genre": "House",
-        "image": "/assets/boomtown/5180319b.webp"
+        "image": "/boomtown/assets/5180319b.webp"
       },
       {
         "name": "Bizarrap",
         "genre": "Trap",
-        "image": "/assets/boomtown/5180319b.webp"
+        "image": "/boomtown/assets/5180319b.webp"
       },
       {
         "name": "The Blessed Madonna",
         "genre": "Techno",
-        "image": "/assets/boomtown/5180319b.webp"
+        "image": "/boomtown/assets/5180319b.webp"
       }
     ]
   },
@@ -214,7 +214,7 @@
   "seo": {
     "title": "",
     "description": "",
-    "image": "",
+    "image": "/boomtown/assets/4c65e806.webp",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

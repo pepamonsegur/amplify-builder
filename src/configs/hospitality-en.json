@@ -1,19 +1,19 @@
 {
   "hero": {
-    "image": "/assets/hospitality/c76b908e.webp",
-    "logo": "/assets/hospitality/02bbadaa.svg",
+    "image": "/hospitality/assets/c76b908e.webp",
+    "logo": "/hospitality/assets/02bbadaa.svg",
     "title": "A Drum & Bass Holiday",
     "subtitle": "",
-    "ctaLabel": "Get Tickets",
+    "ctaLabel": "Sign Up",
     "ctaLabelSecondary": "How to get there",
     "ctaLink": "#tickets",
     "ctaLinkSecondary": "#map",
-    "logoMobile": "/assets/hospitality/04c0928f.webp",
+    "logoMobile": "/hospitality/assets/04c0928f.webp",
     "festivalName": "Hospitality on The Beach",
     "festivalDates": "1 - 6 Jul 2026",
     "festivalLocation": "Tisno, Croatia"
   },
-  "favicon": "/assets/hospitality/c49f9b8b.svg",
+  "favicon": "/hospitality/assets/c49f9b8b.svg",
   "tickets": {
     "title": "Sign Up",
     "tickets": [
@@ -38,14 +38,6 @@
     }
   },
   "accommodations": [
-    {
-      "title": "Hotel Miran",
-      "image": "https://i.imgur.com/r31WlwM.png",
-      "distance": "12 min to festival site",
-      "price": "Starting from £157/night",
-      "subhead": "On Sale Soon",
-      "description": "Official Hospitality On The Beach accommodation. Hotel Miran features two swimming pools, a private beach, Hospitality resident DJs + more. There are also 3 person Beach Cabin’s available, amongst other options. Address: Hotel Miran Pirovac, Zagrebačka ul, 22133, Pirovac. Purchase in full or via payment plan."
-    },
     {
       "title": "The Garden Resort",
       "image": "https://i.imgur.com/ylK5BoW.png",
@@ -206,17 +198,17 @@
     {
       "title": "More Than a Festival",
       "description": "This is more than just raving. Spend your days dancing on the beach, sailing across the Adriatic on boat parties, or partying 'til sunrise at Barbarella’s. Or take time to relax under the Croatian sun or explore the town of Tisno, or unwind by the sea. ",
-      "image": "/assets/hospitality/5f79a262.webp"
+      "image": "/hospitality/assets/5f79a262.webp"
     },
     {
       "title": "A Global Community",
       "description": "Every year we reunite in this special slice of paradise with a global community of like-minded ravers, all celebrating the music we love. Guided by our “Spread Love” motto, the festival is a welcoming, inclusive space for all ages and backgrounds.",
-      "image": "/assets/hospitality/5eece498.webp"
+      "image": "/hospitality/assets/5eece498.webp"
     },
     {
       "title": "A Full Spectrum of DnB",
       "description": "With four unique stages just steps apart, you can fully immerse yourself in every corner of the drum & bass spectrum from liquid and rollers to jungle, jump-up, and neuro. Expect big takeovers from your favourite brands, artists, and labels, all soundtracking your dream week in the sun.",
-      "image": "/assets/hospitality/0dbb1502.webp"
+      "image": "/hospitality/assets/0dbb1502.webp"
     }
   ],
   "highlightsTitle": "",
@@ -233,7 +225,7 @@
   "seo": {
     "title": "",
     "description": "",
-    "image": "/assets/hospitality/ec602dcb.webp",
+    "image": "/hospitality/assets/ec602dcb.webp",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

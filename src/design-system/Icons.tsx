@@ -71,7 +71,7 @@ export function Icon({
   size = 24,
   strokeWidth = 2,
   color = 'currentColor',
-  className = '',
+  className,
 }: IconProps) {
   const normalized = normalizeName(name);
   const LucideIcon = icons[normalized];

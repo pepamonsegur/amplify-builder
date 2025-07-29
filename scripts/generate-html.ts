@@ -51,32 +51,31 @@ const generateMetaTags = (config: Record<string, unknown>, siteName: string) => 
   const seo = config.seo as Record<string, unknown> || {};
   const hero = config.hero as Record<string, unknown> || {};
   
-  // Helper function to convert relative URLs to absolute URLs
-  const makeAbsoluteUrl = (url: string) => {
+  // Helper function to ensure URLs are properly formatted (relative or absolute)
+  const formatUrl = (url: string) => {
     if (!url) return url;
     if (url.startsWith('http')) return url;
     
-    // Use environment variable for domain or fallback to localhost for development
-    const domain = process.env.NGROK_URL || process.env.DOMAIN || 'http://localhost:3001';
-    
+    // For meta tags, use relative URLs that will be resolved by the browser
+    // This allows the browser to use the current domain automatically
     if (url.startsWith('/')) {
-      return `${domain}${url}`;
+      return url; // Keep as relative URL
     }
-    return `${domain}/${siteName}${url.startsWith('/') ? '' : '/'}${url}`;
+    return `/${url}`; // Ensure it starts with /
   };
 
   return {
     '__TITLE__': (seo.title as string) || `${(hero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1)} Festival`,
     '__DESCRIPTION__': (seo.description as string) || `Experience the magic of ${(hero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1)} Festival - the ultimate music and arts celebration`,
     '__ROBOTS__': (seo.robots as string) || 'index, follow',
-    '__URL__': (seo.canonicalUrl as string) || makeAbsoluteUrl(`/${siteName}`),
+    '__URL__': (seo.canonicalUrl as string) || formatUrl(`/${siteName}`),
     '__FAVICON__': (config.favicon as string) || '/favicon.ico',
     '__THEME_COLOR__': (seo.themeColor as string) || '#FBAF00',
     '__SITE_NAME__': (hero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1),
     '__LOCALE__': 'en_US',
-    '__IMAGE__': makeAbsoluteUrl((seo.image as string) || (hero.logoMobile as string) || `/assets/4c65e806.webp`),
+    '__IMAGE__': formatUrl((seo.image as string) || (hero.logoMobile as string) || `/assets/4c65e806.webp`),
     '__IMAGE_ALT__': (seo.title as string) || `${(hero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1)} Festival`,
-    '__TWITTER_IMAGE__': makeAbsoluteUrl((seo.image as string) || (hero.logoMobile as string) || `/assets/4c65e806.webp`)
+    '__TWITTER_IMAGE__': formatUrl((seo.image as string) || (hero.logoMobile as string) || `/assets/4c65e806.webp`)
   };
 };
 

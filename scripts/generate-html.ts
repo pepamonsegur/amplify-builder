@@ -140,13 +140,16 @@ const processHtml = () => {
     html = html.replace(new RegExp(placeholder, 'g'), value);
   });
   
+  // Only apply path transformations for local development
+  if (isDevelopment) {
     // Convert absolute paths to relative paths for local serving
-  html = html.replace(new RegExp(`/${siteName}/`, 'g'), './');
-  
-  // Fix common assets paths (images, fonts)
-  html = html.replace(/url\(\.\.\/images\//g, 'url(../../images/');
-  html = html.replace(/url\(\.\.\/fonts\//g, 'url(../../fonts/');
-  html = html.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
+    html = html.replace(new RegExp(`/${siteName}/`, 'g'), './');
+    
+    // Fix common assets paths (images, fonts)
+    html = html.replace(/url\(\.\.\/images\//g, 'url(../../images/');
+    html = html.replace(/url\(\.\.\/fonts\//g, 'url(../../fonts/');
+    html = html.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
+  }
   
   // Also process CSS files directly to fix asset paths
   const cssFiles = fs.readdirSync(path.resolve(`dist/${siteName}/assets`))
@@ -156,13 +159,16 @@ const processHtml = () => {
     const cssPath = path.resolve(`dist/${siteName}/assets/${cssFile}`);
     let cssContent = fs.readFileSync(cssPath, 'utf8');
     
-        // Convert absolute paths to relative paths for local serving
-    cssContent = cssContent.replace(new RegExp(`/${siteName}/`, 'g'), './');
-    
-    // Fix common assets paths (images, fonts)
-    cssContent = cssContent.replace(/url\(\.\.\/images\//g, 'url(../../images/');
-    cssContent = cssContent.replace(/url\(\.\.\/fonts\//g, 'url(../../fonts/');
-    cssContent = cssContent.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
+    // Only apply path transformations for local development
+    if (isDevelopment) {
+      // Convert absolute paths to relative paths for local serving
+      cssContent = cssContent.replace(new RegExp(`/${siteName}/`, 'g'), './');
+      
+      // Fix common assets paths (images, fonts)
+      cssContent = cssContent.replace(/url\(\.\.\/images\//g, 'url(../../images/');
+      cssContent = cssContent.replace(/url\(\.\.\/fonts\//g, 'url(../../fonts/');
+      cssContent = cssContent.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
+    }
     
     fs.writeFileSync(cssPath, cssContent);
   }

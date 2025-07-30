@@ -79,6 +79,36 @@ const generateMetaTags = (config: Record<string, unknown>, siteName: string) => 
   };
 };
 
+// Fix asset paths in CSS files
+const fixAssetPaths = () => {
+  const assetsDir = path.resolve(`dist/${siteName}/assets`);
+  if (!fs.existsSync(assetsDir)) return;
+
+  const cssFiles = fs.readdirSync(assetsDir).filter(file => file.endsWith('.css'));
+  
+  cssFiles.forEach(cssFile => {
+    const cssPath = path.join(assetsDir, cssFile);
+    let cssContent = fs.readFileSync(cssPath, 'utf8');
+    
+    // Fix image paths - remove festival prefix
+    cssContent = cssContent.replace(/url\(\.\.\/\.\.\/images\//g, 'url(/images/');
+    cssContent = cssContent.replace(/url\(\.\.\/images\//g, 'url(/images/');
+    cssContent = cssContent.replace(/url\(\/images\//g, 'url(/images/');
+    
+    // Fix font paths - remove duplicate assets and correct paths
+    cssContent = cssContent.replace(/url\(\.\.\/\.\.\/fonts\//g, 'url(/fonts/');
+    cssContent = cssContent.replace(/url\(\.\.\/fonts\//g, 'url(/fonts/');
+    cssContent = cssContent.replace(/url\(\/fonts\//g, 'url(/fonts/');
+    cssContent = cssContent.replace(/url\(assets\/fonts\//g, 'url(/fonts/');
+    cssContent = cssContent.replace(/url\(\.\/assets\/fonts\//g, 'url(/fonts/');
+    cssContent = cssContent.replace(/url\(assets\/assets\/fonts\//g, 'url(/fonts/');
+    
+    fs.writeFileSync(cssPath, cssContent);
+  });
+  
+  console.log('✅ Asset paths fixed in CSS files');
+};
+
 // Process HTML and replace placeholders with config data
 const processHtml = () => {
   const configPath = path.resolve(`src/configs/${siteName}-en.json`);
@@ -135,26 +165,18 @@ const processHtml = () => {
   const templatePath = path.resolve('index.template.html');
   const htmlPath = path.resolve(`dist/${siteName}/index.html`);
   
-  // For development, always copy from template to ensure placeholders exist
-  if (isDevelopment) {
-    if (fs.existsSync(templatePath)) {
-      // Ensure the dist directory exists
-      const distDir = path.resolve(`dist/${siteName}`);
-      if (!fs.existsSync(distDir)) {
-        fs.mkdirSync(distDir, { recursive: true });
-      }
-      fs.copyFileSync(templatePath, htmlPath);
-      console.log('📋 Copied template to index.html for development');
-    } else {
-      console.warn('⚠️ Template file not found, using existing index.html');
+  // Always use the template to ensure we have the correct placeholders
+  if (fs.existsSync(templatePath)) {
+    // Ensure the dist directory exists
+    const distDir = path.resolve(`dist/${siteName}`);
+    if (!fs.existsSync(distDir)) {
+      fs.mkdirSync(distDir, { recursive: true });
     }
+    fs.copyFileSync(templatePath, htmlPath);
+    console.log('📋 Copied template to index.html');
   } else {
-    // For build mode, ensure we're using the Vite-generated HTML
-    if (!fs.existsSync(htmlPath)) {
-      console.error('❌ Vite-generated HTML not found. Make sure to run vite build first.');
-      process.exit(1);
-    }
-    console.log('📦 Using Vite-generated HTML for build mode');
+    console.error('❌ Template file not found');
+    process.exit(1);
   }
   
   let html = fs.readFileSync(htmlPath, 'utf-8');
@@ -166,6 +188,28 @@ const processHtml = () => {
   Object.entries(replacements).forEach(([placeholder, value]) => {
     html = html.replace(new RegExp(placeholder, 'g'), value);
   });
+  
+  // Replace development script with production assets
+  if (!isDevelopment) {
+    // Find the Vite-generated assets
+    const assetsDir = path.resolve(`dist/${siteName}/assets`);
+    if (fs.existsSync(assetsDir)) {
+      const jsFiles = fs.readdirSync(assetsDir).filter(file => file.endsWith('.js'));
+      const cssFiles = fs.readdirSync(assetsDir).filter(file => file.endsWith('.css'));
+      
+      // Replace the development script with production assets
+      let scriptTags = '';
+      jsFiles.forEach(jsFile => {
+        scriptTags += `    <script type="module" crossorigin src="./assets/${jsFile}"></script>\n`;
+      });
+      cssFiles.forEach(cssFile => {
+        scriptTags += `    <link rel="stylesheet" crossorigin href="./assets/${cssFile}">\n`;
+      });
+      
+      // Remove the development script and add production assets
+      html = html.replace(/<script type="module" src="\/src\/main\.tsx"><\/script>/g, scriptTags);
+    }
+  }
   
   // Only apply path transformations for local development
   if (isDevelopment) {
@@ -421,6 +465,7 @@ processHtml();
 copyCommonAssets();
 moveFestivalAssets(); // Move festival assets from nested to main directory
 cleanDuplicatedFestivals(); // Clean up duplicated festival directories
+fixAssetPaths(); // Fix asset paths in CSS files
 
 console.log(`✅ Assets copied to: dist/${siteName}/assets/`);
 console.log(`✅ HTML processed with meta tags at: dist/${siteName}/index.html`);

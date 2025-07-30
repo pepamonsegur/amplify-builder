@@ -79,5 +79,17 @@
   }
 }
 
+blockquote.tiktok-embed {
+  margin: 0 !important;
+  display: contents;
+}
+
+.tiktok-carousel .swiper-slide .card {
+  pointer-events: none;
+}
+
+.tiktok-carousel .swiper-slide-active .card {
+  pointer-events: auto;
+}
 
 

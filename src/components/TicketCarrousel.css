@@ -1,12 +1,3 @@
-
-.tiktok-carousel .swiper-slide .card {
-  pointer-events: none;
-}
-
-.tiktok-carousel .swiper-slide-active .card {
-  pointer-events: auto;
-}
-
 .TicketCarrousel-textBoxTitle {
   color: var(--title-color, var(--color-content));
   font-size: var(--font-h2);

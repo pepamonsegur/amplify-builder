@@ -61,9 +61,9 @@ if (!isBuildProcess && !fs.existsSync(viteBuildPath)) {
   console.log('📦 Vite build already exists, skipping...');
 }
 
-// Simple function to generate meta tags
+// Generate meta tags from config data
 const generateMetaTags = (config: Record<string, unknown>, siteName: string) => {
-  // Helper function to convert absolute paths to relative paths
+  // Convert absolute paths to relative paths for subdirectory deployments
   const formatUrl = (url: string) => {
     if (!url) return url;
     if (url.startsWith('http')) return url;
@@ -78,7 +78,7 @@ const generateMetaTags = (config: Record<string, unknown>, siteName: string) => 
     return `/${url}`; // Ensure it starts with /
   };
 
-  // Process the entire config to convert image paths
+  // Process config to convert image paths to relative format
   const processedConfig = adjustImagePathsInConfig(config) as Record<string, unknown>;
   const processedHero = processedConfig.hero as Record<string, unknown> || {};
   const processedSeo = processedConfig.seo as Record<string, unknown> || {};
@@ -299,7 +299,7 @@ const copyAssets = () => {
     return;
   }
 
-  // Limpia carpeta destino si ya existe
+  // Clean destination folder if it already exists
   if (fs.existsSync(targetDir)) {
     fs.rmSync(targetDir, { recursive: true, force: true });
   }
@@ -308,14 +308,14 @@ const copyAssets = () => {
 
 
 
-  // Copia solo el contenido de public/assets/[festival]
+  // Copy only the content from public/assets/[festival]
   fs.readdirSync(sourceDir).forEach(item => {
     const src = path.join(sourceDir, item);
     const dest = path.join(targetDir, item);
     copyRecursive(src, dest);
   });
 
-  // Copia favicon global si existe
+  // Copy global favicon if it exists
   const faviconPath = path.resolve('public/favicon.ico');
   if (fs.existsSync(faviconPath)) {
     fs.copyFileSync(faviconPath, path.resolve(`dist/${siteName}/favicon.ico`));
@@ -394,7 +394,7 @@ const restoreJsCssFiles = () => {
   }
 };
 
-// Move festival assets from nested directory to main assets directory
+// Move festival assets from nested to main directory
 const moveFestivalAssets = () => {
   const nestedAssetsDir = path.resolve(`dist/${siteName}/${siteName}/assets`);
   const mainAssetsDir = path.resolve(`dist/${siteName}/assets`);
@@ -402,31 +402,26 @@ const moveFestivalAssets = () => {
   if (fs.existsSync(nestedAssetsDir)) {
     console.log(`📦 Moving festival assets from nested directory to main assets directory`);
     
-    // Create main assets directory if it doesn't exist
     if (!fs.existsSync(mainAssetsDir)) {
       fs.mkdirSync(mainAssetsDir, { recursive: true });
     }
     
-    // Copy all files from nested to main assets directory
     fs.readdirSync(nestedAssetsDir).forEach(item => {
       const src = path.join(nestedAssetsDir, item);
       const dest = path.join(mainAssetsDir, item);
       copyRecursive(src, dest);
     });
     
-    // Remove the nested directory
     fs.rmSync(path.resolve(`dist/${siteName}/${siteName}`), { recursive: true, force: true });
     console.log(`✅ Festival assets moved and nested directory removed`);
   }
 };
 
-// Copy images and fonts to festival directory for relative paths
+// Copy festival-specific images and fonts for relative paths
 const copyImagesToFestival = () => {
-  // Copy images from public/{siteName}/images to dist/{siteName}/images for relative paths
   const publicImagesDir = path.resolve(`public/${siteName}/images`);
   const festivalImagesDir = path.resolve(`dist/${siteName}/images`);
   
-  // Copy fonts from public/{siteName}/fonts to dist/{siteName}/fonts for relative paths
   const publicFontsDir = path.resolve(`public/${siteName}/fonts`);
   const festivalFontsDir = path.resolve(`dist/${siteName}/fonts`);
 
@@ -467,7 +462,7 @@ const cleanDuplicatedFestivals = () => {
     });
     
     // Remove duplicated fonts and images directories inside the festival
-    // NOTE: Commented out to preserve festival-specific images and fonts
+    // DISABLED: We need to preserve festival-specific images and fonts for relative paths
     // const commonDirs = ['fonts', 'images'];
     // commonDirs.forEach(dir => {
     //   const duplicatedDir = path.join(distFestivalDir, dir);
@@ -479,16 +474,16 @@ const cleanDuplicatedFestivals = () => {
   }
 };
 
-// Save JS/CSS, copy assets, restore JS/CSS, then process HTML
-saveJsCssFiles(); // Save JS/CSS files before copyAssets
+// Execute build pipeline
+saveJsCssFiles();
 copyAssets();
-restoreJsCssFiles(); // Restore JS/CSS files after copyAssets
+restoreJsCssFiles();
 processHtml();
 copyCommonAssets();
-copyImagesToFestival(); // Copy images to festival directory for relative paths
-moveFestivalAssets(); // Move festival assets from nested to main directory
-cleanDuplicatedFestivals(); // Clean up duplicated festival directories
-fixAssetPaths(); // Fix asset paths in CSS files
+copyImagesToFestival();
+moveFestivalAssets();
+cleanDuplicatedFestivals();
+fixAssetPaths();
 
 console.log(`✅ Assets copied to: dist/${siteName}/assets/`);
 console.log(`✅ HTML processed with meta tags at: dist/${siteName}/index.html`);

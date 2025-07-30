@@ -1,14 +1,14 @@
 {
   "hero": {
-    "image": "./assets/4cbc481f.webp",
-    "logo": "./assets/ca7cea6b.webp",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/wvm8V6Y-96ZQnzSsnpc8uw/5lgLbOkrwEEA0v9-ocl3RECwlgugQpM4WyB0ZmXZ9OtTAa1i38fkxFr5W8vXsyQhlMTUqTJLTFOWpVtTSbuELA2i63xzU_ShjPbO00ORMwCO7scqrTXEldns5q8MshSazp4JtLv9kAH7zPcldEgW1A/Gx9rOTB8O5_OrKcliJW3CNMhmCoVnM4gVw8-_V6ftX0",
+    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/8nen29rN4vvztZhBKzLufg/Nd-t66TQD1z2QSukE05a2AOzw_yzMq-xfWhf0FW4UFYqJD0ZKs2OCJovDV3mo42t5UqZzXCxPHSktumF4SAjbV9sZyynS1OUpdnAtMTqhXD30SL2QSrxgikHEiULwH3McmCUQ9kGyzER4xyxdb54kA/Yc0pIeB9gK0ZXFcuj2uERSpyV66VdYCZu1YzlMuRejI",
     "title": "Your Sound Adventure Starts Here – Grab Your Full Pass to Festival",
     "subtitle": "Tickets on sale from €69.99. Until 27/05 or end of stock.",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "Full LineUp",
     "ctaLink": "",
     "ctaLinkSecondary": "",
-    "logoMobile": "./assets/faa614e1.webp",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/uiCnHyLPl3pEHNVwMYP7PQ/uQIS1OEa_SukesKMorvRUbr2-Tv5vf6X2vxDBCLau-ilG5VaBfZapmLCkCyF26BIrQqx6-jpBuBR2cVKf1-WEItcNv8gm_JWG3jNwBH5e5KjyJ7hUnPoguDA5FOV9UpCJcfJ53tKsE9buYA09yEEn7H98ItOBpGpgi-LYnf7pUc/H-zrwpYlUM1_5Pa36dvxKRa94ZKVb4wWcmCNqJ7LEjQ",
     "festivalName": "Boomtown",
     "festivalDates": "11 - 24 Aug",
     "festivalLocation": "Hampshire, England"
@@ -141,37 +141,37 @@
       {
         "name": "Mora",
         "genre": "Reggaeton",
-        "image": "./assets/5180319b.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/gzVie9ATcp0a1iiEMa-NLg/BNz4YwXWRU5xutvYZEIFuFTXDXlwgEaojkj1M66Uk9k7dXXAYQgC5WwQoTeWdhHXbwd7wfX_5ebAohpOZiuJWBT9-XAk8-TUvgDW_gzKc9GTf_DFBSr_pY-haTk6SI1hsiAen7RpWnPQl8lZ9GyF9Q/oaWsqgD6o0NjNWdPVyIipfvDeFxxr1pfoyh9TzLWYS0"
       },
       {
         "name": "Fred Again",
         "genre": "Electronic",
-        "image": "./assets/5180319b.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/gzVie9ATcp0a1iiEMa-NLg/BNz4YwXWRU5xutvYZEIFuFTXDXlwgEaojkj1M66Uk9k7dXXAYQgC5WwQoTeWdhHXbwd7wfX_5ebAohpOZiuJWBT9-XAk8-TUvgDW_gzKc9GTf_DFBSr_pY-haTk6SI1hsiAen7RpWnPQl8lZ9GyF9Q/oaWsqgD6o0NjNWdPVyIipfvDeFxxr1pfoyh9TzLWYS0"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "./assets/d55d6c1c.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/sJ--QsM5JVgDgbIYjLpt9w/GDjNc9SwDf6Eu_LkqQ1eAh_rapCPRmpX4KVVjT17JPVoqUf8vlyg5m-IGSVXi6UzG5OQPLxCNcWbQLd0rAzh6Ce8Atomq8XGCLFvGGvuzsDOQuEpbOuf-iTg1BtAUpvUaeDOiKUUcmTfx24H3Y4wn8YkXoaI_2CaAqdi5sUe34w/DbQZa8kwm6zRaiCe-Xiz_kCqEoT2vY_rwpebgRK9pmo"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "./assets/d55d6c1c.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/sJ--QsM5JVgDgbIYjLpt9w/GDjNc9SwDf6Eu_LkqQ1eAh_rapCPRmpX4KVVjT17JPVoqUf8vlyg5m-IGSVXi6UzG5OQPLxCNcWbQLd0rAzh6Ce8Atomq8XGCLFvGGvuzsDOQuEpbOuf-iTg1BtAUpvUaeDOiKUUcmTfx24H3Y4wn8YkXoaI_2CaAqdi5sUe34w/DbQZa8kwm6zRaiCe-Xiz_kCqEoT2vY_rwpebgRK9pmo"
       },
       {
         "name": "Peggy Gou",
         "genre": "House",
-        "image": "./assets/5180319b.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/gzVie9ATcp0a1iiEMa-NLg/BNz4YwXWRU5xutvYZEIFuFTXDXlwgEaojkj1M66Uk9k7dXXAYQgC5WwQoTeWdhHXbwd7wfX_5ebAohpOZiuJWBT9-XAk8-TUvgDW_gzKc9GTf_DFBSr_pY-haTk6SI1hsiAen7RpWnPQl8lZ9GyF9Q/oaWsqgD6o0NjNWdPVyIipfvDeFxxr1pfoyh9TzLWYS0"
       },
       {
         "name": "Bizarrap",
         "genre": "Trap",
-        "image": "./assets/5180319b.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/gzVie9ATcp0a1iiEMa-NLg/BNz4YwXWRU5xutvYZEIFuFTXDXlwgEaojkj1M66Uk9k7dXXAYQgC5WwQoTeWdhHXbwd7wfX_5ebAohpOZiuJWBT9-XAk8-TUvgDW_gzKc9GTf_DFBSr_pY-haTk6SI1hsiAen7RpWnPQl8lZ9GyF9Q/oaWsqgD6o0NjNWdPVyIipfvDeFxxr1pfoyh9TzLWYS0"
       },
       {
         "name": "The Blessed Madonna",
         "genre": "Techno",
-        "image": "./assets/5180319b.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/gzVie9ATcp0a1iiEMa-NLg/BNz4YwXWRU5xutvYZEIFuFTXDXlwgEaojkj1M66Uk9k7dXXAYQgC5WwQoTeWdhHXbwd7wfX_5ebAohpOZiuJWBT9-XAk8-TUvgDW_gzKc9GTf_DFBSr_pY-haTk6SI1hsiAen7RpWnPQl8lZ9GyF9Q/oaWsqgD6o0NjNWdPVyIipfvDeFxxr1pfoyh9TzLWYS0"
       }
     ]
   },
@@ -214,7 +214,7 @@
   "seo": {
     "title": "Boomtown 2025  | The Festival Experience Reimagined",
     "description": "Relive the magic of Boomtown 2025 with your personalized recap video. This wasn’t just a festival — it was your story. Watch, share, and get ready for what’s next.\n",
-    "image": "./assets/4c65e806.webp",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/SEzRhn3sz7piwClwOfN37w/SU18G01HtTBZWu3fWqbzC3axrJp8u7xKrf3mlOiu_txwgKNAaYsbcSJwep_nJhw8teDfcvyfgunYn6nCVRPNQgmggBcNiIdCx7L9rzKcHBsVMg3HY9DOyW_vhDOlnEQtFqogCTqJvl-ifEvyUgEyHvl366oC7FpY8APbvmdLNyE/536Rr94wTqxDRizjkbio6wp_3jRECEuVsi7Pv5JdNrY",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

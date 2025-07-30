@@ -489,8 +489,8 @@ async function generateSampleConfig(festival: string): Promise<boolean> {
     mkdirSync(configsDir, { recursive: true });
   }
 
-  // Process image paths to be relative
-  const processedSampleConfig = adjustImagePathsInConfig(sampleConfig);
+      // Process image paths to be relative
+    const processedSampleConfig = adjustImagePathsInConfig(sampleConfig);
   writeFileSync(configPath, JSON.stringify(processedSampleConfig, null, 2));
   console.log(`✅ Generated sample config: ${configPath}`);
   
@@ -524,7 +524,8 @@ async function generateConfig(festival: string, lang: string = 'en'): Promise<bo
         const stats = assetManager.getStats();
         console.log(`📊 Asset stats: ${stats.totalFiles} files, ${(stats.totalSize / 1024 / 1024).toFixed(1)}MB total`);
         
-        config = updatedConfig;
+        // In development, keep original URLs from Airtable
+        config = isDevelopment ? config : updatedConfig;
       }
       
       assetManager.cleanupOrphanedFiles();

@@ -1,33 +1,22 @@
 {
   "hero": {
-    "image": "./assets/b9d1a263.webp",
-    "logo": "./assets/a0eac9da.webp",
-    "title": "Drum & Bass Vacation",
-    "subtitle": "A drum and Bass winter Getaway",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/8jOggNudm-gYATanzu--Sg/ZQrT86Kp031mUFEZeIxad3sycgt-7XhYmisQvWuQ5DCYBrENW-ZcI0Pv5E4zehzrMjrKzGEK9z0tCmn9EwCbzQmnyMgvZ0caghG6r0GjuhEnXNIwkbX-NToLhCSv4wBzr-U8zcA2Qgj75Mo5idL0Kw/o3pbwu1R8FKg3DE6DSfE3NCdyayMEPGxuY0ueAjP8Tw",
+    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/OZEtbci_t056V19_ci5sJw/juKcMQ5rsRr9aIs6FJ5oBDOliEybAq-aC2fEhozFeWmEgorgVu9o-WTThCLwTrvZlJD1y8KTt_yLCaFLlATYZOKjm-pYsMZfIlzdRDKsYp04qcD5_ZmWPHq1WjAKaCOBgYXEkcBQYly-QIxJA7Al8A/WskcjEvw4al2A-P6Yc9SEXc1fB8C7nhLcVfsPU8cyps",
+    "title": "JOIN US FOR 2026",
+    "subtitle": "THE ULTIMATE D&B WINTER GETAWAY",
     "ctaLabel": "Get tickets",
-    "ctaLabelSecondary": "Accommodations",
+    "ctaLabelSecondary": "FAQs",
     "ctaLink": "#tickets",
-    "ctaLinkSecondary": "#accommodations",
-    "logoMobile": "./assets/bbb7a378.webp",
+    "ctaLinkSecondary": "#faqs",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/DBXG-kqAViYUN7J7Tns_cQ/nk6bpQMBHqe3OXzIKl4PsVB-tLusXkkvumWehyeLbOr6DLa7VNOVJ3Y2o9UMyXH36OFaJHD0Xdm4LznF3PH72W-REqO7vcGwQH9l1nHnfODxnxvIYeUV5vDdJkwMA_OyoOXpf_LiIMYOzUsHy31oD6AGe9nWX7A3naNUuZns5kU/0k5fIUSDKPoUimTCGeZphgNrdnUK5PbSNbCBgo4NXXA",
     "festivalName": "Hospitality Weekender",
     "festivalDates": "30 Jan - 2 Feb 2026",
     "festivalLocation": "Bognor Regis, UK"
   },
-  "favicon": "./assets/b3214261.webp",
-  "tickets": {
-    "title": "Tickets",
-    "tickets": [
-      {
-        "title": "The Beach Club Loyalty Offer ",
-        "cta": "Sign up",
-        "url": "https://drop.cobrand.com/d/HospitalityOnTheBeach/signup-2026",
-        "description": "We're back in 2026! Sign up to the waitlist to access the cheapest tickets on our next ticket drop."
-      }
-    ]
-  },
+  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/w2uWZIIpe3tGMv-1ydxg4g/iaxxxS06OWrSbPoPekZIZHck2t0s9H-1ks5RhbowzqNKWNtg-NjfMbPswUI2cKsC04leS5exvO9OanMUibHtT6pCKvJABPV39AZLVK2C4uZ8ft-HJ9jHXZCSDXWzOubXPXu-Vc-b246DRgoVKsolmnDC5VtGzMcWPR1z0VhvKhE/nhxM3R5wIZxP8SAVW0c_BbfWE5CxRNIohE3eW6RY0_U",
   "countdown": {
     "target": "2026-01-30T00:00:00.000Z",
-    "title": "Get ready for your winter Getaway",
+    "title": "Get ready for your DNB getaway!!",
     "labels": {
       "labels": {
         "days": "Days",
@@ -37,53 +26,45 @@
       }
     }
   },
-  "accommodations": [
-    {
-      "title": "The Garden Resort",
-      "image": "https://i.imgur.com/ylK5BoW.png",
-      "distance": "On-site",
-      "subhead": "On Sale Soon",
-      "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels! This will be onsale later this year!"
-    },
-    {
-      "title": "Off-site Accommodation",
-      "image": "https://i.imgur.com/OaQXiQk.png",
-      "distance": "Off-site",
-      "description": "There are also a great range of local accommodation options including apartments and villas available via The Garden site team. More information will follow."
-    }
-  ],
+  "accommodations": [],
   "transport": {
     "title": "Plan your trip",
     "transports": [
       {
+        "mode": "Car",
+        "price": null,
+        "description": "Just over an hour from the M25 or Gatwick Airport, with free on-site parking however we urge as many people as possible to car-share with others coming to the event.",
+        "icon": "Car"
+      },
+      {
         "mode": "Train",
         "price": null,
-        "description": "Bognor Regis has a direct train station just 5–10 minutes from the venue. You can catch direct trains from London Victoria (approx. 1h45m), or connect via Barnham from other cities. Trains run regularly throughout the weekend.",
+        "description": "Around an hour from London Victoria to Bognor Regis, followed by a short walk or taxi ride to the site.",
         "icon": "Train"
       },
       {
-        "mode": "Car",
+        "mode": "Bus",
         "price": null,
-        "description": "Driving to Bognor Regis is easy via the A27 or A259. On-site parking is available at Butlin’s and nearby lots, but we recommend arriving early for the best spaces.",
-        "icon": "Car"
+        "description": "The local bus service Stagecoach, run regular services from most towns and places surrounding the Bognor Regis area, you can view timetables and fares online here.",
+        "icon": "Bus"
       },
       {
         "mode": "Coach",
         "price": null,
-        "description": "Many coach services operate routes to Bognor Regis from major UK cities. National Express and Megabus are great options for affordable group travel.",
+        "description": "National Express run services that stop at our resort entrance, for more information from their website click here.",
         "icon": "Bus"
       },
       {
         "mode": "Plane",
         "price": null,
-        "description": "If you're flying in, the closest major airports are London Gatwick (1h drive), Southampton (1h15), and Heathrow (1h30). Trains or car hire are available from each.",
+        "description": "Gatwick is the nearest international airport, about an hour from Bognor Regis with direct train links. Southampton (38 miles) and Bournemouth (67 miles) are also nearby. Check the Southampton Airport Guide for more travel info.",
         "icon": "Plane"
       }
     ]
   },
   "map": {
     "title": "Location",
-    "description": "A three day DNB winter getaway on the South Coast, transforming a legendary South Coast holiday resort into the ultimate Drum & Bass village. Following an unforgettable debut, Hospitality Weekender returns in 2026! Expect indoor festival arenas hosted by the most renowned Drum & Bass brands",
+    "description": "Escape to the South Coast for a Drum & Bass winter celebration at Butlins Bognor Regis, an iconic seaside resort.",
     "locationName": "Bognor Regis, UK",
     "coordinates": [
       50.782,
@@ -96,13 +77,16 @@
     "headline": "Weekender Highlights",
     "videos": [
       {
-        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7512559210874539286"
+        "embedUrl": "https://vm.tiktok.com/ZNdm3a2Ft/"
       },
       {
-        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7489195426223115542"
+        "embedUrl": "https://vm.tiktok.com/ZNdm3kNM3/"
       },
       {
-        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7485709501316861206"
+        "embedUrl": "https://vm.tiktok.com/ZNdm3DWdE/"
+      },
+      {
+        "embedUrl": "https://vm.tiktok.com/ZNdm3gJqL/"
       }
     ]
   },
@@ -115,7 +99,7 @@
   "infoBlocks": [
     {
       "title": "Distances from major cities",
-      "content": "London: ~1h45 by train, Brighton: ~1h, Southampton: ~1h15, Birmingham: ~3h30, Manchester: ~5h"
+      "content": "London: ~1.5 hrs, Manchester: ~5 hrs, Worthing: ~30 min, Reading: ~1.5 hrs, Exeter: ~3 hrs, Glasgow: ~8 hrs, Bristol: ~2.5 hrs, Birmingham: ~3 hrs"
     }
   ],
   "social": {
@@ -131,7 +115,7 @@
       },
       {
         "platform": "facebook",
-        "url": "https://www.facebook.com/Hospitalitydnb"
+        "url": "https://fb.me/e/50aSYklAj"
       },
       {
         "platform": "youtube",
@@ -139,32 +123,36 @@
       },
       {
         "platform": "spotify",
-        "url": "https://open.spotify.com/playlist/6tlRHSvzXGvmOwLgV2XMHj"
+        "url": "https://open.spotify.com/playlist/6tlRHSvzXGvmOwLgV2XMHj?si=G8-TVmOPREKaaoCRhy8NbA&pi=D5nIkfQAQyayf&nd=1&dlsi=d780df1206a64cdf"
       }
     ]
   },
   "highlights": [
     {
-      "title": "Have Fun at Boat Parties",
-      "description": "Enjoy setting sail on the crystal clear Adriatic Sea with your favourite DNB brands, labels + artists. Each boat has been carefully curated to cover all styles of drum and bass -- whatever your vibe, there’s a boat for you!",
-      "image": "./assets/76e3d58c.webp"
+      "title": "A Line-Up for the Books",
+      "description": "Following an unforgettable debut, Hospitality Weekender returns in 2026! We’re working behind the scenes on a heavyweight lineup covering all flavours of DnB from liquid to jungle, rollers to jump-up, minimal to neuro, and everything in between. Expect all your favourite DnB brands, artists, and sound systems. With 4 indoor arenas and over 100+ artists you’ll be lost for choice!",
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/o1QKCxe4Cklr1DApMeNWAw/TOOmD9QKmyRN3GzqKX90B847OWIU2G4vs8ulcANbVo69pUfgRRcAjF8Pi9n7_WHqktxsDURTr_S5pJQWjOxbXeTj9whrX9IJ1NsIPsldfAZ-Y3QNZ8u_7kGOyXS5DAuIp-vC-wIYOM9aASX6th57tyK0TYuOIHq_vmmmU5y3ufA/wNQqX1U6wYKRtvgA-GL3vAncpaE4TuTAblmlYZNmy7U"
     },
     {
-      "title": "Opportunities to Chill Offsite",
-      "description": "Hotel rooms and beach cabins just 12 minutes from the festival site give you access to a private beach, refreshing pools, lively bars, and intimate resident DJ terrace sessions—turning your accommodation into a festival experience of its own.",
-      "image": "./assets/3b58ff51.webp"
+      "title": "Accommodation = Your Ticket",
+      "description": "Leave behind the muddy fields and tents of traditional festivals as the site offers comfy, high-quality, on-site accommodation from Friday until Monday which includes your festival ticket.. Limited stock remaining but still plenty of great options for all budgets from premium hotel rooms to clean, modern-style self-catered apartments.",
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/pl11WoDHN_2xJCPtcjTrTA/lZIwiwORIzo58mpYCiI97EFXiQHPMAJf62nrmm7LH3yXiNlrYBx0cYt4AsnqGUnbSg7xffFS1gHcKBNrVENZx0L_HKy1TX-JXaOqrYOO1vMWkP6_I0dYiknFeL0uTXl-vGStjRmUjBz6q2fkgPYUmOBSsxLDwuvgNCgfRLw9ZAU/2XlpeEjY-ad-dydh6J7-HbwuCihOYUk_pTjfzwKxk1E"
     },
     {
-      "title": "Connect with a Community",
-      "description": "Every year we reunite in this special slice of paradise, where we connect with a community of like-minded ravers appreciating & celebrating great music, soaking up the gorgeous Croatian sunshine & enjoying a holiday of a lifetime. Believe us when we say this is more than a festival.",
-      "image": "./assets/db887b7c.webp"
+      "title": "Our Own DnB Village",
+      "description": "The resort has everything you need to fuel an unforgettable weekend of raving! 4 indoor stages, 24HR arcade, pool parties, funfair rides, immersive activity hub, UK-priced mini-market, and a stacked selection of restaurants, takeaways, pubs and so much more.",
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/oStH65HqdBNjuDGY8EeVIg/K7oDbe35JfGPxo9TSWmfbuOi2SMnSeIKNuDkNs1osUeD4sPuI88JvOLGsQu0LVarDJtQw9Z5hpz1JlcU0Yh5o7kKEypZkveY8TG27Ou1ExiMvDUp8_HvAeISweauQVVFFMwZt0w1WHMI-hw24ZL8UT8M3AGO7SuuKkJ0zJleB5A/SgMZ7asugToZt3DsnoTjA8dWoJKPTNLpnRXZhfDcsnQ"
     }
   ],
   "highlightsTitle": "",
   "legal": [
     {
       "label": "Privacy Policy",
-      "url": "https://www.hospitalityonthebeach.com/privacy?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
+      "url": "https://weekender.hospitalitydnb.com/privacy?_gl=1*omkzam*_up*MQ..*_ga*MjkwOTE2NDM5LjE3NTMyODUzMzI.*_ga_H64PLK6K6S*czE3NTMyODUzMzEkbzEkZzAkdDE3NTMyODUzMzEkajYwJGwwJGgw"
+    },
+    {
+      "label": "Terms & Conditions",
+      "url": "https://weekender.hospitalitydnb.com/terms-conditions?_gl=1*1lajvnk*_up*MQ..*_ga*MjkwOTE2NDM5LjE3NTMyODUzMzI.*_ga_H64PLK6K6S*czE3NTMyODUzMzEkbzEkZzAkdDE3NTMyODUzMzEkajYwJGwwJGgw"
     },
     {
       "label": "Cookies",
@@ -173,8 +161,8 @@
   ],
   "seo": {
     "title": "Hospitality Weekender 2026 - Drum & Bass Winter Getaway in Bognor Regis",
-    "description": "Join us for Hospitality Weekender 2026 in Bognor Regis, UK. Experience the ultimate Drum & Bass winter getaway with indoor festival arenas and legendary South Coast vibes",
-    "image": "./assets/bbb7a378.webp",
+    "description": "Join us for Hospitality Weekender 2026 in Bognor Regis, UK. Experience the ultimate Drum & Bass winter getaway with 4 indoor arenas and over 100+ artists.",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753927200000/03IyK9ZosN118G-faFkA-g/64IzKlztmWfE7yfPWUWr9j8J_96KfoHP7bKkeIZYrxynbQDMQunOKk8cdpkZHuGudMeSGpG6jfQdsvR_xJpjPV5Ev8BiLEnqLsZz-8YhPF-8vZhjUCHvMC2QPuByUZHznxJk0b8sFqe2Ayt8srFYJe-sZZ_fEO_CoNWv5KQd6PA/iaPrOZ4bxxTFCQBSDMXzaK-M3ynTHvqDb2zbyTXbi9s",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

@@ -1,19 +1,19 @@
 {
   "hero": {
-    "image": "/hospitalityweekender/assets/b9d1a263.webp",
-    "logo": "/hospitalityweekender/assets/a0eac9da.webp",
+    "image": "./assets/b9d1a263.webp",
+    "logo": "./assets/a0eac9da.webp",
     "title": "Drum & Bass Vacation",
     "subtitle": "A drum and Bass winter Getaway",
     "ctaLabel": "Get tickets",
     "ctaLabelSecondary": "Accommodations",
     "ctaLink": "#tickets",
     "ctaLinkSecondary": "#accommodations",
-    "logoMobile": "/hospitalityweekender/assets/bbb7a378.webp",
+    "logoMobile": "./assets/bbb7a378.webp",
     "festivalName": "Hospitality Weekender",
     "festivalDates": "30 Jan - 2 Feb 2026",
     "festivalLocation": "Bognor Regis, UK"
   },
-  "favicon": "/hospitalityweekender/assets/b3214261.webp",
+  "favicon": "./assets/b3214261.webp",
   "tickets": {
     "title": "Tickets",
     "tickets": [
@@ -147,17 +147,17 @@
     {
       "title": "Have Fun at Boat Parties",
       "description": "Enjoy setting sail on the crystal clear Adriatic Sea with your favourite DNB brands, labels + artists. Each boat has been carefully curated to cover all styles of drum and bass -- whatever your vibe, there’s a boat for you!",
-      "image": "/hospitalityweekender/assets/76e3d58c.webp"
+      "image": "./assets/76e3d58c.webp"
     },
     {
       "title": "Opportunities to Chill Offsite",
       "description": "Hotel rooms and beach cabins just 12 minutes from the festival site give you access to a private beach, refreshing pools, lively bars, and intimate resident DJ terrace sessions—turning your accommodation into a festival experience of its own.",
-      "image": "/hospitalityweekender/assets/3b58ff51.webp"
+      "image": "./assets/3b58ff51.webp"
     },
     {
       "title": "Connect with a Community",
       "description": "Every year we reunite in this special slice of paradise, where we connect with a community of like-minded ravers appreciating & celebrating great music, soaking up the gorgeous Croatian sunshine & enjoying a holiday of a lifetime. Believe us when we say this is more than a festival.",
-      "image": "/hospitalityweekender/assets/db887b7c.webp"
+      "image": "./assets/db887b7c.webp"
     }
   ],
   "highlightsTitle": "",
@@ -174,7 +174,7 @@
   "seo": {
     "title": "Hospitality Weekender 2026 - Drum & Bass Winter Getaway in Bognor Regis",
     "description": "Join us for Hospitality Weekender 2026 in Bognor Regis, UK. Experience the ultimate Drum & Bass winter getaway with indoor festival arenas and legendary South Coast vibes",
-    "image": "/hospitalityweekender/assets/bbb7a378.webp",
+    "image": "./assets/bbb7a378.webp",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

@@ -6,8 +6,8 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const siteName = process.env.SITE_NAME;
-const isDevelopment = process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'dev' || !process.env.NODE_ENV;
 const isBuildProcess = process.argv.includes('--build');
+const isDevelopment = isBuildProcess ? false : (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'dev' || !process.env.NODE_ENV);
 
 if (!siteName) {
   console.error('❌ SITE_NAME not provided');
@@ -148,6 +148,13 @@ const processHtml = () => {
     } else {
       console.warn('⚠️ Template file not found, using existing index.html');
     }
+  } else {
+    // For build mode, ensure we're using the Vite-generated HTML
+    if (!fs.existsSync(htmlPath)) {
+      console.error('❌ Vite-generated HTML not found. Make sure to run vite build first.');
+      process.exit(1);
+    }
+    console.log('📦 Using Vite-generated HTML for build mode');
   }
   
   let html = fs.readFileSync(htmlPath, 'utf-8');
@@ -169,6 +176,9 @@ const processHtml = () => {
     html = html.replace(/url\(\.\.\/images\//g, 'url(../../images/');
     html = html.replace(/url\(\.\.\/fonts\//g, 'url(../../fonts/');
     html = html.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
+  } else {
+    // For build mode, ensure JavaScript paths are correct (Vite should have handled this)
+    console.log('📦 Build mode: Using Vite-generated JavaScript paths');
   }
   
   // Also process CSS files directly to fix asset paths
@@ -188,6 +198,9 @@ const processHtml = () => {
       cssContent = cssContent.replace(/url\(\.\.\/images\//g, 'url(../../images/');
       cssContent = cssContent.replace(/url\(\.\.\/fonts\//g, 'url(../../fonts/');
       cssContent = cssContent.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
+    } else {
+      // For build mode, keep Vite-generated paths
+      console.log('📦 Build mode: Keeping Vite-generated CSS paths');
     }
     
     fs.writeFileSync(cssPath, cssContent);

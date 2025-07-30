@@ -3,16 +3,11 @@ import react from '@vitejs/plugin-react'
 import configPlugin from './vite-plugin-config'
 import { fileURLToPath } from 'url'
 import { dirname, resolve } from 'path'
-import fs from 'fs'
 
 const site = process.env.SITE_NAME
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
-// 👇 Ensure public_empty folder exists to prevent Vite from copying the full public/
-const publicEmptyPath = resolve(__dirname, 'public_empty')
-if (!fs.existsSync(publicEmptyPath)) {
-  fs.mkdirSync(publicEmptyPath, { recursive: true })
-}
+
 
 export default defineConfig(({ command }) => {
   const isServe = command === 'serve'

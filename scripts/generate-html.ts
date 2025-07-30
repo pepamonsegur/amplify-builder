@@ -6,6 +6,20 @@ import { adjustImagePathsInConfig } from '../src/utils/imagePaths';
 
 dotenv.config();
 
+// Utility function for recursive file/directory copying
+const copyRecursive = (src: string, dest: string) => {
+  if (fs.statSync(src).isDirectory()) {
+    if (!fs.existsSync(dest)) {
+      fs.mkdirSync(dest, { recursive: true });
+    }
+    fs.readdirSync(src).forEach(item => {
+      copyRecursive(path.join(src, item), path.join(dest, item));
+    });
+  } else {
+    fs.copyFileSync(src, dest);
+  }
+};
+
 const siteName = process.env.SITE_NAME;
 const isBuildProcess = process.argv.includes('--build');
 const isDevelopment = isBuildProcess ? false : (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'dev' || !process.env.NODE_ENV);
@@ -292,16 +306,7 @@ const copyAssets = () => {
 
   fs.mkdirSync(targetDir, { recursive: true });
 
-  const copyRecursive = (src: string, dest: string) => {
-    if (fs.statSync(src).isDirectory()) {
-      fs.mkdirSync(dest, { recursive: true });
-      fs.readdirSync(src).forEach(item => {
-        copyRecursive(path.join(src, item), path.join(dest, item));
-      });
-    } else {
-      fs.copyFileSync(src, dest);
-    }
-  };
+
 
   // Copia solo el contenido de public/assets/[festival]
   fs.readdirSync(sourceDir).forEach(item => {
@@ -335,18 +340,7 @@ const copyCommonAssets = () => {
 
     if (fs.existsSync(srcDir)) {
       console.log(`📁 Copying common "${dir}" to dist/`);
-      const copyRecursive = (src: string, dest: string) => {
-        if (fs.statSync(src).isDirectory()) {
-          if (!fs.existsSync(dest)) {
-            fs.mkdirSync(dest, { recursive: true });
-          }
-          fs.readdirSync(src).forEach(file => {
-            copyRecursive(path.join(src, file), path.join(dest, file));
-          });
-        } else {
-          fs.copyFileSync(src, dest);
-        }
-      };
+
       copyRecursive(srcDir, destDir);
     }
   });
@@ -414,19 +408,6 @@ const moveFestivalAssets = () => {
     }
     
     // Copy all files from nested to main assets directory
-    const copyRecursive = (src: string, dest: string) => {
-      if (fs.statSync(src).isDirectory()) {
-        if (!fs.existsSync(dest)) {
-          fs.mkdirSync(dest, { recursive: true });
-        }
-        fs.readdirSync(src).forEach(item => {
-          copyRecursive(path.join(src, item), path.join(dest, item));
-        });
-      } else {
-        fs.copyFileSync(src, dest);
-      }
-    };
-    
     fs.readdirSync(nestedAssetsDir).forEach(item => {
       const src = path.join(nestedAssetsDir, item);
       const dest = path.join(mainAssetsDir, item);
@@ -456,18 +437,6 @@ const copyImagesToFestival = () => {
       fs.mkdirSync(festivalImagesDir, { recursive: true });
     }
     
-    const copyRecursive = (src: string, dest: string) => {
-      if (fs.statSync(src).isDirectory()) {
-        if (!fs.existsSync(dest)) {
-          fs.mkdirSync(dest, { recursive: true });
-        }
-        fs.readdirSync(src).forEach(file => {
-          copyRecursive(path.join(src, file), path.join(dest, file));
-        });
-      } else {
-        fs.copyFileSync(src, dest);
-      }
-    };
     copyRecursive(publicImagesDir, festivalImagesDir);
   }
 
@@ -478,18 +447,6 @@ const copyImagesToFestival = () => {
       fs.mkdirSync(festivalFontsDir, { recursive: true });
     }
     
-    const copyRecursive = (src: string, dest: string) => {
-      if (fs.statSync(src).isDirectory()) {
-        if (!fs.existsSync(dest)) {
-          fs.mkdirSync(dest, { recursive: true });
-        }
-        fs.readdirSync(src).forEach(file => {
-          copyRecursive(path.join(src, file), path.join(dest, file));
-        });
-      } else {
-        fs.copyFileSync(src, dest);
-      }
-    };
     copyRecursive(publicFontsDir, festivalFontsDir);
   }
 };

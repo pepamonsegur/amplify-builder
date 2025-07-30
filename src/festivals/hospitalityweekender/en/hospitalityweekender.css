@@ -204,7 +204,7 @@
 }
 
 .hero-hospitalityweekender-cloud-light-pink {
-  background-image: url('/images/hospitality_cloud_light_pink.png');
+  background-image: url('./images/hospitality_cloud_light_pink.png');
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -217,7 +217,7 @@
 }
 
 .hero-hospitalityweekender-cloud-peach {
-  background-image: url('/images/hospitality_cloud_peach.png');
+  background-image: url('./images/hospitality_cloud_peach.png');
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -230,7 +230,7 @@
 }
 
 .hero-hospitalityweekender-cloud-pink {
-  background-image: url('/images/hospitality_cloud_pink.png');
+  background-image: url('./images/hospitality_cloud_pink.png');
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;

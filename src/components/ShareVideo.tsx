@@ -287,7 +287,7 @@ export const ShareVideo = ({
       {showStartOverlay && (
         <div className="overlay start" onClick={handlePlayClick}>
           <img 
-            src="/images/boomtown_video_bg.png" 
+            src="./images/boomtown_video_bg.png" 
             alt="Boomtown" 
             className="overlay-image"
           />
@@ -372,7 +372,7 @@ export const ShareVideo = ({
           </div>
           <div className='bottom-sheet-content-inner'>
             <div className='bottom-sheet-title-box'>
-              <img src="/images/boomtown_logo_eye.png" alt="Boomtown" className='bottom-sheet-title-box-image' />
+              <img src="./images/boomtown_logo_eye.png" alt="Boomtown" className='bottom-sheet-title-box-image' />
               <h1 className='bottom-sheet-title-box-title'>Your Boomtown story is ready to ripple across the world!</h1> 
              </div>
              <p className='bottom-sheet-download-box-text'>

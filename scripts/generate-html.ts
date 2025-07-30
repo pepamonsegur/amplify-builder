@@ -439,6 +439,61 @@ const moveFestivalAssets = () => {
   }
 };
 
+// Copy images and fonts to festival directory for relative paths
+const copyImagesToFestival = () => {
+  // Copy images from public/{siteName}/images to dist/{siteName}/images for relative paths
+  const publicImagesDir = path.resolve(`public/${siteName}/images`);
+  const festivalImagesDir = path.resolve(`dist/${siteName}/images`);
+  
+  // Copy fonts from public/{siteName}/fonts to dist/{siteName}/fonts for relative paths
+  const publicFontsDir = path.resolve(`public/${siteName}/fonts`);
+  const festivalFontsDir = path.resolve(`dist/${siteName}/fonts`);
+
+  if (fs.existsSync(publicImagesDir)) {
+    console.log(`📁 Copying images to ${siteName} directory for relative paths`);
+    
+    if (!fs.existsSync(festivalImagesDir)) {
+      fs.mkdirSync(festivalImagesDir, { recursive: true });
+    }
+    
+    const copyRecursive = (src: string, dest: string) => {
+      if (fs.statSync(src).isDirectory()) {
+        if (!fs.existsSync(dest)) {
+          fs.mkdirSync(dest, { recursive: true });
+        }
+        fs.readdirSync(src).forEach(file => {
+          copyRecursive(path.join(src, file), path.join(dest, file));
+        });
+      } else {
+        fs.copyFileSync(src, dest);
+      }
+    };
+    copyRecursive(publicImagesDir, festivalImagesDir);
+  }
+
+  if (fs.existsSync(publicFontsDir)) {
+    console.log(`📁 Copying fonts to ${siteName} directory for relative paths`);
+    
+    if (!fs.existsSync(festivalFontsDir)) {
+      fs.mkdirSync(festivalFontsDir, { recursive: true });
+    }
+    
+    const copyRecursive = (src: string, dest: string) => {
+      if (fs.statSync(src).isDirectory()) {
+        if (!fs.existsSync(dest)) {
+          fs.mkdirSync(dest, { recursive: true });
+        }
+        fs.readdirSync(src).forEach(file => {
+          copyRecursive(path.join(src, file), path.join(dest, file));
+        });
+      } else {
+        fs.copyFileSync(src, dest);
+      }
+    };
+    copyRecursive(publicFontsDir, festivalFontsDir);
+  }
+};
+
 // Clean up duplicated festival directories that Vite copied
 const cleanDuplicatedFestivals = () => {
   const festivalDirs = ['boomtown', 'hospitality', 'hospitalityweekender', 'template'];
@@ -455,14 +510,15 @@ const cleanDuplicatedFestivals = () => {
     });
     
     // Remove duplicated fonts and images directories inside the festival
-    const commonDirs = ['fonts', 'images'];
-    commonDirs.forEach(dir => {
-      const duplicatedDir = path.join(distFestivalDir, dir);
-      if (fs.existsSync(duplicatedDir)) {
-        console.log(`🗑️ Removing duplicated ${dir} directory inside ${siteName}`);
-        fs.rmSync(duplicatedDir, { recursive: true, force: true });
-      }
-    });
+    // NOTE: Commented out to preserve festival-specific images and fonts
+    // const commonDirs = ['fonts', 'images'];
+    // commonDirs.forEach(dir => {
+    //   const duplicatedDir = path.join(distFestivalDir, dir);
+    //   if (fs.existsSync(duplicatedDir)) {
+    //     console.log(`🗑️ Removing duplicated ${dir} directory inside ${siteName}`);
+    //     fs.rmSync(duplicatedDir, { recursive: true, force: true });
+    //   }
+    // });
   }
 };
 
@@ -472,6 +528,7 @@ copyAssets();
 restoreJsCssFiles(); // Restore JS/CSS files after copyAssets
 processHtml();
 copyCommonAssets();
+copyImagesToFestival(); // Copy images to festival directory for relative paths
 moveFestivalAssets(); // Move festival assets from nested to main directory
 cleanDuplicatedFestivals(); // Clean up duplicated festival directories
 fixAssetPaths(); // Fix asset paths in CSS files

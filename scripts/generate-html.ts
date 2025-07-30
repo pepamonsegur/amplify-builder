@@ -51,15 +51,17 @@ const generateMetaTags = (config: Record<string, unknown>, siteName: string) => 
   const seo = config.seo as Record<string, unknown> || {};
   const hero = config.hero as Record<string, unknown> || {};
   
-  // Helper function to ensure URLs are properly formatted (relative or absolute)
+  // Helper function to convert absolute paths to relative paths
   const formatUrl = (url: string) => {
     if (!url) return url;
     if (url.startsWith('http')) return url;
     
-    // For meta tags, use relative URLs that will be resolved by the browser
-    // This allows the browser to use the current domain automatically
+    // Convert absolute paths to relative paths for subdirectory deployments
+    if (url.startsWith(`/${siteName}/`)) {
+      return url.replace(`/${siteName}/`, './');
+    }
     if (url.startsWith('/')) {
-      return url; // Keep as relative URL
+      return url; // Keep other absolute URLs as is
     }
     return `/${url}`; // Ensure it starts with /
   };
@@ -90,18 +92,22 @@ const fixAssetPaths = () => {
     const cssPath = path.join(assetsDir, cssFile);
     let cssContent = fs.readFileSync(cssPath, 'utf8');
     
-    // Fix image paths - remove festival prefix
-    cssContent = cssContent.replace(/url\(\.\.\/\.\.\/images\//g, 'url(/images/');
-    cssContent = cssContent.replace(/url\(\.\.\/images\//g, 'url(/images/');
-    cssContent = cssContent.replace(/url\(\/images\//g, 'url(/images/');
+    // Convert absolute paths to relative paths for subdirectory deployments
+    // Fix image paths - convert to relative paths
+    cssContent = cssContent.replace(/url\(\/images\//g, 'url(../../images/');
+    cssContent = cssContent.replace(/url\(\.\.\/\.\.\/images\//g, 'url(../../images/');
+    cssContent = cssContent.replace(/url\(\.\.\/images\//g, 'url(../../images/');
     
-    // Fix font paths - remove duplicate assets and correct paths
-    cssContent = cssContent.replace(/url\(\.\.\/\.\.\/fonts\//g, 'url(/fonts/');
-    cssContent = cssContent.replace(/url\(\.\.\/fonts\//g, 'url(/fonts/');
-    cssContent = cssContent.replace(/url\(\/fonts\//g, 'url(/fonts/');
-    cssContent = cssContent.replace(/url\(assets\/fonts\//g, 'url(/fonts/');
-    cssContent = cssContent.replace(/url\(\.\/assets\/fonts\//g, 'url(/fonts/');
-    cssContent = cssContent.replace(/url\(assets\/assets\/fonts\//g, 'url(/fonts/');
+    // Fix font paths - convert to relative paths
+    cssContent = cssContent.replace(/url\(\/fonts\//g, 'url(../../fonts/');
+    cssContent = cssContent.replace(/url\(\.\.\/\.\.\/fonts\//g, 'url(../../fonts/');
+    cssContent = cssContent.replace(/url\(\.\.\/fonts\//g, 'url(../../fonts/');
+    cssContent = cssContent.replace(/url\(assets\/fonts\//g, 'url(../../fonts/');
+    cssContent = cssContent.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
+    cssContent = cssContent.replace(/url\(assets\/assets\/fonts\//g, 'url(../../fonts/');
+    
+    // Convert festival-specific asset paths to relative
+    cssContent = cssContent.replace(new RegExp(`url\\(/${siteName}/assets/`, 'g'), 'url(./assets/');
     
     fs.writeFileSync(cssPath, cssContent);
   });

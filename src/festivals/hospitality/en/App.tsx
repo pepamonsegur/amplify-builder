@@ -17,9 +17,10 @@ import AccommodationCarousel from "@/components/AccommodationsCarrousel";
 import { InfoBlock } from "@/components/InfoBlock";
 import FloatingCTA from "@/components/FloatingCTA";
 import configJson from "@/configs/hospitality-en.json";
+import { adjustImagePathsInConfig } from "@/utils/imagePaths";
 import type { FestivalConfig } from "@/types";
 
-const config = configJson as unknown as FestivalConfig;
+const config = adjustImagePathsInConfig(configJson) as unknown as FestivalConfig;
 const festival = "hospitality";
 
 export default function Hospitality() {

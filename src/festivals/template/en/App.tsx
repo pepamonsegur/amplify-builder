@@ -14,8 +14,9 @@ import "@/styles/global.css";
 import type { FestivalConfig } from "@/types";
 import "./tokens_light.css";
 import configJson from "@/configs/template-en.json";
+import { adjustImagePathsInConfig } from "@/utils/imagePaths";
 
-const config = configJson as unknown as FestivalConfig;
+const config = adjustImagePathsInConfig(configJson) as unknown as FestivalConfig;
 
 const festival = "template";
 

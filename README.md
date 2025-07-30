@@ -162,6 +162,20 @@ You don't deploy manually — it's handled by GitHub Actions.
   "build:{site-name}": "tsc -b && SITE_NAME={site-name} vite build"
   ```
 
+### Firebase Project Overrides
+
+By default, each festival deploys to its own Firebase project (`amplify-{festival}`). To deploy multiple festivals to the same Firebase project, add an override in `.github/workflows/deploy.yml`:
+
+```yaml
+case "$FESTIVAL" in
+  "festival-name")
+    FIREBASE_PROJECT="target-project"
+    ;;
+esac
+```
+
+**Example:** `hospitalityweekender` deploys to the `amplify-hospitality` Firebase project.
+
 ## ✅ Pre-commit Checklist
 
 Before committing your changes:

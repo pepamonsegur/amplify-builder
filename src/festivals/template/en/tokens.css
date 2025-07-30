@@ -32,7 +32,6 @@
   --color-action-content-20: rgba(10, 10, 10, 0.2);
 
   /* ⬛ Backgrounds */
-  --color-bg: #121212;
   --color-background: #121212;
   --color-background-transparent: rgba(18, 18, 18, 0);
 
@@ -100,14 +99,27 @@
   --swiper-pagination-bullet-size: 8px;
   --swiper-pagination-bullet-horizontal-gap: 6px;
 
+  /* 🎨 Gradient Options */
   --gradient-overlay-color: #1E1E1E;
+  --gradient-highlight-color: transparent;
+  
+  /* 💡 To enable gradient overlay on Hero background:
+   * Add these variables:
+   * --gradient-start-color: rgba(0, 0, 0, 0);
+   * --gradient-start-position: 30%;
+   * 
+   * The gradient will be: linear-gradient(to bottom, start-color start-position, overlay-color)
+   */
 
 
   --hero-text-align: left; /* center, left, right */
   --hero-direction: row; /* column, row */
   --hero-title-display: flex;
   --hero-subtitle-display: flex;
-  --logo-flex-basis: 400px;
+  /* 🖼️ Logo Sizing */
+  --logo-flex-basis: 400px;  /* Flex container width */
+  --logo-width: 400px;       /* Logo image width */
+  --logo-height: auto;        /* Logo image height (auto maintains aspect ratio) */
   --hero-button-justify: flex-start;
 
   --highlight-title-display: flex;

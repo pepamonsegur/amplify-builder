@@ -47,7 +47,7 @@
     font-size: var(--font-h2);
     font-family: var(--font-family-heading);
     font-weight: var(--font-weight-heading);
-    color: var(--color-content);
+    color: var(--title-color, var(--color-content));
     text-transform: uppercase;
     line-height: var(--leading-normal);
     text-align: var(--var-title-text-align);
@@ -100,15 +100,18 @@
   }
   
   .oneticket-title {
+    font-family: var(--font-family-heading);
     font-size: var(--font-h5);
     font-weight: var(--font-weight-heading);
     margin-right: var(--space-sm);
+    color: var(--title-color, var(--color-content));
   }
   
   .oneticket-subtitle {
+    font-family: var(--font-family-heading);
     font-size: var(--font-h6);
     font-weight: var(--font-weight-accent);
-    color: var(--color-content);
+    color: var(--title-color, var(--color-content));
   }
 
   .oneticket-price {

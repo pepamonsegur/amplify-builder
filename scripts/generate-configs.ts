@@ -185,6 +185,8 @@ async function fetchAirtableConfig(festival: string, lang: string = 'en'): Promi
       return null;
     }
 
+
+
     const artistIds: string[] = fields.Artists ?? [];
     let artistSlider: ArtistSliderItem[] = [];
 
@@ -363,8 +365,8 @@ async function transformAirtableFieldsToConfig(
     highlightsTitle: normalizeText(fields["Highlights Title"]),
     legal: safeParse("Legal JSON", extractString(fields["Legal JSON"])),
     seo: {
-      title: normalizeText(fields["SEO Title"]),
-      description: normalizeText(fields["SEO Description"]),
+      title: normalizeText(fields["seoTitle"]),
+      description: normalizeText(fields["seoDescription"]),
       image: extractAttachmentUrl(fields["ogImageUrl"]) ?? '',
       themeColor: normalizeText(fields["Theme Color"]),
       robots: normalizeText(fields["Robots"]),

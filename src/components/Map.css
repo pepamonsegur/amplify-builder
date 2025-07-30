@@ -22,7 +22,7 @@
   font-size: var(--font-h2);
   font-family: var(--font-family-heading);
   font-weight: var(--font-weight-heading);
-  color: var(--color-content);
+  color: var(--title-color, var(--color-content));
   text-transform: uppercase;
   line-height: var(--leading-normal);
   text-align: var(--var-title-text-align);
@@ -40,9 +40,11 @@
   line-height: var(--leading-loose);
   color: var(--color-content-80);
   text-align: var(--var-title-text-align);
+  max-width: 600px;
   hyphens: auto;
   word-break: break-word;
   text-wrap: pretty;
+  margin: 0 auto;
 }
 
 @media (max-width: 640px) {

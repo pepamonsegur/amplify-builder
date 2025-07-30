@@ -82,6 +82,8 @@ const generateMetaTags = (config: Record<string, unknown>, siteName: string) => 
 // Process HTML and replace placeholders with config data
 const processHtml = () => {
   const configPath = path.resolve(`src/configs/${siteName}-en.json`);
+  console.log(`🔍 Processing config for: ${siteName}`);
+  console.log(`📁 Config path: ${configPath}`);
   
   let config: Record<string, unknown> = {};
   
@@ -129,12 +131,30 @@ const processHtml = () => {
     process.exit(1);
   }
   
-  // Use the Vite-generated HTML instead of the template
-  const viteGeneratedHtmlPath = path.resolve(`dist/${siteName}/index.html`);
-  let html = fs.readFileSync(viteGeneratedHtmlPath, 'utf-8');
+  // Use the template file for development, Vite-generated HTML for build
+  const templatePath = path.resolve('index.template.html');
+  const htmlPath = path.resolve(`dist/${siteName}/index.html`);
+  
+  // For development, always copy from template to ensure placeholders exist
+  if (isDevelopment) {
+    if (fs.existsSync(templatePath)) {
+      // Ensure the dist directory exists
+      const distDir = path.resolve(`dist/${siteName}`);
+      if (!fs.existsSync(distDir)) {
+        fs.mkdirSync(distDir, { recursive: true });
+      }
+      fs.copyFileSync(templatePath, htmlPath);
+      console.log('📋 Copied template to index.html for development');
+    } else {
+      console.warn('⚠️ Template file not found, using existing index.html');
+    }
+  }
+  
+  let html = fs.readFileSync(htmlPath, 'utf-8');
   
   // Generate meta tags using the inline function
   const replacements = generateMetaTags(config, siteName);
+  console.log(`🎯 Generated replacements:`, replacements);
   
   Object.entries(replacements).forEach(([placeholder, value]) => {
     html = html.replace(new RegExp(placeholder, 'g'), value);
@@ -173,9 +193,13 @@ const processHtml = () => {
     fs.writeFileSync(cssPath, cssContent);
   }
   
-  // Write to the dist directory
-  const viteHtmlPath = path.resolve(`dist/${siteName}/index.html`);
-  fs.writeFileSync(viteHtmlPath, html);
+  // Write to the appropriate directory
+  const outputPath = path.resolve(`dist/${siteName}/index.html`);
+  console.log(`📝 Writing to: ${outputPath}`);
+  console.log(`📄 File exists before write: ${fs.existsSync(outputPath)}`);
+  fs.writeFileSync(outputPath, html);
+  console.log(`📄 File exists after write: ${fs.existsSync(outputPath)}`);
+  console.log(`📄 File size after write: ${fs.statSync(outputPath).size} bytes`);
   console.log(`✅ HTML processed with config data for ${siteName}`);
 };
 
@@ -224,7 +248,7 @@ const copyAssets = () => {
 
 // Copy common assets (images, fonts) to root of dist
 const copyCommonAssets = () => {
-  const publicAssetsDir = path.resolve('public/assets');
+  const publicAssetsDir = path.resolve('public');
   const distRoot = path.resolve('dist');
 
   if (!fs.existsSync(distRoot)) {

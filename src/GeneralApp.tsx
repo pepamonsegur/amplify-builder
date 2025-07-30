@@ -26,6 +26,9 @@ export default function GeneralApp() {
       <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2rem' }}>
         <a href="/boomtown" style={linkStyle}>Boomtown</a>
       </div>
+      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2rem' }}>
+        <a href="/hospitalityweekender" style={linkStyle}>Hospitality Weekender</a>
+      </div>  
     </div>
   );
 } 

@@ -20,7 +20,7 @@ export class AssetManager {
   private registry: AssetRegistry;
 
   constructor(festival: string) {
-    this.baseDir = join(__dirname, '..', 'public', 'assets', festival);
+    this.baseDir = join(__dirname, '..', 'public', festival, 'assets');
     this.registryPath = join(this.baseDir, 'asset-registry.json');
     
     this.ensureDirectories();

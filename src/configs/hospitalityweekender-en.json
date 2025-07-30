@@ -1,0 +1,185 @@
+{
+  "hero": {
+    "image": "/hospitalityweekender/assets/b9d1a263.webp",
+    "logo": "/hospitalityweekender/assets/a0eac9da.webp",
+    "title": "Drum & Bass Vacation",
+    "subtitle": "A drum and Bass winter Getaway",
+    "ctaLabel": "Get tickets",
+    "ctaLabelSecondary": "Accommodations",
+    "ctaLink": "#tickets",
+    "ctaLinkSecondary": "#accommodations",
+    "logoMobile": "/hospitalityweekender/assets/bbb7a378.webp",
+    "festivalName": "Hospitality Weekender",
+    "festivalDates": "30 Jan - 2 Feb 2026",
+    "festivalLocation": "Bognor Regis, UK"
+  },
+  "favicon": "/hospitalityweekender/assets/b3214261.webp",
+  "tickets": {
+    "title": "Tickets",
+    "tickets": [
+      {
+        "title": "The Beach Club Loyalty Offer ",
+        "cta": "Sign up",
+        "url": "https://drop.cobrand.com/d/HospitalityOnTheBeach/signup-2026",
+        "description": "We're back in 2026! Sign up to the waitlist to access the cheapest tickets on our next ticket drop."
+      }
+    ]
+  },
+  "countdown": {
+    "target": "2026-01-30T00:00:00.000Z",
+    "title": "Get ready for your winter Getaway",
+    "labels": {
+      "labels": {
+        "days": "Days",
+        "hours": "Hours",
+        "minutes": "Minutes",
+        "seconds": "Seconds"
+      }
+    }
+  },
+  "accommodations": [
+    {
+      "title": "The Garden Resort",
+      "image": "https://i.imgur.com/ylK5BoW.png",
+      "distance": "On-site",
+      "subhead": "On Sale Soon",
+      "description": "The accommodation options available are varied on-site, you can choose apartments, luxury mobile homes, camping DIY, glamping & hostels! This will be onsale later this year!"
+    },
+    {
+      "title": "Off-site Accommodation",
+      "image": "https://i.imgur.com/OaQXiQk.png",
+      "distance": "Off-site",
+      "description": "There are also a great range of local accommodation options including apartments and villas available via The Garden site team. More information will follow."
+    }
+  ],
+  "transport": {
+    "title": "Plan your trip",
+    "transports": [
+      {
+        "mode": "Train",
+        "price": null,
+        "description": "Bognor Regis has a direct train station just 5–10 minutes from the venue. You can catch direct trains from London Victoria (approx. 1h45m), or connect via Barnham from other cities. Trains run regularly throughout the weekend.",
+        "icon": "Train"
+      },
+      {
+        "mode": "Car",
+        "price": null,
+        "description": "Driving to Bognor Regis is easy via the A27 or A259. On-site parking is available at Butlin’s and nearby lots, but we recommend arriving early for the best spaces.",
+        "icon": "Car"
+      },
+      {
+        "mode": "Coach",
+        "price": null,
+        "description": "Many coach services operate routes to Bognor Regis from major UK cities. National Express and Megabus are great options for affordable group travel.",
+        "icon": "Bus"
+      },
+      {
+        "mode": "Plane",
+        "price": null,
+        "description": "If you're flying in, the closest major airports are London Gatwick (1h drive), Southampton (1h15), and Heathrow (1h30). Trains or car hire are available from each.",
+        "icon": "Plane"
+      }
+    ]
+  },
+  "map": {
+    "title": "Location",
+    "description": "A three day DNB winter getaway on the South Coast, transforming a legendary South Coast holiday resort into the ultimate Drum & Bass village. Following an unforgettable debut, Hospitality Weekender returns in 2026! Expect indoor festival arenas hosted by the most renowned Drum & Bass brands",
+    "locationName": "Bognor Regis, UK",
+    "coordinates": [
+      50.782,
+      -0.6737
+    ],
+    "zoom": 15,
+    "tileLayer": "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+  },
+  "tiktok": {
+    "headline": "Weekender Highlights",
+    "videos": [
+      {
+        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7512559210874539286"
+      },
+      {
+        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7489195426223115542"
+      },
+      {
+        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7485709501316861206"
+      }
+    ]
+  },
+  "faqs": [],
+  "artistSlider": {
+    "title": "",
+    "subtitle": "",
+    "artists": []
+  },
+  "infoBlocks": [
+    {
+      "title": "Distances from major cities",
+      "content": "London: ~1h45 by train, Brighton: ~1h, Southampton: ~1h15, Birmingham: ~3h30, Manchester: ~5h"
+    }
+  ],
+  "social": {
+    "label": "Follow us and stay in touch",
+    "links": [
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/hospitalityweekender_"
+      },
+      {
+        "platform": "tiktok",
+        "url": "https://www.tiktok.com/@hospitalitydnb"
+      },
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/Hospitalitydnb"
+      },
+      {
+        "platform": "youtube",
+        "url": "https://www.youtube.com/@hospitalrecords"
+      },
+      {
+        "platform": "spotify",
+        "url": "https://open.spotify.com/playlist/6tlRHSvzXGvmOwLgV2XMHj"
+      }
+    ]
+  },
+  "highlights": [
+    {
+      "title": "Have Fun at Boat Parties",
+      "description": "Enjoy setting sail on the crystal clear Adriatic Sea with your favourite DNB brands, labels + artists. Each boat has been carefully curated to cover all styles of drum and bass -- whatever your vibe, there’s a boat for you!",
+      "image": "/hospitalityweekender/assets/76e3d58c.webp"
+    },
+    {
+      "title": "Opportunities to Chill Offsite",
+      "description": "Hotel rooms and beach cabins just 12 minutes from the festival site give you access to a private beach, refreshing pools, lively bars, and intimate resident DJ terrace sessions—turning your accommodation into a festival experience of its own.",
+      "image": "/hospitalityweekender/assets/3b58ff51.webp"
+    },
+    {
+      "title": "Connect with a Community",
+      "description": "Every year we reunite in this special slice of paradise, where we connect with a community of like-minded ravers appreciating & celebrating great music, soaking up the gorgeous Croatian sunshine & enjoying a holiday of a lifetime. Believe us when we say this is more than a festival.",
+      "image": "/hospitalityweekender/assets/db887b7c.webp"
+    }
+  ],
+  "highlightsTitle": "",
+  "legal": [
+    {
+      "label": "Privacy Policy",
+      "url": "https://www.hospitalityonthebeach.com/privacy?utm_content=Web2&utm_campaign=reticketing&landing_tag=new"
+    },
+    {
+      "label": "Cookies",
+      "url": "cookie banner"
+    }
+  ],
+  "seo": {
+    "title": "Hospitality Weekender 2026 - Drum & Bass Winter Getaway in Bognor Regis",
+    "description": "Join us for Hospitality Weekender 2026 in Bognor Regis, UK. Experience the ultimate Drum & Bass winter getaway with indoor festival arenas and legendary South Coast vibes",
+    "image": "/hospitalityweekender/assets/bbb7a378.webp",
+    "themeColor": "",
+    "robots": "",
+    "canonicalUrl": ""
+  },
+  "gtm": {
+    "id": "GTM-NHRCR5PZ"
+  }
+}

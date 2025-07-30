@@ -4,6 +4,7 @@ import '@mux/mux-player';
 import { Button } from '@/design-system/Button';
 import { Icon } from '@/design-system/Icons';
 
+
 export const ShareVideo = ({
   playbackId,
   title,
@@ -42,7 +43,6 @@ export const ShareVideo = ({
   };
 
   const [showStartOverlay, setShowStartOverlay] = useState(true);
-  const [showBottomSheet, setShowBottomSheet] = useState(false);
   const [copySuccess, setCopySuccess] = useState(false);
   const playerRef = useRef<HTMLDivElement>(null);
   const hasStartedPlayingRef = useRef(false);
@@ -125,23 +125,9 @@ export const ShareVideo = ({
     };
   }, []);
 
-  // ===== Close dropdown when clicking outside =====
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as Element;
-      if (showBottomSheet && !target.closest('.bottom-sheet-overlay')) {
-        setShowBottomSheet(false);
-      }
-    };
 
-    if (showBottomSheet) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
 
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [showBottomSheet]);
+
 
   // ===== Share Handlers for Sharing the video =====
   const handleShareVideo = async () => {
@@ -216,15 +202,13 @@ export const ShareVideo = ({
           if (navigator.share) {
             navigator.share({ text: videoUrls.shortFormMessage });
           } else {
-            setShowBottomSheet(true);
+            copyToClipboard();
           }
       }
     }
   };
 
-  const handleCloseBottomSheet = () => {
-    setShowBottomSheet(false);
-  };
+
 
   const handleDownload = () => {
     const filename = 'boomtown-2025.mp4';
@@ -328,16 +312,7 @@ export const ShareVideo = ({
     <div className="share-actions-container">
       <div className="share-actions-inner-buttons">
         <div className="share-dropdown-container">
-          <Button variant="primary" size="small" onClick={(e: React.MouseEvent) => {
-            const isMobileDevice = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-            if (isMobileDevice) {
-              // Mobile: open bottom sheet and prevent default
-              e.preventDefault();
-              e.stopPropagation();
-              setShowBottomSheet(true);
-            }
-            // Desktop: let the hover work normally (no action)
-          }}>
+          <Button variant="primary" size="small" tabIndex={0}>
             <Icon name="Share" />
           </Button>
           {/* Hidden element to prevent :only-child rule */}
@@ -362,6 +337,7 @@ export const ShareVideo = ({
               </svg>
             </div>
           </div>
+          <BottomSheet />
         </div>
         <Button variant="secondary" size="small" onClick={handleDownload} id="cta-share-download">
           <Icon name="Download" />
@@ -384,38 +360,34 @@ export const ShareVideo = ({
   );
 
   const BottomSheet = () => (
-    <>
-      {showBottomSheet && (
-        <div className="bottom-sheet-overlay" onClick={handleCloseBottomSheet}>
-          <div className="bottom-sheet" onClick={(e) => e.stopPropagation()}>
-            <div className="bottom-sheet-handle"></div>
-            <div className="bottom-sheet-content">
-              <div className="bottom-sheet-header">
-                <h3>Unbox</h3>
-                <div className='bottom-sheet-close' onClick={handleCloseBottomSheet}>
-                  <Icon name='X' />
-                </div>
-              </div>
-              <div className='bottom-sheet-content-inner'>
-                <div className='bottom-sheet-title-box'>
-                  <img src="/images/boomtown_logo_eye.png" alt="Boomtown" className='bottom-sheet-title-box-image' />
-                  <h1 className='bottom-sheet-title-box-title'>Your Boomtown story is ready to ripple across the world!</h1> 
-                 </div>
-                 <p className='bottom-sheet-download-box-text'>
-                  Tag <span>@boomtownfair</span> and use <span>#Boomtown2025 #Unbox</span> so we can find you —the most epic shares might just ripple back your way…
-                  </p>
-                <div className='bottom-sheet-download-box'>
-                  <Button variant="secondary" onClick={() => handleUnifiedShare()}>
-                    Go for it!
-                  </Button>
-                  <div className='spacer-md'></div>
-                </div>
-              </div>
+    <div className="bottom-sheet-overlay">
+      <div className="bottom-sheet">
+        <div className="bottom-sheet-handle"></div>
+        <div className="bottom-sheet-content">
+          <div className="bottom-sheet-header">
+            <h3>Unbox</h3>
+            <div className='bottom-sheet-close'>
+              <Icon name='X' />
+            </div>
+          </div>
+          <div className='bottom-sheet-content-inner'>
+            <div className='bottom-sheet-title-box'>
+              <img src="/images/boomtown_logo_eye.png" alt="Boomtown" className='bottom-sheet-title-box-image' />
+              <h1 className='bottom-sheet-title-box-title'>Your Boomtown story is ready to ripple across the world!</h1> 
+             </div>
+             <p className='bottom-sheet-download-box-text'>
+              Tag <span>@boomtownfair</span> and use <span>#Boomtown2025 #Unbox</span> so we can find you —the most epic shares might just ripple back your way…
+              </p>
+            <div className='bottom-sheet-download-box'>
+              <Button variant="secondary" onClick={() => handleUnifiedShare()}>
+                Go for it!
+              </Button>
+              <div className='spacer-md'></div>
             </div>
           </div>
         </div>
-      )}
-    </>
+      </div>
+    </div>
   );
 
   const HeroContent = () => (

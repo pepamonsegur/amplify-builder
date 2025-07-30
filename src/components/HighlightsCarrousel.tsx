@@ -61,10 +61,11 @@ export default function HighlightsCarousel({
         slidesPerView={1}
         swiperRef={swiperRef}
         breakpoints={{
-          320: { slidesPerView: 1 },
-          480: { slidesPerView: 1.2 },
-          768: { slidesPerView: 2 },
-          1024: { slidesPerView: 3 },
+          0: { slidesPerView: 1 },        // mobile muy pequeño (< 400px)
+          400: { slidesPerView: 1.1 },    // mobile pequeño (400-480px)
+          480: { slidesPerView: 1.2 },    // mobile grande (480-640px)
+          768: { slidesPerView: 2 },      // tablet (768-1024px)
+          1024: { slidesPerView: 3 },     // desktop (> 1024px)
         }}
         renderItem={(highlight, index) => (
           <div

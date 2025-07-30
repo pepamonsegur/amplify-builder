@@ -52,8 +52,11 @@ export function Hero({
   festivalLocation = defaultHero.festivalLocation,
   favicon = defaultHero.favicon,
 }: HeroProps) {
+  
   const [isMobile, setIsMobile] = useState(false);
   const [gradientColor, setGradientColor] = useState('#000');
+  const [gradientStartColor, setGradientStartColor] = useState('');
+  const [gradientStartPosition, setGradientStartPosition] = useState('');
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 767px)');
@@ -64,16 +67,47 @@ export function Hero({
   }, []);
 
   useEffect(() => {
-    const root = document.querySelector('.festival-theme-template') as HTMLElement;
-    if (root) {
-      const festivalId = root.dataset.festival?.toLowerCase();
-      if (festivalId) {
-        root.classList.add(festivalId);
+    // Esperar a que el DOM esté listo y el CSS cargado
+    const checkForRoot = () => {
+      // Buscar cualquier elemento con data-festival
+      let root = document.querySelector('[data-festival]') as HTMLElement;
+      
+      // Si no encuentra por data-festival, intentar por clase
+      if (!root) {
+        root = document.querySelector('.festival-theme-template') as HTMLElement;
       }
-      const computedStyle = getComputedStyle(root);
-      const tokenColor = computedStyle.getPropertyValue('--gradient-overlay-color').trim();
-      if (tokenColor) setGradientColor(tokenColor);
-    }
+      
+      // Si no encuentra por clase, intentar por ID
+      if (!root) {
+        root = document.querySelector('#app-layout') as HTMLElement;
+      }
+      
+      if (root) {
+        const festivalId = root.dataset.festival?.toLowerCase();
+        
+        if (festivalId) {
+          root.classList.add(festivalId);
+        }
+        
+        // Esperar un poco más para que el CSS se aplique completamente
+        setTimeout(() => {
+          const computedStyle = getComputedStyle(root);
+          const tokenColor = computedStyle.getPropertyValue('--gradient-overlay-color').trim();
+          const startColor = computedStyle.getPropertyValue('--gradient-start-color').trim();
+          const startPosition = computedStyle.getPropertyValue('--gradient-start-position').trim();
+          
+          // Solo establecer si las variables están definidas en CSS
+          if (tokenColor && tokenColor !== '' && tokenColor !== 'initial') setGradientColor(tokenColor);
+          if (startColor && startColor !== '' && startColor !== 'initial') setGradientStartColor(startColor);
+          if (startPosition && startPosition !== '' && startPosition !== 'initial') setGradientStartPosition(startPosition);
+        }, 100);
+      } else {
+        // Si no encuentra el elemento, intentar de nuevo en 100ms
+        setTimeout(checkForRoot, 100);
+      }
+    };
+    
+    checkForRoot();
   }, []);
 
   const renderFloatingPill = () => {
@@ -122,8 +156,16 @@ export function Hero({
     );
   };
 
-  const renderMedia = () =>
-    videoSrc ? (
+  const shouldUseGradient = () => {
+    const shouldUse = gradientStartColor && gradientStartPosition && gradientColor && 
+           gradientStartColor !== '' && gradientStartPosition !== '' && gradientColor !== '';
+    
+    return shouldUse;
+  };
+
+  const renderMedia = () => {
+    
+    return videoSrc ? (
       <video className="video" src={videoSrc} autoPlay muted loop playsInline />
     ) : (
       <div
@@ -131,10 +173,13 @@ export function Hero({
         style={{
           backgroundImage: isMobile
             ? `url(${image})`
-            : `linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, ${gradientColor}), url(${image})`,
+            : shouldUseGradient()
+              ? `linear-gradient(to bottom, ${gradientStartColor} ${gradientStartPosition}, ${gradientColor}), url(${image})`
+              : `url(${image})`,
         }}
       />
     );
+  };
 
     const renderButtons = () => (
       <div className="button-group">

@@ -10,6 +10,7 @@
   all: unset;
   width: 100%;
   padding: var(--space-md) 0;
+  font-family: var(--font-family-heading);
   font-weight: var(--font-weight-accent);
   cursor: pointer;
   color: var(--color-content-80);

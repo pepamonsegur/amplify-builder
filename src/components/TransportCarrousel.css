@@ -10,7 +10,7 @@
 }
 
 .TransportCarrousel-textBoxTitle {
-  color: var(--color-content);
+  color: var(--title-color, var(--color-content));
   font-size: var(--font-h4);
   font-weight: var(--font-weight-heading);
   line-height: var(--leading-loose);

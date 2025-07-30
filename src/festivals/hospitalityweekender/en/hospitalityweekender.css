@@ -1,0 +1,243 @@
+@font-face {
+  font-family: 'Barlow';
+  src: url('./assets/fonts/Barlow-Medium.woff2') format('woff2'),
+       url('./assets/fonts/Barlow-Medium.woff') format('woff');
+  font-weight: 400; /* Book */
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  src: url('./assets/fonts/Barlow-Bold.woff2') format('woff2'),
+       url('./assets/fonts/Barlow-Bold.woff') format('woff');
+  font-weight: 500; /* Medium */
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Resolve';
+  src: url('./assets/fonts/Resolve-ExtraBoldCn.woff2') format('woff2'),
+       url('./assets/fonts/Resolve-ExtraBoldCn.woff') format('woff');
+  font-weight: 600; /* SemiBold */
+  font-style: normal;
+  font-display: swap;
+}
+
+.hospitalityweekender {
+  overflow: hidden;
+}
+
+.festival-theme-template.hospitalityweekender {
+    /* 🎨 Brand */
+    --color-primary: #444444;
+    --color-primary-hover: #222222;
+    --color-secondary: #777777;
+    --color-alert: #cc3333;
+  
+    /* ✏️ Text & Content */
+    --color-text: #0A0A0A;
+    --color-content: #333333;
+    --color-content-80: rgba(51, 51, 51, 0.8);
+    --color-content-60: rgba(51, 51, 51, 0.6);
+    --color-content-40: rgba(51, 51, 51, 0.4);
+    --color-content-20: rgba(51, 51, 51, 0.2);
+    --color-content-10: rgba(51, 51, 51, 0.1);
+    --color-content-5:  rgba(51, 51, 51, 0.05);
+  
+    /* ⚙️ Action */
+    --color-action: #DF6344;
+    --color-action-hover: #DF6344;
+    --color-action-80: rgba(223, 99, 68, 0.8);
+    --color-action-60: rgba(223, 99, 68, 0.6);
+    --color-action-40: rgba(223, 99, 68, 0.4);
+    --color-action-20: rgba(223, 99, 68, 0.2);
+    --color-action-10: rgba(9, 146, 155, 0.1);
+    --color-action-5:  rgba(9, 146, 155, 0.05);
+  
+    --color-action-content: #FFFFFF;
+    --color-action-content-80: rgba(255, 255, 255, 0.8);
+    --color-action-content-60: rgba(255, 255, 255, 0.6);
+    --color-action-content-40: rgba(255, 255, 255, 0.4);
+    --color-action-content-20: rgba(255, 255, 255, 0.2);
+  
+    /* ⬜ Backgrounds */
+    --color-background: #F7F1EF;
+    --color-background-transparent: rgba(255, 255, 255, 0);
+  
+    /* 🧊 Foregrounds */
+    --color-foreground: #F7F1EF;
+    --color-foreground-transparent: rgba(240, 240, 240, 0);
+  
+    /* 🧩 Misc */
+    --color-outline: #CCCCCC;
+    --color-outline-bg-hover: #EEEEEE;
+  
+    /* 🔤 Typography */
+    --font-family-heading: 'Barlow', sans-serif;
+    --font-family-body: 'Barlow', sans-serif;
+    --font-family-button: 'Barlow', sans-serif;
+  
+    
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+
+    --radius-button: 6px; /* Pill shape for buttons */
+    
+    --border-width: 2px;
+  
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-xxl: 3rem;
+  
+   /* 🧠 Headings */
+   --font-h1: clamp(2rem, 5vw, 3rem);       /* 32px → 48px */
+   --font-h2: clamp(1.75rem, 4.5vw, 2.5rem);/* 28px → 40px */
+   --font-h3: clamp(1.5rem, 4vw, 2rem);     /* 24px → 32px */
+   --font-h4: clamp(1.375rem, 3vw, 1.75rem);/* 22px → 28px */
+   --font-h5: clamp(1.25rem, 2.5vw, 1.5rem);/* 20px → 24px */
+   --font-h6: clamp(1.125rem, 2vw, 1.375rem);/* 18px → 22px */
+
+   --font-body-lg: clamp(1.125rem, 1.8vw, 1.375rem); /* 18px → 22px */
+   --font-body: clamp(1rem, 1.5vw, 1.125rem);        /* 16px → 18px */
+   --font-body-sm: clamp(0.9375rem, 1.2vw, 1rem);    /* 15px → 16px */
+   --font-caption: clamp(0.8125rem, 1vw, 0.9375rem);/* 13px → 15px */
+  
+    --leading-tight: 1;
+    --leading-normal: 1.2;
+    --leading-loose: 1.3;
+
+    --font-weight-heading: 900; /* para títulos principales */
+    --font-weight-body: 400;    /* para texto general */
+    --font-weight-accent: 600;  /* para énfasis o subtítulos */
+  
+    /* 🎯 Swiper */
+    --swiper-navigation-color: var(--color-action);
+    --swiper-pagination-color: var(--color-action);
+    --swiper-navigation-size: 24px;
+    --swiper-navigation-top-offset: 50%;
+    --swiper-navigation-sides-offset: var(--space-md);
+    --swiper-pagination-bullet-inactive-color: rgba(0, 0, 0, 0.3);
+    --swiper-pagination-bullet-inactive-opacity: 1;
+    --swiper-pagination-bullet-size: 8px;
+    --swiper-pagination-bullet-horizontal-gap: 6px;
+
+    /* 🎨 Gradient Options */
+    --gradient-overlay-color: #F7F1EF;
+    --gradient-highlight-color: transparent;
+    
+    /* 💡 To enable gradient overlay on Hero background:
+     * Add these variables:
+     * --gradient-start-color: rgba(0, 0, 0, 0);
+     * --gradient-start-position: 30%;
+     * 
+     * The gradient will be: linear-gradient(to bottom, start-color start-position, overlay-color)
+     */  
+
+    --hero-text-align: center; /* center, left, right */
+    --hero-direction: column; /* column, row */
+    --hero-title-display: flex;
+    --hero-subtitle-display: center;
+
+    /* 🎯 Hero Typography */
+    --hero-title-font-size: var(--font-h4); /* Default hero title size */
+    --hero-title-color: var(--color-content); /* Default hero title color */
+
+    /* 🎯 Title Colors */
+    --title-color: var(--color-action); /* Color for all titles */
+
+    /* 🎯 Hero Size - Larger for weekender */
+    --hero-height: 100vh; /* Larger hero for weekender */
+
+    /* 🖼️ Logo Sizing */
+    --logo-flex-basis: 150px;  /* Flex container width */
+    --logo-width: 500px;       /* Logo image width */
+    --logo-height: auto;        /* Logo image height (auto maintains aspect ratio) */
+    --hero-button-justify: center;
+
+    --highlight-title-display: none;
+
+    --var-title-text-align: center;
+    --var-mobile-title-text-align: left;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.08);
+    --shadow-xl: 0px 10px 40px rgba(0, 0, 0, 0.15);
+    --shadow-button: var(--shadow-sm); /* Default button shadow */
+    --shadow-button-hover: var(--shadow-md); /* Button shadow on hover */
+
+
+      /* 📐 Spacing & Sizes */
+    --button-min-width: 140px;
+
+      /* 🎯 Primary Button */
+    --button-primary-bg: var(--color-action);
+    --button-primary-border: var(--color-action);
+    --button-primary-text: var(--color-action-content);
+    --button-primary-hover-bg: var(--color-action-hover);
+    --button-primary-hover-border: var(--color-action-hover);
+
+    /* ✨ Secondary Button */
+    --button-secondary-bg: rgba(0, 0, 0, 0.05);
+    --button-secondary-border: transparent;
+    --button-secondary-text: var(--color-content);
+    --button-secondary-hover-bg: rgba(0, 0, 0, 0.1);
+    --button-secondary-hover-border: transparent;
+  } 
+
+  
+
+.tickets-hospitalityweekender {
+  position: relative;
+}
+
+.highlights-hospitalityweekender {
+  position: relative;
+}
+
+.hero-hospitalityweekender-cloud-light-pink {
+  background-image: url('/images/hospitality_cloud_light_pink.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: absolute;
+  top: -100px;
+  right: 0px;
+  width: 240px;
+  height: 100px;
+  z-index: 0;
+}
+
+.hero-hospitalityweekender-cloud-peach {
+  background-image: url('/images/hospitality_cloud_peach.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: absolute;
+  top:-40px;
+  right: 0px;
+  width: 300px;
+  height: 100px;
+    z-index: 0;
+}
+
+.hero-hospitalityweekender-cloud-pink {
+  background-image: url('/images/hospitality_cloud_pink.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 300px;
+  height: 100px;
+  z-index: 0;
+}

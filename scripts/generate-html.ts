@@ -204,11 +204,18 @@ const processHtml = () => {
 };
 
 const copyAssets = () => {
-  const sourceDir = path.resolve(`public/assets/${siteName}`);
+  const sourceDir = path.resolve(`public/${siteName}/assets`);
   const targetDir = path.resolve(`dist/${siteName}/assets`);
+  const viteAssetsDir = path.resolve(`dist/${siteName}/${siteName}/assets`);
 
   if (!fs.existsSync(sourceDir)) {
     console.warn(`⚠️ No specific assets found for ${siteName}`);
+    return;
+  }
+
+  // Check if Vite already copied the assets automatically
+  if (fs.existsSync(viteAssetsDir)) {
+    console.log(`✅ Vite already copied assets for ${siteName}, skipping manual copy`);
     return;
   }
 
@@ -327,13 +334,83 @@ const restoreJsCssFiles = () => {
   }
 };
 
+// Move festival assets from nested directory to main assets directory
+const moveFestivalAssets = () => {
+  const nestedAssetsDir = path.resolve(`dist/${siteName}/${siteName}/assets`);
+  const mainAssetsDir = path.resolve(`dist/${siteName}/assets`);
+  
+  if (fs.existsSync(nestedAssetsDir)) {
+    console.log(`📦 Moving festival assets from nested directory to main assets directory`);
+    
+    // Create main assets directory if it doesn't exist
+    if (!fs.existsSync(mainAssetsDir)) {
+      fs.mkdirSync(mainAssetsDir, { recursive: true });
+    }
+    
+    // Copy all files from nested to main assets directory
+    const copyRecursive = (src: string, dest: string) => {
+      if (fs.statSync(src).isDirectory()) {
+        if (!fs.existsSync(dest)) {
+          fs.mkdirSync(dest, { recursive: true });
+        }
+        fs.readdirSync(src).forEach(item => {
+          copyRecursive(path.join(src, item), path.join(dest, item));
+        });
+      } else {
+        fs.copyFileSync(src, dest);
+      }
+    };
+    
+    fs.readdirSync(nestedAssetsDir).forEach(item => {
+      const src = path.join(nestedAssetsDir, item);
+      const dest = path.join(mainAssetsDir, item);
+      copyRecursive(src, dest);
+    });
+    
+    // Remove the nested directory
+    fs.rmSync(path.resolve(`dist/${siteName}/${siteName}`), { recursive: true, force: true });
+    console.log(`✅ Festival assets moved and nested directory removed`);
+  }
+};
+
+// Clean up duplicated festival directories that Vite copied
+const cleanDuplicatedFestivals = () => {
+  const festivalDirs = ['boomtown', 'hospitality', 'hospitalityweekender', 'template'];
+  const distFestivalDir = path.resolve(`dist/${siteName}`);
+  
+  if (fs.existsSync(distFestivalDir)) {
+    // Remove duplicated festival directories
+    festivalDirs.forEach(festival => {
+      const duplicatedDir = path.join(distFestivalDir, festival);
+      if (fs.existsSync(duplicatedDir) && festival !== siteName) {
+        console.log(`🗑️ Removing duplicated festival directory: ${festival}`);
+        fs.rmSync(duplicatedDir, { recursive: true, force: true });
+      }
+    });
+    
+    // Remove duplicated fonts and images directories inside the festival
+    const commonDirs = ['fonts', 'images'];
+    commonDirs.forEach(dir => {
+      const duplicatedDir = path.join(distFestivalDir, dir);
+      if (fs.existsSync(duplicatedDir)) {
+        console.log(`🗑️ Removing duplicated ${dir} directory inside ${siteName}`);
+        fs.rmSync(duplicatedDir, { recursive: true, force: true });
+      }
+    });
+  }
+};
+
 // Save JS/CSS, copy assets, restore JS/CSS, then process HTML
 saveJsCssFiles(); // Save JS/CSS files before copyAssets
 copyAssets();
 restoreJsCssFiles(); // Restore JS/CSS files after copyAssets
 processHtml();
 copyCommonAssets();
+moveFestivalAssets(); // Move festival assets from nested to main directory
+cleanDuplicatedFestivals(); // Clean up duplicated festival directories
 
 console.log(`✅ Assets copied to: dist/${siteName}/assets/`);
 console.log(`✅ HTML processed with meta tags at: dist/${siteName}/index.html`);
 console.log(`✅ Common assets copied to dist root`);
+console.log(`✅ Festival assets moved to main directory`);
+console.log(`✅ Cleaned up duplicated festival directories`);

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
 import dotenv from 'dotenv';
+import { adjustImagePathsInConfig } from '../src/utils/imagePaths';
 
 dotenv.config();
 
@@ -48,9 +49,6 @@ if (!isBuildProcess && !fs.existsSync(viteBuildPath)) {
 
 // Simple function to generate meta tags
 const generateMetaTags = (config: Record<string, unknown>, siteName: string) => {
-  const seo = config.seo as Record<string, unknown> || {};
-  const hero = config.hero as Record<string, unknown> || {};
-  
   // Helper function to convert absolute paths to relative paths
   const formatUrl = (url: string) => {
     if (!url) return url;
@@ -66,18 +64,23 @@ const generateMetaTags = (config: Record<string, unknown>, siteName: string) => 
     return `/${url}`; // Ensure it starts with /
   };
 
+  // Process the entire config to convert image paths
+  const processedConfig = adjustImagePathsInConfig(config) as Record<string, unknown>;
+  const processedHero = processedConfig.hero as Record<string, unknown> || {};
+  const processedSeo = processedConfig.seo as Record<string, unknown> || {};
+
   return {
-    '__TITLE__': (seo.title as string) || `${(hero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1)} Festival`,
-    '__DESCRIPTION__': (seo.description as string) || `Experience the magic of ${(hero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1)} Festival - the ultimate music and arts celebration`,
-    '__ROBOTS__': (seo.robots as string) || 'index, follow',
-    '__URL__': (seo.canonicalUrl as string) || formatUrl(`/${siteName}`),
-    '__FAVICON__': (config.favicon as string) || '/favicon.ico',
-    '__THEME_COLOR__': (seo.themeColor as string) || '#FBAF00',
-    '__SITE_NAME__': (hero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1),
+    '__TITLE__': (processedSeo.title as string) || `${(processedHero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1)} Festival`,
+    '__DESCRIPTION__': (processedSeo.description as string) || `Experience the magic of ${(processedHero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1)} Festival - the ultimate music and arts celebration`,
+    '__ROBOTS__': (processedSeo.robots as string) || 'index, follow',
+    '__URL__': (processedSeo.canonicalUrl as string) || formatUrl(`/${siteName}`),
+    '__FAVICON__': (processedConfig.favicon as string) || '/favicon.ico',
+    '__THEME_COLOR__': (processedSeo.themeColor as string) || '#FBAF00',
+    '__SITE_NAME__': (processedHero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1),
     '__LOCALE__': 'en_US',
-    '__IMAGE__': formatUrl((seo.image as string) || (hero.logoMobile as string) || `/assets/4c65e806.webp`),
-    '__IMAGE_ALT__': (seo.title as string) || `${(hero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1)} Festival`,
-    '__TWITTER_IMAGE__': formatUrl((seo.image as string) || (hero.logoMobile as string) || `/assets/4c65e806.webp`)
+    '__IMAGE__': formatUrl((processedSeo.image as string) || (processedHero.logoMobile as string) || `/assets/4c65e806.webp`).replace('/./', './'),
+    '__IMAGE_ALT__': (processedSeo.title as string) || `${(processedHero.festivalName as string) || siteName.charAt(0).toUpperCase() + siteName.slice(1)} Festival`,
+    '__TWITTER_IMAGE__': formatUrl((processedSeo.image as string) || (processedHero.logoMobile as string) || `/assets/4c65e806.webp`).replace('/./', './')
   };
 };
 

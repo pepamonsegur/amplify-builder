@@ -4,6 +4,7 @@ import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { AssetManager } from './asset-manager.js';
+import { adjustImagePathsInConfig } from '../src/utils/imagePaths';
 
 dotenv.config();
 
@@ -488,7 +489,9 @@ async function generateSampleConfig(festival: string): Promise<boolean> {
     mkdirSync(configsDir, { recursive: true });
   }
 
-  writeFileSync(configPath, JSON.stringify(sampleConfig, null, 2));
+  // Process image paths to be relative
+  const processedSampleConfig = adjustImagePathsInConfig(sampleConfig);
+  writeFileSync(configPath, JSON.stringify(processedSampleConfig, null, 2));
   console.log(`✅ Generated sample config: ${configPath}`);
   
   return true;
@@ -534,7 +537,9 @@ async function generateConfig(festival: string, lang: string = 'en'): Promise<bo
       mkdirSync(configsDir, { recursive: true });
     }
 
-    writeFileSync(configPath, JSON.stringify(config, null, 2));
+    // Process image paths to be relative
+    const processedConfig = adjustImagePathsInConfig(config);
+    writeFileSync(configPath, JSON.stringify(processedConfig, null, 2));
     console.log(`✅ Generated ${configPath}`);
     
     return true;

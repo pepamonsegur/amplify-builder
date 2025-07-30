@@ -2,30 +2,10 @@
  * Utility to handle image paths from Airtable for dev vs build environments
  */
 
-import fs from 'fs';
-import path from 'path';
-
 /**
- * Auto-detect supported festivals from configs directory
+ * List of supported festivals - hardcoded for build compatibility
  */
-function getSupportedFestivals(): string[] {
-  try {
-    const configsDir = path.resolve('src/configs');
-    if (!fs.existsSync(configsDir)) {
-      return [];
-    }
-    
-    const configFiles = fs.readdirSync(configsDir)
-      .filter(file => file.endsWith('-en.json'))
-      .map(file => file.replace('-en.json', ''));
-    
-    return configFiles;
-  } catch {
-    return [];
-  }
-}
-
-const SUPPORTED_FESTIVALS = getSupportedFestivals();
+const SUPPORTED_FESTIVALS = ['boomtown', 'hospitality', 'hospitalityweekender', 'template'];
 
 /**
  * Adjusts image paths from Airtable for the current environment
@@ -87,10 +67,10 @@ export function getSupportedFestivalsList(): readonly string[] {
 }
 
 /**
- * Refresh the list of supported festivals (useful for development)
+ * Add a new festival to the supported list
  */
-export function refreshSupportedFestivals(): void {
-  const newFestivals = getSupportedFestivals();
-  SUPPORTED_FESTIVALS.length = 0;
-  SUPPORTED_FESTIVALS.push(...newFestivals);
+export function addSupportedFestival(festivalName: string): void {
+  if (!SUPPORTED_FESTIVALS.includes(festivalName)) {
+    SUPPORTED_FESTIVALS.push(festivalName);
+  }
 } 

@@ -188,7 +188,13 @@ export default function HospitalityWeekender() {
 
           <div className="end-footer-hospitalityweekender" />
       
-          <FloatingCTA />
+          <FloatingCTA 
+            ctaLabel={config.hero?.ctaLabel}
+            ctaLabelSecondary={config.hero?.ctaLabelSecondary}
+            ctaLink={config.hero?.ctaLink}
+            ctaLinkSecondary={config.hero?.ctaLinkSecondary}
+            showSecondaryButton={true}
+          />
 
         </footer>
       </Layout>

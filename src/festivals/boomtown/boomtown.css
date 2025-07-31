@@ -25,14 +25,6 @@
   font-display: swap;
 }
 
-.color-foreground {
-  background-color: var(--color-foreground);
-}
-
-.color-background {
-  background-color: var(--color-background);
-}
-
 .festival-theme-template.boomtown {
   /* 🎨 Brand */
   --color-primary: #444444;
@@ -170,6 +162,8 @@
   --var-title-text-align: center;
   --var-mobile-title-text-align: center;
 
+  --floating-pill-background: transparent;
+  --floating-pill-shadow: none;
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
@@ -197,3 +191,144 @@
   --button-secondary-hover-border: transparent;
 }
 
+.layout {
+  overflow: hidden;
+}
+
+.color-foreground {
+  background-color: var(--color-foreground);
+  position: relative;
+}
+
+.color-background {
+  background-color: var(--color-background);
+  position: relative;
+}
+
+.color-background .footer {
+  background-color: var(--color-background);
+}
+
+
+.top-zigzag {
+  background-color: var(--color-foreground);
+  clip-path: polygon(
+    0% 60%, 2.5% 100%, 5% 60%, 7.5% 100%, 10% 60%,
+    12.5% 100%, 15% 60%, 17.5% 100%, 20% 60%,
+    22.5% 100%, 25% 60%, 27.5% 100%, 30% 60%,
+    32.5% 100%, 35% 60%, 37.5% 100%, 40% 60%,
+    42.5% 100%, 45% 60%, 47.5% 100%, 50% 60%,
+    52.5% 100%, 55% 60%, 57.5% 100%, 60% 60%,
+    62.5% 100%, 65% 60%, 67.5% 100%, 70% 60%,
+    72.5% 100%, 75% 60%, 77.5% 100%, 80% 60%,
+    82.5% 100%, 85% 60%, 87.5% 100%, 90% 60%,
+    92.5% 100%, 95% 60%, 97.5% 100%, 100% 60%,
+    100% 0%, 0% 0%
+  );
+  height: 20px;
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  z-index: 1;
+  position: relative;
+}
+
+.bottom-zigzag {
+  background-color: var(--color-foreground);
+  clip-path: polygon(
+    0% 40%, 2.5% 0%, 5% 40%, 7.5% 0%, 10% 40%,
+    12.5% 0%, 15% 40%, 17.5% 0%, 20% 40%,
+    22.5% 0%, 25% 40%, 27.5% 0%, 30% 40%,
+    32.5% 0%, 35% 40%, 37.5% 0%, 40% 40%,
+    42.5% 0%, 45% 40%, 47.5% 0%, 50% 40%,
+    52.5% 0%, 55% 40%, 57.5% 0%, 60% 40%,
+    62.5% 0%, 65% 40%, 67.5% 0%, 70% 40%,
+    72.5% 0%, 75% 40%, 77.5% 0%, 80% 40%,
+    82.5% 0%, 85% 40%, 87.5% 0%, 90% 40%,
+    92.5% 0%, 95% 40%, 97.5% 0%, 100% 40%,
+    100% 100%, 0% 100%
+  );
+  height: 20px;
+  width: 100%;
+  z-index: 0;
+  position: relative;
+}
+
+.footer-zigzag-container { 
+  background-color: var(--color-foreground);
+  position: relative;
+}
+
+.bottom-zigzag-footer {
+  background-color: var(--color-foreground);
+  clip-path: polygon(
+    0% 20%, 2.5% 0%, 5% 20%, 7.5% 0%, 10% 20%,
+    12.5% 0%, 15% 20%, 17.5% 0%, 20% 20%,
+    22.5% 0%, 25% 20%, 27.5% 0%, 30% 20%,
+    32.5% 0%, 35% 20%, 37.5% 0%, 40% 20%,
+    42.5% 0%, 45% 20%, 47.5% 0%, 50% 20%,
+    52.5% 0%, 55% 20%, 57.5% 0%, 60% 20%,
+    62.5% 0%, 65% 20%, 67.5% 0%, 70% 20%,
+    72.5% 0%, 75% 20%, 77.5% 0%, 80% 20%,
+    82.5% 0%, 85% 20%, 87.5% 0%, 90% 20%,
+    92.5% 0%, 95% 20%, 97.5% 0%, 100% 20%,
+    100% 100%, 0% 100%
+  );
+  height: 80px;
+  width: 100%;
+  position: absolute;
+  top: -80px; /* ⬅️ Coloca el zigzag encima */
+  left: 0;
+  z-index: 10; /* Asegura que esté por encima del fondo */
+}
+
+.burst-container {
+  position: relative;
+  z-index: 1;
+}
+
+.burst {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.6;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+.burst-svg {
+  background-image: url('./boomtown/images/boomtown_lighting.svg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  width: 200px;
+  height: 200px;
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.burst-top-left {
+  top: 280px;
+  left: -210px;
+  transform: rotate(0deg);
+  width: 470px;
+  height: 600px;
+}
+
+.burst-top-right {
+  top: -220px;
+  right: -150px;
+  transform: rotate(250deg);
+  width: 500px;
+  height: 470px;
+  z-index: 1;
+}
+
+.burst-bottom-right {
+  bottom: -50px;
+  right: -350px;
+  transform: rotate(180deg);
+  height: 400px;
+  width: 600px;
+}

@@ -6,102 +6,6 @@ mux-player::part(video) {
   border: none !important;
   box-shadow: none !important;
 }
-
-.top-zigzag {
-  background-color: var(--color-foreground);
-  clip-path: polygon(
-    0% 60%, 2.5% 100%, 5% 60%, 7.5% 100%, 10% 60%,
-    12.5% 100%, 15% 60%, 17.5% 100%, 20% 60%,
-    22.5% 100%, 25% 60%, 27.5% 100%, 30% 60%,
-    32.5% 100%, 35% 60%, 37.5% 100%, 40% 60%,
-    42.5% 100%, 45% 60%, 47.5% 100%, 50% 60%,
-    52.5% 100%, 55% 60%, 57.5% 100%, 60% 60%,
-    62.5% 100%, 65% 60%, 67.5% 100%, 70% 60%,
-    72.5% 100%, 75% 60%, 77.5% 100%, 80% 60%,
-    82.5% 100%, 85% 60%, 87.5% 100%, 90% 60%,
-    92.5% 100%, 95% 60%, 97.5% 100%, 100% 60%,
-    100% 0%, 0% 0%
-  );
-  height: 20px;
-  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.06);
-  width: 100%;
-  z-index: 1;
-  position: relative;
-}
-
-.bottom-zigzag {
-  background-color: var(--color-foreground);
-  clip-path: polygon(
-    0% 40%, 2.5% 0%, 5% 40%, 7.5% 0%, 10% 40%,
-    12.5% 0%, 15% 40%, 17.5% 0%, 20% 40%,
-    22.5% 0%, 25% 40%, 27.5% 0%, 30% 40%,
-    32.5% 0%, 35% 40%, 37.5% 0%, 40% 40%,
-    42.5% 0%, 45% 40%, 47.5% 0%, 50% 40%,
-    52.5% 0%, 55% 40%, 57.5% 0%, 60% 40%,
-    62.5% 0%, 65% 40%, 67.5% 0%, 70% 40%,
-    72.5% 0%, 75% 40%, 77.5% 0%, 80% 40%,
-    82.5% 0%, 85% 40%, 87.5% 0%, 90% 40%,
-    92.5% 0%, 95% 40%, 97.5% 0%, 100% 40%,
-    100% 100%, 0% 100%
-  );
-  height: 20px;
-  width: 100%;
-  z-index: 1;
-  position: relative;
-}
-
-.burst-container {
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.burst {
-  position: absolute;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.6;
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
-}
-
-.burst-svg {
-  background-image: url('./boomtown/images/boomtown_lighting.svg');
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  width: 200px;
-  height: 200px;
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.burst-top-left {
-  top: 280px;
-  left: -210px;
-  transform: rotate(0deg);
-  width: 470px;
-  height: 600px;
-}
-
-.burst-top-right {
-  top: -220px;
-  right: -150px;
-  transform: rotate(250deg);
-  width: 500px;
-  height: 470px;
-}
-
-.burst-bottom-right {
-  bottom: -110px;
-  right: -320px;
-  transform: rotate(180deg);
-  height: 400px;
-  width: 600px;
-}
-
 /* ===== BASE CONTAINER ===== */
 .hero-video-container {
   display: flex;
@@ -128,6 +32,31 @@ mux-player::part(video) {
   width: 100%;
   max-width: 400px;
   margin: 0 auto;
+  margin-top: var(--space-xxl);
+  position: relative;
+}
+
+.share-video-container-badge {
+  display: inline-block;
+  text-align: center;
+  background-color: green;
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  font-size: var(--font-body-sm);
+  font-weight: var(--font-weight-body);
+  text-transform: uppercase;
+  color: white;
+  left: 50%;
+  transform: translateX(-50%);
+  position: absolute;
+  z-index: 99999;
+  top: -10px;
+}
+
+@media (min-width: 768px) {
+  .share-video-container {
+    margin-top: 0;
+  }
 }
 
 /* ===== HERO CONTENT ===== */

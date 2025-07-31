@@ -157,9 +157,10 @@
 
     /* 🖼️ Logo Sizing */
     --logo-flex-basis: 150px;  /* Flex container width */
-    --logo-width: 500px;       /* Logo image width */
+    --logo-width: 300px;       /* Logo image width */
     --logo-height: auto;        /* Logo image height (auto maintains aspect ratio) */
     --hero-button-justify: center;
+    --logo-width-desktop: 500px;
 
     --highlight-title-display: none;
 
@@ -195,7 +196,7 @@
 
 .transport-hospitalityweekender {
     position: relative;
-    background-image: url('../../images/bg_pastel.png');
+    background-image: url('./hospitalityweekender/images/bg_pastel.png');
     background-size: 100% 100%;
     background-position: center top;
     background-repeat: no-repeat;
@@ -208,7 +209,7 @@
 
 .highlights-hospitalityweekender {
   position: relative;
-  background-image: url('../../images/bg_peach.png');
+  background-image: url('./hospitalityweekender/images/bg_peach.png');
   background-size: 100% 100%;
   background-position: center top;
   background-repeat: no-repeat;
@@ -217,7 +218,7 @@
 
 .tiktok-hospitalityweekender {
   position: relative;
-  background-image: url('../../images/bg_aqua.png');
+  background-image: url('./hospitalityweekender/images/bg_aqua.png');
   background-size: 100% 100%;
   background-position: center top;
   background-repeat: no-repeat;
@@ -271,7 +272,7 @@
 
 .end-footer-hospitalityweekender {
   position: relative;
-  background-image: url('../../images/bg_footer.png');
+  background-image: url('./hospitalityweekender/images/bg_footer.png');
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -281,7 +282,7 @@
 }
 
 .hero-hospitalityweekender-cloud-light-pink {
-  background-image: url('../../images/hospitality_cloud_light_pink.png');
+  background-image: url('./hospitalityweekender/images/hospitality_cloud_light_pink.png');
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -294,7 +295,7 @@
 }
 
 .hero-hospitalityweekender-cloud-peach {
-  background-image: url('../../images/hospitality_cloud_peach.png');
+  background-image: url('./hospitalityweekender/images/hospitality_cloud_peach.png');
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -307,7 +308,7 @@
 }
 
 .hero-hospitalityweekender-cloud-pink {
-  background-image: url('../../images/hospitality_cloud_pink.png');
+  background-image: url('./hospitalityweekender/images/hospitality_cloud_pink.png');
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -317,4 +318,8 @@
   width: 300px;
   height: 150px;
   z-index: 0;
+}
+
+.button-group #cta-learn-more {
+  display: none;
 }

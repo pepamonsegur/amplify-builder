@@ -49,11 +49,20 @@
   z-index: 3;
 }
 
+@media (max-width: 768px) {
+  .logoBox {
+    width: var(--logo-width);
+    margin: 0 auto;
+  }
+}
+
 .logo {
-  width: var(--logo-width);
+  width: var(--logo-width-desktop, var(--logo-width));
   height: var(--logo-height);
   object-fit: contain;
 }
+
+
 
 .textBox {
   max-width: 500px;

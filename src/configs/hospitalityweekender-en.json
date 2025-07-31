@@ -1,10 +1,10 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/u_tQX398PdaTamR1ehCXlA/AwQDfJov3bwsCosG2hzGNYjptVlp-N_GtbKJDa66LOYe_tdUSTfycW-oLuL5QJbj2QQ2fRQg_c8DnImJo09NB8qAnselSoH9KKWVfKGlT-aSMhANN8qB6WowchApXAbATYQ8nzhs_PWAK2sCEZnNKg/ymC0TG5gcoiB1T3Cv2qUQevea687HKxbgPUrgBQoGic",
-    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/AQ9xI-0pp2AV-4Kna_mRnA/PoGqNerTbXl8PWPrVKzWEUJNZzudCXqlPO5IHf7XKFTSOJxsRZR6wzYB_T6Wa98ikM0Kwx3DxlhbTHHLixYwjCfaO3hnxKqo3UFettJafOv4QdUG8zJGNeLfdhuApPckwNLDCpBxxCVKm2IlhyBhTw/wqt7hP0ceR6hyvVH4HvH_D-vuIGkEh4CzFY8p_7B3fs",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/dA4MH90y8784AFiaA-0Stg/EclmD19cUi9YZL1z8H15nPL-9CvYyglydoKQYHaBtHIYbqqsvz0q8x379Km6yrPbIJVlKOEKzlA5QHhUXqm5kvjZ-pe26luWPPaOuL1h2yhAaoFfYqp4QdHx82hGxKRD0Hu9tka6ChSw_FXfDXj_XA/KG2pdVk4qnY0a1yc-XuoyONWHDhJxMkal5RB-qlI_5Y",
+    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/4i_gekmJ0iBDu9zYNvL1qA/7OIVKAaSCE_vZRpidDdCmAZrjQQfZG0YHIJQ26dH5N1gTq3aXFpklP5QkMBNhIKNBABT530VEYvZI3qt4-nqubF3W-OOlThahX3GGNfbwo1TRwf4JzM5FjCQ77HR0kDTKNssJfgf7Ou6rRqAWcVAcA/pzifNmv0ZGe4ZTa5N3mtjI2kDIWvw-zVPDlIa90JGn8",
     "title": "JOIN US FOR 2026",
     "subtitle": "THE ULTIMATE D&B WINTER GETAWAY",
-    "ctaLabel": "Get tickets",
+    "ctaLabel": "Book Packages",
     "ctaLabelSecondary": "FAQs",
     "ctaLink": "#tickets",
     "ctaLinkSecondary": "#faqs",
@@ -12,15 +12,15 @@
     "festivalDates": "30 Jan - 2 Feb 2026",
     "festivalLocation": "Bognor Regis, UK"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/P-mKHPpgtvyQA5CRp8QLAg/NxgGqK2U0LcD9nloOIGX6yhWneNEDtHWyp3U-h0RGMQqkL3qzHI7Eh-WppwMK7AY0f4_QD6OqWmDTNydVdril3GN2122hkrxCHSKAmZLj78ovzXb9nvDPg_PnqFyxErFxgT6y5U29rHzLkUUVSF-BmVsRf2nKNz66cAqsPSvHVM/jdoFI4G7g5ydSzw38ar8vBiY2tCs_hiscUQ-x0XaDxY",
+  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/SMVnZufiqlqt6lF-r_4pCA/94sLhCIZ0zIhP3jCqwmz73dkGo6HHF5wX2L6cVhieYGnjMvVSiVJu3TmWy-3JusRAOp3cTFaQ-mXLlAdfAQMdS_kXmH8IJMjL2mCRRo4rQ6xWdHKef6rkeMzK851L3cPONXk8BlMUflSlLDgl7zkq0mQFnXxEgJw9hBAV0683ww/enlVrGzL8EFypk2RW5m1uVdJm5SjHsZfHSTLb8AUVl8",
   "tickets": {
-    "title": "Tickets",
+    "title": "Packages",
     "tickets": [
       {
         "title": "Hospitality Weekender 2026 Packages",
         "cta": "Book Packages",
         "url": "https://book.weekender.hospitalitydnb.com/?_gl=1*zx4i95*_up*MQ..*_ga*NTQzMTIzMDUzLjE3NTM4OTM3MjE.*_ga_H64PLK6K6S*czE3NTM4OTM3MjAkbzEkZzAkdDE3NTM4OTM3MjAkajYwJGwwJGgw",
-        "tooltip": "Each package includes your festival ticket AND on-site accommodation for 3 nights.",
+        "tooltip": "Includes festival ticket AND accommodation",
         "payment": "Payment plan price from £43.66pp/month. Deposit from £50.40pp",
         "description": "A three day DNB winter getaway on the South Coast, transforming a legendary South Coast holiday resort into the ultimate Drum & Bass village.\n\nEach package includes your festival ticket AND on-site accommodation for 3 nights."
       }
@@ -42,42 +42,42 @@
     {
       "title": "Room Only + Ticket",
       "image": "https://i.imgur.com/FgVTzDx.png",
-      "distance": "30 January - 01 February 2026",
+      "distance": "30 January - 02 February 2026",
       "price": "Starting from £252.00/pp",
       "description": "Options are great for budget-conscious ravers who want a place to sleep and shower at the end of a busy day of raving.\n\nIncluded: 1-3 bedrooms (single, double, twin beds), bathroom with shower, TV & free WiFi, tea & coffee facilities.\n\nNot Included: Kitchen, sea views, towels.\n\nAll of these rooms are in the Oyster Bay area."
     },
     {
       "title": "Hotel + Ticket",
       "image": "https://i.imgur.com/afuYhJL.png",
-      "distance": "30 January - 01 February 2026",
+      "distance": "30 January - 02 February 2026",
       "price": "Starting from £308.00/pp",
       "description": "Enjoy a comfortable yet affordable stay in one of our on-site festival hotels.\n\nYour exact hotel will be confirmed closer to the festival, but rest assured that all hotels—Ocean, Shoreline, and Wave—are of the same high standard and within easy walking distance of the music arena.\n\nIncluded: 1 or 2 bedrooms (double, twin, or adult bunk beds), bathroom with shower over bath, free towels, tea/coffee-making facilities*, TVs in both bedrooms, iron & ironing board, housekeeping service.\n\nNot Included: Kitchen facilities, guaranteed sea view, some rooms may lack a door separating sleeping areas."
     },
     {
       "title": "Standard Self Catering Apartment + Ticket",
       "image": "https://i.imgur.com/S2nSuWh.png",
-      "distance": "30 January - 01 February 2026",
+      "distance": "30 January - 02 February 2026",
       "price": "Starting from £302.00/pp",
       "description": "Simple, affordable, and practical – the perfect base. Ideal for a group of mates sticking to a budget.\n\nIncluded: Studio apartment layout with double, twin, single, or bunk beds, bathroom with shower over bath, dining area, kitchen (oven, fridge, kettle), TV & free WiFi.\n\nNot Included: Towels\n\nThese accommodations are in the Oyster Bay area."
     },
     {
       "title": "Silver Self Catering Apartment + Ticket",
       "image": "https://i.imgur.com/GnJgZvf.png",
-      "distance": "30 January - 01 February 2026",
+      "distance": "30 January - 02 February 2026",
       "price": "Starting from £313.00/pp",
       "description": "A comfortable and budget-friendly option for ravers.\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), TV in lounge & free Essential WiFi.\n\nNot Included: Towels\n\nAll of these apartments are in the Oyster Bay area."
     },
     {
       "title": "Gold Self Catering Apartment + Ticket",
       "image": "https://i.imgur.com/sCPuHsF.png",
-      "distance": "30 January - 01 February 2026",
+      "distance": "30 January - 02 February 2026",
       "price": "Starting from £332.00/pp",
       "description": "More Space, Extra Comfort, and Added Perks Compared to Silver & Standard!\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), towels, TVs (lounge & master bedroom), free Essential WiFi, iron & ironing board & hairdryer housekeeping.\n\nLocated in Atlantic Bay."
     },
     {
       "title": "Seaside Self Catering Apartment + Festival Ticket",
       "image": "https://i.imgur.com/Bi657DH.png",
-      "distance": "30 January - 01 February 2026",
+      "distance": "30 January - 02 February 2026",
       "price": "Starting from £337.00/pp",
       "description": "A vibrant, comfortable & centrally located option for ravers.\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), towels, TVs (lounge & master bedroom), free Essential WiFi, iron & ironing board, hairdryer.\n\nLocated in seaside village."
     }
@@ -89,31 +89,41 @@
         "mode": "Car",
         "price": null,
         "description": "Just over an hour from the M25 or Gatwick Airport, with free on-site parking however we urge as many people as possible to car-share with others coming to the event.",
-        "icon": "Car"
+        "icon": "Car",
+        "cta": "Add CTA",
+        "url": ""
       },
       {
         "mode": "Train",
         "price": null,
         "description": "Around an hour from London Victoria to Bognor Regis, followed by a short walk or taxi ride to the site.",
-        "icon": "Train"
+        "icon": "Train",
+        "cta": "Add CTA",
+        "url": ""
       },
       {
         "mode": "Bus",
         "price": null,
         "description": "The local bus service Stagecoach, run regular services from most towns and places surrounding the Bognor Regis area, you can view timetables and fares online here.",
-        "icon": "Bus"
+        "icon": "Bus",
+        "cta": "Add CTA",
+        "url": ""
       },
       {
         "mode": "Coach",
         "price": null,
         "description": "National Express run services that stop at our resort entrance, for more information from their website click here.",
-        "icon": "Bus"
+        "icon": "Bus",
+        "cta": "Add CTA",
+        "url": ""
       },
       {
         "mode": "Plane",
         "price": null,
         "description": "Gatwick is the nearest international airport, about an hour from Bognor Regis with direct train links. Southampton (38 miles) and Bournemouth (67 miles) are also nearby. Check the Southampton Airport Guide for more travel info.",
-        "icon": "Plane"
+        "icon": "Plane",
+        "cta": "Add CTA",
+        "url": ""
       }
     ]
   },
@@ -132,16 +142,16 @@
     "headline": "Weekender Highlights",
     "videos": [
       {
-        "embedUrl": "https://vm.tiktok.com/ZNdm3a2Ft/"
+        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7466216134673435937?is_from_webapp=1&sender_device=pc&web_id=7502446637072418309"
       },
       {
-        "embedUrl": "https://vm.tiktok.com/ZNdm3kNM3/"
+        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7489195426223115542?is_from_webapp=1&sender_device=pc&web_id=7502446637072418309"
       },
       {
-        "embedUrl": "https://vm.tiktok.com/ZNdm3DWdE/"
+        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/video/7470825493705542934?is_from_webapp=1&sender_device=pc&web_id=7502446637072418309"
       },
       {
-        "embedUrl": "https://vm.tiktok.com/ZNdm3gJqL/"
+        "embedUrl": "https://www.tiktok.com/@hospitalitydnb/photo/7436418726846647584?is_from_webapp=1&sender_device=pc&web_id=750244663707241830"
       }
     ]
   },
@@ -150,9 +160,19 @@
       "title": "General",
       "faqs": [
         {
-          "question": "What’s HW all about?",
-          "answer": "Hospitality Wekkender is a 5 day drum & bass holiday uniting like-minded ravers from around the world to the beautiful shores of Tisno in Croatia. Why choose between a festival and a holiday when you can have both?\n\nNestled along the stunning Adriatic coast, the festival takes place at The Garden Resort, a breathtaking venue with a private beach and an intimate festival setting. With four stages just steps from each other, you can fully immerse in DnB from across the spectrum; from liquid and rollers to jungle, jump-up to neuro —  soundtracked by all your favourite artists.\n",
+          "question": "What is Hospitality Weekender all about?",
+          "answer": "A three day DNB winter getaway on the South Coast, transforming a legendary South Coast holiday resort into the ultimate Drum & Bass village.\n\nFollowing an unforgettable debut, Hospitality Weekender returns in 2026! Expect indoor festival arenas hosted by the most renowned Drum & Bass brands, labels and sound systems with all subgenres from across the DNB spectrum represented by pioneers, legends, nu school tastemakers and everything in between. \n\nLeave the muddy fields + tents of festivals behind as the site provides comfy, great quality on-site accommodation. With a large range of options; from premium hotel rooms to clean, modern-style self-catered apartments - there is a comfortable bed for all no matter what budget!\n\nThe resort has everything you need to fuel up for a weekend of raving, with a on-site supermarket offering essentials at normal UK retail prices, a fantastic selection of food & drink options from classic pubs serving hearty favourites, a sizzling Firehouse Grill, renowned Burger & Pizza spots, freshly made Fish & Chips, and much more.\n",
           "order": 20
+        },
+        {
+          "question": "Is there a map of Butlins and festival locations?",
+          "answer": "Yes! Our festival app includes a site map, but we are working to improve its functionality. More detailed venue maps will be provided next year. Download here <https://hospitalitydnb.com/app>\n",
+          "order": 23
+        },
+        {
+          "question": "Where is the festival located?",
+          "answer": "Butlins Bognor Regis, Upper Bognor Rd, Bognor Regis PO21 1JJ\n",
+          "order": 24
         }
       ],
       "order": 0
@@ -220,17 +240,17 @@
     {
       "title": "A Line-Up for the Books",
       "description": "Following an unforgettable debut, Hospitality Weekender returns in 2026! We’re working behind the scenes on a heavyweight lineup covering all flavours of DnB from liquid to jungle, rollers to jump-up, minimal to neuro, and everything in between. Expect all your favourite DnB brands, artists, and sound systems. With 4 indoor arenas and over 100+ artists you’ll be lost for choice!",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/Lh-s9ul8Q8RkyJ9ILDyxKA/JA5uAoHJ9xxfSAZ625bsdP-ooEBroUzji1P43PqU_nBQz2cCWr5eYkRClt6oZ2xEVtny0bN42ND6C7tNZFic43GwsjgkTHZFfVO6CyNCIzcQGsZRonOBYhFhpXuoZgSHYb-iZXHIFjDcANCjQeefcMTZEf-mLj7LRrNDE-X-sD4/DqFdUr4wodof0ZvT0i6i4ft4-K0eTakCs2pJxz414Iw"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/If0li-Lq3VdY1iURX1ysow/zbz99K70GNZ9oZ8Os_21n083fIc0yuAOIIyURnLQzthd4spjLS8wlven2v6BT6l77rzg2zTxfZctj794ZGz7tSJ-dei70Ydt8dKcjmUkQrCJigC5Hm7xyoS_9jRB0l0-X4MIJiP9Ud0FAAsd3Zu9R5QL-EjSdNWgoVpwZtR3k_c/iiULf6Epmmil8IOvhS1ryfIfJURbS94gK-5McxB3GME"
     },
     {
       "title": "Accommodation = Your Ticket",
       "description": "Leave behind the muddy fields and tents of traditional festivals as the site offers comfy, high-quality, on-site accommodation from Friday until Monday which includes your festival ticket.. Limited stock remaining but still plenty of great options for all budgets from premium hotel rooms to clean, modern-style self-catered apartments.",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/9cfg3H1kReL-b3Lw8MT_gA/eVEjUoWY_TWBoOO6WlszEalAfbPLzMSkNqtn_DxKXopCMK0WTnvd5tgOeXCI-I5Ae3I6JihVAuodmxNPPfVwn5Z2MhtyRuF8f4-gR86m1Fwx3H3Eqf4s460OUJ5osar4Ya2OnI2jLT1Y0fpUpecsH17ZS7l9g74MOBoxHZYKHbw/e6zwQcteghsiLSUIf4IUZgguv0i5lfJFV-2MNayiazw"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/0hrTZVRVprwG0CWWR-ndYg/bgHtEUYtomJTZmOldDtrqyh5WZ1jEcuF0tZ7iKrVhGUdeEcDDCyCFU7PeuEdhOSsjAD9eXV_BeQNrbakLKvv-Xe4HiT4CXtMmIKVT-cC-moCDGo5TvvU4uk4ki5OkIDcLjWnjDujTglfqEevd--XfzPk9mq4NZHY6bhlDNIMHcU/XIetJ8RAOuluLgC_ICZ3fW4v6g-0uk410y4rEhQQOuQ"
     },
     {
       "title": "Our Own DnB Village",
       "description": "The resort has everything you need to fuel an unforgettable weekend of raving! 4 indoor stages, 24HR arcade, pool parties, funfair rides, immersive activity hub, UK-priced mini-market, and a stacked selection of restaurants, takeaways, pubs and so much more.",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/-YEOmoaRAKXb2FUaRNrkeg/aqAU5YqkvIPWlsY00tEe8X8iipNFIOlpjBOCRUZy508qlV6dVIK68vpXVRnMbVgDzTuSrPpH2ssRoJd4n7V33gU42Nbim6fTN-pQDs-sS5yumf5RyHdMMBMCPKa0mnMGOSK-JS3dhIX6lknfOA157SqAje6_IBqgZItuJHjY8Pg/IF9AqVVDWfEQ4wKmJhaoaQ0cAt1N5Uhy1ohlXKc3e0k"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/p6xVwADpIf3J8WWGgy7PYw/etNpYU7j4CuaKuCXJX6sZixxxWgiqrP6G66acH_EA6Vxn4jStFki2MUIack6FDFluPsJWU_javl9dr-KhgAenAGYskzlN3YtdPtXau6zlLvk7uGzwRT23IpMIpxLll_aCwCwWGiR-Gb9d-5KHoutrh9t1weR0Su5Ixos75UZQd9jDx7IYs_zfMLVjy3yWj_l/-rJD8VuRP00l8VKslg6e-hd7zld1mMIqnm3DHB_5RCg"
     }
   ],
   "highlightsTitle": "",
@@ -251,12 +271,12 @@
   "seo": {
     "title": "Hospitality Weekender 2026 - Drum & Bass Winter Getaway in Bognor Regis",
     "description": "Join us for Hospitality Weekender 2026 in Bognor Regis, UK. Experience the ultimate Drum & Bass winter getaway with 4 indoor arenas and over 100+ artists.",
-    "image": "",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/5pO3i6eu4BJNfrs_iaJX9w/6T3GP5gMsvGDuiiXGlBuaFln0NIcBx0Z3pG5CW1cBoJY8zTsgQ4MVBGDONFlbcyxud-uHLrtnmPZpSPMjpwJFe0-cE15WMwzv9XloYH2CQ807-yFD49xqEWAcOux4EXRwhHZ94IAvRPHO_9TpxIW95j23mxXGy00ZpzROrRH9eZuaHhpVhAakTee5iC_aO6i/ft5PgjditS5k6i7sf2BQzLF7oUOH0i4D8DaoLCLanH4",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""
   },
   "gtm": {
-    "id": "GTM-NHRCR5PZ"
+    "id": "GTM-WN4S6GBQ"
   }
 }

@@ -403,11 +403,6 @@ export const ShareVideo = ({
 
   return (
     <>
-    <div className="burst-container">
-      <div className="burst-svg burst-top-left"></div>
-      <div className="burst-svg burst-top-right"></div>
-      <div className="burst-svg burst-bottom-right"></div>
-      <div className="top-zigzag"></div>  
     <div className="hero-video-container">
       <div className="share-video-container">
         <VideoPlayer />
@@ -416,8 +411,6 @@ export const ShareVideo = ({
         <HeroContent />
       </div>
       <BottomSheet />
-    </div>
-    <div className="bottom-zigzag"></div>  
     </div>
     </>
   );

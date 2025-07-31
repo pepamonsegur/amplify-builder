@@ -1,18 +1,19 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753977600000/pa0G54yQwM9TGczv2FcjyQ/4OOI5ISJnSLH8WB8vOwHwgJ376uFK7dbaAZ0pJrs51k8yj66_t5J9HxNA3--zd6LUIhb470FQQDW8wD1kjrDQZ2oWJXa49K1PqLBWMrxV0IapO6Ig7jhqmuqa7pI03oSArrj-SK1gt5qAQFZClV2Nw/cLaWmxu-50T6GZr18kss1TUOcDkWOgJ0NFTXikbrhnU",
-    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1753977600000/2Z1QgN3Ohmh6MKIKjbMi6A/smwRMiXrrKOHS0paG9vrk0T0kYlPJh_aB2yvGsVMsB6eDq3sO9K-x0t_9PS1J_XCfDp0e84YcMO-BWQa0f73wAMQue6-dVFBct-0qLQ9L3H9HR47VTGIGif8nB0zryJJWl3Afa_gOicQtkS4vqn9zw/wqz4xS6SjbDjWQCDDM6oxChUSS4oKGsQR_vC5kLdajQ",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753992000000/lsWbudO1iX3cateYKYI2yw/HRoxdtyGydVMR4kELh3U2FbEtZ3soTH5OmY5RK_C-mGapjuFhgo2DtPDqKKvCK8BzZfUwBHuwXcUdpF-CpcP2TDXblKMsraZ_NnUv1fgE1QfvCXgoirtZJ2NKPpHsHjCzkjKFcNrI73r8XehIgnw8g/G8xda4mj6-gbmLqkR3E6VlXsqU9zqdYsOw6gnw9PdWg",
+    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1753992000000/3DrVFtlJEYjG6TMlFKLbGw/k09Cnl-_n8GJmd4ldjM1pCDB9T17U_Gt41AT9IZxNFIp6wYpaCdpuogUJWIXptW6NxBG2Bc5l0dzphpPJTPxWzfWy1aaFKFxUH38dpbpRwVkRU8EJXcOER10C5iVc1ljMuJtLjMfXvqZ6ak84vtOhw/7tAE2ssHQTOSHLsu_G_CeLJ7v6YWuBj9kzSZgAsCmgs",
     "title": "Your Sound Adventure Starts Here – Grab Your Full Pass to Festival",
     "subtitle": "Tickets on sale from €69.99. Until 27/05 or end of stock.",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "Full LineUp",
     "ctaLink": "",
     "ctaLinkSecondary": "",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1753977600000/8PF-Vk95FvzYgajqIYKc8A/QX5XuaMaxtW5d6i3aGI3DB5Z59qn3AmbGxu9-qXkQ6Lv9pclWRhKrpRPdz9f2IbR6eakN6tDubVLvp6HAbHMU1w84ZsYY5uI2XKeracbb8fK_CeTw8Ym-IMejN4gW0rskB19Iu8vaOj2CufHxTHzn9SwJgdOmN00blI91Kng9Yo/VxhhXIIHde6wvyuhiM66pVKBTbo-WFX93PGTqd0pF2M",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1753992000000/DvoYtD-h2waUxi_z7_--Dg/tiM3DStPY29yBp5uq9kWf0TP8I4q3c7f31-JVcOe0y1SKtkP2zjGNthAUADYnvZztiOc94hpLHrCzhiiuWHR8QSNvibHNwTfzzBEytfyCjULI1qq6j3J6QEfB41QCX3UO21V8asfl9tRdxy6a_MQN1L_IbjpIAkeLOgreXChENQ/-tanbBN8jYFD6YAZ8WrglnL_-8VST11jfxFRvHiZWho",
     "festivalName": "Boomtown",
     "festivalDates": "11 - 24 Aug",
     "festivalLocation": "Hampshire, England"
   },
+  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1753992000000/YTquPNYeC1V6y7rC2dpoWA/c12dTA7cbyFI0WQ_FLFJobzIj2PSBNoFexR07kjR34gEAlvnoYxwVrpRbRtAOnlr--yQGb2fw1z29qtMEUZV_TuUcYCMEbfKxl2wKjBJsgJH-KnCCggBvQji9ijyQcKVGsofHg4cTfPRQIeOqCnBGvGDJTnliwRXfIBcYTFVQ3o/AC31rKbQ9irYlN5jRt9cg6OilKuxrCbQKS6EDGtrFsQ",
   "tickets": {
     "title": "Don’t miss what happens next",
     "subtitle": "The next chapter starts with your ticket.",
@@ -137,43 +138,7 @@
   "artistSlider": {
     "title": "Watch your favorite artists and make the most of the moment",
     "subtitle": "Sunday 24",
-    "artists": [
-      {
-        "name": "Mora",
-        "genre": "Reggaeton",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753977600000/DKp8DTHneqdc8Br2Fc6loQ/dPjUol6xSyI2Z0ZMPXs_nS7RtnDTztnnaSF7ocAtfpyHZEPUqIrXSCS__Rhh27-DbdM-XHaXaC44V5VRYZzZVdYGS3u6PsvXEwxO_esVhUeOZqOWTARkAGTokPYoHDmPSX2Q8xIKk9xNucD_V-4vrw/aPVxWWe3ythWEvWHiHHjHYnUt6_tcmGl2wJUFTcw1_k"
-      },
-      {
-        "name": "Fred Again",
-        "genre": "Electronic",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753977600000/DKp8DTHneqdc8Br2Fc6loQ/dPjUol6xSyI2Z0ZMPXs_nS7RtnDTztnnaSF7ocAtfpyHZEPUqIrXSCS__Rhh27-DbdM-XHaXaC44V5VRYZzZVdYGS3u6PsvXEwxO_esVhUeOZqOWTARkAGTokPYoHDmPSX2Q8xIKk9xNucD_V-4vrw/aPVxWWe3ythWEvWHiHHjHYnUt6_tcmGl2wJUFTcw1_k"
-      },
-      {
-        "name": "Arca",
-        "genre": "Avant-garde",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753977600000/3zuOgjwQsBieXe3e3L473w/BHKAkWX0lRU_KFfLmktnt-eAnTd0ubj3KALIG1aWjhP0bASQ22W3Jk702DwLRwhu2UZduBkHA2Z-o3Y3ossBAM_ZQZ6fkl-nobIAfknpdQE0xWKsvKtcPj5fDrykPaogBDcs9P-5wPW-AGMos1CizVWWksuTFo63OOPKDILAfMY/plEKatwX41B9bbXBwaTrekPi9EtIutFHHVjKdUXJDPk"
-      },
-      {
-        "name": "Arca",
-        "genre": "Avant-garde",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753977600000/3zuOgjwQsBieXe3e3L473w/BHKAkWX0lRU_KFfLmktnt-eAnTd0ubj3KALIG1aWjhP0bASQ22W3Jk702DwLRwhu2UZduBkHA2Z-o3Y3ossBAM_ZQZ6fkl-nobIAfknpdQE0xWKsvKtcPj5fDrykPaogBDcs9P-5wPW-AGMos1CizVWWksuTFo63OOPKDILAfMY/plEKatwX41B9bbXBwaTrekPi9EtIutFHHVjKdUXJDPk"
-      },
-      {
-        "name": "Peggy Gou",
-        "genre": "House",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753977600000/DKp8DTHneqdc8Br2Fc6loQ/dPjUol6xSyI2Z0ZMPXs_nS7RtnDTztnnaSF7ocAtfpyHZEPUqIrXSCS__Rhh27-DbdM-XHaXaC44V5VRYZzZVdYGS3u6PsvXEwxO_esVhUeOZqOWTARkAGTokPYoHDmPSX2Q8xIKk9xNucD_V-4vrw/aPVxWWe3ythWEvWHiHHjHYnUt6_tcmGl2wJUFTcw1_k"
-      },
-      {
-        "name": "Bizarrap",
-        "genre": "Trap",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753977600000/DKp8DTHneqdc8Br2Fc6loQ/dPjUol6xSyI2Z0ZMPXs_nS7RtnDTztnnaSF7ocAtfpyHZEPUqIrXSCS__Rhh27-DbdM-XHaXaC44V5VRYZzZVdYGS3u6PsvXEwxO_esVhUeOZqOWTARkAGTokPYoHDmPSX2Q8xIKk9xNucD_V-4vrw/aPVxWWe3ythWEvWHiHHjHYnUt6_tcmGl2wJUFTcw1_k"
-      },
-      {
-        "name": "The Blessed Madonna",
-        "genre": "Techno",
-        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753977600000/DKp8DTHneqdc8Br2Fc6loQ/dPjUol6xSyI2Z0ZMPXs_nS7RtnDTztnnaSF7ocAtfpyHZEPUqIrXSCS__Rhh27-DbdM-XHaXaC44V5VRYZzZVdYGS3u6PsvXEwxO_esVhUeOZqOWTARkAGTokPYoHDmPSX2Q8xIKk9xNucD_V-4vrw/aPVxWWe3ythWEvWHiHHjHYnUt6_tcmGl2wJUFTcw1_k"
-      }
-    ]
+    "artists": []
   },
   "infoBlocks": [],
   "social": {
@@ -214,7 +179,7 @@
   "seo": {
     "title": "Boomtown 2025  | The Festival Experience Reimagined",
     "description": "Relive the magic of Boomtown 2025 with your personalized recap video. This wasn’t just a festival — it was your story. Watch, share, and get ready for what’s next.\n",
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753977600000/OikmRs70H0IgPNQFZ0Fknw/FmnSErMojNJiNlN2S-wAXJjBlgS6l1sYrJO8x4H8GGapLM8YNXsH2aWpU8yPHvWIO1LcKx-eufXZuKkgUlyi88Gu4XqO4de8yFD8mbsfuvMfYcgcf9RHXeHj4uo8QCDjLBIDc7JxwhY4nFgSnHNCDzZxfKW9dDh3LwSAmk3EAY0/AMCAHw7fay_R5yo3c980oL5l7fxur9T8vJ2p_aNQuQA",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753992000000/SJRcKcJcFfjiFFV9R06R5A/9dahF-acgoILuL7rL64XQ2_rOm6z7D2pzk9A7eiZBn3_z0GRVV32nEVR_ikOAY4tb1QCyMEydV2pgW0-abrMmU9aLIg3ZWNIyktoq_L1ucOggkaPnxQxoKcp7_e0KcZkc-RgNZi-NKrjEINroFSe2g/YCqYYA-y-EETCc2Xg0GbW6alcRauyr8BMj0mMk5uvZ0",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

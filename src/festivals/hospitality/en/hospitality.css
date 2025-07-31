@@ -143,6 +143,8 @@
     --logo-width: 500px;       /* Logo image width */
     --logo-height: auto;        /* Logo image height (auto maintains aspect ratio) */
     --hero-button-justify: center;
+    --logo-width: 219px;
+    --logo-width-desktop: 500px;
 
     --highlight-title-display: none;
 

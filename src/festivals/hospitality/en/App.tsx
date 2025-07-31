@@ -168,7 +168,13 @@ export default function Hospitality() {
             </div>
           </div>
 
-          <FloatingCTA />
+          <FloatingCTA 
+            ctaLabel={config.hero?.ctaLabel}
+            ctaLabelSecondary={config.hero?.ctaLabelSecondary}
+            ctaLink={config.hero?.ctaLink}
+            ctaLinkSecondary={config.hero?.ctaLinkSecondary}
+            showSecondaryButton={false}
+          />
 
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />

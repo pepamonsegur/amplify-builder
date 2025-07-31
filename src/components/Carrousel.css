@@ -80,16 +80,9 @@
 }
 
 blockquote.tiktok-embed {
+  overflow: hidden;
+  border-radius: 0 !important;
+  clip-path: inset(0px 5px 0px 5px);
   margin: 0 !important;
-  display: contents;
 }
-
-.tiktok-carousel .swiper-slide .card {
-  pointer-events: none;
-}
-
-.tiktok-carousel .swiper-slide-active .card {
-  pointer-events: auto;
-}
-
 

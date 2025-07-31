@@ -10,6 +10,7 @@ import Countdown from "@/components/Countdown";
 // import { MapComponent } from "@/components/Map";
 import { SocialLinks } from "@/components/Social";
 import { LegalLinks } from "@/components/Legal";
+import { FloatingPill } from "@/components/FloatingPill";
 // import { InfoBlock } from "@/components/InfoBlock";
 
 import configJson from "@/configs/boomtown-en.json";
@@ -84,7 +85,14 @@ export default function Boomtown() {
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />
           <div className="container" data-event-label="Tickets" id="tickets">
-            {config.tickets && <TicketCarousel {...config.tickets} />}
+            <FloatingPill
+                festivalDates={config.hero?.festivalDates}
+                festivalLocation={config.hero?.festivalLocation}
+                favicon={config.favicon}
+                position="static"
+              />
+              <div className="spacer-xxl" />
+            {config.tickets && <TicketCarousel {...config.tickets} buttonVariant="secondary" showInfoButton={false} />}
           </div>
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />

@@ -44,6 +44,8 @@
   font-family: var(--font-family-heading);
   text-transform: uppercase;
   line-height: var(--leading-tight);
+  max-width: 80%;
+  line-height: var(--leading-loose);
 }
 
 .countdown-container {

@@ -144,6 +144,11 @@
    * The gradient will be: linear-gradient(to bottom, start-color start-position, overlay-color)
    */
 
+   --ticket-card-border: 1px solid var(--color-action-content);
+   --ticket-card-background: var(--color-action-content);
+   --ticket-card-icon-background: var(--color-content-4 0);
+   --ticket-card-icon-shadow: inset 0 0 0 6px rgba(241, 236, 229, 0.675);
+
   --hero-text-align: left;
   --hero-direction: column;
   --hero-title-display: flex;
@@ -185,7 +190,7 @@
   --button-primary-hover-border: var(--color-action-hover);
 
   /* ✨ Secondary Button */
-  --button-secondary-bg: var(--color-action-content);
+  --button-secondary-bg: rgb(241, 236, 229);
   --button-secondary-border: transparent;
   --button-secondary-text: var(--color-content);
   --button-secondary-hover-bg: #e6e1d8; 

@@ -42,34 +42,7 @@
   color: var(--color-content);
 }
 
-.floatingPill {
-  z-index: 99; 
-  justify-content: center;
-  align-items: center;
-  inset: 0 0 auto;
-  position: fixed;
-  padding-top: var(--space-lg);
-  display: flex;
-}
 
-.floatingPillContainer {
-  display: flex;
-  flex-flow: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-lg);
-  background: var(--color-action-content);
-  color: var(--color-text); /* 🆕 para el texto dentro del pill */
-  padding: var(--space-md);
-  border-radius: var(--radius-button);
-  backdrop-filter: blur(6px);
-  box-shadow: var(--shadow-button);
-}
-
-.floatingPillItem {
-  display: flex;
-  gap: var(--space-xs);
-}
 
 .logoBox {
   flex: 0 0 var(--logo-flex-basis);
@@ -126,15 +99,7 @@
   background-repeat: no-repeat;
 }
 
-.hero-mobile .floatingPill {
-  padding-top: 0;
-  position: relative;
-}
 
-.hero-mobile .floatingPillContainer {
-  background: transparent;  
-  box-shadow: none;
-}
 
 .hero-mobile .logoBox {
   position: absolute;
@@ -166,18 +131,9 @@
   text-align: left;
 }
 
-.favicon {
-  height: 24px;
-  width: 24px;
-}
+
 
 .heroGradient {
   background: linear-gradient(to bottom, var(--gradient-overlay-color), transparent);
 }
 
-@media (max-width: 640px) {
-  .hero-mobile .floatingPillContainer {
-    background: transparent;
-    box-shadow: none;
-  }
-}

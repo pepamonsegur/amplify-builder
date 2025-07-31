@@ -13,7 +13,7 @@ type TicketCarouselProps = {
 };
 
 
-export default function TicketCarousel({ title, subtitle, tickets }: TicketCarouselProps) {
+export default function TicketCarousel({ title, subtitle, tickets, buttonVariant = "secondary", showInfoButton = false }: TicketCarouselProps & { buttonVariant?: 'primary' | 'secondary'; showInfoButton?: boolean }) {
   const defaultTitle = 'Start with a Sunday Pass';
   const defaultTickets: Ticket[] = [
     {
@@ -77,12 +77,14 @@ export default function TicketCarousel({ title, subtitle, tickets }: TicketCarou
                 <p className="ticket-card-description">{ticket.description}</p>
                 <p className="ticket-card-subtext">{ticket.payment}</p>
                 <div className="ticket-card-footer">
-                  <div className="ticket-tooltip">
-                    <Icon name="Info" size={16} className="ticket-tooltip-icon" />
-                    <div className="ticket-tooltip-bubble">{ticket.tooltip}</div>
-                  </div>
+                  {showInfoButton && (
+                    <div className="ticket-tooltip">
+                      <Icon name="Info" size={16} className="ticket-tooltip-icon" />
+                      <div className="ticket-tooltip-bubble">{ticket.tooltip}</div>
+                    </div>
+                  )}
                   <Button
-                    variant="primary"
+                    variant={buttonVariant}
                     data-event-category="Purchase"
                     data-event-action="Click"
                     data-event-label={`Buy Ticket: ${ticket.title}`}

@@ -1,0 +1,57 @@
+.floatingPill {
+  z-index: 99; 
+  justify-content: center;
+  align-items: center;
+  inset: 0 0 auto;
+  position: fixed;
+  padding-top: var(--space-lg);
+  display: flex;
+}
+
+.floatingPill.static {
+  position: static;
+  inset: auto;
+  padding-top: 0;
+}
+
+.floatingPillContainer {
+  display: flex;
+  flex-flow: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-lg);
+  background: var(--color-action-content);
+  color: var(--color-text);
+  padding: var(--space-md);
+  border-radius: var(--radius-button);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-button);
+}
+
+.floatingPillItem {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.favicon-container {
+  display: flex;
+  align-items: center;
+}
+
+.favicon {
+  height: 24px;
+  width: 24px;
+}
+
+/* Mobile styles */
+@media (max-width: 640px) {
+  .floatingPill {
+    padding-top: 0;
+    position: relative;
+  }
+
+  .floatingPillContainer {
+    background: transparent;  
+    box-shadow: none;
+  }
+} 

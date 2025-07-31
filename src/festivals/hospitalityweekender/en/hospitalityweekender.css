@@ -142,7 +142,7 @@
 
     --hero-text-align: center; /* center, left, right */
     --hero-direction: column; /* column, row */
-    --hero-title-display: flex;
+    --hero-title-display: block;
     --hero-subtitle-display: center;
 
     /* 🎯 Hero Typography */
@@ -150,7 +150,7 @@
     --hero-title-color: var(--color-content); /* Default hero title color */
 
     /* 🎯 Title Colors */
-    --title-color: var(--color-action); /* Color for all titles */
+    --title-color: var(--color-content); /* Color for all titles */
 
     /* 🎯 Hero Size - Larger for weekender */
     --hero-height: 100vh; /* Larger hero for weekender */
@@ -193,7 +193,14 @@
     --button-secondary-hover-border: transparent;
   } 
 
-  
+.transport-hospitalityweekender {
+    position: relative;
+    background-image: url('../../images/bg_pastel.png');
+    background-size: 100% 100%;
+    background-position: center top;
+    background-repeat: no-repeat;
+    z-index: 0;
+  }  
 
 .tickets-hospitalityweekender {
   position: relative;
@@ -201,6 +208,76 @@
 
 .highlights-hospitalityweekender {
   position: relative;
+  background-image: url('../../images/bg_peach.png');
+  background-size: 100% 100%;
+  background-position: center top;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.tiktok-hospitalityweekender {
+  position: relative;
+  background-image: url('../../images/bg_aqua.png');
+  background-size: 100% 100%;
+  background-position: center top;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.tiktok-hospitalityweekender .TikTokCarrousel-textBoxTitle {
+  color: white;
+}
+
+
+.tiktok-hospitalityweekender .tiktok-carousel .swiper-pagination-bullet {
+  background-color: white !important;
+  opacity: 0.5;
+}
+
+.tiktok-hospitalityweekender .tiktok-carousel .swiper-pagination-bullet-active {
+  background-color: white !important;
+  opacity: 1;
+}
+
+
+.tiktok-hospitalityweekender .tiktok-carousel .navButton {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+}
+
+.tiktok-hospitalityweekender .tiktok-carousel .navButton:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.tiktok-hospitalityweekender .tiktok-carousel .navButton svg {
+  color: white !important;
+}
+
+.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-prev,
+.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-next {
+  color: white !important;
+}
+
+.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-prev:hover,
+.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-next:hover {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.footer-hospitalityweekender {
+  position: relative;
+}
+
+.end-footer-hospitalityweekender {
+  position: relative;
+  background-image: url('../../images/bg_footer.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  z-index: 0;
+  width: 100%;
+  aspect-ratio: 1920 / 700;
 }
 
 .hero-hospitalityweekender-cloud-light-pink {
@@ -235,9 +312,9 @@
   background-position: center;
   background-repeat: no-repeat;
   position: absolute;
-  top: 0px;
+  top: 150px;
   left: 0px;
   width: 300px;
-  height: 100px;
+  height: 150px;
   z-index: 0;
 }

@@ -141,6 +141,7 @@ export default function Hospitality() {
                 data-event-category="Awareness"
                 data-event-action="View"
                 data-event-label="FAQs"
+                id="faqs"
               >
                 <div className="spacer-xxl"></div>
                 <h3 className="footer-title">FAQS</h3>

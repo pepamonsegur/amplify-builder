@@ -97,63 +97,74 @@ export default function HospitalityWeekender() {
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
         <div className="spacer-xxl" />
-        <div className="container" data-event-label="Transport" id="transport">
-          <TransportCarousel {...config.transport} />
-        </div>
-
-        <div className="spacer-xxl" />
-        <div className="container" data-event-label="Info Blocks" id="info-blocks">
-          {config.infoBlocks && <InfoBlock infoBlocks={config.infoBlocks} />}
-        </div>
-
-        <div className="spacer-xxl" />
-        <div className="spacer-xxl" />
-        <div className="spacer-xxl" />
-        {config.tiktok && (
-          <div className="container" data-event-label="TikTok" id="tiktok">
-            <TikTokCarousel
-              headline={config.tiktok.headline}
-              videos={config.tiktok.videos}
-            />
+        <div className="transport-hospitalityweekender">
+          <div className="hero-hospitalityweekender-cloud-light-pink"> </div>
+          <div className="container" data-event-label="Transport" id="transport">
+            <TransportCarousel {...config.transport} />
           </div>
-        )}
+          <div className="spacer-xxl" />
+          <div className="container" data-event-label="Info Blocks" id="info-blocks">
+            {config.infoBlocks && <InfoBlock infoBlocks={config.infoBlocks} />}
+          </div>
+          <div className="spacer-xxl" />
+        </div>
 
-        <div className="spacer-xxl" />
-        <div className="spacer-xxl" />
+
+        <div className="tiktok-hospitalityweekender">
+
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
+          {config.tiktok && (
+            <div className="container" data-event-label="TikTok" id="tiktok">
+              <TikTokCarousel
+                headline={config.tiktok.headline}
+                videos={config.tiktok.videos}
+              />
+            </div>
+          )}
+          <div className="spacer-xxl" />
+          <div className="spacer-xxl" />
+        </div>
+
+
         <div className="spacer-xxl" />
 
         <footer className="footer">
-          <div
-            className="container"
-            data-event-category="Awareness"
-            data-event-action="View"
-            data-event-label="Countdown and FAQ"
-          >
-            <div className="footer-grid">
-              <div
-                className="footer-left"
-                data-event-category="Awareness"
-                data-event-action="View"
-                data-event-label="Countdown"
-              >
-                <Countdown
-                  target={config.countdown?.target}
-                  labels={config.countdown?.labels}
-                  title={config.countdown?.title}
-                  logoMobile={config.hero?.logoMobile}
-                />
-              </div>
+          <div className="footer-hospitalityweekender"> 
+            <div className="hero-hospitalityweekender-cloud-pink"> </div>
+            <div
+              className="container"
+              data-event-category="Awareness"
+              data-event-action="View"
+              data-event-label="Countdown and FAQ"
+            >
+              <div className="footer-grid">
+                <div
+                  className="footer-left"
+                  data-event-category="Awareness"
+                  data-event-action="View"
+                  data-event-label="Countdown"
+                >
+                  <Countdown
+                    target={config.countdown?.target}
+                    labels={config.countdown?.labels}
+                    title={config.countdown?.title}
+                    logoMobile={config.hero?.logoMobile}
+                  />
+                </div>
 
-              <div
-                className="footer-right footer-faqs"
-                data-event-category="Awareness"
-                data-event-action="View"
-                data-event-label="FAQs"
-              >
-                <div className="spacer-xxl"></div>
-                <h3 className="footer-title">FAQS</h3>
-                <div className="spacer-xl"></div>
-                <Accordion faqs={config.faqs} />
+                <div
+                  className="footer-right footer-faqs"
+                  data-event-category="Awareness"
+                  data-event-action="View"
+                  data-event-label="FAQs"
+                  id="faqs"
+                >
+                  <div className="spacer-xxl"></div>
+                  <h3 className="footer-title">FAQS</h3>
+                  <div className="spacer-xl"></div>
+                  <Accordion faqs={config.faqs} />
+                </div>
               </div>
             </div>
           </div>
@@ -175,11 +186,10 @@ export default function HospitalityWeekender() {
             </div>
           </div>
 
+          <div className="end-footer-hospitalityweekender" />
+      
           <FloatingCTA />
 
-          <div className="spacer-xxl" />
-          <div className="spacer-xxl" />
-          <div className="spacer-xxl" />
         </footer>
       </Layout>
     </div>

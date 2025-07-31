@@ -73,6 +73,13 @@ export type TikTokBlock = {
 export type FAQ = {
   question: string;
   answer: string;
+  order?: number;
+};
+
+export type FAQGroup = {
+  title: string;
+  faqs: FAQ[];
+  order?: number;
 };
 
 export type Artist = {
@@ -184,7 +191,7 @@ export type FestivalConfig = {
   transport?: Transport;
   map?: MapData;
   tiktok?: TikTokBlock;
-  faqs?: FAQ[];
+  faqs?: FAQ[] | FAQGroup[];
   oneTicket?: TicketCarouselProps;
   artistSlider?: ArtistSlider;
   infoBlocks: InfoBlock[];

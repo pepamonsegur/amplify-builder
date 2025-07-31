@@ -12,11 +12,16 @@
 .media {
   mix-blend-mode: saturation;
   background-position: 0 0, 50%;
-  background-repeat: repeat, no-repeat;
-  background-size: auto, cover;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  z-index: 0;
+  width: 100%;
+  aspect-ratio: 1920 / 700;
   position: absolute;
   inset: 0;
   height: var(--hero-height, 80vh);
+
 }
 
 .media video {
@@ -133,7 +138,7 @@
 
 .hero-mobile .logoBox {
   position: absolute;
-  top: 40%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }

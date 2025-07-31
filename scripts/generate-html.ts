@@ -104,7 +104,9 @@ const fixAssetPaths = () => {
   if (!fs.existsSync(assetsDir)) return;
 
   const cssFiles = fs.readdirSync(assetsDir).filter(file => file.endsWith('.css'));
+  const jsFiles = fs.readdirSync(assetsDir).filter(file => file.endsWith('.js'));
   
+  // Process CSS files
   cssFiles.forEach(cssFile => {
     const cssPath = path.join(assetsDir, cssFile);
     let cssContent = fs.readFileSync(cssPath, 'utf8');
@@ -114,6 +116,7 @@ const fixAssetPaths = () => {
     cssContent = cssContent.replace(/url\(\/images\//g, 'url(../../images/');
     cssContent = cssContent.replace(/url\(\.\.\/\.\.\/images\//g, 'url(../../images/');
     cssContent = cssContent.replace(/url\(\.\.\/images\//g, 'url(../../images/');
+    cssContent = cssContent.replace(/url\(\.\/images\//g, 'url(./images/');
     
     // Fix font paths - convert to relative paths
     cssContent = cssContent.replace(/url\(\/fonts\//g, 'url(../../fonts/');
@@ -126,10 +129,26 @@ const fixAssetPaths = () => {
     // Convert festival-specific asset paths to relative
     cssContent = cssContent.replace(new RegExp(`url\\(/${siteName}/assets/`, 'g'), 'url(./assets/');
     
+    // Convert festival-specific image paths to generic paths
+    // This handles paths like "url('./boomtown/images/boomtown_lighting.svg')" -> "url('/images/boomtown_lighting.svg')"
+    cssContent = cssContent.replace(new RegExp(`url\\(['"]?\\./${siteName}/images/([^'"]*?)['"]?\\)`, 'g'), 'url(\'/images/$1\')');
+    
     fs.writeFileSync(cssPath, cssContent);
   });
+
+  // Process JS files for festival-specific image paths
+  jsFiles.forEach(jsFile => {
+    const jsPath = path.join(assetsDir, jsFile);
+    let jsContent = fs.readFileSync(jsPath, 'utf8');
+    
+    // Convert festival-specific image paths to generic paths
+    // This handles paths like "./boomtown/images/boomtown_video_bg.png" -> "./images/boomtown_video_bg.png"
+    jsContent = jsContent.replace(new RegExp(`\\./${siteName}/images/`, 'g'), './images/');
+    
+    fs.writeFileSync(jsPath, jsContent);
+  });
   
-  console.log('✅ Asset paths fixed in CSS files');
+  console.log('✅ Asset paths fixed in CSS and JS files');
 };
 
 // Process HTML and replace placeholders with config data

@@ -260,14 +260,51 @@ async function transformAirtableFieldsToConfig(
     },
   });
 
-  const parsedFaqs = (faqRes.data.records || []).map((record: AirtableHighlightRecord) => {
-    const f = record.fields;
-    return {
-      question: f['Question'] || '',
-      answer: f['Answer'] || '',
-      order: f['faq_order'] || 0,
-    };
-  });
+  const faqRecords = faqRes.data.records || [];
+  
+  // Check if FAQs have group titles (new grouped format)
+  const hasGroupTitles = faqRecords.some((record: AirtableHighlightRecord) => 
+    record.fields['Group Title'] || record.fields['Group']
+  );
+  
+  let parsedFaqs;
+  
+  if (hasGroupTitles) {
+    // Grouped FAQ format
+    const groupedFaqs: Record<string, Array<{question: string; answer: string; order: number}>> = {};
+    
+    faqRecords.forEach((record: AirtableHighlightRecord) => {
+      const f = record.fields;
+      const groupTitle = f['Group Title'] || f['Group'] || 'General';
+      const faq = {
+        question: f['Question'] || '',
+        answer: f['Answer'] || '',
+        order: f['faq_order'] || 0,
+      };
+      
+      if (!groupedFaqs[groupTitle]) {
+        groupedFaqs[groupTitle] = [];
+      }
+      groupedFaqs[groupTitle].push(faq);
+    });
+    
+    // Convert to array format with group titles
+    parsedFaqs = Object.entries(groupedFaqs).map(([title, faqs]) => ({
+      title,
+      faqs: faqs.sort((a, b) => (a.order || 0) - (b.order || 0)),
+      order: 0, // You can add group_order field if needed
+    }));
+  } else {
+    // Simple FAQ format (backward compatible)
+    parsedFaqs = faqRecords.map((record: AirtableHighlightRecord) => {
+      const f = record.fields;
+      return {
+        question: f['Question'] || '',
+        answer: f['Answer'] || '',
+        order: f['faq_order'] || 0,
+      };
+    });
+  }
 
   const rawTikTok = extractString(fields['TikTok JSON']);
   const tiktok: unknown = safeParse("TikTok JSON", rawTikTok);

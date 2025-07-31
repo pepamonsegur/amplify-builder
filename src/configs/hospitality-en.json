@@ -1,19 +1,19 @@
 {
   "hero": {
-    "image": "./assets/c76b908e.webp",
-    "logo": "./assets/02bbadaa.svg",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/dnmDnZiE3X-Mltd2jkpBww/Vg4yP3Xnn5K34I0Fggu9OFQIysoQZfJEaJMkULhjizfAEJSQtvB6YzqCwZkIBBmpF-Zyi0C2Wo1fS-m22RZVEJonMc_8rlHrasjm-48BtsSxCeGlEFg3yAs4-tE6AWh6C8x6yUW8oLLPxD6DMBEY9IsRhrvF2w1rqkfb-6Ui5xvTAfVQpkIuOMeyoxBPr6Mo/HAWzL6DNkXYuDJaz1L5xABOSKtZSxjVzuPBGaMIlXK0",
+    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/VCn084B0ANNJ5VMxaNhFyg/DGFnfXomeS613wncat3O629R3DQyCAfIxGCKIop-OPi1YwuFyzwMmq2SvfO9O8ldnxxt12iJob_LM41NB555aZdK5Phbbin_AnQpx41HdKDe8u47QBsdJVuW8eua0Lbby8DZi-ly5JIn3jIPTPQwzA/GPGE2H2M462yk5BtMdqdVQFKTGehG55TkZO_OiDzKiY",
     "title": "A Drum & Bass Holiday",
     "subtitle": "",
     "ctaLabel": "Sign Up",
     "ctaLabelSecondary": "How to get there",
     "ctaLink": "#tickets",
     "ctaLinkSecondary": "#map",
-    "logoMobile": "./assets/04c0928f.webp",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/ztiiVHXXmEPirtishADxxg/WM_WmcLJqA__WSlHvt1sNJMc9Hc8IwQt4hYZKRgW9ElToOF3_20-EjVrbTIv9Y7r-1R1OxLkZaLpN_qJQ_DyXUwVTUkJtQKODS9ocNpu2i7LE4lcRbG7z1vLX_GUVPKsil7qpge63_a1IWkyTLDDFg/5iAWa9irv67IrkvTRc2qD-WaSnzxUVhrTk4QD4mOICg",
     "festivalName": "Hospitality on The Beach",
     "festivalDates": "1 - 6 Jul 2026",
     "festivalLocation": "Tisno, Croatia"
   },
-  "favicon": "./assets/c49f9b8b.svg",
+  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/bUTTEGJralw1A80_mrNSRg/beSKRIYrtoscgPzQ4DfNrXkSw7_mFL-hn2krQlJQjeJBYfYVo6wfUcMxgbnlTas-t29xwiTmp4XE7xW7YlRWksVHMi6yR1yWRo6SfP9QMHdudsNi4mD7sFuIfQREQg_Q8GLNQedmEkedIyNV98sS3eeQH68KvgcX7wXSRMwalug/JLXDLn-VqmSUoY2CFovTFpk9Fs8YYhI3-VYPblOnoHg",
   "tickets": {
     "title": "Sign Up",
     "tickets": [
@@ -198,17 +198,17 @@
     {
       "title": "More Than a Festival",
       "description": "This is more than just raving. Spend your days dancing on the beach, sailing across the Adriatic on boat parties, or partying 'til sunrise at Barbarella’s. Or take time to relax under the Croatian sun or explore the town of Tisno, or unwind by the sea. ",
-      "image": "./assets/5f79a262.webp"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/-DupqqEfqOpVRRpvjCE_WQ/5eVERr8sB7M73LHuPCAnePikAS-JujRf0hG3UwGmJxc-8QfnwcINMPjp8etiw802CGwpWb5Ix9OQUgZyjg1UfuF5-ZOC2EVtJnoXqmluK_6AqKSvCRWGTjZMKcoDtvXx6orNl1veDPerWk87x7oWA-IxJ0Ae4Ti-O13TI1nuPIWdHctyaDWAfS6UNEPoez5Q/ShC8uNj3MWKdJi0lUb-Q9KCruh_kx9zyK7ZomvDo8ec"
     },
     {
       "title": "A Global Community",
       "description": "Every year we reunite in this special slice of paradise with a global community of like-minded ravers, all celebrating the music we love. Guided by our “Spread Love” motto, the festival is a welcoming, inclusive space for all ages and backgrounds.",
-      "image": "./assets/5eece498.webp"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/w8PCpRTgXO2SXXthqJ2l3g/dvc9Jo0aJZbQGvziphXPbhOSluqoZAsP0afVSBgKzgMmWnd_Ua9VuM6SBhIju41He0Xcur0Pdm4W3tFmJYBpZpUp5-erJqJSkVjpLbXb3mB96uzjuxBmsadntMinylZ63uJdXbn6XZsFu-nmo_XWEg2a2GDn7CmKpfDh4AuOXcFWTJq7jlauutKM_Y4CHjt_/Nr6Td6US9mtOVCtaBEKXJd38m_r4M3PYX4d1hNYNc60"
     },
     {
       "title": "A Full Spectrum of DnB",
       "description": "With four unique stages just steps apart, you can fully immerse yourself in every corner of the drum & bass spectrum from liquid and rollers to jungle, jump-up, and neuro. Expect big takeovers from your favourite brands, artists, and labels, all soundtracking your dream week in the sun.",
-      "image": "./assets/0dbb1502.webp"
+      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/i6oQlVpXriO8KGTOGhzPPw/GbUl_9FvwvqdzFMxqwoQYYI4LYErGhntsYBHY6xulsXEPFdTGClXb_ndjFbBf_1yiBGOR2Hr7k8Cr87fEpCwBLv46Q58K4weEnM8rO4Zs5_VnuXBz685NjuIQl5rCwZqVFvT-JMDqP1kFYsTGVG4muRYas5-6-zPwR78G80LTc5p2bw1pCzdcPzcGY3d6sro/zmBk_EpVrpp_gUhiWfIY_cnDWuk3t-PjQuuU01sBDKM"
     }
   ],
   "highlightsTitle": "",
@@ -225,7 +225,7 @@
   "seo": {
     "title": "Sign Up for Hospitality on the Beach 2026",
     "description": "We're back in 2026! Sign up to the waitlist to access the cheapest tickets on our next ticket drop.",
-    "image": "./assets/ec602dcb.webp",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1753941600000/XD6CEyngfMoQavRxSx5CNg/w9bZRbpsl-zn_zQbPaNN6EIYG31lyNQvJbRTHizOCPXJb48CRggfiuWehjVbeEvCCBGMxi-DGbQMtAPdfs-KQcakmn4ix8GL8Jii16ICl_6vAYkDPWTAFWdkU3AFpvCKHaRzkEUgAW2pjNsBEtrMyBozNIKbxXSVyVHpMZrS9QnTLYx2w2w9iSRYYGpSuUEQ/TnDTb25DkeM0d_tM4-N8dhzUT8Fo7afNy5zKA8Xe8yg",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

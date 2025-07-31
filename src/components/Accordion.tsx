@@ -1,5 +1,5 @@
 import * as Accordion from '@radix-ui/react-accordion';
-import { Icon } from '@/design-system/Icons';
+import { Icon, Button } from '@/design-system';
 import './Accordion.css';
 import { marked } from 'marked';
 import { useEffect, useState } from 'react';
@@ -7,15 +7,22 @@ import { useEffect, useState } from 'react';
 type Faq = {
   question: string;
   answer: string;
+  order?: number;
+};
+
+type FaqGroup = {
+  title: string;
+  faqs: Faq[];
+  order?: number;
 };
 
 type FaqAccordionProps = {
-  faqs?: Faq[]; // optional prop
+  faqs?: Faq[] | FaqGroup[]; // Support both old and new formats
 };
 
 function addTargetBlankToLinks(html: string): string {
   return html.replace(
-    /<a\s+(?![^>]*target=)([^>]*href="[^"]+")/g,
+    /<a([^>]*)>/g,
     '<a $1 target="_blank" rel="noopener noreferrer"'
   );
 }
@@ -27,14 +34,14 @@ const defaultFaqs: Faq[] = [
   },
   {
     question: 'Is re-entry allowed?',
-    answer: 'No, re-entry is not permitted once you’re inside the grounds.'
+    answer: 'No, re-entry is not permitted once you\'re inside the grounds.'
   },
   {
     question: 'Can I bring food and drinks?',
     answer: 'Only sealed water bottles and snacks are allowed. No alcohol.'
   },
   {
-    question: 'What’s the bag policy?',
+    question: 'What\'s the bag policy?',
     answer: 'Small bags only. Backpacks and large items are not permitted.'
   },
   {
@@ -47,15 +54,37 @@ const defaultFaqs: Faq[] = [
   }
 ];
 
+// Helper function to check if FAQs are grouped
+function isGroupedFaqs(faqs: Faq[] | FaqGroup[]): faqs is FaqGroup[] {
+  return faqs.length > 0 && 'title' in faqs[0] && 'faqs' in faqs[0];
+}
+
+// Helper function to flatten grouped FAQs for processing
+function flattenGroupedFaqs(groupedFaqs: FaqGroup[]): Faq[] {
+  return groupedFaqs.flatMap(group => group.faqs);
+}
+
+// Helper function to scroll to FAQ section
+function scrollToFaqSection(groupTitle: string) {
+  const element = document.getElementById(`faq-group-${groupTitle.toLowerCase().replace(/\s+/g, '-')}`);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 export default function FaqAccordion({ faqs }: FaqAccordionProps) {
   const finalFaqs = faqs && faqs.length > 0 ? faqs : defaultFaqs;
+  const isGrouped = isGroupedFaqs(finalFaqs);
+  
+  // For processing markdown, we need all FAQs flattened
+  const allFaqs = isGrouped ? flattenGroupedFaqs(finalFaqs) : finalFaqs;
 
   const [htmlAnswers, setHtmlAnswers] = useState<string[]>([]);
 
   useEffect(() => {
     const processMarkdown = async () => {
       const rendered = await Promise.all(
-        finalFaqs.map(async (faq) => {
+        allFaqs.map(async (faq) => {
           const raw = await marked(faq.answer || '');
           return addTargetBlankToLinks(raw);
         })
@@ -63,8 +92,83 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
       setHtmlAnswers(rendered);
     };
     processMarkdown();
-  }, [finalFaqs]);
+  }, [allFaqs]);
 
+  // If grouped, render with navigation tabs and sections
+  if (isGrouped) {
+    return (
+      <div className="faq-accordion-grouped">
+        {/* Navigation Tabs */}
+        <div className="faq-navigation">
+          <div className="faq-nav-tabs">
+            {(finalFaqs as FaqGroup[]).map((group, index) => (
+              <Button
+                key={index}
+                variant="secondary"
+                size="small"
+                onClick={() => scrollToFaqSection(group.title)}
+                data-event-category="Awareness"
+                data-event-action="Click"
+                data-event-label={`FAQ Navigation: ${group.title}`}
+              >
+                {group.title}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {/* FAQ Groups */}
+        {(finalFaqs as FaqGroup[]).map((group, groupIndex) => {
+          const groupId = `faq-group-${group.title.toLowerCase().replace(/\s+/g, '-')}`;
+          
+          return (
+            <div key={groupIndex} className="faq-group" id={groupId}>
+              <h4 className="faq-group-title">{group.title}</h4>
+              <Accordion.Root
+                type="single"
+                collapsible
+                className="faq-accordion"
+                data-event-category="Awareness"
+                data-event-action="Interact"
+                data-event-label={`FAQ Group: ${group.title}`}
+              >
+                {group.faqs.map((faq, faqIndex) => {
+                  const globalIndex = finalFaqs
+                    .slice(0, groupIndex)
+                    .reduce((acc, g) => acc + g.faqs.length, 0) + faqIndex;
+                  
+                  return (
+                    <Accordion.Item
+                      value={`item-${globalIndex}`}
+                      key={globalIndex}
+                      className="faq-item"
+                      data-event-category="Awareness"
+                      data-event-action="Click"
+                      data-event-label={`FAQ: ${faq.question}`}
+                    >
+                      <Accordion.Trigger className="faq-trigger">
+                        {faq.question}
+                        <Icon name="ChevronDownIcon" className="faq-icon" />
+                      </Accordion.Trigger>
+                      <Accordion.Content className="faq-content">
+                        <div
+                          dangerouslySetInnerHTML={{
+                            __html: htmlAnswers[globalIndex] || '',
+                          }}
+                        />
+                      </Accordion.Content>
+                    </Accordion.Item>
+                  );
+                })}
+              </Accordion.Root>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
+  // Original format - render simple list
   return (
     <Accordion.Root
       type="single"
@@ -74,7 +178,7 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
       data-event-action="Interact"
       data-event-label="FAQ Accordion"
     >
-      {finalFaqs.map((faq, index) => (
+      {(finalFaqs as Faq[]).map((faq, index) => (
         <Accordion.Item
           value={`item-${index}`}
           key={index}

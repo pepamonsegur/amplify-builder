@@ -1,7 +1,7 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/dA4MH90y8784AFiaA-0Stg/EclmD19cUi9YZL1z8H15nPL-9CvYyglydoKQYHaBtHIYbqqsvz0q8x379Km6yrPbIJVlKOEKzlA5QHhUXqm5kvjZ-pe26luWPPaOuL1h2yhAaoFfYqp4QdHx82hGxKRD0Hu9tka6ChSw_FXfDXj_XA/KG2pdVk4qnY0a1yc-XuoyONWHDhJxMkal5RB-qlI_5Y",
-    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/4i_gekmJ0iBDu9zYNvL1qA/7OIVKAaSCE_vZRpidDdCmAZrjQQfZG0YHIJQ26dH5N1gTq3aXFpklP5QkMBNhIKNBABT530VEYvZI3qt4-nqubF3W-OOlThahX3GGNfbwo1TRwf4JzM5FjCQ77HR0kDTKNssJfgf7Ou6rRqAWcVAcA/pzifNmv0ZGe4ZTa5N3mtjI2kDIWvw-zVPDlIa90JGn8",
+    "image": "./assets/fdefd613.webp",
+    "logo": "./assets/a0eac9da.webp",
     "title": "JOIN US FOR 2026",
     "subtitle": "THE ULTIMATE D&B WINTER GETAWAY",
     "ctaLabel": "Book Packages",
@@ -12,7 +12,7 @@
     "festivalDates": "30 Jan - 2 Feb 2026",
     "festivalLocation": "Bognor Regis, UK"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/SMVnZufiqlqt6lF-r_4pCA/94sLhCIZ0zIhP3jCqwmz73dkGo6HHF5wX2L6cVhieYGnjMvVSiVJu3TmWy-3JusRAOp3cTFaQ-mXLlAdfAQMdS_kXmH8IJMjL2mCRRo4rQ6xWdHKef6rkeMzK851L3cPONXk8BlMUflSlLDgl7zkq0mQFnXxEgJw9hBAV0683ww/enlVrGzL8EFypk2RW5m1uVdJm5SjHsZfHSTLb8AUVl8",
+  "favicon": "./assets/b3214261.webp",
   "tickets": {
     "title": "Packages",
     "tickets": [
@@ -240,17 +240,17 @@
     {
       "title": "A Line-Up for the Books",
       "description": "Following an unforgettable debut, Hospitality Weekender returns in 2026! We’re working behind the scenes on a heavyweight lineup covering all flavours of DnB from liquid to jungle, rollers to jump-up, minimal to neuro, and everything in between. Expect all your favourite DnB brands, artists, and sound systems. With 4 indoor arenas and over 100+ artists you’ll be lost for choice!",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/If0li-Lq3VdY1iURX1ysow/zbz99K70GNZ9oZ8Os_21n083fIc0yuAOIIyURnLQzthd4spjLS8wlven2v6BT6l77rzg2zTxfZctj794ZGz7tSJ-dei70Ydt8dKcjmUkQrCJigC5Hm7xyoS_9jRB0l0-X4MIJiP9Ud0FAAsd3Zu9R5QL-EjSdNWgoVpwZtR3k_c/iiULf6Epmmil8IOvhS1ryfIfJURbS94gK-5McxB3GME"
+      "image": "./assets/ad0b752a.webp"
     },
     {
       "title": "Accommodation = Your Ticket",
       "description": "Leave behind the muddy fields and tents of traditional festivals as the site offers comfy, high-quality, on-site accommodation from Friday until Monday which includes your festival ticket.. Limited stock remaining but still plenty of great options for all budgets from premium hotel rooms to clean, modern-style self-catered apartments.",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/0hrTZVRVprwG0CWWR-ndYg/bgHtEUYtomJTZmOldDtrqyh5WZ1jEcuF0tZ7iKrVhGUdeEcDDCyCFU7PeuEdhOSsjAD9eXV_BeQNrbakLKvv-Xe4HiT4CXtMmIKVT-cC-moCDGo5TvvU4uk4ki5OkIDcLjWnjDujTglfqEevd--XfzPk9mq4NZHY6bhlDNIMHcU/XIetJ8RAOuluLgC_ICZ3fW4v6g-0uk410y4rEhQQOuQ"
+      "image": "./assets/eae646de.webp"
     },
     {
       "title": "Our Own DnB Village",
       "description": "The resort has everything you need to fuel an unforgettable weekend of raving! 4 indoor stages, 24HR arcade, pool parties, funfair rides, immersive activity hub, UK-priced mini-market, and a stacked selection of restaurants, takeaways, pubs and so much more.",
-      "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/p6xVwADpIf3J8WWGgy7PYw/etNpYU7j4CuaKuCXJX6sZixxxWgiqrP6G66acH_EA6Vxn4jStFki2MUIack6FDFluPsJWU_javl9dr-KhgAenAGYskzlN3YtdPtXau6zlLvk7uGzwRT23IpMIpxLll_aCwCwWGiR-Gb9d-5KHoutrh9t1weR0Su5Ixos75UZQd9jDx7IYs_zfMLVjy3yWj_l/-rJD8VuRP00l8VKslg6e-hd7zld1mMIqnm3DHB_5RCg"
+      "image": "./assets/b90427e7.webp"
     }
   ],
   "highlightsTitle": "",
@@ -271,7 +271,7 @@
   "seo": {
     "title": "Hospitality Weekender 2026 - Drum & Bass Winter Getaway in Bognor Regis",
     "description": "Join us for Hospitality Weekender 2026 in Bognor Regis, UK. Experience the ultimate Drum & Bass winter getaway with 4 indoor arenas and over 100+ artists.",
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754006400000/5pO3i6eu4BJNfrs_iaJX9w/6T3GP5gMsvGDuiiXGlBuaFln0NIcBx0Z3pG5CW1cBoJY8zTsgQ4MVBGDONFlbcyxud-uHLrtnmPZpSPMjpwJFe0-cE15WMwzv9XloYH2CQ807-yFD49xqEWAcOux4EXRwhHZ94IAvRPHO_9TpxIW95j23mxXGy00ZpzROrRH9eZuaHhpVhAakTee5iC_aO6i/ft5PgjditS5k6i7sf2BQzLF7oUOH0i4D8DaoLCLanH4",
+    "image": "./assets/e39bd8ca.webp",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

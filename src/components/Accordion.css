@@ -43,6 +43,17 @@
 
 .faq-content a {
   text-decoration: underline;
+  color: var(--color-action);
+  font-weight: 500;
+}
+
+.faq-content a:hover {
+  color: var(--color-action-hover);
+  text-decoration: underline;
+}
+
+.faq-content a:visited {
+  color: var(--color-action);
 }
 
 .faq-content div {

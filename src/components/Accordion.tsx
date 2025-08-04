@@ -4,6 +4,12 @@ import './Accordion.css';
 import { marked } from 'marked';
 import { useEffect, useState } from 'react';
 
+// Configure marked to properly process links
+marked.setOptions({
+  breaks: true,
+  gfm: true
+});
+
 type Faq = {
   question: string;
   answer: string;
@@ -23,7 +29,14 @@ type FaqAccordionProps = {
 function addTargetBlankToLinks(html: string): string {
   return html.replace(
     /<a([^>]*)>/g,
-    '<a $1 target="_blank" rel="noopener noreferrer"'
+    (match, attributes) => {
+      // Check if target="_blank" is already present
+      if (attributes.includes('target="_blank"')) {
+        return match;
+      }
+      // Add target="_blank" and rel="noopener noreferrer" if not present
+      return `<a${attributes} target="_blank" rel="noopener noreferrer">`;
+    }
   );
 }
 
@@ -82,16 +95,13 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
   const [htmlAnswers, setHtmlAnswers] = useState<string[]>([]);
 
   useEffect(() => {
-    const processMarkdown = async () => {
-      const rendered = await Promise.all(
-        allFaqs.map(async (faq) => {
-          // First, convert line breaks to <br> tags to preserve formatting
-          const answerWithBreaks = (faq.answer || '').replace(/\n/g, '<br>');
-          // Then process with markdown for other formatting (links, etc.)
-          const raw = await marked(answerWithBreaks);
-          return addTargetBlankToLinks(raw);
-        })
-      );
+    const processMarkdown = () => {
+      const rendered = allFaqs.map((faq) => {
+        // Process markdown directly
+        const raw = marked(faq.answer || '') as string;
+        const final = addTargetBlankToLinks(raw);
+        return final;
+      });
       setHtmlAnswers(rendered);
     };
     processMarkdown();

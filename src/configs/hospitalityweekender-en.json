@@ -45,42 +45,42 @@
         "title": "Room Only + Ticket",
         "image": "https://i.imgur.com/FgVTzDx_d.webp?maxwidth=760&fidelity=grand",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £252.00/pp",
+        "price": "Starting from £299.25/pp",
         "description": "Options are great for budget-conscious ravers who want a place to sleep and shower at the end of a busy day of raving.\n\nIncluded: 1-3 bedrooms (single, double, twin beds), bathroom with shower, TV & free WiFi, tea & coffee facilities.\n\nNot Included: Kitchen, sea views, towels.\n\nAll of these rooms are in the Oyster Bay area."
       },
       {
         "title": "Hotel + Ticket",
         "image": "https://i.imgur.com/afuYhJL_d.webp?maxwidth=760&fidelity=grand",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £308.00/pp",
+        "price": "Starting from £365.75/pp",
         "description": "Enjoy a comfortable yet affordable stay in one of our on-site festival hotels.\n\nYour exact hotel will be confirmed closer to the festival, but rest assured that all hotels—Ocean, Shoreline, and Wave—are of the same high standard and within easy walking distance of the music arena.\n\nIncluded: 1 or 2 bedrooms (double, twin, or adult bunk beds), bathroom with shower over bath, free towels, tea/coffee-making facilities*, TVs in both bedrooms, iron & ironing board, housekeeping service.\n\nNot Included: Kitchen facilities, guaranteed sea view, some rooms may lack a door separating sleeping areas."
       },
       {
         "title": "Standard Self Catering Apartment + Ticket",
         "image": "https://i.imgur.com/S2nSuWh_d.webp?maxwidth=760&fidelity=grand",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £302.00/pp",
+        "price": "Starting from £358.62/pp",
         "description": "Simple, affordable, and practical – the perfect base. Ideal for a group of mates sticking to a budget.\n\nIncluded: Studio apartment layout with double, twin, single, or bunk beds, bathroom with shower over bath, dining area, kitchen (oven, fridge, kettle), TV & free WiFi.\n\nNot Included: Towels.\n\nThese accommodations are in the Oyster Bay area."
       },
       {
         "title": "Silver Self Catering Apartment + Ticket",
         "image": "https://i.imgur.com/GnJgZvf_d.webp?maxwidth=760&fidelity=grand",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £313.00/pp",
+        "price": "Starting from £371.69/pp",
         "description": "A comfortable and budget-friendly option for ravers.\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), TV in lounge & free Essential WiFi.\n\nNot Included: Towels.\n\nAll of these apartments are in the Oyster Bay area."
       },
       {
         "title": "Gold Self Catering Apartment + Ticket",
         "image": "https://i.imgur.com/sCPuHsF_d.webp?maxwidth=760&fidelity=grand",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £332.00/pp",
+        "price": "Starting from £394.25/pp",
         "description": "More Space, Extra Comfort, and Added Perks Compared to Silver & Standard!\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), towels, TVs (lounge & master bedroom), free Essential WiFi, iron & ironing board & hairdryer, housekeeping.\n\nLocated in Atlantic Bay."
       },
       {
         "title": "Seaside Self Catering Apartment + Festival Ticket",
         "image": "https://i.imgur.com/Bi657DH.png",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £337.00/pp",
+        "price": "Starting from £400.19/pp",
         "description": "A vibrant, comfortable & centrally located option for ravers.\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), towels, TVs (lounge & master bedroom), free Essential WiFi, iron & ironing board, hairdryer.\n\nLocated in seaside village."
       }
     ]
@@ -163,7 +163,7 @@
         },
         {
           "question": "Is there a map of Butlins and festival locations?",
-          "answer": "Yes! Our festival app includes a site map, but we are working to improve its functionality. More detailed venue maps will be provided next year. Download here <https://hospitalitydnb.com/app>\n",
+          "answer": "Yes! Our festival app includes a site map, but we are working to improve its functionality. [More detailed venue maps will be provided next year.](https://book.weekender.hospitalitydnb.com/log-in)\n",
           "order": 23
         },
         {
@@ -178,7 +178,7 @@
         },
         {
           "question": "When will the lineup be announced?",
-          "answer": "The lineup will be announced later this year, but you can expect three days of non-stop Drum & Bass, covering everything from Liquid to Jungle, Rollers to Jump-Up, Minimal to Neuro, and more—showcasing the best DNB brands, labels, and soundsystems.\n🔗 Check out last year’s lineup here: [Instagram](https://www.instagram.com/p/DDxIc1ruYVP/?img_index=1)\n",
+          "answer": "The lineup will be announced later this year, but you can expect three days of non-stop Drum & Bass, covering everything from Liquid to Jungle, Rollers to Jump-Up, Minimal to Neuro, and more—showcasing the best DNB brands, labels, and soundsystems.\nCheck out last year’s lineup here: [Instagram](https://www.instagram.com/p/DDxIc1ruYVP/?img_index=1)\n",
           "order": 26
         },
         {

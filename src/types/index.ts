@@ -151,6 +151,20 @@ export type GTM = {
   id?: string;
 };
 
+// Google Analytics gtag function type declaration
+declare global {
+  function gtag(
+    command: 'event',
+    action: string,
+    parameters: {
+      event_category: string;
+      event_action: string;
+      event_label: string;
+      [key: string]: unknown;
+    }
+  ): void;
+}
+
 type AirtableAttachment = {
   id: string;
   url: string;

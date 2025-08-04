@@ -52,6 +52,14 @@ export const ShareVideo = ({
     const playerEl = playerRef.current?.querySelector('mux-player') as HTMLVideoElement;
     if (playerEl) {
       console.log('🎬 Play button clicked');
+      
+      // Add tracking
+      gtag('event', 'video_play', {
+        event_category: 'Video',
+        event_action: 'Play',
+        event_label: `Share Video: ${title}`
+      });
+      
       // Remove muted attribute to unmute
       playerEl.removeAttribute('muted');
       // Set volume to ensure audio is enabled
@@ -95,6 +103,14 @@ export const ShareVideo = ({
       console.log('🎬 handleEnded called', { hasStartedPlaying: hasStartedPlayingRef.current, hasEnded: hasEndedRef.current });
       if (hasStartedPlayingRef.current && !hasEndedRef.current) {
         console.log('🎬 Video ended');
+        
+        // Add tracking
+        gtag('event', 'video_complete', {
+          event_category: 'Video',
+          event_action: 'Complete',
+          event_label: `Video Complete: ${title}`
+        });
+        
         hasEndedRef.current = true;
         setShowStartOverlay(false);
       }
@@ -123,7 +139,7 @@ export const ShareVideo = ({
       playerEl.removeEventListener('mediaend', handleEnded);
       playerEl.removeEventListener('pause', () => {});
     };
-  }, []);
+  }, [title]);
 
 
 
@@ -164,6 +180,13 @@ export const ShareVideo = ({
   };
 
   const handleUnifiedShare = (platform?: string) => {
+    // Add tracking
+    gtag('event', 'share', {
+      event_category: 'Share',
+      event_action: 'Click',
+      event_label: `Share Video: ${platform || 'Native'} - ${title}`
+    });
+    
     const isMobileDevice = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     
     if (isMobileDevice) {
@@ -211,6 +234,13 @@ export const ShareVideo = ({
 
 
   const handleDownload = () => {
+    // Add tracking
+    gtag('event', 'download', {
+      event_category: 'Video',
+      event_action: 'Download',
+      event_label: `Download Video: ${title}`
+    });
+    
     const filename = 'boomtown-2025.mp4';
   
     // Always force download regardless of device
@@ -250,6 +280,13 @@ export const ShareVideo = ({
   };
 
   const copyToClipboard = async () => {
+    // Add tracking
+    gtag('event', 'copy', {
+      event_category: 'Share',
+      event_action: 'Copy',
+      event_label: `Copy Video Link: ${title}`
+    });
+    
     try {
       await navigator.clipboard.writeText(videoUrls.shortFormMessage);
       setCopySuccess(true);
@@ -312,7 +349,14 @@ export const ShareVideo = ({
     <div className="share-actions-container">
       <div className="share-actions-inner-buttons">
         <div className="share-dropdown-container">
-          <Button variant="primary" size="small" tabIndex={0}>
+          <Button 
+            variant="primary" 
+            size="small" 
+            tabIndex={0}
+            data-event-category="Share"
+            data-event-action="Click"
+            data-event-label="Share Video Dropdown"
+          >
             <Icon name="Share" />
           </Button>
           {/* Hidden element to prevent :only-child rule */}
@@ -339,7 +383,15 @@ export const ShareVideo = ({
           </div>
           <BottomSheet />
         </div>
-        <Button variant="secondary" size="small" onClick={handleDownload} id="cta-share-download">
+        <Button 
+          variant="secondary" 
+          size="small" 
+          onClick={handleDownload} 
+          id="cta-share-download"
+          data-event-category="Video"
+          data-event-action="Click"
+          data-event-label="Download Video Button"
+        >
           <Icon name="Download" />
         </Button>
         <Button
@@ -347,6 +399,9 @@ export const ShareVideo = ({
           size="small"
           onClick={copyToClipboard}
           id="cta-share-clipboard"
+          data-event-category="Share"
+          data-event-action="Click"
+          data-event-label="Copy Video Link Button"
         >
           {copySuccess ? (
             <Icon name="Check" />
@@ -379,7 +434,13 @@ export const ShareVideo = ({
               Tag <span>@boomtownfair</span> and use <span>#Boomtown2025 #Unbox</span> so we can find you —the most epic shares might just ripple back your way…
               </p>
             <div className='bottom-sheet-download-box'>
-              <Button variant="secondary" onClick={() => handleUnifiedShare()}>
+              <Button 
+                variant="secondary" 
+                onClick={() => handleUnifiedShare()}
+                data-event-category="Share"
+                data-event-action="Click"
+                data-event-label="Share Video Bottom Sheet CTA"
+              >
                 Go for it!
               </Button>
               <div className='spacer-md'></div>
@@ -403,7 +464,12 @@ export const ShareVideo = ({
 
   return (
     <>
-    <div className="hero-video-container">
+    <div 
+      className="hero-video-container"
+      data-event-category="Video"
+      data-event-action="View"
+      data-event-label={`Share Video: ${title}`}
+    >
       <div className="share-video-container">
         <VideoPlayer />
       </div>

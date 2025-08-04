@@ -84,7 +84,7 @@ export default function HospitalityWeekender() {
         <div className="spacer-xxl" />
         <div className="container" data-event-label="Accommodations" id="accommodations">
           <AccommodationCarousel 
-            accommodations={Array.isArray(config.accommodations) ? config.accommodations : (config.accommodations as any)?.accommodations} 
+            accommodations={Array.isArray(config.accommodations) ? config.accommodations : (config.accommodations as { accommodations?: unknown })?.accommodations} 
           />
         </div>
 

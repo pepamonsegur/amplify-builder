@@ -18,7 +18,7 @@ import { InfoBlock } from "@/components/InfoBlock";
 import FloatingCTA from "@/components/FloatingCTA";
 import configJson from "@/configs/hospitalityweekender-en.json";
 import { adjustImagePathsInConfig } from "@/utils/imagePaths";
-import type { FestivalConfig } from "@/types";
+import type { FestivalConfig, Accommodation } from "@/types";
 
 const config = adjustImagePathsInConfig(configJson) as unknown as FestivalConfig;
 const festival = "hospitalityweekender";
@@ -84,7 +84,13 @@ export default function HospitalityWeekender() {
         <div className="spacer-xxl" />
         <div className="container" data-event-label="Accommodations" id="accommodations">
           <AccommodationCarousel 
-            accommodations={Array.isArray(config.accommodations) ? config.accommodations : (config.accommodations as { accommodations?: unknown })?.accommodations} 
+            accommodations={
+              Array.isArray(config.accommodations) 
+                ? config.accommodations 
+                : (config.accommodations && typeof config.accommodations === 'object' && 'accommodations' in config.accommodations)
+                  ? (config.accommodations as { accommodations: Accommodation[] }).accommodations
+                  : undefined
+            } 
           />
         </div>
 

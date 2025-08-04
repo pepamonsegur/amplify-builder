@@ -85,7 +85,10 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
     const processMarkdown = async () => {
       const rendered = await Promise.all(
         allFaqs.map(async (faq) => {
-          const raw = await marked(faq.answer || '');
+          // First, convert line breaks to <br> tags to preserve formatting
+          const answerWithBreaks = (faq.answer || '').replace(/\n/g, '<br>');
+          // Then process with markdown for other formatting (links, etc.)
+          const raw = await marked(answerWithBreaks);
           return addTargetBlankToLinks(raw);
         })
       );

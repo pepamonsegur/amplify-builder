@@ -38,7 +38,7 @@ export function Layout({ children, config }: LayoutProps) {
             />
           )}
         </Helmet>
-      <div
+              <div
           className="layout"
           id="app-layout"
           style={{
@@ -46,9 +46,9 @@ export function Layout({ children, config }: LayoutProps) {
           }}
         >
           {children}
+          {/* TODO: Add a specific privacy policy url to the config */}
+          <CookieConsentBanner privacyPolicyUrl={config.legal?.[0]?.url} />
         </div>
-        {/* TODO: Add a specific privacy policy url to the config */}
-        <CookieConsentBanner privacyPolicyUrl={config.legal?.[0]?.url} />
     </HelmetProvider>
     </CookieConsentProvider>
   );

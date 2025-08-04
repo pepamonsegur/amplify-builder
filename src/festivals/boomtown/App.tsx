@@ -1,7 +1,7 @@
 import "./boomtown.css";
 import "@/styles/global.css";
 import "@/components/Footer.css";
-import { useEffect } from "react";
+
 import { Layout } from "@/components/Layout";
 // import { OneTicket } from "@/components/OneTicket";
 import TikTokCarousel from "@/components/TikTokCarrousel";
@@ -24,33 +24,9 @@ const config = adjustImagePathsInConfig(configJson) as unknown as FestivalConfig
 const festival = "boomtown";
 
 export default function Boomtown() {
-  useEffect(() => {
-
-    const tickets =
-      (config.tickets && Array.isArray(config.tickets.tickets) ? config.tickets.tickets : []) ||
-      (config.oneTicket && Array.isArray(config.oneTicket.tickets) ? config.oneTicket.tickets : []) ||
-      [];
-
-    const hasVivenuTicket =
-      Array.isArray(tickets) &&
-      tickets.some((ticket: { url?: string }) => ticket && typeof ticket === 'object' && 'url' in ticket && !!ticket.url);
-
-    if (!hasVivenuTicket) return;
-
-    const script = document.createElement('script');
-    script.src = 'https://vivenu.com/web/deliver/js/v1/embed.js';
-    script.type = 'text/javascript';
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
 
   return (
 
-    
     <div
       className={`festival-theme-template ${festival}`}
       data-festival={festival}
@@ -65,10 +41,10 @@ export default function Boomtown() {
         <div className="top-zigzag"></div>  
         <ShareVideo
             playbackId="JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU"
-            day="Visitor 2.821/60.000"
-            title="This is what it felt like… Ready to return?"
-            subtitle="Your one-of-a-kind recap of Boomtown 2025 is here! You didn’t just attend Boomtown—you helped create it.
-                  We’ve crafted a cinematic snapshot of your journey"
+            day="Citizen 2.821/60.000"
+            title="Boomtown: The Festival Experience Reimagined"
+            subtitle="A massive thank‑you for turning Boomtown into pure magic.
+Here’s how this unforgettable journey unfolded - one moment at a time."
             share={{
               url: "https://stream.mux.com/JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU",
               default: {

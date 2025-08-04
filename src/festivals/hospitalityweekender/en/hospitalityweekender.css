@@ -1,7 +1,7 @@
 @font-face {
   font-family: 'Barlow';
-  src: url('./assets/fonts/Barlow-Medium.woff2') format('woff2'),
-       url('./assets/fonts/Barlow-Medium.woff') format('woff');
+  src: url('./fonts/Barlow-Medium.woff2') format('woff2'),
+       url('./fonts/Barlow-Medium.woff') format('woff');
   font-weight: 400; /* Book */
   font-style: normal;
   font-display: swap;
@@ -9,8 +9,8 @@
 
 @font-face {
   font-family: 'Barlow';
-  src: url('./assets/fonts/Barlow-Bold.woff2') format('woff2'),
-       url('./assets/fonts/Barlow-Bold.woff') format('woff');
+  src: url('./fonts/Barlow-Bold.woff2') format('woff2'),
+       url('./fonts/Barlow-Bold.woff') format('woff');
   font-weight: 500; /* Medium */
   font-style: normal;
   font-display: swap;
@@ -18,8 +18,8 @@
 
 @font-face {
   font-family: 'Resolve';
-  src: url('./assets/fonts/Resolve-ExtraBoldCn.woff2') format('woff2'),
-       url('./assets/fonts/Resolve-ExtraBoldCn.woff') format('woff');
+  src: url('./fonts/Resolve-ExtraboldCn.woff2') format('woff2'),
+       url('./fonts/Resolve-ExtraboldCn.woff') format('woff');
   font-weight: 600; /* SemiBold */
   font-style: normal;
   font-display: swap;
@@ -321,5 +321,9 @@
 }
 
 .button-group #cta-learn-more {
+  display: none;
+}
+
+.AccommodationCarousel-title {
   display: none;
 }

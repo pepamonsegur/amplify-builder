@@ -105,3 +105,13 @@
   width: 100%;
 }
 
+.transport-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.transport-link:hover {
+  text-decoration: none;
+}
+

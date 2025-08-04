@@ -99,7 +99,6 @@
 }
 
 .hero-mobile .media {
-  margin: var(--space-sm);
   border-radius: var(--radius-md);
   position: relative;
   max-height: 400px;

@@ -30,6 +30,40 @@
   object-fit: cover;
 }
 
+.video {
+  width: 100%;
+  height: 80vh;
+  object-fit: cover;
+  position: relative;
+  z-index: 0;
+}
+
+.video-container {
+  mix-blend-mode: saturation;
+  background-position: 0 0, 50%;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  z-index: 0;
+  width: 100%;
+  aspect-ratio: 1920 / 700;
+  position: absolute;
+  inset: 0;
+  height: var(--hero-height, 80vh);
+}
+
+.hero-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
 .content {
   display:flex;
   justify-content: space-between; 
@@ -96,9 +130,11 @@
 
 .hero-mobile .button-group {
   justify-content: flex-start;
+  position: relative;
 }
 
-.hero-mobile .media {
+.hero-mobile .media,
+.hero-mobile .video-container {
   border-radius: var(--radius-md);
   position: relative;
   max-height: 400px;
@@ -106,8 +142,6 @@
   background-position: center;
   background-repeat: no-repeat;
 }
-
-
 
 .hero-mobile .logoBox {
   position: absolute;

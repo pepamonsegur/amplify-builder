@@ -54,6 +54,11 @@ export function adjustImagePathsInConfig(config: unknown): unknown {
  * Check if a string is an asset path that needs to be converted
  */
 function isAssetPath(value: string): boolean {
+  // Don't convert video paths - they need to stay festival-specific
+  if (value.includes('.mp4') || value.includes('.mov') || value.includes('.avi') || value.includes('.webm')) {
+    return false;
+  }
+  
   return SUPPORTED_FESTIVALS.some(festival => 
     value.includes(`/${festival}/assets/`)
   );

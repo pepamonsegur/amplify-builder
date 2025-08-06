@@ -54,6 +54,7 @@ type FestivalConfig = {
   hero: {
     image: string;
     logo: string;
+    videoSrc?: string;
     title: string;
     subtitle: string;
     ctaLabel: string;
@@ -368,6 +369,7 @@ async function transformAirtableFieldsToConfig(
     hero: {
       image: getUrl(fields["Hero Image"]?.[0]) ?? '',
       logo: getUrl(fields["Logo"]?.[0]) ?? '',
+      videoSrc: getUrl(fields["video"]?.[0]) ?? undefined,
       title: normalizeText(fields["Hero Title"]),
       subtitle: normalizeText(fields["Hero Subtitle"]),
       ctaLabel: normalizeText(fields["Hero CTA Label"]),
@@ -566,6 +568,16 @@ async function generateConfig(festival: string, lang: string = 'en'): Promise<bo
       }
       
       assetManager.cleanupOrphanedFiles();
+    }
+
+    // Process video separately if it exists
+    if (config.hero?.videoSrc && config.hero.videoSrc.includes('airtableusercontent.com')) {
+      console.log(`🎥 Processing video separately: ${config.hero.videoSrc}`);
+      const videoPath = await assetManager.processVideoUrl(config.hero.videoSrc);
+      if (videoPath) {
+        // Keep the festival-specific path for video
+        config.hero.videoSrc = videoPath;
+      }
     }
 
     const configsDir = join(__dirname, '..', 'src', 'configs');

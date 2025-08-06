@@ -130,6 +130,7 @@
     --hero-direction: column; /* column, row */
     --hero-title-display: flex;
     --hero-subtitle-display: center;
+    --hero-height: 100vh;
 
     /* 🎯 Hero Typography */
     --hero-title-font-size: var(--font-h1); /* Default hero title size */

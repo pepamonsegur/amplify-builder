@@ -153,6 +153,62 @@ export class AssetManager {
     return urlMappings;
   }
 
+  public async processVideoUrl(url: string): Promise<string | null> {
+    const isDevelopment = process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'dev' || !process.env.NODE_ENV;
+    
+    if (!url.includes('airtableusercontent.com')) {
+      return null;
+    }
+    if (this.registry.files[url]) {
+      const existingFile = this.registry.files[url];
+      const filePath = join(this.baseDir, existingFile);
+      if (existsSync(filePath)) {
+        console.log(`✅ Video already exists: ${existingFile}`);
+        return isDevelopment ? `/${this.registry.festival}/assets/${existingFile}` : `/assets/${existingFile}`;
+      } else {
+        console.warn(`⚠️ Registry entry exists but file missing: ${existingFile}`);
+        delete this.registry.files[url];
+      }
+    }
+    try {
+      const buffer = await this.downloadFile(url);
+      const ext = extname(url).toLowerCase();
+      
+      // Check if it's a video file
+      if (ext === '.mp4' || ext === '.mov' || ext === '.avi' || ext === '.webm') {
+        const hash = this.getFileHash(buffer);
+        const filename = `${hash}${ext}`;
+        const filePath = join(this.baseDir, filename);
+        writeFileSync(filePath, buffer);
+        this.registry.files[url] = filename;
+        this.saveRegistry();
+        console.log(`✅ Video processed: ${filename} (${(buffer.length / 1024 / 1024).toFixed(1)}MB)`);
+        return isDevelopment ? `/${this.registry.festival}/assets/${filename}` : `/assets/${filename}`;
+      }
+      
+      // Check for MP4 content without extension
+      if (!ext || ext === '') {
+        const bufferString = buffer.toString('utf8', 0, Math.min(100, buffer.length));
+        if (bufferString.includes('ftyp') || buffer.length > 1024 * 1024) { // Likely MP4
+          const hash = this.getFileHash(buffer);
+          const filename = `${hash}.mp4`;
+          const filePath = join(this.baseDir, filename);
+          writeFileSync(filePath, buffer);
+          this.registry.files[url] = filename;
+          this.saveRegistry();
+          console.log(`✅ Video processed: ${filename} (${(buffer.length / 1024 / 1024).toFixed(1)}MB)`);
+          return isDevelopment ? `/${this.registry.festival}/assets/${filename}` : `/assets/${filename}`;
+        }
+      }
+      
+      console.warn(`⚠️ URL doesn't appear to be a video file: ${url}`);
+      return null;
+    } catch (error) {
+      console.error(`❌ Failed to process video ${url}: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      return null;
+    }
+  }
+
   public extractUrlsFromConfig(config: unknown): string[] {
     const configString = JSON.stringify(config);
     const urlRegex = /https:\/\/[^"]*airtableusercontent\.com[^"]*/g;

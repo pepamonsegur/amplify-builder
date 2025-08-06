@@ -1,7 +1,8 @@
 {
   "hero": {
-    "image": "./assets/fdefd613.webp",
+    "image": "./assets/da1bbcfa.webp",
     "logo": "./assets/a0eac9da.webp",
+    "videoSrc": "/assets/6ad68dbc.mp4",
     "title": "JOIN US FOR 2026",
     "subtitle": "THE ULTIMATE D&B WINTER GETAWAY",
     "ctaLabel": "Book Packages",
@@ -43,42 +44,42 @@
     "accommodations": [
       {
         "title": "Room Only + Ticket",
-        "image": "https://i.imgur.com/FgVTzDx_d.webp?maxwidth=760&fidelity=grand",
+        "image": "https://i.imgur.com/C1G9x2x.jpeg",
         "distance": "30 January - 02 February 2026",
         "price": "Starting from £299.25/pp",
         "description": "Options are great for budget-conscious ravers who want a place to sleep and shower at the end of a busy day of raving.\n\nIncluded: 1-3 bedrooms (single, double, twin beds), bathroom with shower, TV & free WiFi, tea & coffee facilities.\n\nNot Included: Kitchen, sea views, towels.\n\nAll of these rooms are in the Oyster Bay area."
       },
       {
         "title": "Hotel + Ticket",
-        "image": "https://i.imgur.com/afuYhJL_d.webp?maxwidth=760&fidelity=grand",
+        "image": "https://i.imgur.com/Zp3ZLqU.jpeg",
         "distance": "30 January - 02 February 2026",
         "price": "Starting from £365.75/pp",
         "description": "Enjoy a comfortable yet affordable stay in one of our on-site festival hotels.\n\nYour exact hotel will be confirmed closer to the festival, but rest assured that all hotels—Ocean, Shoreline, and Wave—are of the same high standard and within easy walking distance of the music arena.\n\nIncluded: 1 or 2 bedrooms (double, twin, or adult bunk beds), bathroom with shower over bath, free towels, tea/coffee-making facilities*, TVs in both bedrooms, iron & ironing board, housekeeping service.\n\nNot Included: Kitchen facilities, guaranteed sea view, some rooms may lack a door separating sleeping areas."
       },
       {
         "title": "Standard Self Catering Apartment + Ticket",
-        "image": "https://i.imgur.com/S2nSuWh_d.webp?maxwidth=760&fidelity=grand",
+        "image": "https://i.imgur.com/DMzN0FS.jpeg",
         "distance": "30 January - 02 February 2026",
         "price": "Starting from £358.62/pp",
         "description": "Simple, affordable, and practical – the perfect base. Ideal for a group of mates sticking to a budget.\n\nIncluded: Studio apartment layout with double, twin, single, or bunk beds, bathroom with shower over bath, dining area, kitchen (oven, fridge, kettle), TV & free WiFi.\n\nNot Included: Towels.\n\nThese accommodations are in the Oyster Bay area."
       },
       {
         "title": "Silver Self Catering Apartment + Ticket",
-        "image": "https://i.imgur.com/GnJgZvf_d.webp?maxwidth=760&fidelity=grand",
+        "image": "https://i.imgur.com/vJuonsq.jpeg",
         "distance": "30 January - 02 February 2026",
         "price": "Starting from £371.69/pp",
         "description": "A comfortable and budget-friendly option for ravers.\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), TV in lounge & free Essential WiFi.\n\nNot Included: Towels.\n\nAll of these apartments are in the Oyster Bay area."
       },
       {
         "title": "Gold Self Catering Apartment + Ticket",
-        "image": "https://i.imgur.com/sCPuHsF_d.webp?maxwidth=760&fidelity=grand",
+        "image": "https://i.imgur.com/JD8fgFy.jpeg",
         "distance": "30 January - 02 February 2026",
         "price": "Starting from £394.25/pp",
         "description": "More Space, Extra Comfort, and Added Perks Compared to Silver & Standard!\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), towels, TVs (lounge & master bedroom), free Essential WiFi, iron & ironing board & hairdryer, housekeeping.\n\nLocated in Atlantic Bay."
       },
       {
         "title": "Seaside Self Catering Apartment + Festival Ticket",
-        "image": "https://i.imgur.com/Bi657DH.png",
+        "image": "https://i.imgur.com/7H9XKZq.jpeg",
         "distance": "30 January - 02 February 2026",
         "price": "Starting from £400.19/pp",
         "description": "A vibrant, comfortable & centrally located option for ravers.\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), towels, TVs (lounge & master bedroom), free Essential WiFi, iron & ironing board, hairdryer.\n\nLocated in seaside village."
@@ -372,7 +373,7 @@
   "highlights": [
     {
       "title": "A Line-Up for the Books",
-      "description": "Following an unforgettable debut, Hospitality Weekender returns in 2026! We’re working behind the scenes on a heavyweight lineup covering all flavours of DnB from liquid to jungle, rollers to jump-up, minimal to neuro, and everything in between. Expect all your favourite DnB brands, artists, and sound systems. With 4 indoor arenas and over 100+ artists you’ll be lost for choice!",
+      "description": "We’re working behind the scenes on a heavyweight lineup covering all flavours of DnB from liquid to jungle, rollers to jump-up, minimal to neuro, and everything in between. With 4 indoor arenas and over 100+ artists you’ll be lost for choice!",
       "image": "./assets/ad0b752a.webp"
     },
     {

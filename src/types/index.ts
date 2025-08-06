@@ -1,6 +1,7 @@
 export type Hero = {
   image: string;
   logo: string;
+  videoSrc?: string;
   logoMobile?: string;
   title: string;
   subtitle: string;

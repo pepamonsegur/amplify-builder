@@ -120,10 +120,34 @@ export function Hero({
   };
 
   const renderMedia = () => {
+    // Case 1: Video only - show video instead of image
+    if (videoSrc && !image) {
+      return (
+        <video className="video" src={videoSrc} autoPlay muted loop playsInline />
+      );
+    }
     
-    return videoSrc ? (
-      <video className="video" src={videoSrc} autoPlay muted loop playsInline />
-    ) : (
+    // Case 2: Video + Image - show video as background with image on top
+    if (videoSrc && image) {
+      return (
+        <div className="video-container">
+          <video className="video" src={videoSrc} autoPlay muted loop playsInline />
+          <div
+            className="hero-image-overlay"
+            style={{
+              backgroundImage: isMobile
+                ? `url(${image})`
+                : shouldUseGradient()
+                  ? `linear-gradient(to bottom, ${gradientStartColor} ${gradientStartPosition}, ${gradientColor}), url(${image})`
+                  : `url(${image})`,
+            }}
+          />
+        </div>
+      );
+    }
+    
+    // Case 3: Image only (backwards compatible) - show image
+    return (
       <div
         className="media"
         style={{

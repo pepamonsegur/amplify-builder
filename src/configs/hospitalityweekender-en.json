@@ -1,7 +1,7 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754532000000/DU70MI7d8sS3QycSvSUTDg/tojLH7Gq55X5J228New0cgGipcYVkPFwHCz7_WzLifUkwQCLO3veK1YpkqnXC0mjVqI89lSHAA8iIFhrvPLpSqzxea3qSCoI70RJyYqkmYJT4ss60AWtotH1vwsDPQIp8Nc6p-Z5CJ-uzVgD9OqXszNM5kEUyroEtFcDA7PA8S4/VAwWwTl8xr-gNi8hwmopor7i32JOq8qd0Wa9Lh4mh9Y",
-    "logo": "https://v5.airtableusercontent.com/v3/u/44/44/1754532000000/NVW7oPd0IEAXL59Z6Em3Mg/we-pBtpthjw2g-0I5_E642slRsZNf_ltsYnadg2UMlSjWhCEmRZH6CeLLNjxDitHBEWNZHb9NO3I_h8Wz69fg2dWunt-9vwgjbWenoKIsP9ZVJrq1bjhx8N_kUD0JSGsO_Ia7Bull1wBwxwYXErmPA/tM4IbD2Rf_GKan4w52Fx8xAd8Y1deZrwXFDniZOoUQQ",
+    "image": "./assets/da1bbcfa.webp",
+    "logo": "./assets/a0eac9da.webp",
     "videoSrc": "/hospitalityweekender/assets/99999ee4.mp4",
     "title": "JOIN US FOR 2026",
     "subtitle": "THE ULTIMATE D&B WINTER GETAWAY",
@@ -13,7 +13,7 @@
     "festivalDates": "30 Jan - 2 Feb 2026",
     "festivalLocation": "Bognor Regis, UK"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1754532000000/j1xFPpziSnjhJKGYnVXeoA/QaEdX6MzJ8FyfhJsZ_R1m5YD4dBJpiaOdr5ti-01NOXa0LHx0RTZE07h3GwSuuqaQQNMySnLWd2b5FlokYSuFWevuxhz2IU2Q0fRxpADuhLawgBzruyE3J0h7feqk_aTNnc4QkG2IFeE1SNS2O8y7oKgQgW7b7NOPt2w3BUe9fw/b1tNYBXkPlrlwUhUXMZ9pdjK_r3xBP2hxFUncyTv8oI",
+  "favicon": "./assets/b3214261.webp",
   "tickets": {
     "title": "Packages",
     "tickets": [
@@ -31,10 +31,12 @@
     "target": "2026-01-30T00:00:00.000Z",
     "title": "Get ready for your DNB getaway!!",
     "labels": {
-      "days": "Days",
-      "hours": "Hours",
-      "minutes": "Minutes",
-      "seconds": "Seconds"
+      "labels": {
+        "days": "Days",
+        "hours": "Hours",
+        "minutes": "Minutes",
+        "seconds": "Seconds"
+      }
     }
   },
   "accommodations": {
@@ -372,17 +374,17 @@
     {
       "title": "A Line-Up for the Books",
       "description": "We’re working behind the scenes on a heavyweight lineup covering all flavours of DnB from liquid to jungle, rollers to jump-up, minimal to neuro, and everything in between. With 4 indoor arenas and over 100+ artists you’ll be lost for choice!",
-      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754532000000/DxFAdCkhmflS3fOI6hOyzQ/-1C4-M4nHykMR5FZVdBbgTjUkTmVOSpON41NRPsxyk0WeoDatsC4OvYwmmMcuIPYpE55eisAFICEGAxv_XbwIYsEeyxftinbSTsHekFEy8kM9huNcWnFkOW7Z4lVMr5QPHla4cuKrekbpyfY8gJdklQHsVdiNarIDhfTYrew93Y/ftrUHy2RfxUeuIU84Xc3I4yL3nMRD2uMfESIU_7EceM"
+      "image": "./assets/ad0b752a.webp"
     },
     {
       "title": "Accommodation = Your Ticket",
       "description": "Leave behind the muddy fields and tents of traditional festivals as the site offers comfy, high-quality, on-site accommodation from Friday until Monday which includes your festival ticket.. Limited stock remaining but still plenty of great options for all budgets from premium hotel rooms to clean, modern-style self-catered apartments.",
-      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754532000000/-CB9P3u1oO88X_oDxHu22A/h024ekCPghtbKvyaqUN1JocdN010vRn6eE-F7r7sjudeOKxUFIEs2nnc9U0A6l9zayJ_eHnDS0Bic8by7-npLlEJ2ZDa8E1PnrPdZcH9CtoifMH7JYhu4BKnz_K3L1-VxV3uRQZhs9UydhEdEkNKMvYQsJYm8rk45Jjml2hOpEA/eOFO3Y6QloFqCKYqc4aJXYz3Jg_1G36SDWfV4hzLDBQ"
+      "image": "./assets/eae646de.webp"
     },
     {
       "title": "Our Own DnB Village",
       "description": "The resort has everything you need to fuel an unforgettable weekend of raving! 4 indoor stages, 24HR arcade, pool parties, funfair rides, immersive activity hub, UK-priced mini-market, and a stacked selection of restaurants, takeaways, pubs and so much more.",
-      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754532000000/CPV7dd-pvbs5YUwcgaP1jg/EM0Sqnk22tTp7ZYfGW5bVJZJ1MbPdvXC1FelTNEHisK1OSifr5APfT-Eo2PhtWdzPOeZgVn9sIKc67iys4c7YCwlsKGtCsC9ZIyrgJMyxiKZtvGmilUUqhWofeavb9M9G1Nu95l1Fy3Ql-d-95W3dwNCLyiAG1EY-vTYcXQRzom1BePWklMX3_gnL4t5fBLB/2KwXdT3IRNrSYNQ970B1r6ne8ifdcIFWz09zWk1JW2M"
+      "image": "./assets/b90427e7.webp"
     }
   ],
   "highlightsTitle": "",
@@ -403,7 +405,7 @@
   "seo": {
     "title": "Hospitality Weekender 2026 - Drum & Bass Winter Getaway in Bognor Regis",
     "description": "Join us for Hospitality Weekender 2026 in Bognor Regis, UK. Experience the ultimate Drum & Bass winter getaway with 4 indoor arenas and over 100+ artists.",
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754532000000/Thx5f2WebAyVC-WVYI1s3A/95caLFWnxlhJC8Xz1ryk4fVAMb-Q3bZjTl_m9zFGN5NjLiS29kRO1YxYMLXIYF8XH9fZPIF1pctytUzz20ShQKO8GqNuTslURbr8jwy5tTIYgWQ_nQp9BFZtwH7fP3DarU62tCcNHGdXgIQLbbmOQtkvxr2-0KON4e-_2EjlwvY-40e4rx3DXF5hRgRMgrsl/JQd-NMX58SOKFgbmRi68zhif7_WaU3hJ_PF6jCG8wYQ",
+    "image": "./assets/e39bd8ca.webp",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

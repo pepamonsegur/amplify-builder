@@ -40,11 +40,12 @@ export default function Boomtown() {
     if (!userHash) return;
     const fetchPlaybackInfo = async () => {
       setIsLoading(true);
-      await new Promise((resolve) => setTimeout(resolve, 2000));
       try {
         const response = await fetch(
           `https://api-${
-            process.env.NODE_ENV === "development" ? "dev" : "prod"
+            window.location.hostname === "boomtown-unboxed.amplify.one"
+              ? "prod"
+              : "dev"
           }.bang.amplify.one/bang/playback`,
           {
             method: "POST",

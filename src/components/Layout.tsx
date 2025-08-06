@@ -10,9 +10,6 @@ type LayoutProps = {
   config: FestivalConfig;
   seo?: Partial<SEO>;
   gtm?: GTM;
-  ogVideo?: {
-    playbackId: string;
-  };
 };
 
 export function Layout({ children, config }: LayoutProps) {

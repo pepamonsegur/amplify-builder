@@ -38,8 +38,10 @@
 }
 
 
-.ArtistCarrousel-textBoxTitle, .TikTokCarrousel-textBoxTitle, .HighlightsCarrousel-textBoxTitle {
-  color: var(--color-content);
+.ArtistCarrousel-textBoxTitle, 
+.TikTokCarrousel-textBoxTitle,
+ .HighlightsCarrousel-textBoxTitle {
+  color: var(--title-color, var(--color-content));
   font-size: var(--font-h2);
   font-family: var(--font-family-heading);
   font-weight: var(--font-weight-heading);
@@ -51,24 +53,36 @@
 
 
 @media (max-width: 640px) {
-  .ArtistCarrousel-textBoxTitle, .TikTokCarrousel-textBoxTitle, .HighlightsCarrousel-textBoxTitle {
-    text-align: left;
+  .ArtistCarrousel-textBoxTitle, 
+  .TikTokCarrousel-textBoxTitle, 
+  .HighlightsCarrousel-textBoxTitle {
+    text-align: var(--var-mobile-title-text-align);
   }
 }
 
-.ArtistCarrousel-textBoxSubtitle, .TikTokCarrousel-textBoxSubtitle, .HighlightsCarrousel-textBoxSubtitle {
+.ArtistCarrousel-textBoxSubtitle, 
+.TikTokCarrousel-textBoxSubtitle, 
+.HighlightsCarrousel-textBoxSubtitle {
   color: var(--color-content-60);
   font-size: var(--font-body-lg);
   font-family: var(--font-family-heading);
   font-weight: var(--font-weight-body);
   line-height: var(--leading-loose);
+  text-align: var(--var-title-text-align);
 }
 
 @media (max-width: 640px) {
-  .ArtistCarrousel-textBoxSubtitle, .TikTokCarrousel-textBoxSubtitle, .HighlightsCarrousel-textBoxSubtitle {
-    text-align: left;
+  .ArtistCarrousel-textBoxSubtitle, 
+  .TikTokCarrousel-textBoxSubtitle, 
+  .HighlightsCarrousel-textBoxSubtitle {
+    text-align: var(--var-mobile-title-text-align);
   }
 }
 
-
+blockquote.tiktok-embed {
+  overflow: hidden;
+  border-radius: 0 !important;
+  clip-path: inset(0px 5px 0px 5px);
+  margin: 0 !important;
+}
 

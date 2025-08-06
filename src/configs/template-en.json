@@ -1,14 +1,14 @@
 {
   "hero": {
-    "image": "/assets/template/4cbc481f.webp",
-    "logo": "/assets/template/ca7cea6b.webp",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754316000000/IExZFwF_cJ50f2iLuFOs9g/smox_BbvatZER9WrZNiVrTustMDjLydb2GHD59K_JqTSjmP2UbsuXVdX2Bae3rdazdMLBMzoJbvNZkEKUEX15r8FryipBqmb9D4in13a4qm6ubnSnQTaj7HwDgNyNlrBCVHQBKmAwN-A7-8HzD0iiw/C7tytfpl_cpWs5AkOasikdcwgDevVWM87YQI7EZYrBo",
+    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1754316000000/ulyGUct-fgYpc4JhU5pZ3A/hakHMO5od5QIHftUYyKQBOvavYxQA6d5-unIKmcZtKCT31X3oTKenWnT4tJ408YoJXgIjkYHsp3MDhCAF1vJof6zzpDQUGo0EIdcIr86pRlGwaRBqtYK7me_cOSpC3pq6WEfk1fVFdVqdvwHgfNitQ/5ZfYfp-_EvhkhM-XAQrNv9nUYJhC1J8A6oD07kFk5cE",
     "title": "Your Sound Adventure Starts Here – Grab Your Full Pass to Festival",
     "subtitle": "Tickets on sale from €69.99. Until 27/05 or end of stock.",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "Full LineUp",
     "ctaLink": "http://www.google.com",
     "ctaLinkSecondary": "http://www.google.com",
-    "logoMobile": "/assets/template/4a2ad5c4.webp",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1754316000000/dZBJPD5gBnNfCERKR9EJ9A/kRKp-T4yOHYbQpesizitanPCZljDlvM_uvv_LG_ID-eWiREXAyA102Prw1pVdwYWHCB_ygnMiWYPnRndTTvvVQT2EgQ993KerzJqeXdDchhxCHnhH137GfBGzQOs7OKyMcDhL6aKDBCQeSOb6Y4UUoMZN46jlu6q4SS_8149IME/rj9c8WR2AaekSVL2mLou9lsXEcD2LOW4x39211Ci9iE",
     "festivalName": "Festival.com",
     "festivalDates": "11 - 24 Aug",
     "festivalLocation": "Buenos Aires"
@@ -107,37 +107,37 @@
       {
         "name": "Mora",
         "genre": "Reggaeton",
-        "image": "/assets/template/5180319b.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754316000000/-SQqHtN3BO4vCegXloUHYA/26qRh2wVt3LytKSOMSvnCbfp0tutKLXhD9OQqJQRdfRNhPBzHpuf1LyYLAQSv-gF-dH7mj2tFbia2k8TY2k01MPLxkAIgWn9O78etwveNViDkFAtK2lxQkcyEDjIVvD8Dtor35XGasCrN5a1zy_Ahg/k6-tDytYU2AIbrhn_QRlPw0eOuKll4U1OlCZvHmmIUs"
       },
       {
         "name": "Fred Again",
         "genre": "Electronic",
-        "image": "/assets/template/5180319b.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754316000000/-SQqHtN3BO4vCegXloUHYA/26qRh2wVt3LytKSOMSvnCbfp0tutKLXhD9OQqJQRdfRNhPBzHpuf1LyYLAQSv-gF-dH7mj2tFbia2k8TY2k01MPLxkAIgWn9O78etwveNViDkFAtK2lxQkcyEDjIVvD8Dtor35XGasCrN5a1zy_Ahg/k6-tDytYU2AIbrhn_QRlPw0eOuKll4U1OlCZvHmmIUs"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "/assets/template/d55d6c1c.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754316000000/zGo40qcGtJABWZQZr-Hzaw/82vjMqeoQtjQgmhWt8y4Q5qgXrkLvJHp1jey9YCYn59-U826V-54zIyP_ap3QLrO7CprQZrwVrqGat9WOmdU5j_u9RGlJaVEZuYlppufgDtM_CKNHPUK__XsjO5uOzyObgxUdyj1PrkVE7c28VNFvQ92g2OJHqncv9rOE2_Pnh4/TdNs6W8O-YfpR5HpnOj71D8M9WRFASgav4f-n-z4ct4"
       },
       {
         "name": "Arca",
         "genre": "Avant-garde",
-        "image": "/assets/template/d55d6c1c.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754316000000/zGo40qcGtJABWZQZr-Hzaw/82vjMqeoQtjQgmhWt8y4Q5qgXrkLvJHp1jey9YCYn59-U826V-54zIyP_ap3QLrO7CprQZrwVrqGat9WOmdU5j_u9RGlJaVEZuYlppufgDtM_CKNHPUK__XsjO5uOzyObgxUdyj1PrkVE7c28VNFvQ92g2OJHqncv9rOE2_Pnh4/TdNs6W8O-YfpR5HpnOj71D8M9WRFASgav4f-n-z4ct4"
       },
       {
         "name": "Peggy Gou",
         "genre": "House",
-        "image": "/assets/template/5180319b.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754316000000/-SQqHtN3BO4vCegXloUHYA/26qRh2wVt3LytKSOMSvnCbfp0tutKLXhD9OQqJQRdfRNhPBzHpuf1LyYLAQSv-gF-dH7mj2tFbia2k8TY2k01MPLxkAIgWn9O78etwveNViDkFAtK2lxQkcyEDjIVvD8Dtor35XGasCrN5a1zy_Ahg/k6-tDytYU2AIbrhn_QRlPw0eOuKll4U1OlCZvHmmIUs"
       },
       {
         "name": "Bizarrap",
         "genre": "Trap",
-        "image": "/assets/template/5180319b.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754316000000/-SQqHtN3BO4vCegXloUHYA/26qRh2wVt3LytKSOMSvnCbfp0tutKLXhD9OQqJQRdfRNhPBzHpuf1LyYLAQSv-gF-dH7mj2tFbia2k8TY2k01MPLxkAIgWn9O78etwveNViDkFAtK2lxQkcyEDjIVvD8Dtor35XGasCrN5a1zy_Ahg/k6-tDytYU2AIbrhn_QRlPw0eOuKll4U1OlCZvHmmIUs"
       },
       {
         "name": "The Blessed Madonna",
         "genre": "Techno",
-        "image": "/assets/template/5180319b.webp"
+        "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754316000000/-SQqHtN3BO4vCegXloUHYA/26qRh2wVt3LytKSOMSvnCbfp0tutKLXhD9OQqJQRdfRNhPBzHpuf1LyYLAQSv-gF-dH7mj2tFbia2k8TY2k01MPLxkAIgWn9O78etwveNViDkFAtK2lxQkcyEDjIVvD8Dtor35XGasCrN5a1zy_Ahg/k6-tDytYU2AIbrhn_QRlPw0eOuKll4U1OlCZvHmmIUs"
       }
     ]
   },
@@ -178,8 +178,8 @@
   "highlights": [],
   "highlightsTitle": "",
   "seo": {
-    "title": "",
-    "description": "",
+    "title": "Sunrise Festival 2025 – Official Tickets & Lineup",
+    "description": "Don’t miss Sunrise Festival 2025! Get your tickets, see the full lineup, and plan your perfect weekend of music and fun.\n",
     "image": "",
     "themeColor": "",
     "robots": "",

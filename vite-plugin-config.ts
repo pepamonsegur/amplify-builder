@@ -15,7 +15,7 @@ export default function configPlugin(): Plugin {
     if (siteName) {
       console.log(`🔧 Generating configs for ${siteName}...`);
       try {
-        execSync('npm run generate-configs', { 
+        execSync(`SITE_NAME=${siteName} npm run generate-configs`, { 
           stdio: 'inherit',
           cwd: process.cwd()
         });
@@ -33,9 +33,12 @@ export default function configPlugin(): Plugin {
   return {
     name: 'config-generator',
     
-    config() {
-      console.log('🔧 Config hook triggered - generating configs...');
-      generateConfigs();
+    config(_config, { command }) {
+      // Only run in development mode
+      if (command === 'serve') {
+        console.log('🔧 Config hook triggered - generating configs...');
+        generateConfigs();
+      }
     }
   };
 } 

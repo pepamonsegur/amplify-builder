@@ -7,11 +7,14 @@ import { dirname, resolve } from 'path'
 const site = process.env.SITE_NAME
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
+
+
 export default defineConfig(({ command }) => {
   const isServe = command === 'serve'
-  
+
   if (isServe) {
     return {
+      base: './',
       plugins: [react(), configPlugin()],
       resolve: {
         alias: {
@@ -24,11 +27,15 @@ export default defineConfig(({ command }) => {
       },
       server: {
         port: 3000,
-        open: true
+        open: true,
+        fs: {
+          allow: ['..']
+        }
       }
     }
   } else {
     return {
+      base: './',
       plugins: [react(), configPlugin()],
       resolve: {
         alias: {
@@ -37,6 +44,7 @@ export default defineConfig(({ command }) => {
       },
       build: {
         outDir: site ? `dist/${site}` : 'dist',
+        publicDir: false, // Completely disable public directory copying
         rollupOptions: {
           input: {
             main: resolve(__dirname, 'index.html')
@@ -44,22 +52,16 @@ export default defineConfig(({ command }) => {
           output: {
             manualChunks: (id) => {
               if (id.includes('node_modules')) {
-                if (id.includes('react') || id.includes('react-dom')) {
-                  return 'vendor';
-                }
-                if (id.includes('react-router-dom')) {
-                  return 'router';
-                }
-                return 'ui';
+                if (id.includes('react') || id.includes('react-dom')) return 'vendor'
+                if (id.includes('react-router-dom')) return 'router'
+                return 'ui'
               }
-              if (id.includes('festivals/') && !id.includes(`festivals/${site}`)) {
-                return null;
-              }
+              if (id.includes('festivals/') && !id.includes(`festivals/${site}`)) return null
             }
           }
         },
         sourcemap: false,
-        minify: 'terser',
+        minify: true,
         target: 'es2015'
       },
       define: {

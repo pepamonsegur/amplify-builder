@@ -1,6 +1,7 @@
 export type Hero = {
   image: string;
   logo: string;
+  videoSrc?: string;
   logoMobile?: string;
   title: string;
   subtitle: string;
@@ -73,6 +74,13 @@ export type TikTokBlock = {
 export type FAQ = {
   question: string;
   answer: string;
+  order?: number;
+};
+
+export type FAQGroup = {
+  title: string;
+  faqs: FAQ[];
+  order?: number;
 };
 
 export type Artist = {
@@ -144,6 +152,20 @@ export type GTM = {
   id?: string;
 };
 
+// Google Analytics gtag function type declaration
+declare global {
+  function gtag(
+    command: 'event',
+    action: string,
+    parameters: {
+      event_category: string;
+      event_action: string;
+      event_label: string;
+      [key: string]: unknown;
+    }
+  ): void;
+}
+
 type AirtableAttachment = {
   id: string;
   url: string;
@@ -184,7 +206,7 @@ export type FestivalConfig = {
   transport?: Transport;
   map?: MapData;
   tiktok?: TikTokBlock;
-  faqs?: FAQ[];
+  faqs?: FAQ[] | FAQGroup[];
   oneTicket?: TicketCarouselProps;
   artistSlider?: ArtistSlider;
   infoBlocks: InfoBlock[];

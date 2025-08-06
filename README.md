@@ -20,8 +20,6 @@ Reusable and composable UI nodes for Amplify, built with accessibility in mind, 
 ## 📦 Installation
 
 ```bash
-git clone https://github.com/your-username/amplify-nodes.git
-cd amplify-nodes
 npm install
 
 # Copy environment variables template
@@ -148,10 +146,13 @@ The content for each festival is managed through Airtable and synchronized autom
 
 ### Deploy to Firebase (CI/CD)
 
-You don't deploy manually — it's handled by GitHub Actions.
+You don't deploy locally — it's handled by GitHub Actions.
 
-- Push to `main` → deploys to `https://{site-name}-node.web.app`
-- Push to `develop` → deploys to `https://{site-name}-node-staging.web.app`
+Changes on `develop` to files within a festival directory are deployed to that site automatically when pushed.
+Other deployments can be triggered in GitHub Actions manually.
+
+- `develop` → deploys to `https://{site-name}-node-staging.web.app`
+- `main` → deploys to `https://{site-name}-node.web.app` (and any linked custom domains)
 
 **Make sure:**
 
@@ -161,6 +162,20 @@ You don't deploy manually — it's handled by GitHub Actions.
   ```json
   "build:{site-name}": "tsc -b && SITE_NAME={site-name} vite build"
   ```
+
+### Firebase Project Overrides
+
+By default, each festival deploys to its own Firebase project (`amplify-{festival}`). To deploy multiple festivals to the same Firebase project, add an override in `.github/workflows/deploy.yml`:
+
+```yaml
+case "$FESTIVAL" in
+  "festival-name")
+    FIREBASE_PROJECT="target-project"
+    ;;
+esac
+```
+
+**Example:** `hospitalityweekender` deploys to the `amplify-hospitality` Firebase project.
 
 ## ✅ Pre-commit Checklist
 

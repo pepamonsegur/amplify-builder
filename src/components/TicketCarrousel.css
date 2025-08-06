@@ -1,14 +1,5 @@
-
-.tiktok-carousel .swiper-slide .card {
-  pointer-events: none;
-}
-
-.tiktok-carousel .swiper-slide-active .card {
-  pointer-events: auto;
-}
-
 .TicketCarrousel-textBoxTitle {
-  color: var(--color-content);
+  color: var(--title-color, var(--color-content));
   font-size: var(--font-h2);
   font-family: var(--font-family-heading);
   font-weight: var(--font-weight-heading);
@@ -16,6 +7,7 @@
   text-transform: uppercase;
   text-align: var(--var-title-text-align);
   margin-bottom: var(--space-sm);
+  text-align: var(--var-title-text-align);
 }
 
 .TicketCarrousel-textBoxSubtitle {
@@ -24,6 +16,7 @@
   font-family: var(--font-family-heading);
   font-weight: var(--font-weight-body);
   line-height: var(--leading-loose);
+  text-align: var(--var-title-text-align);
 }
 
 .ticket-card-inner {
@@ -38,8 +31,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  border: 1px solid var(--color-content-40);
-  background: var(--color-bg);
+  border: var(--ticket-card-border, 1px solid var(--color-content-40));
+  background: var(--ticket-card-background, var(--color-background));
   color: var(--color-text);
   height: 100%;
 }
@@ -48,13 +41,13 @@
 .ticket-card-icon {
   width: 40px;
   height: 40px;
-  background-color: var(--color-primary);
+  background-color: var(--ticket-card-icon-background, var(--color-primary));
   clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: var(--space-sm);
-  box-shadow: inset 0 0 0 6px var(--color-action-60);
+  box-shadow: var(--ticket-card-icon-shadow, inset 0 0 0 6px var(--color-action-60));
 }
 
 .ticket-icon {

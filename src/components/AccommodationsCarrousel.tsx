@@ -79,12 +79,13 @@ export default function AccommodationCarousel({ title, accommodations }: Accommo
           </div>
         )}
         breakpoints={{
-          0: { slidesPerView: 1.1 },        // mobile chico (360–480)
-          480: { slidesPerView: 1.5 },      // mobile grande (iPhone Plus)
-          640: { slidesPerView: 2.2 },      // tablet vertical
-          768: { slidesPerView: 2.5 },      // tablet horizontal
-          1024: { slidesPerView: 3.3 },     // desktop chico
-          1280: { slidesPerView: 4 },       // desktop grande
+          0: { slidesPerView: 1 },        // mobile muy pequeño (< 400px)
+          400: { slidesPerView: 1.1 },    // mobile pequeño (400-480px)
+          480: { slidesPerView: 1.5 },    // mobile grande (480-640px)
+          640: { slidesPerView: 2 },      // tablet vertical (640-768px)
+          768: { slidesPerView: 2 },      // tablet horizontal (768-1024px)
+          1024: { slidesPerView: 3 },     // desktop chico (1024-1280px)
+          1280: { slidesPerView: 4 },     // desktop grande (> 1280px)
         }}
       />
 

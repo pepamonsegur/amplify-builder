@@ -10,6 +10,7 @@
   all: unset;
   width: 100%;
   padding: var(--space-md) 0;
+  font-family: var(--font-family-heading);
   font-weight: var(--font-weight-accent);
   cursor: pointer;
   color: var(--color-content-80);
@@ -42,6 +43,17 @@
 
 .faq-content a {
   text-decoration: underline;
+  color: var(--color-action);
+  font-weight: 500;
+}
+
+.faq-content a:hover {
+  color: var(--color-action-hover);
+  text-decoration: underline;
+}
+
+.faq-content a:visited {
+  color: var(--color-action);
 }
 
 .faq-content div {
@@ -51,4 +63,67 @@
 
 .faq-content p {
   margin: 0 0 1em;
+}
+
+/* Grouped FAQ Styles */
+
+
+.faq-group {
+  margin-bottom: var(--space-xl);
+}
+
+.faq-group:last-child {
+  margin-bottom: 0;
+}
+
+.faq-group-title {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-accent);
+  font-size: var(--font-body-lg);
+  color: var(--color-content);
+  margin-bottom: var(--space-md);
+  padding-top: var(--space-lg);
+  text-transform: uppercase;
+}
+
+.faq-group:first-child .faq-group-title {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* FAQ Navigation Tabs */
+.faq-navigation {
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+}
+
+.faq-nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 100%;
+}
+
+
+/* Override the :only-child rule that makes buttons square */
+.faq-nav-tabs .button:only-child {
+  padding: var(--space-lg) var(--space-md);
+  width: auto;
+  height: 36px;
+  min-width: auto;
+}
+
+/* Responsive design for tabs */
+@media (max-width: 768px) {
+  .faq-nav-tabs {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: var(--space-xs);
+  }
+  
+  .faq-nav-tabs .button {
+    flex-shrink: 0;
+  }
 }

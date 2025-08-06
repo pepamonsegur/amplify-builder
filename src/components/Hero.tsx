@@ -1,7 +1,7 @@
 import './Hero.css';
 import { useEffect, useState } from 'react';
 import { Button } from '@/design-system';
-import { Icon } from '@/design-system/Icons';
+import { FloatingPill } from './FloatingPill';
 
 type HeroProps = {
   image: string;
@@ -52,8 +52,11 @@ export function Hero({
   festivalLocation = defaultHero.festivalLocation,
   favicon = defaultHero.favicon,
 }: HeroProps) {
+  
   const [isMobile, setIsMobile] = useState(false);
   const [gradientColor, setGradientColor] = useState('#000');
+  const [gradientStartColor, setGradientStartColor] = useState('');
+  const [gradientStartPosition, setGradientStartPosition] = useState('');
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 767px)');
@@ -64,75 +67,99 @@ export function Hero({
   }, []);
 
   useEffect(() => {
-    const root = document.querySelector('.festival-theme-template') as HTMLElement;
-    if (root) {
-      const festivalId = root.dataset.festival?.toLowerCase();
-      root.classList.add(festivalId || '');
-      const computedStyle = getComputedStyle(root);
-      const tokenColor = computedStyle.getPropertyValue('--gradient-overlay-color').trim();
-      if (tokenColor) setGradientColor(tokenColor);
-    }
-  }, []);
-
-  const renderFloatingPill = () => {
-    const handleScrollToMap = () => {
-      const target = document.querySelector('#map');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+    // Esperar a que el DOM esté listo y el CSS cargado
+    const checkForRoot = () => {
+      // Buscar cualquier elemento con data-festival
+      let root = document.querySelector('[data-festival]') as HTMLElement;
+      
+      // Si no encuentra por data-festival, intentar por clase
+      if (!root) {
+        root = document.querySelector('.festival-theme-template') as HTMLElement;
+      }
+      
+      // Si no encuentra por clase, intentar por ID
+      if (!root) {
+        root = document.querySelector('#app-layout') as HTMLElement;
+      }
+      
+      if (root) {
+        const festivalId = root.dataset.festival?.toLowerCase();
+        
+        if (festivalId) {
+          root.classList.add(festivalId);
+        }
+        
+        // Esperar un poco más para que el CSS se aplique completamente
+        setTimeout(() => {
+          const computedStyle = getComputedStyle(root);
+          const tokenColor = computedStyle.getPropertyValue('--gradient-overlay-color').trim();
+          const startColor = computedStyle.getPropertyValue('--gradient-start-color').trim();
+          const startPosition = computedStyle.getPropertyValue('--gradient-start-position').trim();
+          
+          // Solo establecer si las variables están definidas en CSS
+          if (tokenColor && tokenColor !== '' && tokenColor !== 'initial') setGradientColor(tokenColor);
+          if (startColor && startColor !== '' && startColor !== 'initial') setGradientStartColor(startColor);
+          if (startPosition && startPosition !== '' && startPosition !== 'initial') setGradientStartPosition(startPosition);
+        }, 100);
+      } else {
+        // Si no encuentra el elemento, intentar de nuevo en 100ms
+        setTimeout(checkForRoot, 100);
       }
     };
-  
-    return (
-      <div className="floatingPill">
-        <div className="floatingPillContainer">
-          {favicon && (
-            <div className="favicon-container">
-              <img loading="lazy" src={favicon} alt="Favicon" className="favicon" />
-            </div>
-          )}
-          <div className="floatingPillItem">
-            <Icon name="Calendar" className="icon icon-body" />
-            <div>{festivalDates}</div>
-          </div>
-  
-          {/* Just enhance this div without changing structure */}
-          <div
-            className="floatingPillItem"
-            role="button"
-            tabIndex={0}
-            onClick={handleScrollToMap}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                handleScrollToMap();
-              }
-            }}
-            style={{ cursor: 'pointer' }}
-            data-event-category="Navigation"
-            data-event-action="Click"
-            data-event-label="FloatingPill: Location"
-          >
-            <Icon name="MapPin" className="icon icon-body" />
-            <div className="font-bold">{festivalLocation}</div>
-          </div>
-        </div>
-      </div>
-    );
+    
+    checkForRoot();
+  }, []);
+
+
+
+  const shouldUseGradient = () => {
+    const shouldUse = gradientStartColor && gradientStartPosition && gradientColor && 
+           gradientStartColor !== '' && gradientStartPosition !== '' && gradientColor !== '';
+    
+    return shouldUse;
   };
 
-  const renderMedia = () =>
-    videoSrc ? (
-      <video className="video" src={videoSrc} autoPlay muted loop playsInline />
-    ) : (
+  const renderMedia = () => {
+    // Case 1: Video only - show video instead of image
+    if (videoSrc && !image) {
+      return (
+        <video className="video" src={videoSrc} autoPlay muted loop playsInline />
+      );
+    }
+    
+    // Case 2: Video + Image - show video as background with image on top
+    if (videoSrc && image) {
+      return (
+        <div className="video-container">
+          <video className="video" src={videoSrc} autoPlay muted loop playsInline />
+          <div
+            className="hero-image-overlay"
+            style={{
+              backgroundImage: isMobile
+                ? `url(${image})`
+                : shouldUseGradient()
+                  ? `linear-gradient(to bottom, ${gradientStartColor} ${gradientStartPosition}, ${gradientColor}), url(${image})`
+                  : `url(${image})`,
+            }}
+          />
+        </div>
+      );
+    }
+    
+    // Case 3: Image only (backwards compatible) - show image
+    return (
       <div
         className="media"
         style={{
           backgroundImage: isMobile
             ? `url(${image})`
-            : `linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, ${gradientColor}), url(${image})`,
+            : shouldUseGradient()
+              ? `linear-gradient(to bottom, ${gradientStartColor} ${gradientStartPosition}, ${gradientColor}), url(${image})`
+              : `url(${image})`,
         }}
       />
     );
+  };
 
     const renderButtons = () => (
       <div className="button-group">
@@ -176,7 +203,12 @@ export function Hero({
         data-event-action="Click"
         data-event-label="Hero Floating Pill"
       >
-        {renderFloatingPill()}
+        <FloatingPill
+          festivalDates={festivalDates}
+          festivalLocation={festivalLocation}
+          favicon={favicon}
+          position="fixed"
+        />
       </div>
 
       {!isMobile && <div className="heroGradient"></div>}

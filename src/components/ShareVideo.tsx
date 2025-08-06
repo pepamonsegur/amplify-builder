@@ -2,116 +2,120 @@ import React, { useState, useEffect, useRef } from 'react';
 import './ShareVideo.css';
 import '@mux/mux-player';
 import { Button } from '@/design-system/Button';
-import { useIsMobile } from './useIsMobile';
+import { Icon } from '@/design-system/Icons';
 
-  export const ShareVideo = ({
-  playbackId = 'TkHkvWLD0099Ut1EWje02JJ3w3cePHNhfS8Kt9qeyMc00o',
-  title = 'The Seeker',
-  subtitle = 'One-of-a-kind recap of your Boomtown 2025',
-  day = '6-10th August 2026',
-  share = {
-    url: "https://stream.mux.com/TkHkvWLD0099Ut1EWje02JJ3w3cePHNhfS8Kt9qeyMc00o",
+
+export const ShareVideo = ({
+  playbackId,
+  title,
+  subtitle,
+  day,
+  share
+}: {
+  playbackId: string;
+  title: string;
+  subtitle: string;
+  day: string;
+  share: {
+    url: string;
     default: {
-      text: "Boomtown 2025. This wasn’t just a festival — it was a story I got to live.",
-      hashtags: [
-        "Boomtown2025",
-        "TheRipple",
-        "RipplesBecomeAWave",
-        "ThisWasMyMoment",
-        "NotJustAMusicFestival"
-      ]
-    },
+      text: string;
+      hashtags: string[];
+    };
     short: {
-      text: "This is what Boomtown 2025 felt like. 🎥 Watch it:",
-      hashtags: ["Boomtown2025", "Unboxed"]
-    }
-  }
+      text: string;
+      hashtags: string[];
+    };
+  };
 }) => {
-  const isMobile = useIsMobile();
-  const [copied, setCopied] = useState(false);
+  // Defensive checks to avoid empty tokens
+  const safeHashtags = (arr: string[] = []) => Array.isArray(arr) ? arr.filter(Boolean) : [];
+  const encodeHashtags = (arr: string[]) => encodeURIComponent(safeHashtags(arr).map(tag => `#${tag}`).join(' '));
+
+  const videoUrls = {
+    highQualityVideo: `https://stream.mux.com/${playbackId}/high.mp4`,
+    animatedGif: `https://image.mux.com/${playbackId}/animated.gif?width=320`,
+    thumbnailImage: `https://image.mux.com/${playbackId}/thumbnail.jpg`,
+    shareUrl: share.url,
+    currentPageWithText: `${window.location.href}?text=${encodeURIComponent(share.short?.text || '')}&hashtags=${encodeHashtags(share.short?.hashtags)}`,
+    longFormMessage: `${share.default?.text || ''}\n\n${share.url}\n\n${safeHashtags(share.default?.hashtags).map(tag => `#${tag}`).join(' ')}`,
+    shortFormMessage: `${share.short?.text || ''}\n${window.location.href}\n${safeHashtags(share.short?.hashtags).map(tag => `#${tag}`).join(' ')}`
+  };
+
   const [showStartOverlay, setShowStartOverlay] = useState(true);
-  const [showEndOverlay, setShowEndOverlay] = useState(false);
+  const [copySuccess, setCopySuccess] = useState(false);
   const playerRef = useRef<HTMLDivElement>(null);
   const hasStartedPlayingRef = useRef(false);
   const hasEndedRef = useRef(false);
 
-  const shareUrl = share.url;
-  
-  // Long message for native share and clipboard
-  const fullMessage = `${share.default.text}\n\n${shareUrl}\n\n${share.default.hashtags.map(tag => `#${tag}`).join(' ')}`;
-  
-  // Short message for WhatsApp
-  const shortMessage = `${share.short.text}\n\n${shareUrl}\n\n${share.short.hashtags.map(tag => `#${tag}`).join(' ')}`;
-  const encodedShortMessage = encodeURIComponent(shortMessage);
-  const whatsappUrl = `https://wa.me/?text=${encodedShortMessage}`;
+  const handlePlayClick = () => {
+    const playerEl = playerRef.current?.querySelector('mux-player') as HTMLVideoElement;
+    if (playerEl) {
+      console.log('🎬 Play button clicked');
+      
+      // Add tracking
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'video_play', {
+          event_category: 'Video',
+          event_action: 'Play',
+          event_label: `Share Video: ${title}`
+        });
+      }
+      
+      // Remove muted attribute to unmute
+      playerEl.removeAttribute('muted');
+      // Set volume to ensure audio is enabled
+      playerEl.volume = 1;
+      // Small delay to ensure mux-player is ready
+      setTimeout(() => {
+        playerEl.play().then(() => {
+          console.log('🎬 Video started playing');
+          setShowStartOverlay(false);
+        }).catch((error: unknown) => {
+          console.error('❌ Failed to play video:', error);
+        });
+      }, 100);
+    } else {
+      console.error('❌ Player element not found');
+    }
+  };
 
-  const shareWindowUrl = window.location.href; // o un prop con la landing final
-
-  const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareWindowUrl)}`;
-  const xShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(share.default.text)}&url=${encodeURIComponent(shareWindowUrl)}&hashtags=${share.default.hashtags.join(',')}`;
-
+  // ===== Event Handlers for the video player =====
   useEffect(() => {
     const playerEl = playerRef.current?.querySelector('mux-player') as HTMLVideoElement;
     if (!playerEl) return;
 
-    // Ensure video doesn't autoplay and reset overlays
-    playerEl.pause();
+    // Reset overlays on mount
     setShowStartOverlay(true);
-    setShowEndOverlay(false);
     
     // Reset flags
     hasStartedPlayingRef.current = false;
     hasEndedRef.current = false;
     
+    // Ensure video is paused on mount
+    playerEl.pause();
+    
     const handlePlay = () => {
       hasStartedPlayingRef.current = true;
       hasEndedRef.current = false;
-      setTimeout(() => setShowStartOverlay(false), 3000);
-      
-      // Force end overlay to appear after 10 seconds for testing
-      setTimeout(() => {
-        if (hasStartedPlayingRef.current && !hasEndedRef.current) {
-          console.log('🎬 Test: Forcing end overlay after 10s');
-          hasEndedRef.current = true;
-          setShowEndOverlay(true);
-          setShowStartOverlay(false);
-        }
-      }, 10000);
+      setShowStartOverlay(false);
     };
 
     const handleEnded = () => {
+      console.log('🎬 handleEnded called', { hasStartedPlaying: hasStartedPlayingRef.current, hasEnded: hasEndedRef.current });
       if (hasStartedPlayingRef.current && !hasEndedRef.current) {
-        console.log('🎬 Video ended - showing end overlay');
+        console.log('🎬 Video ended');
+        
+        // Add tracking
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'video_complete', {
+            event_category: 'Video',
+            event_action: 'Complete',
+            event_label: `Video Complete: ${title}`
+          });
+        }
+        
         hasEndedRef.current = true;
-        setShowEndOverlay(true);
-        setShowStartOverlay(false);
-      }
-    };
-
-    const handleTimeUpdate = () => {
-      // Debug info
-      if (hasStartedPlayingRef.current && !hasEndedRef.current) {
-        console.log('🎬 Debug:', {
-          currentTime: playerEl.currentTime,
-          duration: playerEl.duration,
-          paused: playerEl.paused,
-          progress: playerEl.duration > 0 ? (playerEl.currentTime / playerEl.duration * 100).toFixed(1) + '%' : 'N/A'
-        });
-      }
-      
-      // Show end overlay when video is 70% complete (very aggressive)
-      if (hasStartedPlayingRef.current && !hasEndedRef.current && playerEl.duration > 0 && !playerEl.paused && (playerEl.currentTime / playerEl.duration) >= 0.7) {
-        console.log('🎬 Video 70% complete - showing end overlay');
-        hasEndedRef.current = true;
-        setShowEndOverlay(true);
-        setShowStartOverlay(false);
-      }
-      
-      // Also show end overlay when video is paused and has played for more than 1 second
-      if (hasStartedPlayingRef.current && !hasEndedRef.current && playerEl.paused && playerEl.currentTime > 1) {
-        console.log('🎬 Video paused after playing - showing end overlay');
-        hasEndedRef.current = true;
-        setShowEndOverlay(true);
         setShowStartOverlay(false);
       }
     };
@@ -119,69 +123,194 @@ import { useIsMobile } from './useIsMobile';
     // Add event listeners
     playerEl.addEventListener('play', handlePlay);
     playerEl.addEventListener('ended', handleEnded);
-    playerEl.addEventListener('timeupdate', handleTimeUpdate);
     
     // Mux-specific events
     playerEl.addEventListener('mediaended', handleEnded);
     playerEl.addEventListener('mediaend', handleEnded);
+    playerEl.addEventListener('ended', handleEnded);
+    playerEl.addEventListener('pause', () => {
+      // Check if video ended naturally
+      if (hasStartedPlayingRef.current && !hasEndedRef.current && playerEl.currentTime >= playerEl.duration - 0.1) {
+        handleEnded();
+      }
+    });
     
     // Cleanup function
     return () => {
       playerEl.removeEventListener('play', handlePlay);
       playerEl.removeEventListener('ended', handleEnded);
-      playerEl.removeEventListener('timeupdate', handleTimeUpdate);
       playerEl.removeEventListener('mediaended', handleEnded);
       playerEl.removeEventListener('mediaend', handleEnded);
+      playerEl.removeEventListener('pause', () => {});
     };
-  }, []);
+  }, [title]);
 
 
 
-  const handleShare = async () => {
+
+
+  // ===== Share Handlers for Sharing the video =====
+  const handleShareVideo = async () => {
+    if (navigator.share && navigator.canShare) {
+      try {
+        // Try to share with video file
+        const response = await fetch(videoUrls.highQualityVideo);
+        const blob = await response.blob();
+        const file = new File([blob], 'boomtown-recap.mp4', { type: 'video/mp4' });
+        
+        const shareData = {
+          title: title,
+          text: videoUrls.longFormMessage,
+          files: [file]
+        };
+        
+        if (navigator.canShare(shareData)) {
+          await navigator.share(shareData);
+          return;
+        }
+      } catch (error) {
+        console.log('Native share with video failed, falling back to text only:', error);
+      }
+    }
+    
+    // Fallback to text-only sharing
     if (navigator.share) {
       try {
-        await navigator.share({ text: fullMessage });
+        await navigator.share({ text: videoUrls.longFormMessage });
       } catch (e) {
         console.warn('❌ Share canceled', e);
       }
     }
   };
 
+  const handleUnifiedShare = (platform?: string) => {
+    // Add tracking
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'share', {
+        event_category: 'Share',
+        event_action: 'Click',
+        event_label: `Share Video: ${platform || 'Native'} - ${title}`
+      });
+    }
+    
+    const isMobileDevice = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    
+    if (isMobileDevice) {
+      // Mobile with native share: Try video first, then GIF, then text
+      handleShareVideo();
+    } else {
+      // Desktop or no native share: Use platform-specific URLs
+      const encodedMessage = encodeURIComponent(videoUrls.shortFormMessage);
+      
+      const currentUrl = window.location.href;
+      const facebookUrl = encodeURIComponent(currentUrl);
+      const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${facebookUrl}`;
+      
+      switch (platform) {
+        case 'whatsapp': {
+          // WhatsApp with URL included
+          const whatsappText = `${videoUrls.shortFormMessage}\n\n${window.location.href}`;
+          const encodedWhatsappText = encodeURIComponent(whatsappText);
+          window.open(`https://wa.me/?text=${encodedWhatsappText}`, '_blank');
+          break;
+        }
+        case 'twitter':
+        case 'x':
+          window.open(`https://twitter.com/intent/tweet?text=${encodedMessage}`, '_blank');
+          break;
+        case 'facebook':
+          // Facebook share - only URL parameter works reliably
+          window.open(facebookShareUrl, '_blank', 'width=600,height=400');
+          break;
+        case 'instagram':
+          // Instagram doesn't support direct sharing via URL, so we'll copy to clipboard
+          copyToClipboard();
+          break;
+        default:
+          // Generic share - try native first, then copy to clipboard
+          if (navigator.share) {
+            navigator.share({ text: videoUrls.shortFormMessage });
+          } else {
+            copyToClipboard();
+          }
+      }
+    }
+  };
+
+
+
+  const handleDownload = () => {
+    // Add tracking
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'download', {
+        event_category: 'Video',
+        event_action: 'Download',
+        event_label: `Download Video: ${title}`
+      });
+    }
+    
+    const filename = 'boomtown-2025.mp4';
+  
+    // Always force download regardless of device
+    fetch(videoUrls.highQualityVideo)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.blob();
+      })
+      .then(blob => {
+        // Crear URL del blob
+        const blobUrl = URL.createObjectURL(blob);
+        
+        // Crear link de descarga
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename;
+        link.style.display = 'none';
+        link.rel = 'noopener noreferrer';
+        
+        // Agregar al DOM, hacer click y limpiar
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Limpiar el blob URL después de un delay
+        setTimeout(() => {
+          URL.revokeObjectURL(blobUrl);
+        }, 100);
+      })
+      .catch(error => {
+        console.error('❌ Download failed:', error);
+        // Fallback: abrir en nueva pestaña
+        window.open(videoUrls.highQualityVideo, '_blank');
+      });
+  };
+
   const copyToClipboard = async () => {
+    // Add tracking
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'copy', {
+        event_category: 'Share',
+        event_action: 'Copy',
+        event_label: `Copy Video Link: ${title}`
+      });
+    }
+    
     try {
-      await navigator.clipboard.writeText(fullMessage);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(videoUrls.shortFormMessage);
+      setCopySuccess(true);
+      // Revert back to copy icon after 2 seconds
+      setTimeout(() => {
+        setCopySuccess(false);
+      }, 2000);
     } catch (e) {
       console.warn('❌ Copy failed', e);
     }
   };
 
-  const handleReplay = () => {
-    const playerEl = playerRef.current?.querySelector('mux-player') as HTMLVideoElement;
-    if (playerEl) {
-      playerEl.currentTime = 0; // Reset to beginning
-      // Wait a moment for the player to handle the time change before playing
-      setTimeout(() => {
-        playerEl.play().catch(e => console.warn('Play failed:', e));
-      }, 100);
-      setShowEndOverlay(false); // Hide end overlay
-      setShowStartOverlay(false); // Don't show start overlay again
-      
-      // Reset the flags for the next play
-      setTimeout(() => {
-        hasStartedPlayingRef.current = true;
-        hasEndedRef.current = false;
-      }, 200);
-    }
-  };
 
-  const handlePlayClick = () => {
-    const playerEl = playerRef.current?.querySelector('mux-player') as HTMLVideoElement;
-    playerEl?.play();
-  };
-
-  // Reusable components
+  // ===== Reusable components =====  
   const BoomtownLogo = () => (
     <div className="boomtown-logo">
       <img src="https://cdn.prod.website-files.com/66fbea41b5ef08dc592dbf06/6717a40580fdca6799380fed_6717896f0c8ec95d58462c85_Chapter%20Logo%20%2B%20Lightning%20Symbol%20Square%404x%201.avif" alt="Boomtown" />
@@ -195,32 +324,30 @@ import { useIsMobile } from './useIsMobile';
         'metadata-video-title': title,
         'metadata-viewer-user-id': 'guest',
         'playback-id': playbackId,
-        poster: `https://image.mux.com/${playbackId}/thumbnail.jpg`,
+        poster: videoUrls.thumbnailImage,
         autoplay: false,
-        muted: false,
         playsinline: true,
-        preload: 'metadata',
-        controls: false,
+        preload: 'none',
+        download: true,
         style: { aspectRatio: '9 / 16', width: '100%', borderRadius: '16px' },
       })}
       {showStartOverlay && (
         <div className="overlay start" onClick={handlePlayClick}>
-          <svg xmlns="http://www.w3.org/2000/svg" 
-              className="lucide lucide-play" 
-              viewBox="0 0 24 24" fill="none" 
-              stroke="currentColor" strokeWidth="2" 
-              strokeLinecap="round" strokeLinejoin="round">
-            <polygon points="5 3 19 12 5 21 5 3"/>
-          </svg>
-        </div>
-      )}
-      {showEndOverlay && (
-        <div className="overlay end">
-          <div className="overlay-buttons">
-            <Button variant="secondary" onClick={handleReplay}>
-              Watch again
-            </Button>
-            <Button variant="primary" onClick={handleShare}>Share this moment</Button>
+          <img 
+            src="./boomtown/images/boomtown_video_bg.png" 
+            alt="Boomtown" 
+            className="overlay-image"
+          />
+          <div className="overlay-content">
+          <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              width="48"
+              height="48"
+              fill="currentColor"
+            >
+              <polygon points="6,4 20,12 6,20 6,4" />
+            </svg>
           </div>
         </div>
       )}
@@ -229,77 +356,108 @@ import { useIsMobile } from './useIsMobile';
   );
 
   const ShareActions = () => (
-    <div className="share-actions">
-      <Button 
-        variant="primary" 
-        onClick={handleShare} 
-        id="cta-share-mobile" 
-        size="small"
-      >
-        Share
-      </Button>
-      <Button 
-        variant="secondary" 
-        href={`https://stream.mux.com/${playbackId}/video.mp4`} 
-        download id="cta-share-download" 
-        size="small">
-        Download
-      </Button>
-      <Button
-          variant="secondary"
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          id="cta-share-whatsapp"
-          size="small"
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 32 32"
-            fill="currentColor"
+    <div className="share-actions-container">
+      <div className="share-actions-inner-buttons">
+        <div className="share-dropdown-container">
+          <Button 
+            variant="primary" 
+            size="small" 
+            tabIndex={0}
+            data-event-category="Share"
+            data-event-action="Click"
+            data-event-label="Share Video Dropdown"
           >
-            <path d="M16.003 3.003A13 13 0 003 16.004c0 2.298.59 4.43 1.621 6.308L3 29l6.844-1.566A13.005 13.005 0 1016.003 3.003zm7.512 18.582c-.315.886-1.83 1.712-2.51 1.825-.64.103-1.426.146-2.295-.146-.53-.17-1.213-.39-2.095-.763-3.692-1.598-6.104-5.519-6.287-5.776-.184-.257-1.5-2-1.5-3.813s.95-2.7 1.29-3.062c.34-.362.74-.453.986-.453.246 0 .493.006.708.013.228.008.533-.086.835.638.315.743 1.074 2.566 1.17 2.753.097.187.161.424.03.682-.13.257-.195.418-.383.64-.187.223-.393.497-.563.668-.187.187-.38.39-.16.768.221.377.983 1.62 2.112 2.627 1.454 1.293 2.682 1.69 3.06 1.88.38.19.6.16.826-.097.228-.257.945-1.105 1.2-1.484.26-.375.496-.307.834-.183.34.127 2.164 1.02 2.537 1.204.375.185.622.275.71.427.088.154.088.89-.226 1.776z" />
-          </svg>
+            <Icon name="Share" />
+          </Button>
+          {/* Hidden element to prevent :only-child rule */}
+          <div style={{ display: 'none' }}></div>
+          <div className="share-dropdown">
+            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('facebook')}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+                  strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </div>
+            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('x')}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7a1 1 0 1 0-1.41 1.42L10.59 12l-4.89 4.88a1 1 0 0 0 1.41 1.42L12 13.41l4.88 4.89a1 1 0 0 0 1.42-1.41L13.41 12l4.89-4.88a1 1 0 0 0 0-1.41z"/>
+            </svg>
+            </div>
+            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('whatsapp')}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+                strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                <path d="M21 11.5a9.5 9.5 0 1 0-17.6 5.7L3 21l3.9-1a9.5 9.5 0 0 0 14.1-8.5z" />
+                <path d="M16.5 15.5c-.3-.2-1.7-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a7.5 7.5 0 0 1-2.2-2 8.7 8.7 0 0 1-1.2-2c-.1-.3 0-.4.1-.6.1-.1.2-.3.4-.5s.2-.4.3-.6c.1-.2 0-.4-.1-.6l-1-2.4c-.1-.3-.3-.3-.6-.3h-.8c-.3 0-.7.1-1 .4s-.8.9-.8 2.1.9 2.5 1.1 2.7c.1.2 1.9 3 4.5 4.1.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5 0 1.5-.6 1.7-1.1s.2-1 0-1.1z" />
+              </svg>
+            </div>
+          </div>
+          <BottomSheet />
+        </div>
+        <Button 
+          variant="secondary" 
+          size="small" 
+          onClick={handleDownload} 
+          id="cta-share-download"
+          data-event-category="Video"
+          data-event-action="Click"
+          data-event-label="Download Video Button"
+        >
+          <Icon name="Download" />
         </Button>
         <Button
-            variant="secondary"
-            href={xShareUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            id="cta-share-x"
-            size="small"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20 3H4c-.6 0-1 .4-1 1v16c0 .6.4 1 1 1h16c.6 0 1-.4 1-1V4c0-.6-.4-1-1-1zM8.7 16h-1.6l2.6-3.7-2.3-3.3h1.7l1.5 2.3 1.6-2.3h1.5l-2.3 3.2 2.4 3.8h-1.6l-1.7-2.5L8.7 16zm7.5-8h-1.2l-2.5 4.3L14 16h1.2l-1.5-2.6 2.5-4.4z"/>
-            </svg>
-          </Button>
+          variant="secondary"
+          size="small"
+          onClick={copyToClipboard}
+          id="cta-share-clipboard"
+          data-event-category="Share"
+          data-event-action="Click"
+          data-event-label="Copy Video Link Button"
+        >
+          {copySuccess ? (
+            <Icon name="Check" />
+          ) : (
+            <Icon name="Copy" />
+          )}
+        </Button>  
+      </div>
 
-          <Button
-            variant="secondary"
-            href={facebookShareUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            id="cta-share-facebook"
-            size="small"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.5 9.9v-7H8v-2.9h2.5v-2.2c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.3.2 2.3.2v2.6h-1.3c-1.3 0-1.7.8-1.7 1.6v1.7H17l-.5 2.9h-2.2v7C18.3 21.1 22 17 22 12z"/>
-            </svg>
-          </Button>
-      <Button 
-        variant="secondary" 
-        onClick={copyToClipboard} 
-        id="cta-share-clipboard" 
-        size="small"
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-          <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-        </svg>
-        {copied ? 'Copied!' : ''}
-      </Button>
+    </div>
+  );
 
+  const BottomSheet = () => (
+    <div className="bottom-sheet-overlay">
+      <div className="bottom-sheet">
+        <div className="bottom-sheet-handle"></div>
+        <div className="bottom-sheet-content">
+          <div className="bottom-sheet-header">
+            <h3>Unbox</h3>
+            <div className='bottom-sheet-close'>
+              <Icon name='X' />
+            </div>
+          </div>
+          <div className='bottom-sheet-content-inner'>
+            <div className='bottom-sheet-title-box'>
+                <img src="./boomtown/images/boomtown_logo_eye.png" alt="Boomtown" className='bottom-sheet-title-box-image' />
+              <h1 className='bottom-sheet-title-box-title'>Your Boomtown story is ready to ripple across the world!</h1> 
+             </div>
+             <p className='bottom-sheet-download-box-text'>
+              Tag <span>@boomtownfair</span> and use <span>#Boomtown2025 #Unbox</span> so we can find you —the most epic shares might just ripple back your way…
+              </p>
+            <div className='bottom-sheet-download-box'>
+              <Button 
+                variant="secondary" 
+                onClick={() => handleUnifiedShare()}
+                data-event-category="Share"
+                data-event-action="Click"
+                data-event-label="Share Video Bottom Sheet CTA"
+              >
+                Go for it!
+              </Button>
+              <div className='spacer-md'></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 
@@ -308,31 +466,28 @@ import { useIsMobile } from './useIsMobile';
       <BoomtownLogo />
       <p className="hero-day">{day}</p>
       <h1 className="hero-title">{title}</h1>
+      <ShareActions />
+      <div className="spacer-xxl"></div>
       <p className="hero-subtitle">{subtitle}</p>
     </>
   );
 
   return (
-    <div className={`hero-video-container ${isMobile ? 'mobile' : 'desktop'}`}>
-      {isMobile ? (
-        <>
-          <HeroContent />
-          <div className="share-video-container">
-            <VideoPlayer />
-          </div>
-          <ShareActions />
-        </>
-      ) : (
-        <>
-          <div className="share-video-container">
-            <VideoPlayer />
-          </div>
-          <div className="hero-inner">
-            <HeroContent />
-            <ShareActions />
-          </div>
-        </>
-      )}
+    <>
+    <div 
+      className="hero-video-container"
+      data-event-category="Video"
+      data-event-action="View"
+      data-event-label={`Share Video: ${title}`}
+    >
+      <div className="share-video-container">
+        <VideoPlayer />
+      </div>
+      <div className="hero-inner">
+        <HeroContent />
+      </div>
+      <BottomSheet />
     </div>
+    </>
   );
 };

@@ -12,6 +12,7 @@ declare global {
         'autoplay'?: boolean;
         'muted'?: boolean;
         'playsinline'?: boolean;
+        'download'?: boolean;
       };
     }
   }

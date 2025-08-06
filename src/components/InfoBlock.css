@@ -1,9 +1,10 @@
 
   .info-title {
+    font-family: var(--font-family-heading);
     font-size: var(--font-body);
     font-weight: var(--font-weight-normal);
     margin-bottom: var(--space-sm);
-    color: var(--color-content);
+    color: var(--title-color, var(--color-content));
   }
   
   .info-content {

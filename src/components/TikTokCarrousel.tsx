@@ -48,11 +48,14 @@ export default function TikTokCarousel({
 
       <SliderWrapper
         items={videosToRender}
-        slidesPerView={1.2}
+        slidesPerView={1}
         breakpoints={{
-          640: { slidesPerView: 2.2 },
-          768: { slidesPerView: 3.2 },
-          1024: { slidesPerView: 3.3 },
+          0: { slidesPerView: 1 },        // mobile muy pequeño (< 400px)
+          400: { slidesPerView: 1.1 },    // mobile pequeño (400-480px)
+          480: { slidesPerView: 1.5 },    // mobile grande (480-640px)
+          640: { slidesPerView: 2 },      // tablet vertical (640-768px)
+          768: { slidesPerView: 3 },      // tablet horizontal (768-1024px)
+          1024: { slidesPerView: 3 },     // desktop chico (1024-1280px)
         }}
         renderItem={(item, index) => {
           const { cite, videoId } = parseTikTokUrl(item.embedUrl);

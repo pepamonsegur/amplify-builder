@@ -4,6 +4,7 @@ import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { AssetManager } from './asset-manager.js';
+import { adjustImagePathsInConfig } from '../src/utils/imagePaths';
 
 dotenv.config();
 
@@ -53,6 +54,7 @@ type FestivalConfig = {
   hero: {
     image: string;
     logo: string;
+    videoSrc?: string;
     title: string;
     subtitle: string;
     ctaLabel: string;
@@ -185,6 +187,8 @@ async function fetchAirtableConfig(festival: string, lang: string = 'en'): Promi
       return null;
     }
 
+
+
     const artistIds: string[] = fields.Artists ?? [];
     let artistSlider: ArtistSliderItem[] = [];
 
@@ -257,14 +261,51 @@ async function transformAirtableFieldsToConfig(
     },
   });
 
-  const parsedFaqs = (faqRes.data.records || []).map((record: AirtableHighlightRecord) => {
-    const f = record.fields;
-    return {
-      question: f['Question'] || '',
-      answer: f['Answer'] || '',
-      order: f['faq_order'] || 0,
-    };
-  });
+  const faqRecords = faqRes.data.records || [];
+  
+  // Check if FAQs have group titles (new grouped format)
+  const hasGroupTitles = faqRecords.some((record: AirtableHighlightRecord) => 
+    record.fields['Group Title'] || record.fields['Group']
+  );
+  
+  let parsedFaqs;
+  
+  if (hasGroupTitles) {
+    // Grouped FAQ format
+    const groupedFaqs: Record<string, Array<{question: string; answer: string; order: number}>> = {};
+    
+    faqRecords.forEach((record: AirtableHighlightRecord) => {
+      const f = record.fields;
+      const groupTitle = f['Group Title'] || f['Group'] || 'General';
+      const faq = {
+        question: f['Question'] || '',
+        answer: f['Answer'] || '',
+        order: f['faq_order'] || 0,
+      };
+      
+      if (!groupedFaqs[groupTitle]) {
+        groupedFaqs[groupTitle] = [];
+      }
+      groupedFaqs[groupTitle].push(faq);
+    });
+    
+    // Convert to array format with group titles
+    parsedFaqs = Object.entries(groupedFaqs).map(([title, faqs]) => ({
+      title,
+      faqs: faqs.sort((a, b) => (a.order || 0) - (b.order || 0)),
+      order: 0, // You can add group_order field if needed
+    }));
+  } else {
+    // Simple FAQ format (backward compatible)
+    parsedFaqs = faqRecords.map((record: AirtableHighlightRecord) => {
+      const f = record.fields;
+      return {
+        question: f['Question'] || '',
+        answer: f['Answer'] || '',
+        order: f['faq_order'] || 0,
+      };
+    });
+  }
 
   const rawTikTok = extractString(fields['TikTok JSON']);
   const tiktok: unknown = safeParse("TikTok JSON", rawTikTok);
@@ -328,6 +369,7 @@ async function transformAirtableFieldsToConfig(
     hero: {
       image: getUrl(fields["Hero Image"]?.[0]) ?? '',
       logo: getUrl(fields["Logo"]?.[0]) ?? '',
+      videoSrc: getUrl(fields["video"]?.[0]) ?? undefined,
       title: normalizeText(fields["Hero Title"]),
       subtitle: normalizeText(fields["Hero Subtitle"]),
       ctaLabel: normalizeText(fields["Hero CTA Label"]),
@@ -363,8 +405,8 @@ async function transformAirtableFieldsToConfig(
     highlightsTitle: normalizeText(fields["Highlights Title"]),
     legal: safeParse("Legal JSON", extractString(fields["Legal JSON"])),
     seo: {
-      title: normalizeText(fields["SEO Title"]),
-      description: normalizeText(fields["SEO Description"]),
+      title: normalizeText(fields["seoTitle"]),
+      description: normalizeText(fields["seoDescription"]),
       image: extractAttachmentUrl(fields["ogImageUrl"]) ?? '',
       themeColor: normalizeText(fields["Theme Color"]),
       robots: normalizeText(fields["Robots"]),
@@ -486,7 +528,9 @@ async function generateSampleConfig(festival: string): Promise<boolean> {
     mkdirSync(configsDir, { recursive: true });
   }
 
-  writeFileSync(configPath, JSON.stringify(sampleConfig, null, 2));
+      // Process image paths to be relative
+    const processedSampleConfig = adjustImagePathsInConfig(sampleConfig);
+  writeFileSync(configPath, JSON.stringify(processedSampleConfig, null, 2));
   console.log(`✅ Generated sample config: ${configPath}`);
   
   return true;
@@ -519,10 +563,21 @@ async function generateConfig(festival: string, lang: string = 'en'): Promise<bo
         const stats = assetManager.getStats();
         console.log(`📊 Asset stats: ${stats.totalFiles} files, ${(stats.totalSize / 1024 / 1024).toFixed(1)}MB total`);
         
-        config = updatedConfig;
+        // In development, keep original URLs from Airtable
+        config = isDevelopment ? config : updatedConfig;
       }
       
       assetManager.cleanupOrphanedFiles();
+    }
+
+    // Process video separately if it exists
+    if (config.hero?.videoSrc && config.hero.videoSrc.includes('airtableusercontent.com')) {
+      console.log(`🎥 Processing video separately: ${config.hero.videoSrc}`);
+      const videoPath = await assetManager.processVideoUrl(config.hero.videoSrc);
+      if (videoPath) {
+        // Keep the festival-specific path for video
+        config.hero.videoSrc = videoPath;
+      }
     }
 
     const configsDir = join(__dirname, '..', 'src', 'configs');
@@ -532,7 +587,9 @@ async function generateConfig(festival: string, lang: string = 'en'): Promise<bo
       mkdirSync(configsDir, { recursive: true });
     }
 
-    writeFileSync(configPath, JSON.stringify(config, null, 2));
+    // Process image paths to be relative
+    const processedConfig = adjustImagePathsInConfig(config);
+    writeFileSync(configPath, JSON.stringify(processedConfig, null, 2));
     console.log(`✅ Generated ${configPath}`);
     
     return true;

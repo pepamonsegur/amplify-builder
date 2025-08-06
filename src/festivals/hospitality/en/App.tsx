@@ -17,9 +17,10 @@ import AccommodationCarousel from "@/components/AccommodationsCarrousel";
 import { InfoBlock } from "@/components/InfoBlock";
 import FloatingCTA from "@/components/FloatingCTA";
 import configJson from "@/configs/hospitality-en.json";
+import { adjustImagePathsInConfig } from "@/utils/imagePaths";
 import type { FestivalConfig } from "@/types";
 
-const config = configJson as unknown as FestivalConfig;
+const config = adjustImagePathsInConfig(configJson) as unknown as FestivalConfig;
 const festival = "hospitality";
 
 export default function Hospitality() {
@@ -140,6 +141,7 @@ export default function Hospitality() {
                 data-event-category="Awareness"
                 data-event-action="View"
                 data-event-label="FAQs"
+                id="faqs"
               >
                 <div className="spacer-xxl"></div>
                 <h3 className="footer-title">FAQS</h3>
@@ -166,7 +168,13 @@ export default function Hospitality() {
             </div>
           </div>
 
-          <FloatingCTA />
+          <FloatingCTA 
+            ctaLabel={config.hero?.ctaLabel}
+            ctaLabelSecondary={config.hero?.ctaLabelSecondary}
+            ctaLink={config.hero?.ctaLink}
+            ctaLinkSecondary={config.hero?.ctaLinkSecondary}
+            showSecondaryButton={false}
+          />
 
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />

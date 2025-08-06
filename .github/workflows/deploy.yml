@@ -8,13 +8,14 @@ on:
         type: choice
         options:
           - "all" # All festivals
+          - boomtown # Boomtown
           - hospitality # Hospitality
+          - hospitalityweekender # Hospitalityweekender
         default: "all"
   push:
     branches:
-      - main
       - develop
-      
+
 jobs:
   get-festivals:
     runs-on: ubuntu-latest
@@ -30,9 +31,9 @@ jobs:
         id: festivals
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-                      if [ -n "${{ github.event.inputs.festival }}" ] && [ "${{ github.event.inputs.festival }}" != "all" ]; then
-            FESTIVALS="${{ github.event.inputs.festival }}"
-          else
+            if [ -n "${{ github.event.inputs.festival }}" ] && [ "${{ github.event.inputs.festival }}" != "all" ]; then
+              FESTIVALS="${{ github.event.inputs.festival }}"
+            else
               FESTIVALS=$(find src/festivals -maxdepth 1 -mindepth 1 -type d -not -name template -exec basename {} \; | tr '\n' ' ')
             fi
           else
@@ -44,7 +45,7 @@ jobs:
               RELEVANT_FESTIVALS=""
               
               for festival in $ALL_FESTIVALS; do
-                if echo "$CHANGED_FILES" | grep -q "src/festivals/$festival\|src/components\|src/design-system"; then
+                if echo "$CHANGED_FILES" | grep -q "src/festivals/$festival"; then
                   RELEVANT_FESTIVALS="$RELEVANT_FESTIVALS $festival"
                 fi
               done
@@ -52,14 +53,14 @@ jobs:
               FESTIVALS=$(echo "$RELEVANT_FESTIVALS" | xargs)
             fi
           fi
-          
+
           if [ -z "$FESTIVALS" ]; then
             echo "festivals=[]" >> $GITHUB_OUTPUT
           else
             FESTIVALS_JSON=$(echo "$FESTIVALS" | tr ' ' '\n' | grep -v '^$' | sed 's/^/"/;s/$/"/' | tr '\n' ',' | sed 's/,$//')
             echo "festivals=[$FESTIVALS_JSON]" >> $GITHUB_OUTPUT
           fi
-          
+
           echo "Festivals to deploy: $FESTIVALS"
 
   setup:
@@ -116,9 +117,21 @@ jobs:
         run: |
           FESTIVAL="${{ matrix.festival }}"
           echo "🚀 Deploying festival: $FESTIVAL"
-          
+
+          # Default project naming
           FIREBASE_PROJECT="amplify-$FESTIVAL"
-          
+
+          # Override specific festivals
+          case "$FESTIVAL" in
+            "hospitalityweekender")
+              FIREBASE_PROJECT="amplify-hospitality"
+              ;;
+            # Add more overrides here as needed
+            # "another-festival")
+            #   FIREBASE_PROJECT="custom-project"
+            #   ;;
+          esac
+
           if [ "${{ github.ref }}" = "refs/heads/main" ]; then
             ENVIRONMENT="production"
             SITE_SUFFIX=""
@@ -129,38 +142,38 @@ jobs:
             echo "❌ Error: Deployment only allowed from main or develop branches"
             exit 1
           fi
-          
+
           BASE_SITE_NAME="$FESTIVAL"
           FIREBASE_SITE_NAME="$FESTIVAL-node$SITE_SUFFIX"
-          
+
           echo "✅ Environment configured for $FESTIVAL"
           echo "🌐 Site: $FIREBASE_SITE_NAME"
           echo "📁 Project: $FIREBASE_PROJECT"
           echo "🏭 Environment: $ENVIRONMENT"
-          
+
           echo "Building $BASE_SITE_NAME..."
           npm run build:$BASE_SITE_NAME
-          
+
           if [ $? -eq 0 ]; then
             echo "✅ Build completed for $BASE_SITE_NAME"
           else
             echo "❌ Build failed for $BASE_SITE_NAME"
             exit 1
           fi
-          
+
           BUILD_DIR="dist/$BASE_SITE_NAME"
           if [ ! -d "$BUILD_DIR" ]; then
             echo "❌ Error: Build output not found for $BASE_SITE_NAME"
             exit 1
           fi
-          
+
           if [ ! -f "$BUILD_DIR/index.html" ]; then
             echo "❌ Error: Build output incomplete for $BASE_SITE_NAME (missing index.html)"
             exit 1
           fi
-          
+
           echo "✅ Build verified for $BASE_SITE_NAME"
-          
+
           cat > firebase.json << EOF
           {
             "hosting": [
@@ -181,26 +194,26 @@ jobs:
             ]
           }
           EOF
-          
+
           echo "Generated firebase.json for target: $FIREBASE_SITE_NAME"
-          
+
           # Install Firebase CLI via npm (more reliable than curl)
           npm install -g firebase-tools@latest
           firebase --version
-          
+
           echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > /tmp/firebase-service-account.json
           chmod 600 /tmp/firebase-service-account.json
           echo "✅ Firebase service account configured"
-          
+
           export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-service-account.json
           firebase hosting:sites:create $FIREBASE_SITE_NAME --project $FIREBASE_PROJECT || echo "Site already exists"
-          
+
           firebase target:apply hosting $FIREBASE_SITE_NAME $FIREBASE_SITE_NAME --project $FIREBASE_PROJECT
-          
+
           firebase deploy --only hosting:$FIREBASE_SITE_NAME --project $FIREBASE_PROJECT
-          
+
           rm -f /tmp/firebase-service-account.json
-          
+
           echo "✅ Site '$FIREBASE_SITE_NAME' deployed successfully!"
           echo "🌐 Site: $FIREBASE_SITE_NAME"
           echo "📁 Project: $FIREBASE_PROJECT"

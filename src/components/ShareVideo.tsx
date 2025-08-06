@@ -54,11 +54,13 @@ export const ShareVideo = ({
       console.log('🎬 Play button clicked');
       
       // Add tracking
-      gtag('event', 'video_play', {
-        event_category: 'Video',
-        event_action: 'Play',
-        event_label: `Share Video: ${title}`
-      });
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'video_play', {
+          event_category: 'Video',
+          event_action: 'Play',
+          event_label: `Share Video: ${title}`
+        });
+      }
       
       // Remove muted attribute to unmute
       playerEl.removeAttribute('muted');
@@ -105,11 +107,13 @@ export const ShareVideo = ({
         console.log('🎬 Video ended');
         
         // Add tracking
-        gtag('event', 'video_complete', {
-          event_category: 'Video',
-          event_action: 'Complete',
-          event_label: `Video Complete: ${title}`
-        });
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'video_complete', {
+            event_category: 'Video',
+            event_action: 'Complete',
+            event_label: `Video Complete: ${title}`
+          });
+        }
         
         hasEndedRef.current = true;
         setShowStartOverlay(false);
@@ -181,11 +185,13 @@ export const ShareVideo = ({
 
   const handleUnifiedShare = (platform?: string) => {
     // Add tracking
-    gtag('event', 'share', {
-      event_category: 'Share',
-      event_action: 'Click',
-      event_label: `Share Video: ${platform || 'Native'} - ${title}`
-    });
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'share', {
+        event_category: 'Share',
+        event_action: 'Click',
+        event_label: `Share Video: ${platform || 'Native'} - ${title}`
+      });
+    }
     
     const isMobileDevice = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     
@@ -235,11 +241,13 @@ export const ShareVideo = ({
 
   const handleDownload = () => {
     // Add tracking
-    gtag('event', 'download', {
-      event_category: 'Video',
-      event_action: 'Download',
-      event_label: `Download Video: ${title}`
-    });
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'download', {
+        event_category: 'Video',
+        event_action: 'Download',
+        event_label: `Download Video: ${title}`
+      });
+    }
     
     const filename = 'boomtown-2025.mp4';
   
@@ -281,11 +289,13 @@ export const ShareVideo = ({
 
   const copyToClipboard = async () => {
     // Add tracking
-    gtag('event', 'copy', {
-      event_category: 'Share',
-      event_action: 'Copy',
-      event_label: `Copy Video Link: ${title}`
-    });
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'copy', {
+        event_category: 'Share',
+        event_action: 'Copy',
+        event_label: `Copy Video Link: ${title}`
+      });
+    }
     
     try {
       await navigator.clipboard.writeText(videoUrls.shortFormMessage);

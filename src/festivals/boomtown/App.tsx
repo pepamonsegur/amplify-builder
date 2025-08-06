@@ -41,24 +41,23 @@ export default function Boomtown() {
         <div className="top-zigzag"></div>  
         <ShareVideo
             playbackId="JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU"
-            day="Citizen 2.821/60.000"
+            day="Thank you [NAME]!"
             title="Boomtown: The Festival Experience Reimagined"
             subtitle="A massive thank‑you for turning Boomtown into pure magic.
 Here’s how this unforgettable journey unfolded - one moment at a time."
             share={{
               url: "https://stream.mux.com/JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU",
               default: {
-                text: "Boomtown 2025. This wasn’t just a festival — it was a story I got to live. This is what it felt like. 🎥",
+                text: "This is what Boomtown Chapter Four felt like. Watch my weekend unboxed:",
                 hashtags: [
-                  "Boomtown2025",
-                  "Unbox2025",
-                  "ThisWasMyMoment",
-                  "NotJustAMusicFestival"
+                  "BoomtownUnboxed",
+                  "Boomtown",
+                  "BangGoesNormal"
                 ]
               },
               short: {
-                text: "This is what Boomtown 2025 felt like. Watch it:",
-                hashtags: ["Boomtown2025", "Unbox2025"]
+                text: "This is what Boomtown Chapter Four felt like. Watch my weekend unboxed",
+                hashtags: ["BoomtownUnboxed", "Boomtown", "BangGoesNormal"]
               }
             }}
           />
@@ -164,7 +163,7 @@ Here’s how this unforgettable journey unfolded - one moment at a time."
               ctaLabelSecondary={config.hero?.ctaLabelSecondary}
               ctaLink={config.hero?.ctaLink}
               ctaLinkSecondary={config.hero?.ctaLinkSecondary}
-              showSecondaryButton={true}
+              showSecondaryButton={!!(config.hero?.ctaLabelSecondary && config.hero?.ctaLabelSecondary.trim())}
             />
 
             <div className="spacer-xxl" />

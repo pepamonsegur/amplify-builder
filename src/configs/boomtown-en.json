@@ -1,22 +1,22 @@
 {
   "hero": {
-    "image": "./assets/4cbc481f.webp",
-    "logo": "./assets/b8713aa7.webp",
-    "title": "Your Sound Adventure Starts Here – Grab Your Full Pass to Festival",
-    "subtitle": "Tickets on sale from €69.99. Until 27/05 or end of stock.",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/cXIPiw8v6fyQ8YrWYSIGGw/0XMj03BOTPsYSNO1nVWYBhvuoPt0TkfzyA6KLeWyWsNrJVGe_cU28Vbco5uxIqqv_dlSTVZwUs0dZ1b-CDjO25lYJ1vJlnNHjfJ0TEqa9C5WCtBnGwUFub8SFoE0Bq8jJtiau1TuItlccEXFtdjwYw/mebW4OE3Ww7hLcfwDwb98C9L363oJb059W5VomOPY4I",
+    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/iMH2prbuaZSEZbNbCP99ZA/o4DXEjkhTf3eDknaTELEuWT02DLklK0ilas2HrDHshGGwBI6Bt-ncNkR4aIar5xDnmc8ECm6u41OS0WtOIc76UyrJtIhSZx5EGiZVaZJ9Chg84arbt8TLB1lI6vpcWKq4yleW11brL3tcpsiSWtB-g/52s0b08Mmdc7IrQLhKlQjMQc5aoO6tqKMSirCXkrK-k",
+    "title": "",
+    "subtitle": "",
     "ctaLabel": "Get Tickets",
-    "ctaLabelSecondary": "Full LineUp",
+    "ctaLabelSecondary": "",
     "ctaLink": "",
     "ctaLinkSecondary": "",
-    "logoMobile": "./assets/faa614e1.webp",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/Lh__SysfvVzUFLDwM10biA/P5FPc_pMPPrQxhVDlcp10v43uOtAH_pwMqEUMXASWeap_lpggRIlUfy-CqqA-IcAdChCnNtkBdmwtjxR1CO3m6tw0XYbRhJ2JFYt2l1LHKGSXRjat1WA5u1U-u0Z2hoMP0d1gEJ6zYfElJEDY6VtPUsGgwIn8dD0848QsS5oN1I/Hq2_9Oa1IALHJvt66KU2tsbRY9D09YYhEDnVkMHpPsA",
     "festivalName": "Boomtown",
-    "festivalDates": "11 - 24 Aug",
-    "festivalLocation": "Hampshire, England"
+    "festivalDates": "6-10th Aug",
+    "festivalLocation": "Hampshire, UK"
   },
-  "favicon": "./assets/54d3e30c.webp",
+  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/RtqY1VTU_0MZFpR5cA43ZA/ZpZIUSthbP3Tr-HyLbBN9IJ6k_BSQ6q_aV9TjlLfe1wmwx5SJqss7r8TVZoWZDC7FBjHqmPB8g8YSH6BtV8nx6Ysau6fXEF49RKjEb8IzgSDLEI3IQz5zVNrPVXoI_cggzC2J11rE1f7vh9jPJTgA8TYGRm7OH4LBZKdJRL9O7c/nnVG1qIWIuaNQFV7cKCBFVfdgRa0XGEMB4oBvVLzqU8",
   "tickets": {
     "title": "Don’t miss what happens next",
-    "subtitle": "The next chapter starts with your ticket.",
+    "subtitle": "The next chapter starts with you",
     "tickets": [
       {
         "title": "Full Pass",
@@ -83,8 +83,8 @@
     ]
   },
   "tiktok": {
-    "headline": "2025 Was Just the Beginning",
-    "subtitle": "Boomtown changed us. Now watch the echoes.",
+    "headline": "These are the moments and memories that we'll never forget",
+    "subtitle": "Relive the vibes",
     "videos": [
       {
         "embedUrl": "https://www.tiktok.com/@ddlovato/video/7481747639336176939"
@@ -105,18 +105,13 @@
   },
   "faqs": [
     {
-      "question": "What’s open when?1",
-      "answer": "Wednesday is a set up day only with limited entertainment. On Thursday there will be a limited number of stages, bars and venues open later in the afternoon. The full show, with all stages and attractions will be open at 12 noon on Friday onwards.\n",
-      "order": 14
-    },
-    {
       "question": "Where is Boomtown?",
       "answer": "Boomtown is set in the rolling hills of Matterley Estate, a working dairy farm in the most westerly point of South Downs National park, near Winchester. Exact routing information will be sent with your ticket, please follow it carefully!\n",
       "order": 15
     },
     {
       "question": "When is Boomtown?",
-      "answer": "Boomtown takes place over the second week of August between 6th-10th August 2025.\n",
+      "answer": "Boomtown takes place over the second week of August between **6th-10th August 2025.**\n",
       "order": 16
     },
     {
@@ -125,19 +120,14 @@
       "order": 17
     },
     {
-      "question": "What times can I play in the world?",
-      "answer": "Although you will be able to find clues from Thursday, the full interactive storylines run Friday to Sunday 1pm to 7pm.\n\n",
-      "order": 18
-    },
-    {
       "question": "What is the Boomtown immersive world?",
-      "answer": "The Boomtown immersive world is a collection of storylines which create the living city that is Boomtown. Some storylines are _national news stories_ involving the whole city. Some storylines are_ local news stories_ involving just one district. Some storylines are_ town gossip_ involving just a few characters. Our audience also brings their own storylines… it might become confusing, but that’s all part of the fun_._\nThere may come a time when all storylines seem to connect, and it all suddenly makes sense.\n‍\n",
+      "answer": "The Boomtown immersive world is a collection of storylines which create the living city that is Boomtown. Some storylines are _national news stories_ involving the whole city. Some storylines are_ local news stories_ involving just one district. Some storylines are_ town gossip_ involving just a few characters. Our audience also brings their own storylines… it might become confusing, but that’s all part of the fun_._\n\n**There may come a time when all storylines seem to connect, and it all suddenly makes sense.**\n‍‍\n",
       "order": 19
     }
   ],
   "artistSlider": {
-    "title": "Watch your favorite artists and make the most of the moment",
-    "subtitle": "Sunday 24",
+    "title": "",
+    "subtitle": "",
     "artists": []
   },
   "infoBlocks": [],
@@ -161,10 +151,6 @@
         "url": "https://linktr.ee/boomtownfair"
       },
       {
-        "platform": "twitter",
-        "url": "https://twitter.com/boomtownfairz"
-      },
-      {
         "platform": "spotify",
         "url": "https://open.spotify.com/user/boomtownfair"
       },
@@ -177,14 +163,14 @@
   "highlights": [],
   "highlightsTitle": "",
   "seo": {
-    "title": "Boomtown 2025  | The Festival Experience Reimagined",
+    "title": "Boomtown: A Music Festival But Not As You Know It",
     "description": "Relive the magic of Boomtown 2025 with your personalized recap video. This wasn’t just a festival — it was your story. Watch, share, and get ready for what’s next.\n",
-    "image": "./assets/510dc530.webp",
+    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/c9IcYwpbEh-qMMoBtrQ76A/HFt35Zc0XGzTtFHz4rxNXJKqt7v9QNvrZUemaqxvaYWMZqcux8zxj6bcyr7sXn9A4j3my6-3gHc4BnhgRrJukIJZ_lXR0iBNb-SBlC3LZGEUmZ0nhBxw1iJhuLidFwni7L5gRsGr0AMaEnYOKqAr9A/AqumTd3uqpTPWJk5O-xIzEwmuvF9JEojbA627mC_o3k",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""
   },
   "gtm": {
-    "id": "xxxxxx"
+    "id": "MFF3KR4B"
   }
 }

@@ -126,6 +126,10 @@ const fixAssetPaths = () => {
     cssContent = cssContent.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
     cssContent = cssContent.replace(/url\(assets\/assets\/fonts\//g, 'url(../../fonts/');
     
+    // Convert festival-specific font paths to relative paths
+    cssContent = cssContent.replace(new RegExp(`url\\(['"]?/${siteName}/fonts/([^'"]*?)['"]?\\)`, 'g'), 'url(\'../../fonts/$1\')');
+    cssContent = cssContent.replace(new RegExp(`url\\(['"]?\\./${siteName}/fonts/([^'"]*?)['"]?\\)`, 'g'), 'url(\'../../fonts/$1\')');
+    
     // Convert festival-specific asset paths to relative
     cssContent = cssContent.replace(new RegExp(`url\\(/${siteName}/assets/`, 'g'), 'url(./assets/');
     

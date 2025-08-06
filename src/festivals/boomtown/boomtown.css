@@ -189,7 +189,7 @@
   --button-secondary-text: var(--color-content);
   --button-secondary-hover-bg: #e6e1d8; 
   --button-secondary-hover-border: transparent;
-}
+
 
 .layout {
   overflow: hidden;
@@ -335,4 +335,6 @@
 
 .countdown {
   display: none;
+}
+
 }

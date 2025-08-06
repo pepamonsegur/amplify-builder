@@ -1,7 +1,7 @@
 @font-face {
   font-family: 'Barlow';
-  src: url('/fonts/Barlow-Medium.woff2') format('woff2'),
-       url('/fonts/Barlow-Medium.woff') format('woff');
+  src: url('./fonts/Barlow-Medium.woff2') format('woff2'),
+       url('./fonts/Barlow-Medium.woff') format('woff');
   font-weight: 400; /* Book */
   font-style: normal;
   font-display: swap;
@@ -9,13 +9,21 @@
 
 @font-face {
   font-family: 'Barlow';
-  src: url('/fonts/Barlow-SemiBold.woff2') format('woff2'),
-       url('/fonts/Barlow-SemiBold.woff') format('woff');
+  src: url('./fonts/Barlow-SemiBold.woff2') format('woff2'),
+       url('./fonts/Barlow-SemiBold.woff') format('woff');
   font-weight: 500; /* Medium */
   font-style: normal;
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Barlow';
+  src: url('./fonts/Barlow-Bold.woff2') format('woff2'),
+       url('./fonts/Barlow-Bold.woff') format('woff');
+  font-weight: 700; /* Bold */
+  font-style: normal;
+  font-display: swap;
+}
 
 .festival-theme-template.hospitality {
     /* 🎨 Brand */

@@ -25,9 +25,6 @@
   font-display: swap;
 }
 
-.hospitalityweekender {
-  overflow: hidden;
-}
 
 .festival-theme-template.hospitalityweekender {
     /* 🎨 Brand */
@@ -192,9 +189,9 @@
     --button-secondary-text: var(--color-content);
     --button-secondary-hover-bg: rgba(0, 0, 0, 0.1);
     --button-secondary-hover-border: transparent;
-  } 
 
-.transport-hospitalityweekender {
+
+  .transport-hospitalityweekender {
     position: relative;
     background-image: url('./hospitalityweekender/images/bg_pastel.png');
     background-size: 100% 100%;
@@ -203,74 +200,74 @@
     z-index: 0;
   }  
 
-.tickets-hospitalityweekender {
+  .tickets-hospitalityweekender {
   position: relative;
-}
+  }
 
-.highlights-hospitalityweekender {
+  .highlights-hospitalityweekender {
   position: relative;
   background-image: url('./hospitalityweekender/images/bg_peach.png');
   background-size: 100% 100%;
   background-position: center top;
   background-repeat: no-repeat;
   z-index: 0;
-}
+  }
 
-.tiktok-hospitalityweekender {
+  .tiktok-hospitalityweekender {
   position: relative;
   background-image: url('./hospitalityweekender/images/bg_aqua.png');
   background-size: 100% 100%;
   background-position: center top;
   background-repeat: no-repeat;
   z-index: 0;
-}
+  }
 
-.tiktok-hospitalityweekender .TikTokCarrousel-textBoxTitle {
+  .tiktok-hospitalityweekender .TikTokCarrousel-textBoxTitle {
   color: white;
-}
+  }
 
 
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-pagination-bullet {
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-pagination-bullet {
   background-color: white !important;
   opacity: 0.5;
-}
+  }
 
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-pagination-bullet-active {
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-pagination-bullet-active {
   background-color: white !important;
   opacity: 1;
-}
+  }
 
 
-.tiktok-hospitalityweekender .tiktok-carousel .navButton {
+  .tiktok-hospitalityweekender .tiktok-carousel .navButton {
   background-color: rgba(255, 255, 255, 0.1) !important;
   border: 1px solid rgba(255, 255, 255, 0.3) !important;
   color: white !important;
-}
+  }
 
-.tiktok-hospitalityweekender .tiktok-carousel .navButton:hover {
+  .tiktok-hospitalityweekender .tiktok-carousel .navButton:hover {
   background-color: rgba(255, 255, 255, 0.2) !important;
   border-color: rgba(255, 255, 255, 0.5) !important;
-}
+  }
 
-.tiktok-hospitalityweekender .tiktok-carousel .navButton svg {
+  .tiktok-hospitalityweekender .tiktok-carousel .navButton svg {
   color: white !important;
-}
+  }
 
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-prev,
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-next {
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-button-prev,
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-button-next {
   color: white !important;
-}
+  }
 
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-prev:hover,
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-next:hover {
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-button-prev:hover,
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-button-next:hover {
   color: rgba(255, 255, 255, 0.8) !important;
-}
+  }
 
-.footer-hospitalityweekender {
+  .footer-hospitalityweekender {
   position: relative;
-}
+  }
 
-.end-footer-hospitalityweekender {
+  .end-footer-hospitalityweekender {
   position: relative;
   background-image: url('./hospitalityweekender/images/bg_footer.png');
   background-size: cover;
@@ -279,9 +276,9 @@
   z-index: 0;
   width: 100%;
   aspect-ratio: 1920 / 700;
-}
+  }
 
-.hero-hospitalityweekender-cloud-light-pink {
+  .hero-hospitalityweekender-cloud-light-pink {
   background-image: url('./hospitalityweekender/images/hospitality_cloud_light_pink.png');
   background-size: contain;
   background-position: center;
@@ -292,9 +289,9 @@
   width: 240px;
   height: 100px;
   z-index: 0;
-}
+  }
 
-.hero-hospitalityweekender-cloud-peach {
+  .hero-hospitalityweekender-cloud-peach {
   background-image: url('./hospitalityweekender/images/hospitality_cloud_peach.png');
   background-size: contain;
   background-position: center;
@@ -305,9 +302,9 @@
   width: 300px;
   height: 100px;
     z-index: 0;
-}
+  }
 
-.hero-hospitalityweekender-cloud-pink {
+  .hero-hospitalityweekender-cloud-pink {
   background-image: url('./hospitalityweekender/images/hospitality_cloud_pink.png');
   background-size: contain;
   background-position: center;
@@ -318,12 +315,17 @@
   width: 300px;
   height: 150px;
   z-index: 0;
-}
+  }
 
-.button-group #cta-learn-more {
+  .button-group #cta-learn-more {
   display: none;
-}
+  }
 
-.AccommodationCarousel-title {
+  .AccommodationCarousel-title {
   display: none;
+  }
+  
+  .hospitalityweekender {
+    overflow: hidden;
+  } 
 }

@@ -8,11 +8,12 @@ on:
         type: choice
         options:
           - "all" # All festivals
+          - boomtown # Boomtown
           - hospitality # Hospitality
+          - hospitalityweekender # Hospitalityweekender
         default: "all"
   push:
     branches:
-      - main
       - develop
 
 jobs:
@@ -30,9 +31,9 @@ jobs:
         id: festivals
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-                      if [ -n "${{ github.event.inputs.festival }}" ] && [ "${{ github.event.inputs.festival }}" != "all" ]; then
-            FESTIVALS="${{ github.event.inputs.festival }}"
-          else
+            if [ -n "${{ github.event.inputs.festival }}" ] && [ "${{ github.event.inputs.festival }}" != "all" ]; then
+              FESTIVALS="${{ github.event.inputs.festival }}"
+            else
               FESTIVALS=$(find src/festivals -maxdepth 1 -mindepth 1 -type d -not -name template -exec basename {} \; | tr '\n' ' ')
             fi
           else
@@ -44,7 +45,7 @@ jobs:
               RELEVANT_FESTIVALS=""
               
               for festival in $ALL_FESTIVALS; do
-                if echo "$CHANGED_FILES" | grep -q "src/festivals/$festival\|src/components\|src/design-system"; then
+                if echo "$CHANGED_FILES" | grep -q "src/festivals/$festival"; then
                   RELEVANT_FESTIVALS="$RELEVANT_FESTIVALS $festival"
                 fi
               done

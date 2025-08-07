@@ -29,33 +29,48 @@ mux-player::part(video) {
 }
 
 .share-video-container {
-  width: 100%;
+  width: 80%;
   max-width: 400px;
   margin: 0 auto;
   margin-top: var(--space-xxl);
   position: relative;
 }
 
+@media (min-width: 768px) {
+  .share-video-container {
+    width: 100%;
+  }
+}
+
 .share-video-container-badge {
   display: inline-block;
   text-align: center;
-  background-color: green;
-  padding: var(--space-sm);
+  background-color: #4CAF50; /* Green color */
+  padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-md);
   font-size: var(--font-body-sm);
-  font-weight: var(--font-weight-body);
+  font-weight: var(--font-weight-accent);
   text-transform: uppercase;
   color: white;
+  position: absolute;
+  top: -20px;
   left: 50%;
   transform: translateX(-50%);
-  position: absolute;
-  z-index: 99999;
-  top: -10px;
+  z-index: 2;
+  box-shadow: var(--shadow-sm);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 @media (min-width: 768px) {
   .share-video-container {
     margin-top: 0;
+  }
+  
+  .share-video-container-badge {
+    top: -15px;
+    font-size: var(--font-body-xs);
+    padding: var(--space-xs) var(--space-sm);
   }
 }
 
@@ -307,7 +322,7 @@ mux-player::part(video) {
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0);
-  z-index: 1000;
+  z-index: 99999;
   display: flex;
   align-items: flex-end;
   opacity: 0;
@@ -335,6 +350,11 @@ mux-player::part(video) {
   
   .share-dropdown-container:focus-within .bottom-sheet {
     transform: translateY(0);
+  }
+
+  /* Add class to body when bottom sheet is active */
+  .share-dropdown-container:focus-within {
+    --bottom-sheet-active: true;
   }
 }
 

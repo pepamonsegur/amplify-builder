@@ -136,8 +136,6 @@ Here's how this unforgettable journey unfolded - one moment at a time."
         <div className="color-foreground">
           <div className="burst-svg burst-top-left"></div>
           <div className="spacer-xxl" />
-          <div className="spacer-xxl" />
-          <div className="spacer-xxl" />
           <div className="container" data-event-label="Tickets" id="tickets">
             <FloatingPill
               festivalDates={config.hero?.festivalDates}
@@ -164,7 +162,6 @@ Here's how this unforgettable journey unfolded - one moment at a time."
           <div className="burst-svg burst-top-left"></div>
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />
-          <div className="spacer-xxl" />
           {config.tiktok && (
             <div className="container" data-event-label="TikTok" id="tiktok">
               <TikTokCarousel
@@ -175,7 +172,6 @@ Here's how this unforgettable journey unfolded - one moment at a time."
             </div>
           )}
 
-          <div className="spacer-xxl" />
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />
 
@@ -235,19 +231,6 @@ Here's how this unforgettable journey unfolded - one moment at a time."
               </div>
             </div>
 
-            <FloatingCTA
-              ctaLabel={config.hero?.ctaLabel}
-              ctaLabelSecondary={config.hero?.ctaLabelSecondary}
-              ctaLink={config.hero?.ctaLink}
-              ctaLinkSecondary={config.hero?.ctaLinkSecondary}
-              showSecondaryButton={
-                !!(
-                  config.hero?.ctaLabelSecondary &&
-                  config.hero?.ctaLabelSecondary.trim()
-                )
-              }
-            />
-
             <div className="spacer-xxl" />
             <div className="spacer-xxl" />
             <div className="spacer-xxl" />
@@ -255,6 +238,19 @@ Here's how this unforgettable journey unfolded - one moment at a time."
           <div className="footer-zigzag-container">
             <div className="bottom-zigzag-footer"></div>
           </div>
+
+          <FloatingCTA
+            ctaLabel={config.hero?.ctaLabel}
+            ctaLabelSecondary={config.hero?.ctaLabelSecondary}
+            ctaLink={config.hero?.ctaLink}
+            ctaLinkSecondary={config.hero?.ctaLinkSecondary}
+            showSecondaryButton={
+              !!(
+                config.hero?.ctaLabelSecondary &&
+                config.hero?.ctaLabelSecondary.trim()
+              )
+            }
+          />
         </div>
       </Layout>
     </div>

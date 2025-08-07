@@ -5,7 +5,7 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 1000;
+  z-index: 999;
   width: 100%;
   padding: var(--space-sm);
   display: flex;
@@ -14,6 +14,25 @@
   align-items: center;
   background: var(--color-action-content);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+}
+
+/* Visibility states */
+.floating-cta-hidden {
+  transform: translateX(-50%) translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.floating-cta-visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Scrolling down state - more bottom padding */
+.floating-cta-scrolling-down {
+  padding-bottom: calc(var(--space-sm) + 20px);
 }
 
 /* Hide entire container on desktop */
@@ -21,4 +40,38 @@
   .floating-cta-container {
     display: none;
   }
+}
+
+/* Hide FloatingCTA when bottom sheet is active */
+.share-dropdown-container:focus-within ~ .floating-cta-container,
+.share-dropdown-container:focus-within .floating-cta-container {
+  display: none !important;
+}
+
+/* Hide FloatingCTA when bottom sheet is active using CSS custom property */
+.floating-cta-container {
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+}
+
+/* Hide FloatingCTA when bottom sheet is active */
+.share-dropdown-container:focus-within ~ .floating-cta-container,
+.share-dropdown-container:focus-within .floating-cta-container,
+.share-dropdown-container:focus-within ~ * .floating-cta-container,
+.share-dropdown-container:focus-within * .floating-cta-container,
+body:has(.share-dropdown-container:focus-within) .floating-cta-container {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateX(-50%) translateY(100%) !important;
+}
+
+/* Hide FloatingCTA when any modal backdrop is visible */
+.accommodation-modal-backdrop[style*="display: flex"] ~ .floating-cta-container,
+.accommodation-modal-backdrop[style*="display: flex"] .floating-cta-container,
+.ticket-modal-backdrop[style*="display: flex"] ~ .floating-cta-container,
+.ticket-modal-backdrop[style*="display: flex"] .floating-cta-container {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateX(-50%) translateY(100%) !important;
 }

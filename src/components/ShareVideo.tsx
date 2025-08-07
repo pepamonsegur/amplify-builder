@@ -317,6 +317,12 @@ export const ShareVideo = ({
     </div>
   );
 
+  const Badge = () => (
+    <div className="share-video-container-badge">
+      Hello Citizen
+    </div>
+  );
+
   const VideoPlayer = () => (
     <div className="share-box" ref={playerRef}>
       {React.createElement('mux-player', {
@@ -334,7 +340,7 @@ export const ShareVideo = ({
       {showStartOverlay && (
         <div className="overlay start" onClick={handlePlayClick}>
           <img 
-            src="./boomtown/images/boomtown_video_bg.png" 
+            src="/boomtown/images/boomtown_video_bg.png" 
             alt="Boomtown" 
             className="overlay-image"
           />
@@ -437,7 +443,7 @@ export const ShareVideo = ({
           </div>
           <div className='bottom-sheet-content-inner'>
             <div className='bottom-sheet-title-box'>
-                <img src="./boomtown/images/boomtown_logo_eye.png" alt="Boomtown" className='bottom-sheet-title-box-image' />
+                <img src="/boomtown/images/boomtown_logo_eye.png" alt="Boomtown" className='bottom-sheet-title-box-image' />
               <h1 className='bottom-sheet-title-box-title'>Your Boomtown story is ready to ripple across the world!</h1> 
              </div>
              <p className='bottom-sheet-download-box-text'>
@@ -481,6 +487,7 @@ export const ShareVideo = ({
       data-event-label={`Share Video: ${title}`}
     >
       <div className="share-video-container">
+        <Badge />
         <VideoPlayer />
       </div>
       <div className="hero-inner">

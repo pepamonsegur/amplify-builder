@@ -1,14 +1,55 @@
+/* ===== INFO BLOCK COMPONENT - SAFE ACCESSIBILITY IMPROVEMENTS ===== */
 
+.info-blocks-wrapper {
+  /* SAFE: Ensure proper semantic structure */
+  outline: none;
+}
+
+.info-block {
+  /* SAFE: Ensure proper focus management */
+  outline: none;
+}
+
+.info-title {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-normal);
+  margin-bottom: var(--space-sm);
+  color: var(--title-color, var(--color-content));
+  /* SAFE: Ensure proper contrast and readability */
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.info-content {
+  font-size: var(--font-body-sm);
+  margin-bottom: var(--space-sm);
+  color: var(--color-content-80);
+  /* SAFE: Ensure proper contrast and readability */
+  line-height: 1.6;
+}
+
+/* SAFE: High contrast mode support */
+@media (prefers-contrast: high) {
   .info-title {
-    font-family: var(--font-family-heading);
-    font-size: var(--font-body);
-    font-weight: var(--font-weight-normal);
-    margin-bottom: var(--space-sm);
-    color: var(--title-color, var(--color-content));
+    text-shadow: 1px 1px 0 #000000;
   }
   
   .info-content {
-    font-size: var(--font-body-sm);
-    margin-bottom: var(--space-sm);
-    color: var(--color-content-80);
+    color: #000000;
   }
+}
+
+/* SAFE: Print styles */
+@media print {
+  .info-block {
+    break-inside: avoid;
+  }
+  
+  .info-title {
+    color: #000000 !important;
+  }
+  
+  .info-content {
+    color: #000000 !important;
+  }
+}

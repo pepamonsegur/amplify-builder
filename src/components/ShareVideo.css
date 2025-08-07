@@ -325,15 +325,17 @@ mux-player::part(video) {
   overflow: hidden;
 }
 
-/* Show bottom sheet when JavaScript state is active */
-.bottom-sheet-overlay.active {
-  opacity: 1;
-  visibility: visible;
-  background: rgba(0, 0, 0, 0.5);
-}
-
-.bottom-sheet-overlay.active .bottom-sheet {
-  transform: translateY(0);
+/* Show bottom sheet on mobile when share button is focused */
+@media (max-width: 768px) {
+  .share-dropdown-container:focus-within .bottom-sheet-overlay {
+    opacity: 1;
+    visibility: visible;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  
+  .share-dropdown-container:focus-within .bottom-sheet {
+    transform: translateY(0);
+  }
 }
 
 

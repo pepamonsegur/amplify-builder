@@ -1,62 +1,58 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/cXIPiw8v6fyQ8YrWYSIGGw/0XMj03BOTPsYSNO1nVWYBhvuoPt0TkfzyA6KLeWyWsNrJVGe_cU28Vbco5uxIqqv_dlSTVZwUs0dZ1b-CDjO25lYJ1vJlnNHjfJ0TEqa9C5WCtBnGwUFub8SFoE0Bq8jJtiau1TuItlccEXFtdjwYw/mebW4OE3Ww7hLcfwDwb98C9L363oJb059W5VomOPY4I",
-    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/iMH2prbuaZSEZbNbCP99ZA/o4DXEjkhTf3eDknaTELEuWT02DLklK0ilas2HrDHshGGwBI6Bt-ncNkR4aIar5xDnmc8ECm6u41OS0WtOIc76UyrJtIhSZx5EGiZVaZJ9Chg84arbt8TLB1lI6vpcWKq4yleW11brL3tcpsiSWtB-g/52s0b08Mmdc7IrQLhKlQjMQc5aoO6tqKMSirCXkrK-k",
+    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/ftqclAMmflvJJld0MEZD2A/vquvOqW2HnNhWUN9G47b8T4VhYERQJ2mh1KaEsZIoc3ChlBxij8hUIJwpNbf93TQe1m6CYkLyyDV2C1n_Ly6PAJducwVZZAnwYbIX3Gw8Y0Jk_kGRsHPvc5pOGQF73L5yAHFTH7HzepcqiaUIZfHdw/wn8cjeSdt__eULqcU2quh5sDiKdGng4poAlw82zhNf0",
+    "logo": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/8YtYFx689Nk4Id_OpVynNA/yPXXdhzuqTEqY7J1jjqTurCaHgL4pDLY0wzaMKkDmwswr2PDFfvFHehThO91kgGrJLXtCNONbSeqNUzYApXmckU1UzPruXbxBbj4o3cQKdzycs0kqHXN5VTxrPaV64qtODTcD1IfE4vwPILbk82Fgw/xA57S7zEKCDZVy79LF14h7wbFeUn1EBlXACxUZP8x6Y",
     "title": "",
     "subtitle": "",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "",
     "ctaLink": "",
     "ctaLinkSecondary": "",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/Lh__SysfvVzUFLDwM10biA/P5FPc_pMPPrQxhVDlcp10v43uOtAH_pwMqEUMXASWeap_lpggRIlUfy-CqqA-IcAdChCnNtkBdmwtjxR1CO3m6tw0XYbRhJ2JFYt2l1LHKGSXRjat1WA5u1U-u0Z2hoMP0d1gEJ6zYfElJEDY6VtPUsGgwIn8dD0848QsS5oN1I/Hq2_9Oa1IALHJvt66KU2tsbRY9D09YYhEDnVkMHpPsA",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/D5tgPqvtHOH4ojrOfJpIWg/VvlA76Vhe9nxxxkg4YJ7Hl-6puiRK16nYqXfwOA8CvYB2aDDOTPVyv8VOclw5HTTKdxkvA7-4prT-wiUci_rOO4y-k0cv-dAaqTTjvQQsYP847L6wc0mGc6blWmb1NHnOTk2WAh2LoKqnBBiQuefiCsBpMymc5pETL5-snzElNE/V5NqLjEbmo0a7nhgxQcRT5MBgx9EuC45V5XlsfTkrfo",
     "festivalName": "Boomtown",
     "festivalDates": "6-10th Aug",
     "festivalLocation": "Hampshire, UK"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/RtqY1VTU_0MZFpR5cA43ZA/ZpZIUSthbP3Tr-HyLbBN9IJ6k_BSQ6q_aV9TjlLfe1wmwx5SJqss7r8TVZoWZDC7FBjHqmPB8g8YSH6BtV8nx6Ysau6fXEF49RKjEb8IzgSDLEI3IQz5zVNrPVXoI_cggzC2J11rE1f7vh9jPJTgA8TYGRm7OH4LBZKdJRL9O7c/nnVG1qIWIuaNQFV7cKCBFVfdgRa0XGEMB4oBvVLzqU8",
+  "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/RFU1AokxVMo98hrvz7jt6g/axCbbMmZTq4Y7u3Ld0MWV1Fz416uspp7P5S4XVa_1Cx9A1fx1iW2I-oO99lV-4w3hG6EeKAPcEFzHGnSBL_K0KPfRXaG7raAkfz4OC7PogWO1V1KIECRBFJhGQ9AGsl_cNK_8sirxYk1oeAA4QS2L_4OgcoCbEFmBBhw7tveTtY/30CY2OWhgn-Bb89GZysprrsRH84JQ9uYMfyJEUHtdN0",
   "tickets": {
     "title": "Don’t miss what happens next",
-    "subtitle": "The next chapter starts with you",
+    "subtitle": "Phase 2 Citizenship Entry – Only 1599 tickets available",
     "tickets": [
       {
-        "title": "Full Pass",
-        "price": "€89.99",
-        "cta": "Get Tickets",
-        "tooltip": "Access all days",
-        "payment": "Pay in 3 with Klarna",
-        "description": "Join us from Thursday 31st - Sunday 3rd August 2025!"
+        "title": "Wednesday Public Transport",
+        "price": "£34/month <span class='small-price'>or £335.00</span>",
+        "cta": "Split Payment",
+        "secondaryCta": "Get Tickets",
+        "tooltip": "",
+        "description": "Arrive at Boomtown by one of our public transport services on Wednesday",
+        "payment": "‍Reduced-price tickets for those arriving at the festival via public transport."
       },
       {
-        "title": "1-Day Pass",
-        "price": "€39.99",
-        "cta": "Buy Now",
-        "tooltip": "Just for Sunday",
-        "payment": "PayPal available",
-        "description": "Join us from Thursday 31st - Sunday 3rd August 2025!"
+        "title": "Thursday Public Transport",
+        "price": "£34/month <span class='small-price'>or £335.00</span>",
+        "cta": "Split Payment",
+        "secondaryCta": "Get Tickets",
+        "tooltip": "",
+        "description": "Arrive at Boomtown by one of our public transport services on Thursday",
+        "payment": "‍Reduced-price tickets for those arriving at the festival via public transport."
       },
       {
-        "title": "VIP Pass",
-        "price": "€149.99",
-        "cta": "Get VIP",
-        "tooltip": "Includes backstage access",
-        "payment": "Pay later with Klarna",
-        "description": "Experience the festival with premium perks and VIP lounges."
+        "title": "Wednesday Entry",
+        "price": "£42/month <span class='small-price'>or £365.00</span>",
+        "cta": "Split Payment",
+        "secondaryCta": "Get Tickets",
+        "tooltip": "",
+        "description": "Enjoy the full Boomtown experience and enter on the Wednesday.",
+        "payment": "Wednesday to Sunday ticket."
       },
       {
-        "title": "Group Bundle",
-        "price": "€299.99",
-        "cta": "Grab Bundle",
-        "tooltip": "4 people pass",
-        "payment": "Split with friends",
-        "description": "Perfect for groups — access for 4 people at a discount."
-      },
-      {
-        "title": "Camping Add-On",
-        "price": "€29.99",
-        "cta": "Add Camping",
-        "tooltip": "Bring your tent",
-        "payment": "Card only",
-        "description": "Stay overnight and enjoy the full festival experience."
+        "title": "Thursday Entry",
+        "price": "£37/month <span class='small-price'>or £315.00</span>",
+        "cta": "Split Payment",
+        "secondaryCta": "Get Tickets",
+        "tooltip": "",
+        "description": "Arrive on Thursday to enjoy the opening of the city and dive right into all the action.",
+        "payment": "Thursday to Sunday ticket."
       }
     ]
   },
@@ -136,7 +132,7 @@
     "socialLinks": [
       {
         "platform": "instagram",
-        "url": "https://instagram.com/boomtownfairofficial"
+        "url": "https://www.instagram.com/boomtownfairofficial/"
       },
       {
         "platform": "facebook",
@@ -148,29 +144,43 @@
       },
       {
         "platform": "tiktok",
-        "url": "https://linktr.ee/boomtownfair"
+        "url": "https://www.tiktok.com/@boomtownfair"
       },
       {
         "platform": "spotify",
-        "url": "https://open.spotify.com/user/boomtownfair"
+        "url": "https://open.spotify.com/user/boomtownfairofficial/"
       },
       {
-        "platform": "x",
-        "url": "https://x.com/boomtownfairz"
+        "platform": "soundcloud",
+        "url": "https://soundcloud.com/boomtownfair"
       }
     ]
   },
   "highlights": [],
   "highlightsTitle": "",
+  "legal": [
+    {
+      "label": "Privacy Policy",
+      "url": "https://www.boomtownfair.co.uk/legal/privacy-policy?_gl=1*yzpq2c*_up*MQ..*_ga*ODA0NjY5NjYxLjE3NTQ0MDk4ODc.*_ga_0SE6E076BJ*czE3NTQ0MDk4ODYkbzEkZzEkdDE3NTQ0MDk5MTMkajMzJGwwJGgw"
+    },
+    {
+      "label": "Terms & Conditions",
+      "url": "https://www.boomtownfair.co.uk/legal/terms"
+    },
+    {
+      "label": "Cookies",
+      "url": "cookie banner"
+    }
+  ],
   "seo": {
     "title": "Boomtown: A Music Festival But Not As You Know It",
     "description": "Relive the magic of Boomtown 2025 with your personalized recap video. This wasn’t just a festival — it was your story. Watch, share, and get ready for what’s next.\n",
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/c9IcYwpbEh-qMMoBtrQ76A/HFt35Zc0XGzTtFHz4rxNXJKqt7v9QNvrZUemaqxvaYWMZqcux8zxj6bcyr7sXn9A4j3my6-3gHc4BnhgRrJukIJZ_lXR0iBNb-SBlC3LZGEUmZ0nhBxw1iJhuLidFwni7L5gRsGr0AMaEnYOKqAr9A/AqumTd3uqpTPWJk5O-xIzEwmuvF9JEojbA627mC_o3k",
+    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/JtLAenMpofhBJ3-Jnniiog/oY9ly6vFfxPtm_0qlLgb4sqK6iPkdRH20gzRXzJo0aEU-fSuxAVCQpj9DE6VQXpcRSSDjxR7ZoqjKShJNWeaDpDZHYwXYaoLf8pc3DTHzxtA2MZ7ch6doi3fJHJef0fQMgqy-EnnwXpj4DiIP9jFIA/EmGMF5HxlKBOQraV8RMMkL5LBQ32MKarJmIuZUpPVJs",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""
   },
   "gtm": {
-    "id": "MFF3KR4B"
+    "id": "GTM-MFF3KR4B"
   }
 }

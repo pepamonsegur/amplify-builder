@@ -64,16 +64,48 @@ export function MapComponent({
   }, [coordinates, locationName, tileLayer, zoom]);
 
   return (
-    <div className="map-section container">
-      <div className="map-text">
-        <h2 className="Map-textBoxTitle">{title}</h2>
+    <section 
+      className="map-section container"
+      role="region"
+      aria-label="Event location map"
+    >
+      <div 
+        className="map-text"
+        role="contentinfo"
+        aria-labelledby="map-title"
+      >
+        <h2 
+          className="Map-textBoxTitle"
+          id="map-title"
+        >
+          {title}
+        </h2>
         <div className="spacer-md"></div>
-        <p className="Map-textBoxSubtitle">{description ?? subtitle}</p>
+        <p 
+          className="Map-textBoxSubtitle"
+          aria-describedby="map-title"
+        >
+          {description ?? subtitle}
+        </p>
       </div>
 
-      <div className="map-image-wrapper">
-        <div ref={mapRef} style={{ height: '400px', width: '100%' }} />
+      <div 
+        className="map-image-wrapper"
+        role="application"
+        aria-label={`Interactive map showing location: ${locationName}`}
+        aria-describedby="map-instructions"
+      >
+        <div 
+          ref={mapRef} 
+          style={{ height: '400px', width: '100%' }}
+          role="img"
+          aria-label={`Map centered on ${locationName} at coordinates ${coordinates[0]}, ${coordinates[1]}`}
+          tabIndex={0}
+        />
+        <div id="map-instructions" className="sr-only">
+          Interactive map. Use arrow keys to navigate, plus and minus keys to zoom in and out.
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

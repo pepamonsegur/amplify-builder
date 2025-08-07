@@ -1,10 +1,10 @@
 {
   "hero": {
-    "image": "./assets/da1bbcfa.webp",
-    "logo": "./assets/a0eac9da.webp",
+    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/9qfwL4VzNZe-KeUbR-byKg/JjnHp_29BssImpMvlVtPN6E2rusPK85kdlL2eBLjIHcQDsWIkADaPYpyqffhR3i6eiNc9AhXUuDAMmbcnX-xbXNHdNGi3iAZRN65DTDcvvoBmMkQPZxvJvQM0UzKt7YB1MeMkazsQSnOVCeewSG0qUfTX6qSNyt30mqj8nVuIec/FZZEL5T7L1BfT0gg8-RKHxsY8D6AF6wT_1jBgZB2quI",
+    "logo": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/3VCWV_ZvCom8tq83rDykyQ/jd-vIsRvRo1LQduQxL4XsLAQ5Z390alwIJNM8zYWv2224Xqh0_3_xbvGq9ApAlLvGmxdQLyaZosReDiHTZ0LNYU-oS9TPr0eszQu2l3RcNa-qihKyW_w9USBPqrpJIO1veAB8oNl9EcyQKALtdlPHg/CLmkR042LUQmyVBDo2vBqGRshNjB_8UKKxCbBue2Cc4",
     "videoSrc": "/hospitalityweekender/assets/99999ee4.mp4",
     "title": "JOIN US FOR 2026",
-    "subtitle": "THE ULTIMATE D&B WINTER GETAWAY",
+    "subtitle": "THE ULTIMATE DRUM & BASS WINTER GETAWAY",
     "ctaLabel": "Book Packages",
     "ctaLabelSecondary": "FAQs",
     "ctaLink": "#tickets",
@@ -13,7 +13,7 @@
     "festivalDates": "30 Jan - 2 Feb 2026",
     "festivalLocation": "Bognor Regis, UK"
   },
-  "favicon": "./assets/b3214261.webp",
+  "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/lvYhfl-NeemtQXJzZsgICg/kPd-yoRxy4SiTOXfmvllQEHRa0D8Hu8K_sd0HAnKJyQfH3eg3L7feLLPuqp5tBtN45O6aLP4NikOYgwIgjv6IzqdOlDHzt4uNbGK9XOItGwgsqTYIrkYhaJrsNkjZcJ9hFKnGmtzwX6zFgszJitYsiTOYQOi5vLtWFSZ0VtgiVo/8ue6dTm_o7O0vBwg0SPP10vNZE81RYJsrZjY4jCMOpE",
   "tickets": {
     "title": "Packages",
     "tickets": [
@@ -23,7 +23,7 @@
         "url": "https://book.weekender.hospitalitydnb.com/?_gl=1*zx4i95*_up*MQ..*_ga*NTQzMTIzMDUzLjE3NTM4OTM3MjE.*_ga_H64PLK6K6S*czE3NTM4OTM3MjAkbzEkZzAkdDE3NTM4OTM3MjAkajYwJGwwJGgw",
         "tooltip": "Includes festival ticket AND accommodation",
         "payment": "Pay in full, via payment plan or deposit. Payment plan price from £43.66pp/month. Deposit from £50.40pp",
-        "description": "A three day DNB winter getaway on the South Coast, transforming a legendary South Coast holiday resort into the ultimate Drum & Bass village.\n\nEach package includes your festival ticket AND on-site accommodation for 3 nights."
+        "description": "Your three day DNB winter getaway on the South Coast, transforming a legendary South Coast holiday resort into the ultimate Drum & Bass village. Each package includes your festival ticket and on-site accommodation for 3 nights"
       }
     ]
   },
@@ -46,43 +46,49 @@
         "title": "Room Only + Ticket",
         "image": "https://i.imgur.com/1ytAEh2_d.webp?maxwidth=760&fidelity=grand",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £299.25/pp",
-        "description": "Options are great for budget-conscious ravers who want a place to sleep and shower at the end of a busy day of raving.\n\nIncluded: 1-3 bedrooms (single, double, twin beds), bathroom with shower, TV & free WiFi, tea & coffee facilities.\n\nNot Included: Kitchen, sea views, towels.\n\nAll of these rooms are in the Oyster Bay area."
+        "price": "Starting from £252/pp",
+        "description": "Options are great for budget-conscious ravers who want a place to sleep and shower at the end of a busy day of raving.\n\nIncluded: 1-3 bedrooms (single, double, twin beds), bathroom with shower, TV & free WiFi, tea & coffee facilities.\n\nNot Included: Kitchen, sea views, towels.\n\nAll of these rooms are in the Oyster Bay area.",
+        "url": "https://book.weekender.hospitalitydnb.com/#room-only-ticket"
       },
       {
         "title": "Hotel + Ticket",
         "image": "https://i.imgur.com/Ca2Sqp7.jpeg",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £365.75/pp",
-        "description": "Enjoy a comfortable yet affordable stay in one of our on-site festival hotels.\n\nYour exact hotel will be confirmed closer to the festival, but rest assured that all hotels—Ocean, Shoreline, and Wave—are of the same high standard and within easy walking distance of the music arena.\n\nIncluded: 1 or 2 bedrooms (double, twin, or adult bunk beds), bathroom with shower over bath, free towels, tea/coffee-making facilities*, TVs in both bedrooms, iron & ironing board, housekeeping service.\n\nNot Included: Kitchen facilities, guaranteed sea view, some rooms may lack a door separating sleeping areas."
+        "price": "Starting from £318/pp",
+        "description": "Enjoy a comfortable yet affordable stay in one of our on-site festival hotels.\n\nYour exact hotel will be confirmed closer to the festival, but rest assured that all hotels—Ocean, Shoreline, and Wave—are of the same high standard and within easy walking distance of the music arena.\n\nIncluded: 1 or 2 bedrooms (double, twin, or adult bunk beds), bathroom with shower over bath, free towels, tea/coffee-making facilities*, TVs in both bedrooms, iron & ironing board, housekeeping service.\n\nNot Included: Kitchen facilities, guaranteed sea view, some rooms may lack a door separating sleeping areas.",
+        "url": "https://book.weekender.hospitalitydnb.com/#hotel-festival-ticket"
       },
       {
         "title": "Standard Self Catering Apartment + Ticket",
         "image": "https://i.imgur.com/HDsNqY1.jpeg",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £358.62/pp",
-        "description": "Simple, affordable, and practical – the perfect base. Ideal for a group of mates sticking to a budget.\n\nIncluded: Studio apartment layout with double, twin, single, or bunk beds, bathroom with shower over bath, dining area, kitchen (oven, fridge, kettle), TV & free WiFi.\n\nNot Included: Towels.\n\nThese accommodations are in the Oyster Bay area."
+        "price": "Starting from £302/pp",
+        "description": "Simple, affordable, and practical – the perfect base. Ideal for a group of mates sticking to a budget.\n\nIncluded: Studio apartment layout with double, twin, single, or bunk beds, bathroom with shower over bath, dining area, kitchen (oven, fridge, kettle), TV & free WiFi.\n\nNot Included: Towels.\n\nThese accommodations are in the Oyster Bay area.",
+        "url": "https://book.weekender.hospitalitydnb.com/#standard-self-catering-apartment-ticket"
       },
       {
         "title": "Silver Self Catering Apartment + Ticket",
         "image": "https://i.imgur.com/rtlW7Kh.jpeg",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £371.69/pp",
-        "description": "A comfortable and budget-friendly option for ravers.\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), TV in lounge & free Essential WiFi.\n\nNot Included: Towels.\n\nAll of these apartments are in the Oyster Bay area."
+        "price": "Starting from £313/pp",
+        "description": "A comfortable and budget-friendly option for ravers.\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), TV in lounge & free Essential WiFi.\n\nNot Included: Towels.\n\nAll of these apartments are in the Oyster Bay area.",
+        "url": "https://book.weekender.hospitalitydnb.com/#silver-self-catering-apartment-ticket"
       },
       {
         "title": "Gold Self Catering Apartment + Ticket",
         "image": "https://i.imgur.com/k1tVgzd.jpeg",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £394.25/pp",
-        "description": "More Space, Extra Comfort, and Added Perks Compared to Silver & Standard!\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), towels, TVs (lounge & master bedroom), free Essential WiFi, iron & ironing board & hairdryer, housekeeping.\n\nLocated in Atlantic Bay."
+        "price": "Starting from £332/pp",
+        "description": "More Space, Extra Comfort, and Added Perks Compared to Silver & Standard!\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), towels, TVs (lounge & master bedroom), free Essential WiFi, iron & ironing board & hairdryer, housekeeping.\n\nLocated in Atlantic Bay.",
+        "url": "https://book.weekender.hospitalitydnb.com/#gold-self-catering-apartment-ticket"
       },
       {
         "title": "Seaside Self Catering Apartment + Festival Ticket",
         "image": "https://i.imgur.com/3QUKV0y.jpeg",
         "distance": "30 January - 02 February 2026",
-        "price": "Starting from £400.19/pp",
-        "description": "A vibrant, comfortable & centrally located option for ravers.\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), towels, TVs (lounge & master bedroom), free Essential WiFi, iron & ironing board, hairdryer.\n\nLocated in seaside village."
+        "price": "Starting from £337/pp",
+        "description": "A vibrant, comfortable & centrally located option for ravers.\n\nIncluded: 2 or 3 bedrooms (double & twin beds), bathroom with shower, open-plan lounge & dining area, kitchen (oven, microwave, fridge, kettle), towels, TVs (lounge & master bedroom), free Essential WiFi, iron & ironing board, hairdryer.\n\nLocated in seaside village.",
+        "url": "https://book.weekender.hospitalitydnb.com/#seaside-self-catering-apartment-festival-ticket"
       }
     ]
   },
@@ -374,28 +380,28 @@
     {
       "title": "A Line-Up for the Books",
       "description": "We’re working behind the scenes on a heavyweight lineup covering all flavours of DnB from liquid to jungle, rollers to jump-up, minimal to neuro, and everything in between. With 4 indoor arenas and over 100+ artists you’ll be lost for choice!",
-      "image": "./assets/ad0b752a.webp"
+      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/bkLBbp7d2uXnDGn7H_dtDA/QWs_OHlj4TvaJsvSJpJBIKvneuYBWxXmBhhEN14DHtRwt9T90PVktY23_NT3QBtQB0fhABOj40lEbqJ29E-QXrEE50pgROnKrxt1bqbeqoAGmBC5e_hJHaQuTN0MGZ4lNc4ay3Zqvy-vRSOsr8MG8so7dvlcMDdzOV2fzX-6OZI/1xgb2no-nsNgKJ278JciIcW6iVQpm3eYh9c7Lbay1_k"
     },
     {
       "title": "Accommodation = Your Ticket",
       "description": "Leave behind the muddy fields and tents of traditional festivals as the site offers comfy, high-quality, on-site accommodation from Friday until Monday which includes your festival ticket.. Limited stock remaining but still plenty of great options for all budgets from premium hotel rooms to clean, modern-style self-catered apartments.",
-      "image": "./assets/eae646de.webp"
+      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/iVL-vzJg6ONcMpaCMMGgoA/14tEcqsW63k247ZZgj-OQj3jSrrBUjUVjERgYOknakzQpir1FGZYTn4FisaDPf5fy_qFiJoxOFGBeU6ZaFjhv0O4YeAX7COrbGVyI4h5_IwWJ6WHtPnLvXOZ1aLYBMqXHLRIIYFRRv6MmiHl_5t9vFAfRNDcycMZg3GgaPVK4DU/9b14q0cGljZP4l3m-bHOcp8sYV7MVKrHgoQglnvgdM4"
     },
     {
       "title": "Our Own DnB Village",
       "description": "The resort has everything you need to fuel an unforgettable weekend of raving! 4 indoor stages, 24HR arcade, pool parties, funfair rides, immersive activity hub, UK-priced mini-market, and a stacked selection of restaurants, takeaways, pubs and so much more.",
-      "image": "./assets/b90427e7.webp"
+      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/lTiIItbWmf2OCWRPS72nPg/sbCax5v0ce6nlNCTpP6upgmvFCeyax3DzxyfpKIgzGjbzviny3PB0NxM-h7fr5h2JwKS611eCga8ns668ADaVmmPMic4Ey23TThLpCcixS6rI-hJlBERjOvalffOfPWluoKGUwNSOP0KjcO5R5mQdYPcxPwll2PobaEOUfoHeOoI-duVyS2eZ5Qp7rnLhC3s/Il-DPmnmE6OWUlk7_fKnkz-qXPEWhFmADOe-gzbf1v8"
     }
   ],
   "highlightsTitle": "",
   "legal": [
     {
       "label": "Privacy Policy",
-      "url": "https://weekender.hospitalitydnb.com/privacy?_gl=1*omkzam*_up*MQ..*_ga*MjkwOTE2NDM5LjE3NTMyODUzMzI.*_ga_H64PLK6K6S*czE3NTMyODUzMzEkbzEkZzAkdDE3NTMyODUzMzEkajYwJGwwJGgw"
+      "url": "http://pages.weekender.hospitalitydnb.com/privacy"
     },
     {
       "label": "Terms & Conditions",
-      "url": "https://weekender.hospitalitydnb.com/terms-conditions?_gl=1*1lajvnk*_up*MQ..*_ga*MjkwOTE2NDM5LjE3NTMyODUzMzI.*_ga_H64PLK6K6S*czE3NTMyODUzMzEkbzEkZzAkdDE3NTMyODUzMzEkajYwJGwwJGgw"
+      "url": "http://pages.weekender.hospitalitydnb.com/terms-conditions"
     },
     {
       "label": "Cookies",
@@ -405,7 +411,7 @@
   "seo": {
     "title": "Hospitality Weekender 2026 - Drum & Bass Winter Getaway in Bognor Regis",
     "description": "Join us for Hospitality Weekender 2026 in Bognor Regis, UK. Experience the ultimate Drum & Bass winter getaway with 4 indoor arenas and over 100+ artists.",
-    "image": "./assets/e39bd8ca.webp",
+    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754611200000/vGRMm1yWMq6BSk79eXCaPQ/MmoiooFy3aFFCGePlTIvq35s4rCKCcDSqUtn-4OGyaiovqM_jjZo-XO9lHfzAECEHbXkYJt3BqCtaMPRRyvAQCtReTpkhmxG608vtEF9OQCrDYeAo7zOSmlq7RIpnbhtODhYSTQ8LzK3S8IMMuh5gSq0WuMuAh09tm9_aGSoRUeLRgw2tgGLFVJjXGibWRRL/caXfU2Blo44rBNgeARxwFzI1P8QMbd9_Sx2WzUdEIJo",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

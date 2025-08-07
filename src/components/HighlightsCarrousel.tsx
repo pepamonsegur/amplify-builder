@@ -53,8 +53,19 @@ export default function HighlightsCarousel({
   }, [highlightsToRender]);
 
   return (
-    <div className="highlights-carousel">
-      {title && <h2 className="HighlightsCarrousel-textBoxTitle">{title}</h2>}
+    <section 
+      className="highlights-carousel"
+      role="region"
+      aria-label="Festival highlights carousel"
+    >
+      {title && (
+        <h2 
+          className="HighlightsCarrousel-textBoxTitle"
+          id="highlights-carousel-title"
+        >
+          {title}
+        </h2>
+      )}
       <div className="spacer-xl" />
       <SliderWrapper
         items={highlightsToRender}
@@ -71,6 +82,8 @@ export default function HighlightsCarousel({
           <div
             key={index}
             className="highlight-card"
+            role="article"
+            aria-labelledby={`highlight-carousel-title-${index}`}
             data-event-category="Awareness"
             data-event-action="Click"
             data-event-label={`Highlight - ${highlight.title}`}
@@ -78,16 +91,29 @@ export default function HighlightsCarousel({
             <img
               loading="lazy"
               src={highlight.image}
-              alt={highlight.title}
+              alt={`${highlight.title} - ${highlight.description}`}
               className="highlight-image"
             />
-            <div className="highlight-overlay">
-              <h3 className="highlight-title">{highlight.title}</h3>
-              <p className="highlight-description">{highlight.description}</p>
+            <div 
+              className="highlight-overlay"
+              aria-describedby={`highlight-carousel-title-${index}`}
+            >
+              <h3 
+                className="highlight-title"
+                id={`highlight-carousel-title-${index}`}
+              >
+                {highlight.title}
+              </h3>
+              <p 
+                className="highlight-description"
+                aria-describedby={`highlight-carousel-title-${index}`}
+              >
+                {highlight.description}
+              </p>
             </div>
           </div>
         )}
       />
-    </div>
+    </section>
   );
 }

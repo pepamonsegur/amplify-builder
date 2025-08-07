@@ -59,22 +59,61 @@ export default function AccommodationCarousel({ title, accommodations }: Accommo
   }, []);
 
   return (
-    <div className="accommodation-carousel">
-      <h2 className="AccommodationCarousel-title">{finalTitle}</h2>
+    <section 
+      className="accommodation-carousel"
+      role="region"
+      aria-label="Accommodation options"
+    >
+      <h2 
+        className="AccommodationCarousel-title"
+        id="accommodation-carousel-title"
+      >
+        {finalTitle}
+      </h2>
       <div className="spacer-xl" />
 
       <SliderWrapper
         items={finalItems}
         renderItem={(item, i) => (
-          <div key={i} className="accommodation-card">
-            <a href="#" onClick={(e) => { e.preventDefault(); handleOpenModal(item); }}>
+          <div 
+            key={i} 
+            className="accommodation-card"
+            role="article"
+            aria-labelledby={`accommodation-title-${i}`}
+          >
+            <a 
+              href="#" 
+              onClick={(e) => { e.preventDefault(); handleOpenModal(item); }}
+              aria-label={`View details for ${item.title} - ${item.distance} - ${item.price}`}
+              aria-describedby={`accommodation-title-${i}`}
+            >
               <div className="accommodation-image-container">
-                <img loading="lazy" src={item.image} alt={item.title} className="accommodation-image" />
+                <img 
+                  loading="lazy" 
+                  src={item.image} 
+                  alt={`${item.title} accommodation`} 
+                  className="accommodation-image" 
+                />
               </div>
-              <h3 className="accommodation-title">{item.title}</h3>
-              <p className="accommodation-distance">{item.distance}</p>
+              <h3 
+                className="accommodation-title"
+                id={`accommodation-title-${i}`}
+              >
+                {item.title}
+              </h3>
+              <p 
+                className="accommodation-distance"
+                aria-label={`Distance: ${item.distance}`}
+              >
+                {item.distance}
+              </p>
               <div className="spacer-sm" />
-              <p className="accommodation-price"><strong>{item.price}</strong></p>
+              <p 
+                className="accommodation-price"
+                aria-label={`Price: ${item.price}`}
+              >
+                <strong>{item.price}</strong>
+              </p>
             </a>
           </div>
         )}
@@ -96,6 +135,6 @@ export default function AccommodationCarousel({ title, accommodations }: Accommo
           onClose={handleCloseModal}
         />
       )}
-    </div>
+    </section>
   );
 } 

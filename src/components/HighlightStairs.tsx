@@ -57,8 +57,19 @@ export default function HighlightsCarousel({
   }, []);
 
   return (
-    <div className="highlights-stairs-carousel">
-      {title && <h2 className="highlight-stairs-textBoxTitle">{title}</h2>}
+    <section 
+      className="highlights-stairs-carousel"
+      role="region"
+      aria-label="Festival highlights"
+    >
+      {title && (
+        <h2 
+          className="highlight-stairs-textBoxTitle"
+          id="highlights-stairs-title"
+        >
+          {title}
+        </h2>
+      )}
       <div className="spacer-xl" />
 
       {isMobile ? (
@@ -77,29 +88,50 @@ export default function HighlightsCarousel({
             <div
               key={index}
               className="highlight-stairs-card"
+              role="article"
+              aria-labelledby={`highlight-title-${index}`}
               data-event-category="Awareness"
               data-event-action="Click"
               data-event-label={`Highlight - ${highlight.title}`}
             >
               <img
                 src={highlight.image}
-                alt={highlight.title}
+                alt={`${highlight.title} - ${highlight.description}`}
                 loading="lazy"
                 className="highlight-stairs-image"
               />
-              <div className="highlight-stairs-overlay">
-                <h3 className="highlight-stairs-title">{highlight.title}</h3>
-                <p className="highlight-stairs-description">{highlight.description}</p>
+              <div 
+                className="highlight-stairs-overlay"
+                aria-describedby={`highlight-title-${index}`}
+              >
+                <h3 
+                  className="highlight-stairs-title"
+                  id={`highlight-title-${index}`}
+                >
+                  {highlight.title}
+                </h3>
+                <p 
+                  className="highlight-stairs-description"
+                  aria-describedby={`highlight-title-${index}`}
+                >
+                  {highlight.description}
+                </p>
               </div>
             </div>
           )}
         />
       ) : (
-        <div className="highlight-stairs-grid">
+        <div 
+          className="highlight-stairs-grid"
+          role="group"
+          aria-labelledby="highlights-stairs-title"
+        >
           {highlightsToRender.map((highlight, index) => (
             <div
               key={index}
               className="highlight-stairs-card"
+              role="article"
+              aria-labelledby={`highlight-title-${index}`}
               data-event-category="Awareness"
               data-event-action="Click"
               data-event-label={`Highlight - ${highlight.title}`}
@@ -107,17 +139,30 @@ export default function HighlightsCarousel({
               <img
                 loading="lazy"
                 src={highlight.image}
-                alt={highlight.title}
+                alt={`${highlight.title} - ${highlight.description}`}
                 className="highlight-stairs-image"
               />
-              <div className="highlight-stairs-overlay">
-                <h3 className="highlight-stairs-title">{highlight.title}</h3>
-                <p className="highlight-stairs-description">{highlight.description}</p>
+              <div 
+                className="highlight-stairs-overlay"
+                aria-describedby={`highlight-title-${index}`}
+              >
+                <h3 
+                  className="highlight-stairs-title"
+                  id={`highlight-title-${index}`}
+                >
+                  {highlight.title}
+                </h3>
+                <p 
+                  className="highlight-stairs-description"
+                  aria-describedby={`highlight-title-${index}`}
+                >
+                  {highlight.description}
+                </p>
               </div>
             </div>
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
 }

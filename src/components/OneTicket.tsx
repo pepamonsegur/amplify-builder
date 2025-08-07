@@ -63,85 +63,134 @@ export function OneTicket({ title, tickets }: TicketCarouselProps) {
   if (!ticket) return null;
 
   return (
+    <section 
+      className="oneticket-container"
+      role="region"
+      aria-label="Ticket information"
+    >
+      <h2 
+        className="oneticket-textBoxTitle"
+        id="oneticket-title"
+      >
+        {finalTitle}
+      </h2>
 
-    <div className="oneticket-container">
-    <h2 className="oneticket-textBoxTitle">{finalTitle}</h2>
+      <div className="spacer-xl"></div>
 
-    <div className="spacer-xl"></div>
-
-    <div className="oneticket">
+      <div 
+        className="oneticket"
+        role="article"
+        aria-labelledby="oneticket-title"
+      >
         <div className="oneticket-content">
           {ticket.oldTitle && ticket.oldPrice && (
-          <p className="oneticket-soldout">
-            <span className="oneticket-old-title">{ticket.oldTitle}</span>
-            <span className="oneticket-old-price">{ticket.oldPrice}</span>
-          </p>
+            <p 
+              className="oneticket-soldout"
+              aria-label={`Previously: ${ticket.oldTitle} for ${ticket.oldPrice}`}
+            >
+              <span className="oneticket-old-title">{ticket.oldTitle}</span>
+              <span className="oneticket-old-price">{ticket.oldPrice}</span>
+            </p>
           )}
 
-            <div className="oneticket-selling-container">
-                <p className="oneticket-title">{ticket.title}</p>
-                <p className="oneticket-price">{ticket.price}</p>
+          <div className="oneticket-selling-container">
+            <p 
+              className="oneticket-title"
+              aria-label={`Current ticket: ${ticket.title}`}
+            >
+              {ticket.title}
+            </p>
+            <p 
+              className="oneticket-price"
+              aria-label={`Price: ${ticket.price}`}
+            >
+              {ticket.price}
+            </p>
+          </div>
+
+          <p 
+            className="oneticket-description"
+            aria-describedby="oneticket-title"
+          >
+            {ticket.description}
+          </p>
+
+          <p 
+            className="oneticket-longtext"
+            aria-describedby="oneticket-title"
+          >
+            {ticket.descriptionExtra}
+          </p>
+
+          <p 
+            className="oneticket-note"
+            aria-label={`Payment methods: ${ticket.payment}`}
+          >
+            {ticket.payment}
+          </p>
+
+          <div 
+            className="ticket-card-footer"
+            role="group"
+            aria-label="Ticket actions"
+          >
+            <div 
+              className="ticket-tooltip"
+              role="tooltip"
+              aria-label={`Additional information: ${ticket.tooltip}`}
+            >
+              <Icon name="Info" size={16} className="ticket-tooltip-icon" aria-hidden="true" />
+              <div className="ticket-tooltip-bubble">{ticket.tooltip}</div>
             </div>
+            {ticket.url ? (
+              ticket.url.includes('vivenu.com') ? (
+                <>
+                  <Button
+                    variant="primary"
+                    className="oneticket_button"
+                    data-event-category="Purchase"
+                    data-event-action="Click"
+                    data-event-label={`Open Modal: ${ticket.title}`}
+                    onClick={() => setIsVivenuModalOpen(true)}
+                    aria-label={`Purchase ${ticket.title} for ${ticket.price} - opens ticket modal`}
+                  >
+                    {ticket.cta}
+                  </Button>
 
-
-            <p className="oneticket-description">{ticket.description}</p>
-
-            <p className="oneticket-longtext">{ticket.descriptionExtra}</p>
-
-            <p className="oneticket-note">{ticket.payment}</p>
-
-            <div className="ticket-card-footer">
-                <div className="ticket-tooltip">
-                <Icon name="Info" size={16} className="ticket-tooltip-icon" />
-                <div className="ticket-tooltip-bubble">{ticket.tooltip}</div>
-                </div>
-                {ticket.url ? (
-                    ticket.url.includes('vivenu.com') ? (
-                      <>
-                        <Button
-                          variant="primary"
-                          className="oneticket_button"
-                          data-event-category="Purchase"
-                          data-event-action="Click"
-                          data-event-label={`Open Modal: ${ticket.title}`}
-                          onClick={() => setIsVivenuModalOpen(true)}
-                        >
-                          {ticket.cta}
-                        </Button>
-
-                        {isVivenuModalOpen && (
-                          <TicketModal url={ticket.url} onClose={() => setIsVivenuModalOpen(false)} />
-                        )}
-                      </>
-                    ) : (
-                      <a
-                        href={ticket.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-event-id={extractId(ticket.url)}
-                        data-event-category="Purchase"
-                        data-event-action="Click"
-                        className="oneticket_button"
-                        data-event-label={`Buy Ticket: ${ticket.title}`}
-                        style={{ textDecoration: 'none' }}
-                      >
-                        <Button variant="primary">{ticket.cta}</Button>
-                      </a>
-                    )
-                  ) : (
-                    <Button
-                      variant="primary"
-                      disabled
-                      className="oneticket_button"
-                      aria-disabled
-                    >
-                      Not Available
-                    </Button>
+                  {isVivenuModalOpen && (
+                    <TicketModal url={ticket.url} onClose={() => setIsVivenuModalOpen(false)} />
                   )}
-            </div>
+                </>
+              ) : (
+                <a
+                  href={ticket.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-event-id={extractId(ticket.url)}
+                  data-event-category="Purchase"
+                  data-event-action="Click"
+                  className="oneticket_button"
+                  data-event-label={`Buy Ticket: ${ticket.title}`}
+                  style={{ textDecoration: 'none' }}
+                  aria-label={`Purchase ${ticket.title} for ${ticket.price} - opens in new tab`}
+                >
+                  <Button variant="primary">{ticket.cta}</Button>
+                </a>
+              )
+            ) : (
+              <Button
+                variant="primary"
+                disabled
+                className="oneticket_button"
+                aria-disabled="true"
+                aria-label="Ticket not available"
+              >
+                Not Available
+              </Button>
+            )}
+          </div>
         </div>
-    </div>
-
-    </div>
+      </div>
+    </section>
   );
 }

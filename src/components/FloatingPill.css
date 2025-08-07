@@ -1,3 +1,41 @@
+/* ===== FLOATING PILL COMPONENT - SAFE ACCESSIBILITY IMPROVEMENTS ===== */
+
+/* ===== MINIMAL ACCESSIBILITY IMPROVEMENTS ===== */
+/* Respect reduced motion preferences - SAFE */
+@media (prefers-reduced-motion: reduce) {
+  .floatingPill * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .floatingPillContainer {
+    backdrop-filter: none;
+  }
+}
+
+/* High contrast mode support - SAFE, only activates when user enables it */
+@media (prefers-contrast: high) {
+  .floatingPillContainer {
+    border: 2px solid #000000;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+/* SAFE: Enhanced focus styles for better keyboard navigation */
+.floatingPill:focus-within {
+  outline: 1px solid rgba(0, 0, 0, 0.15);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
+.floatingPillItem:focus-within {
+  outline: 1px solid rgba(0, 0, 0, 0.15);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
 .floatingPill {
   z-index: 99; 
   justify-content: center;
@@ -26,11 +64,26 @@
   border-radius: var(--radius-button);
   backdrop-filter: blur(6px);
   box-shadow: var(--floating-pill-shadow, var(--shadow-button));
+  /* SAFE: No visible border by default */
 }
 
 .floatingPillItem {
   display: flex;
   gap: var(--space-xs);
+  align-items: center;
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs);
+  transition: background-color 0.2s ease;
+}
+
+.floatingPillItem:hover {
+  background-color: var(--color-content-10);
+}
+
+.floatingPillItem:focus {
+  background-color: var(--color-content-10);
+  outline: 1px solid rgba(0, 0, 0, 0.15);
+  outline-offset: 1px;
 }
 
 .favicon-container {
@@ -41,6 +94,8 @@
 .favicon {
   height: 24px;
   width: 24px;
+  /* SAFE: Ensure proper contrast and readability */
+  border-radius: var(--radius-sm);
 }
 
 /* Mobile styles */
@@ -53,5 +108,39 @@
   .floatingPillContainer {
     background: transparent;  
     box-shadow: none;
+    border: none;
+  }
+  
+  .floatingPillItem {
+    padding: var(--space-xs);
+  }
+}
+
+/* ===== RESPONSIVE ACCESSIBILITY ===== */
+@media (max-width: 480px) {
+  .floatingPillContainer {
+    gap: var(--space-md);
+    padding: var(--space-sm);
+  }
+  
+  .floatingPillItem {
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .floatingPill {
+    position: static !important;
+    background: white !important;
+    color: black !important;
+  }
+  
+  .floatingPillContainer {
+    background: white !important;
+    color: black !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
   }
 } 

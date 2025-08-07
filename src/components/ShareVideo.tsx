@@ -44,9 +44,90 @@ export const ShareVideo = ({
 
   const [showStartOverlay, setShowStartOverlay] = useState(true);
   const [copySuccess, setCopySuccess] = useState(false);
+  const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
   const playerRef = useRef<HTMLDivElement>(null);
   const hasStartedPlayingRef = useRef(false);
   const hasEndedRef = useRef(false);
+  const bottomSheetRef = useRef<HTMLDivElement>(null);
+  const isModalInteractionRef = useRef(false);
+
+  // Focus management for the bottom sheet
+  useEffect(() => {
+    if (isBottomSheetOpen) {
+      // Trap focus inside the bottom sheet
+      const focusableElements = bottomSheetRef.current?.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      ) as NodeListOf<HTMLElement>;
+      
+      if (focusableElements && focusableElements.length > 0) {
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        
+        const handleKeyDown = (e: KeyboardEvent) => {
+          if (e.key === 'Tab') {
+            if (e.shiftKey) {
+              if (document.activeElement === firstElement) {
+                e.preventDefault();
+                lastElement.focus();
+              }
+            } else {
+              if (document.activeElement === lastElement) {
+                e.preventDefault();
+                firstElement.focus();
+              }
+            }
+          } else if (e.key === 'Escape') {
+            closeBottomSheet();
+          }
+        };
+        
+        document.addEventListener('keydown', handleKeyDown);
+        firstElement.focus();
+        
+        return () => {
+          document.removeEventListener('keydown', handleKeyDown);
+        };
+      }
+    }
+  }, [isBottomSheetOpen]);
+
+  const openBottomSheet = () => {
+    setIsBottomSheetOpen(true);
+    // Prevent body scroll
+    document.body.style.overflow = 'hidden';
+    
+    // Set flag to prevent video interactions during modal
+    isModalInteractionRef.current = true;
+    
+    // Ensure video is paused and muted when modal opens
+    const playerEl = playerRef.current?.querySelector('mux-player') as HTMLVideoElement;
+    if (playerEl) {
+      playerEl.pause();
+      playerEl.muted = true;
+      playerEl.volume = 0;
+      // Force the video to stop
+      playerEl.currentTime = 0;
+      // Disable the player temporarily
+      playerEl.style.pointerEvents = 'none';
+      playerEl.setAttribute('disabled', 'true');
+    }
+  };
+
+  const closeBottomSheet = () => {
+    setIsBottomSheetOpen(false);
+    // Restore body scroll
+    document.body.style.overflow = '';
+    
+    // Clear modal interaction flag
+    isModalInteractionRef.current = false;
+    
+    // Re-enable the player
+    const playerEl = playerRef.current?.querySelector('mux-player') as HTMLVideoElement;
+    if (playerEl) {
+      playerEl.style.pointerEvents = '';
+      playerEl.removeAttribute('disabled');
+    }
+  };
 
   const handlePlayClick = () => {
     const playerEl = playerRef.current?.querySelector('mux-player') as HTMLVideoElement;
@@ -96,6 +177,13 @@ export const ShareVideo = ({
     playerEl.pause();
     
     const handlePlay = () => {
+      // Prevent play during modal interactions
+      if (isModalInteractionRef.current) {
+        console.log('🎬 Blocked video play during modal interaction');
+        playerEl.pause();
+        return;
+      }
+      
       hasStartedPlayingRef.current = true;
       hasEndedRef.current = false;
       setShowStartOverlay(false);
@@ -135,6 +223,26 @@ export const ShareVideo = ({
       }
     });
     
+    // Additional protection against unwanted play events
+    const handlePlayAttempt = (e: Event) => {
+      if (isModalInteractionRef.current) {
+        console.log('🎬 Blocked play attempt during modal interaction');
+        e.preventDefault();
+        e.stopPropagation();
+        playerEl.pause();
+        return false;
+      }
+    };
+    
+    // Listen for various play events
+    playerEl.addEventListener('play', handlePlayAttempt, true);
+    playerEl.addEventListener('playing', handlePlayAttempt, true);
+    playerEl.addEventListener('loadstart', () => {
+      if (isModalInteractionRef.current) {
+        playerEl.pause();
+      }
+    });
+    
     // Cleanup function
     return () => {
       playerEl.removeEventListener('play', handlePlay);
@@ -142,8 +250,17 @@ export const ShareVideo = ({
       playerEl.removeEventListener('mediaended', handleEnded);
       playerEl.removeEventListener('mediaend', handleEnded);
       playerEl.removeEventListener('pause', () => {});
+      playerEl.removeEventListener('play', handlePlayAttempt, true);
+      playerEl.removeEventListener('playing', handlePlayAttempt, true);
     };
   }, [title]);
+
+  // Cleanup body overflow on unmount
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
 
 
 
@@ -318,7 +435,17 @@ export const ShareVideo = ({
   );
 
   const VideoPlayer = () => (
-    <div className="share-box" ref={playerRef}>
+    <div 
+      className="share-box" 
+      ref={playerRef}
+      onClick={(e) => {
+        if (isModalInteractionRef.current) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }}
+    >
       {React.createElement('mux-player', {
         'stream-type': 'on-demand',
         'metadata-video-title': title,
@@ -329,6 +456,7 @@ export const ShareVideo = ({
         playsinline: true,
         preload: 'none',
         download: true,
+        muted: true,
         style: { aspectRatio: '9 / 16', width: '100%', borderRadius: '16px' },
       })}
       {showStartOverlay && (
@@ -366,24 +494,34 @@ export const ShareVideo = ({
             data-event-category="Share"
             data-event-action="Click"
             data-event-label="Share Video Dropdown"
+            onClick={openBottomSheet}
           >
             <Icon name="Share" />
           </Button>
           {/* Hidden element to prevent :only-child rule */}
           <div style={{ display: 'none' }}></div>
           <div className="share-dropdown">
-            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('facebook')}>
+            <div className="share-dropdown-item" onClick={() => {
+              handleUnifiedShare('facebook');
+              closeBottomSheet();
+            }}>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
                   strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                   <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
               </svg>
             </div>
-            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('x')}>
+            <div className="share-dropdown-item" onClick={() => {
+              handleUnifiedShare('x');
+              closeBottomSheet();
+            }}>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
               <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7a1 1 0 1 0-1.41 1.42L10.59 12l-4.89 4.88a1 1 0 0 0 1.41 1.42L12 13.41l4.88 4.89a1 1 0 0 0 1.42-1.41L13.41 12l4.89-4.88a1 1 0 0 0 0-1.41z"/>
             </svg>
             </div>
-            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('whatsapp')}>
+            <div className="share-dropdown-item" onClick={() => {
+              handleUnifiedShare('whatsapp');
+              closeBottomSheet();
+            }}>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
                 strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                 <path d="M21 11.5a9.5 9.5 0 1 0-17.6 5.7L3 21l3.9-1a9.5 9.5 0 0 0 14.1-8.5z" />
@@ -425,15 +563,15 @@ export const ShareVideo = ({
   );
 
   const BottomSheet = () => (
-    <div className="bottom-sheet-overlay">
-      <div className="bottom-sheet">
+    <div className={`bottom-sheet-overlay ${isBottomSheetOpen ? 'active' : ''}`} onClick={closeBottomSheet}>
+      <div className="bottom-sheet" ref={bottomSheetRef} onClick={(e) => e.stopPropagation()}>
         <div className="bottom-sheet-handle"></div>
         <div className="bottom-sheet-content">
           <div className="bottom-sheet-header">
             <h3>Unbox</h3>
-            <div className='bottom-sheet-close'>
-              <Icon name='X' />
-            </div>
+                         <div className='bottom-sheet-close' onClick={closeBottomSheet}>
+                <Icon name='X' />
+              </div>
           </div>
           <div className='bottom-sheet-content-inner'>
             <div className='bottom-sheet-title-box'>
@@ -446,7 +584,10 @@ export const ShareVideo = ({
             <div className='bottom-sheet-download-box'>
               <Button 
                 variant="secondary" 
-                onClick={() => handleUnifiedShare()}
+                onClick={() => {
+                  handleUnifiedShare();
+                  closeBottomSheet();
+                }}
                 data-event-category="Share"
                 data-event-action="Click"
                 data-event-label="Share Video Bottom Sheet CTA"

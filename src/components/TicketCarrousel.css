@@ -95,6 +95,7 @@
   font-size: var(--font-caption);
   margin-top: auto;
   color: var(--color-content-80);
+  margin-top: var(--space-sm);
   /* SAFE: Ensure proper contrast and readability */
   line-height: 1.6;
 }
@@ -106,6 +107,13 @@
   margin-top: var(--space-md);
   position: relative;
   gap: var(--space-md);
+}
+
+.ticket-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
 }
 
 .ticket-tooltip {
@@ -143,7 +151,8 @@
   opacity: 1;
 }
 
-.ticket-card-footer button {
+.ticket-card-footer button,
+.ticket-buttons button {
   flex-grow: 1;
   width: 100%;
 }
@@ -179,4 +188,11 @@
   .ticket-card {
     border: 1px solid #000000 !important;
   }
+}
+
+/* Small price styling for HTML content */
+.small-price {
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-body);
+  color: var(--color-content-80);
 }

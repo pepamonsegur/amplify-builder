@@ -101,10 +101,9 @@ export default function TicketCarousel({ title, subtitle, tickets, buttonVariant
                 </h3>
                 <p 
                   className="ticket-card-price"
-                  aria-label={`Price: ${ticket.price}`}
-                >
-                  {ticket.price}
-                </p>
+                  aria-label={`Price: ${ticket.price.replace(/<[^>]*>/g, '')}`}
+                  dangerouslySetInnerHTML={{ __html: ticket.price }}
+                />
               </div>
               <p 
                 className="ticket-card-description"
@@ -129,15 +128,28 @@ export default function TicketCarousel({ title, subtitle, tickets, buttonVariant
                     <div className="ticket-tooltip-bubble">{ticket.tooltip}</div>
                   </div>
                 )}
-                <Button
-                  variant={buttonVariant}
-                  aria-label={`Purchase ${ticket.title} for ${ticket.price}`}
-                  data-event-category="Purchase"
-                  data-event-action="Click"
-                  data-event-label={`Buy Ticket: ${ticket.title}`}
-                >
-                  {ticket.cta}
-                </Button>
+                <div className="ticket-buttons">
+                  <Button
+                    variant="primary"
+                    aria-label={`Purchase ${ticket.title} for ${ticket.price}`}
+                    data-event-category="Purchase"
+                    data-event-action="Click"
+                    data-event-label={`Buy Ticket: ${ticket.title}`}
+                  >
+                    {ticket.cta}
+                  </Button>
+                  {ticket.secondaryCta && (
+                    <Button
+                      variant="tertiary"
+                      aria-label={`Secondary action for ${ticket.title}`}
+                      data-event-category="Purchase"
+                      data-event-action="Click"
+                      data-event-label={`Secondary: ${ticket.title}`}
+                    >
+                      {ticket.secondaryCta}
+                    </Button>
+                  )}
+                </div>
               </div>
               
             </div>

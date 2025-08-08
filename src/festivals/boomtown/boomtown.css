@@ -297,15 +297,43 @@
 }
 
 .burst-svg {
-  background-image: url('/boomtown/images/boomtown_lighting.svg');
+  background-image: url('./images/boomtown_lighting.png');
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: contain;
   background-position: center;
   width: 200px;
   height: 200px;
   position: absolute;
   z-index: 0;
   pointer-events: none;
+  /* Mobile Safari fixes */
+  -webkit-background-size: contain;
+  -webkit-background-position: center;
+  -webkit-background-repeat: no-repeat;
+}
+
+/* Mobile-specific fixes for iPhone */
+@media screen and (max-width: 768px) {
+  .burst-svg {
+    background-image: url('./images/boomtown_lighting.png') !important;
+    -webkit-background-size: contain !important;
+    background-size: contain !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    /* Force mobile Safari to render */
+    display: block !important;
+    min-height: 100px !important;
+    min-width: 100px !important;
+  }
+}
+
+/* Additional mobile Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+  .burst-svg {
+    background-image: url('./images/boomtown_lighting.png') !important;
+    -webkit-background-size: contain !important;
+    background-size: contain !important;
+  }
 }
 
 .burst-top-left {

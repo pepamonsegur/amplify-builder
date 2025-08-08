@@ -208,6 +208,10 @@ mux-player::part(video) {
   bottom: 0;
   z-index: 0;
   border-radius: var(--radius-md);
+  /* Mobile Safari fixes */
+  -webkit-object-fit: cover;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .overlay-content {
@@ -440,6 +444,11 @@ mux-player::part(video) {
   height: 120px;
   margin: 0 auto var(--space-md);
   border-radius: var(--radius-md);
+  /* Mobile Safari fixes */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  object-fit: cover;
+  -webkit-object-fit: cover;
 }
 
 .bottom-sheet-title-box-title {
@@ -454,6 +463,44 @@ mux-player::part(video) {
 @media (max-width: 480px) {
   .bottom-sheet-title-box-title {
     font-size: var(--font-h5);
+  }
+}
+
+/* Mobile Safari specific fixes for images */
+@media screen and (max-width: 768px) {
+  .overlay-image {
+    -webkit-object-fit: cover !important;
+    object-fit: cover !important;
+    -webkit-transform: translateZ(0) !important;
+    transform: translateZ(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  
+  .bottom-sheet-title-box-image {
+    -webkit-object-fit: cover !important;
+    object-fit: cover !important;
+    -webkit-transform: translateZ(0) !important;
+    transform: translateZ(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
+
+/* Additional mobile Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+  .overlay-image {
+    -webkit-object-fit: cover !important;
+    object-fit: cover !important;
+    -webkit-transform: translateZ(0) !important;
+    transform: translateZ(0) !important;
+  }
+  
+  .bottom-sheet-title-box-image {
+    -webkit-object-fit: cover !important;
+    object-fit: cover !important;
+    -webkit-transform: translateZ(0) !important;
+    transform: translateZ(0) !important;
   }
 }
 

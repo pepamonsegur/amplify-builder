@@ -1,19 +1,19 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754690400000/3R_u3Y5ZPHH8WzV5TZtVMg/kzdfFWAgahk-roCpMUBeNFqyX5LPzXxlpZT74TFa8PlEIzt11lppvzKm4ZKu7zxhfK-Er5omWU3BX_w_S80bFlfd2QKeHxQ3lrNGyKm7JPjBhxaElh1gW0Aw4gvEXbtaP-Onn3KOgJBxcYkQYP5gLA/0izklL0I4k4w0nlXMFPSMAfQ_Lg944KT4uIF4or6qlI",
-    "logo": "https://v5.airtableusercontent.com/v3/u/44/44/1754690400000/VdyFQOrrBTEnyQjFbmE1wg/BKWsgFPi7K24WxeRgpa6i-_8nI36ble6LyvF1p2n5SjRIEHN5-QIBT_Sqsl4l3XiDJlpMLW2DUzlT3mUr5mBeif-GJt2iNGcl2y03sUYatScVBfbSfZ_tjqFih24xlsizhDthxjJsUyjlZKxVgSvxg/6QpGy7MfA6lo3O2yDoEW-XdQKm5Z1WhslTdw19SnNQk",
+    "image": "./assets/4cbc481f.webp",
+    "logo": "./assets/b8713aa7.webp",
     "title": "",
     "subtitle": "",
     "ctaLabel": "Get Tickets",
     "ctaLabelSecondary": "",
     "ctaLink": "",
     "ctaLinkSecondary": "",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/44/44/1754690400000/dccuulHqdBHb-XoP2I31GQ/D-W5o_9JmUK5UfdmrJkvvg-OnGWYSfbgPXMDZxoXvzYH37EsV75_Ofkpzc09Whu2pX1-kg5XPZJnHPs2A3raaAC4PLPTDKyMlxApde1-tQTh93-tnT-3gz-9ERZ2rz9E6osNVd_9mr9tjHSWQYQvbihiI7hbd4z-CLhasTVLTIs/eNHNDQJO3ROS6deQkcej90dS4fVxGRd7kQsDPu7t_-M",
+    "logoMobile": "./assets/4440b248.webp",
     "festivalName": "Boomtown",
     "festivalDates": "6-10th Aug",
     "festivalLocation": "Hampshire, UK"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1754690400000/V5PyJigFZoB3Dn_CeaygqA/TQUWUOXAlMhwYp5L46vMsfpfbqIcYTntXvWGbMB3DutERXpUyauXmM_aho2_Pp14pA4n9xIPAwe1pTipXc3MVAwD7-NmNIHy2ES_swxX-Hsxm8V3QWohVXJvvOHFx4AkcGuCSftJeg9tJyzAuEHcL9ntGOyk9qSYBf6mZlnjklI/6Jhix1wVBr1yMw5BNK6hITIclwiHuYgSoAQfVPgBehU",
+  "favicon": "./assets/54d3e30c.webp",
   "tickets": {
     "title": "Don’t miss what happens next",
     "subtitle": "Phase 2 Citizenship Entry",
@@ -60,7 +60,7 @@
     "target": "2025-08-24T00:00:00.000Z",
     "title": "Ripples Become a Wave In…",
     "labels": {
-      "title": "Hello, short time to go",
+      "title": "Want to learn more about Boomtown?",
       "labels": {
         "days": "Days",
         "hours": "Hours",
@@ -175,7 +175,7 @@
   "seo": {
     "title": "Boomtown: A Music Festival But Not As You Know It",
     "description": "Relive the magic of Boomtown 2025 with your personalized recap video. This wasn’t just a festival — it was your story. Watch, share, and get ready for what’s next.\n",
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754690400000/V8DnPKbcqMoMRkmpg9tMsg/dMlLUKCNdMFYCKIBd2X_e95RudQg6yBfimKeKXnYBTE_GwaypHM_RVeFckpmoeHxrdM5gU0zVohdq6HtXavJImLi9HQqBWMdPkB3hV8AOdnbWMacZmnLLSkV-S0vRRdi9sN0P6A6gE6DYMOfYyeaMw/tiYTTV3MzpjLpYYvgU6iR_XuNVli-h_gWiK9nHBjODM",
+    "image": "./assets/510dc530.webp",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

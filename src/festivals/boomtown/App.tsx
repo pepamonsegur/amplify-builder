@@ -104,9 +104,9 @@ export default function Boomtown() {
     >
       <Layout config={config}>
         <div className="burst-container">
-          <div className="burst-svg burst-top-left"></div>
-          <div className="burst-svg burst-top-right"></div>
-          <div className="burst-svg burst-bottom-right"></div>
+          <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-left" />
+          <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-right" />
+          <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-bottom-right" />
           <div className="top-zigzag"></div>
           <ShareVideo
             playbackId={playbackInfo?.mux_playback_id ?? defaultPlaybackId}
@@ -145,7 +145,6 @@ Here’s how this unforgettable journey unfolded - one moment at a time. "
             {config.tickets && (
               <TicketCarousel
                 {...config.tickets}
-                buttonVariant="secondary"
                 showInfoButton={false}
               />
             )}

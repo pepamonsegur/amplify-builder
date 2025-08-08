@@ -297,7 +297,7 @@
 }
 
 .burst-svg {
-  background-image: url('/boomtown/images/boomtown_lighting.png');
+  background-image: url('./images/boomtown_lighting.png');
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;

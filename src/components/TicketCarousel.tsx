@@ -13,7 +13,7 @@ type TicketCarouselProps = {
 };
 
 
-export default function TicketCarousel({ title, subtitle, tickets, buttonVariant = "secondary", showInfoButton = false }: TicketCarouselProps & { buttonVariant?: 'primary' | 'secondary'; showInfoButton?: boolean }) {
+export default function TicketCarousel({ title, subtitle, tickets, showInfoButton = false }: TicketCarouselProps & { showInfoButton?: boolean }) {
   const defaultTitle = 'Start with a Sunday Pass';
   const defaultTickets: Ticket[] = [
     {

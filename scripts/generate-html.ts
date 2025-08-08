@@ -140,6 +140,8 @@ const fixAssetPaths = () => {
     // This handles paths like "url('./boomtown/images/boomtown_lighting.svg')" -> "url('/images/boomtown_lighting.svg')"
     cssContent = cssContent.replace(new RegExp(`url\\(['"]?\\./${siteName}/images/([^'"]*?)['"]?\\)`, 'g'), 'url(\'/images/$1\')');
     
+
+    
     fs.writeFileSync(cssPath, cssContent);
   });
 

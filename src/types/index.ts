@@ -26,6 +26,7 @@ export type Ticket = {
   oldTitle?: string;
   oldPrice?: string;
   cta?: string;
+  secondaryCta?: string;
   url?: string;
 };
 

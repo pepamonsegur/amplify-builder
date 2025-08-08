@@ -108,7 +108,7 @@ export default function CookieConsentBanner({ privacyPolicyUrl }: { privacyPolic
             aria-label="Back to cookie banner"
             aria-describedby="cookie-settings-title"
           >
-            <Icon name="ChevronLeft" size={24} strokeWidth={2} aria-hidden="true" />
+            <Icon name="X" size={24} strokeWidth={2} aria-hidden="true" />
             <span className="sr-only">Back</span>
           </button>
           <h3 

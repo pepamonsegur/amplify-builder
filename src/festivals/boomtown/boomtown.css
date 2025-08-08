@@ -379,4 +379,31 @@
   display: none;
 }
 
+.boomtown-ticket-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-family: 'Barlow', sans-serif;
+  text-align: center;
 }
+
+.boomtown-ticket-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.boomtown-ticket-label {
+  text-decoration: line-through;
+  color: #4a4a4a; /* or a lighter neutral */
+  opacity: 0.6;
+}
+
+.boomtown-ticket-status-soldout {
+  color: #EF5C23; /* Boomtown orange */
+  font-weight: 600;
+}
+
+}
+

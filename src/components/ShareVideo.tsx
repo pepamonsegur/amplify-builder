@@ -319,7 +319,7 @@ export const ShareVideo = ({
 
   const Badge = () => (
     <div className="share-video-container-badge">
-      Hello Citizen
+      Boomtown Unboxed
     </div>
   );
 
@@ -447,7 +447,7 @@ export const ShareVideo = ({
               <h1 className='bottom-sheet-title-box-title'>Your Boomtown story is ready to ripple across the world!</h1> 
              </div>
              <p className='bottom-sheet-download-box-text'>
-              Tag <span>@boomtownfair</span> and use <span>#Boomtown2025 #Unbox</span> so we can find you —the most epic shares might just ripple back your way…
+             Tag us and use <span>#BoomtownUnboxed  #Boomtown #BangGoesNormal</span> so we can follow your story.
               </p>
             <div className='bottom-sheet-download-box'>
               <Button 
@@ -457,7 +457,7 @@ export const ShareVideo = ({
                 data-event-action="Click"
                 data-event-label="Share Video Bottom Sheet CTA"
               >
-                Go for it!
+               SHARE
               </Button>
               <div className='spacer-md'></div>
             </div>

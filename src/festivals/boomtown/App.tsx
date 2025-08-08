@@ -1,7 +1,6 @@
 import Accordion from "@/components/Accordion";
 import Countdown from "@/components/Countdown";
 import FloatingCTA from "@/components/FloatingCTA";
-import { FloatingPill } from "@/components/FloatingPill";
 import "@/components/Footer.css";
 import { Layout } from "@/components/Layout";
 import { LegalLinks } from "@/components/Legal";
@@ -114,9 +113,9 @@ export default function Boomtown() {
             day={`Thank you${
               playbackInfo?.user_name ? `, ${playbackInfo.user_name}!` : "!"
             }`}
-            title="Boomtown: The Festival Experience Reimagined"
-            subtitle="A massive thank-you for turning Boomtown into pure magic.
-Here's how this unforgettable journey unfolded - one moment at a time."
+            title="Boomtown: A Music Festival But Not As You Know It."
+            subtitle="A massive thank‑you for turning Boomtown into pure magic.
+Here’s how this unforgettable journey unfolded - one moment at a time. "
             share={{
               url: playbackInfo
                 ? `https://stream.mux.com/${playbackInfo.mux_playback_id}`
@@ -137,12 +136,11 @@ Here's how this unforgettable journey unfolded - one moment at a time."
           <div className="burst-svg burst-top-left"></div>
           <div className="spacer-xxl" />
           <div className="container" data-event-label="Tickets" id="tickets">
-            <FloatingPill
-              festivalDates={config.hero?.festivalDates}
-              festivalLocation={config.hero?.festivalLocation}
-              favicon={config.favicon}
-              position="static"
-            />
+            <div className="boomtown-ticket-status">
+              <img src={config.favicon} alt="Boomtown Logo" className="boomtown-ticket-icon" />
+              <span className="boomtown-ticket-label">Early Bird</span>
+              <span className="boomtown-ticket-status-soldout">SOLD OUT</span>
+            </div>
             <div className="spacer-xxl" />
             {config.tickets && (
               <TicketCarousel

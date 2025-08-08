@@ -374,6 +374,7 @@ export const ShareVideo = ({
             data-event-label="Share Video Dropdown"
           >
             <Icon name="Share" />
+            <BottomSheet />
           </Button>
           {/* Hidden element to prevent :only-child rule */}
           <div style={{ display: 'none' }}></div>
@@ -397,7 +398,6 @@ export const ShareVideo = ({
               </svg>
             </div>
           </div>
-          <BottomSheet />
         </div>
         <Button 
           variant="secondary" 

@@ -48,15 +48,6 @@ export function Layout({ children, config }: LayoutProps) {
           role="application"
           aria-label={`${config.festivalName || 'Festival'} Application`}
         >
-          {/* Skip to main content link for screen readers */}
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
-          
-          {/* Skip to navigation link */}
-          <a href="#main-navigation" className="skip-link">
-            Skip to navigation
-          </a>
 
           {/* Main content wrapper with proper landmark */}
           <main 

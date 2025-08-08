@@ -155,10 +155,12 @@ Here’s how this unforgettable journey unfolded - one moment at a time. "
 
         <div className="color-background">
           <div className="top-zigzag"></div>
-          <div className="burst-svg burst-top-right"></div>
-          <div className="burst-svg burst-top-left"></div>
+          <div className="burst-container">
+             <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-right" />
+          </div>
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />
+
           {config.tiktok && (
             <div className="container" data-event-label="TikTok" id="tiktok">
               <TikTokCarousel

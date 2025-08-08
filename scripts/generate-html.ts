@@ -151,6 +151,8 @@ const fixAssetPaths = () => {
     // Convert festival-specific image paths to generic paths
     // This handles paths like "./boomtown/images/boomtown_video_bg.png" -> "./images/boomtown_video_bg.png"
     jsContent = jsContent.replace(new RegExp(`\\./${siteName}/images/`, 'g'), './images/');
+    // Also handle absolute festival image paths used directly in markup strings
+    jsContent = jsContent.replace(new RegExp(`/${siteName}/images/`, 'g'), './images/');
     
     fs.writeFileSync(jsPath, jsContent);
   });

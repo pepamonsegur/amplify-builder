@@ -319,7 +319,7 @@ export const ShareVideo = ({
 
   const Badge = () => (
     <div className="share-video-container-badge">
-      Boomtown Unboxed
+      Your Unboxed
     </div>
   );
 
@@ -469,12 +469,21 @@ export const ShareVideo = ({
 
   const HeroContent = () => (
     <>
+      {/* Mobile: share actions ABOVE the logo */}
+      <div className="show-mobile">
+        <ShareActions />
+      </div>
+
       <BoomtownLogo />
       <p className="hero-day">{day}</p>
       <h1 className="hero-title">{title}</h1>
-      <ShareActions />
-      <div className="spacer-xxl"></div>
+      <div className="spacer-md"></div>
       <p className="hero-subtitle">{subtitle}</p>
+
+      {/* Desktop: share actions BELOW the subtitle */}
+      <div className="show-desktop">
+        <ShareActions />
+      </div>
     </>
   );
 

@@ -99,7 +99,7 @@
 }
 
 /* Mobile styles */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .floatingPill {
     padding-top: 0;
     position: relative;

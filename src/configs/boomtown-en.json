@@ -4,8 +4,8 @@
     "logo": "./assets/b8713aa7.webp",
     "title": "",
     "subtitle": "",
-    "ctaLabel": "Get Tickets",
-    "ctaLabelSecondary": "",
+    "ctaLabel": "Share",
+    "ctaLabelSecondary": "Tickets 2026",
     "ctaLink": "",
     "ctaLinkSecondary": "",
     "logoMobile": "./assets/4440b248.webp",
@@ -58,7 +58,7 @@
   },
   "countdown": {
     "target": "2025-08-24T00:00:00.000Z",
-    "title": "Ripples Become a Wave In…",
+    "title": "Want to learn more about Boomtown?",
     "labels": {
       "title": "Want to learn more about Boomtown?",
       "labels": {

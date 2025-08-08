@@ -94,7 +94,7 @@
 }
 
 /* Stack buttons on small screens */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .cookie-actions {
     flex-direction: column;
   }

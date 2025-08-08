@@ -90,16 +90,26 @@ mux-player::part(video) {
   }
 }
 
+/* Visibility helpers for responsive placement of ShareActions */
+.show-mobile { display: block; }
+.show-desktop { display: none; }
+
+@media (min-width: 768px) {
+  .show-mobile { display: none; }
+  .show-desktop { display: block; }
+}
+
 .boomtown-logo {
-  height: 200px;
-  width: 260px;
-  overflow: hidden;
-  position: relative;
-  margin: 0 auto var(--space-lg);
+  display: none;
 }
 
 @media (min-width: 768px) {
   .boomtown-logo {
+    height: 200px;
+    width: 260px;
+    overflow: hidden;
+    display: block;
+    position: relative;
     margin: 0;
   }
 }
@@ -126,30 +136,25 @@ mux-player::part(video) {
   font-family: var(--font-family-heading);
   color: var(--color-content-60);
   margin-bottom: var(--space-md);
-  text-align: center;
+  margin-top: var(--space-xl);
+  text-align: left;
 }
 
 @media (min-width: 768px) {
   .hero-day {
-    text-align: left;
+
     margin-top: var(--space-lg);
   }
 }
 
 .hero-title {
-  font-size: var(--font-h3);
+  font-size: var(--font-h2);
   font-weight: var(--font-weight-heading);
   font-family: var(--font-family-heading);
   color: var(--color-content);
   line-height: var(--leading-normal);
   margin-bottom: var(--space-md);
-  text-align: center;
-}
-
-@media (min-width: 768px) {
-  .hero-title {
-    text-align: left;
-  }
+  text-align: left;
 }
 
 .hero-subtitle {
@@ -158,13 +163,7 @@ mux-player::part(video) {
   color: var(--color-content-80);
   line-height: var(--leading-loose);
   margin-bottom: var(--space-lg);
-  text-align: center;
-}
-
-@media (min-width: 768px) {
-  .hero-subtitle {
-    text-align: left;
-  }
+  text-align: left;
 }
 
 /* ===== VIDEO CONTAINER ===== */

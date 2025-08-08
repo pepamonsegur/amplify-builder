@@ -160,7 +160,7 @@
 
   --highlight-title-display: block;
   --var-title-text-align: center;
-  --var-mobile-title-text-align: center;
+  --var-mobile-title-text-align: left;
 
   --floating-pill-background: transparent;
   --floating-pill-shadow: none;
@@ -368,11 +368,18 @@
 }
 
 .burst-bottom-right {
-  bottom: -50px;
+  bottom: 100px;
   right: -350px;
   transform: rotate(180deg);
   height: 400px;
   width: 600px;
+}
+
+@media (min-width: 768px) {
+  .burst-bottom-right {
+    bottom: -50px;
+    right: -350px;
+  }
 }
 
 .countdown {
@@ -382,11 +389,17 @@
 .boomtown-ticket-status {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: left;
   gap: 0.5rem;
   font-size: 1rem;
   font-family: 'Barlow', sans-serif;
   text-align: center;
+}
+
+@media (min-width: 768px) {
+  .boomtown-ticket-status {
+    justify-content: center;
+  }
 }
 
 .boomtown-ticket-icon {
@@ -403,6 +416,36 @@
 .boomtown-ticket-status-soldout {
   color: #EF5C23; /* Boomtown orange */
   font-weight: 600;
+}
+
+.floating-cta-container {
+  background-color: #F4EAD9;
+}
+
+.floating-cta-container::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background-color: var(--color-foreground, #F4EAD9); /* o el color que necesites */
+
+  clip-path: polygon(
+    0% 20%, 2.5% 0%, 5% 20%, 7.5% 0%, 10% 20%,
+    12.5% 0%, 15% 20%, 17.5% 0%, 20% 20%,
+    22.5% 0%, 25% 20%, 27.5% 0%, 30% 20%,
+    32.5% 0%, 35% 20%, 37.5% 0%, 40% 20%,
+    42.5% 0%, 45% 20%, 47.5% 0%, 50% 20%,
+    52.5% 0%, 55% 20%, 57.5% 0%, 60% 20%,
+    62.5% 0%, 65% 20%, 67.5% 0%, 70% 20%,
+    72.5% 0%, 75% 20%, 77.5% 0%, 80% 20%,
+    82.5% 0%, 85% 20%, 87.5% 0%, 90% 20%,
+    92.5% 0%, 95% 20%, 97.5% 0%, 100% 20%,
+    100% 100%, 0% 100%
+  );
+
+  z-index: -1; /* Para que quede detrás del contenido del CTA si es necesario */
 }
 
 }

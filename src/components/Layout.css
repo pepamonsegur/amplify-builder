@@ -87,11 +87,11 @@ section {
 /* ===== RESPONSIVE ACCESSIBILITY ===== */
 @media (max-width: 768px) {
   .container {
-    padding: 0 var(--space-sm);
+    padding: 0 var(--space-lg);
   }
   
   .container-padding {
-    padding: 0 var(--space-sm);
+    padding: 0 var(--space-lg);
   }
 }
 

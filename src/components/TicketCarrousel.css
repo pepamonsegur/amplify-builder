@@ -7,7 +7,6 @@
   font-weight: var(--font-weight-heading);
   line-height: var(--leading-loose);
   text-transform: uppercase;
-  text-align: var(--var-title-text-align);
   margin-bottom: var(--space-sm);
   text-align: var(--var-title-text-align);
   /* SAFE: Ensure proper contrast and readability */
@@ -23,6 +22,14 @@
   text-align: var(--var-title-text-align);
   /* SAFE: Ensure proper contrast and readability */
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile-specific title alignment using --var-mobile-title-text-align */
+@media (max-width: 768px) {
+  .TicketCarrousel-textBoxTitle,
+  .TicketCarrousel-textBoxSubtitle {
+    text-align: var(--var-mobile-title-text-align);
+  }
 }
 
 .ticket-carousel {

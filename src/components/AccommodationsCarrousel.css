@@ -30,9 +30,9 @@
   flex-wrap: wrap;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .accommodation-carousel h2 {
-    text-align: left;
+    text-align: var(--var-mobile-title-text-align);
   }
 }
 

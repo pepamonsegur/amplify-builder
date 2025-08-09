@@ -298,6 +298,18 @@ export const ShareVideo = ({
     </div>
   );
 
+  const closeBottomSheet = (sourceEl?: HTMLElement) => {
+    try {
+      const container = sourceEl?.closest?.('.share-dropdown-container')
+        || document.querySelector('.share-dropdown-container');
+      const triggerButton = (container?.querySelector('button') as HTMLButtonElement | null);
+      triggerButton?.blur();
+      (document.activeElement as HTMLElement | null)?.blur?.();
+    } catch (e) {
+      console.warn('Failed to close bottom sheet', e);
+    }
+  };
+
   const VideoPlayer = () => (
     <div className="share-wrap">
       <div className="share-box" ref={playerRef}>
@@ -341,68 +353,80 @@ export const ShareVideo = ({
   );
 
   const ShareActions = () => (
-    <div className="share-actions-container">
+    <div className="share-actions-container" id="share">
       <div className="share-actions-inner-buttons">
-        <div className="share-dropdown-container">
-          <Button 
-            variant="primary" 
-            size="small" 
-            tabIndex={0}
-            data-event-category="Share"
-            data-event-action="Click"
-            data-event-label="Share Video Dropdown"
-          >
-            <Icon name="Share" />
-            <BottomSheet />
-          </Button>
-          <div style={{ display: 'none' }}></div>
-          <div className="share-dropdown">
-            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('facebook')}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+        <div className="share-action">
+          <div className="share-dropdown-container">
+            <Button 
+              variant="primary" 
+              size="small" 
+              tabIndex={0}
+              data-event-category="Share"
+              data-event-action="Click"
+              data-event-label="Share Video Dropdown"
+            >
+              <Icon name="Share" />
+              <BottomSheet />
+            </Button>
+            <div style={{ display: 'none' }}></div>
+            <div className="share-dropdown">
+              <div className="share-dropdown-item" onClick={() => handleUnifiedShare('facebook')}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+                    strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </div>
+              <div className="share-dropdown-item" onClick={() => handleUnifiedShare('x')}>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-label="X (formerly Twitter)" role="img">
+                  <path fill="currentColor" d="M18.15 2H21.5l-7.02 8.01L22 22h-5.4l-4.38-6.5L7.7 22H2.5l7.8-8.84L2 2h5.4l4.07 6.07L18.15 2z"/>
+                </svg>
+              </div>
+              <div className="share-dropdown-item" onClick={() => handleUnifiedShare('whatsapp')}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
                   strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-              </svg>
-            </div>
-            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('x')}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7a1 1 0 1 0-1.41 1.42L10.59 12l-4.89 4.88a1 1 0 0 0 1.41 1.42L12 13.41l4.88 4.89a1 1 0 0 0 1.42-1.41L13.41 12l4.89-4.88a1 1 0 0 0 0-1.41z"/>
-              </svg>
-            </div>
-            <div className="share-dropdown-item" onClick={() => handleUnifiedShare('whatsapp')}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
-                strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-                <path d="M21 11.5a9.5 9.5 0 1 0-17.6 5.7L3 21l3.9-1a9.5 9.5 0 0 0 14.1-8.5z" />
-                <path d="M16.5 15.5c-.3-.2-1.7-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a7.5 7.5 0 0 1-2.2-2 8.7 8.7 0 0 1-1.2-2c-.1-.3 0-.4.1-.6.1-.1.2-.3.4-.5s.2-.4.3-.6c.1-.2 0-.4-.1-.6l-1-2.4c-.1-.3-.3-.3-.6-.3h-.8c-.3 0-.7.1-1 .4s-.8.9-.8 2.1.9 2.5 1.1 2.7c.1.2 1.9 3 4.5 4.1.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5 0 1.5-.6 1.7-1.1s.2-1 0-1.1z" />
-              </svg>
+                  <path d="M21 11.5a9.5 9.5 0 1 0-17.6 5.7L3 21l3.9-1a9.5 9.5 0 0 0 14.1-8.5z" />
+                  <path d="M16.5 15.5c-.3-.2-1.7-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a7.5 7.5 0 0 1-2.2-2 8.7 8.7 0 0 1-1.2-2c-.1-.3 0-.4.1-.6.1-.1.2-.3.4-.5s.2-.4.3-.6c.1-.2 0-.4-.1-.6l-1-2.4c-.1-.3-.3-.3-.6-.3h-.8c-.3 0-.7.1-1 .4s-.8.9-.8 2.1.9 2.5 1.1 2.7c.1.2 1.9 3 4.5 4.1.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5 0 1.5-.6 1.7-1.1s.2-1 0-1.1z" />
+                </svg>
+              </div>
             </div>
           </div>
+          <div className="action-label">SHARE</div>
         </div>
-        <Button 
-          variant="secondary" 
-          size="small" 
-          onClick={handleDownload} 
-          id="cta-share-download"
-          data-event-category="Video"
-          data-event-action="Click"
-          data-event-label="Download Video Button"
-        >
-          <Icon name="Download" />
-        </Button>
-        <Button
-          variant="secondary"
-          size="small"
-          onClick={copyToClipboard}
-          id="cta-share-clipboard"
-          data-event-category="Share"
-          data-event-action="Click"
-          data-event-label="Copy Video Link Button"
-        >
-          {copySuccess ? (
-            <Icon name="Check" />
-          ) : (
-            <Icon name="Copy" />
-          )}
-        </Button>  
+        <div className='spacer-md'></div>
+
+        <div className="share-action">
+          <Button 
+            variant="secondary" 
+            size="small" 
+            onClick={handleDownload} 
+            id="cta-share-download"
+            data-event-category="Video"
+            data-event-action="Click"
+            data-event-label="Download Video Button"
+          >
+            <Icon name="Download" />
+          </Button>
+          <div className="action-label">DOWNLOAD</div>
+        </div>
+
+        <div className="share-action">
+          <Button
+            variant="secondary"
+            size="small"
+            onClick={copyToClipboard}
+            id="cta-share-clipboard"
+            data-event-category="Share"
+            data-event-action="Click"
+            data-event-label="Copy Video Link Button"
+          >
+            {copySuccess ? (
+              <Icon name="Check" />
+            ) : (
+              <Icon name="Copy" />
+            )}
+          </Button>
+          <div className="action-label">COPY</div>
+        </div>  
       </div>
     </div>
   );
@@ -414,7 +438,18 @@ export const ShareVideo = ({
         <div className="bottom-sheet-content">
           <div className="bottom-sheet-header">
             <h3>Unbox</h3>
-            <div className='bottom-sheet-close'>
+            <div
+              className='bottom-sheet-close'
+              role="button"
+              tabIndex={0}
+              onClick={(e) => closeBottomSheet(e.currentTarget as HTMLElement)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ') {
+                  e.preventDefault();
+                  closeBottomSheet(e.currentTarget as HTMLElement);
+                }
+              }}
+            >
               <Icon name='X' />
             </div>
           </div>
@@ -436,7 +471,7 @@ export const ShareVideo = ({
               >
                SHARE
               </Button>
-              <div className='spacer-md'></div>
+              <div className='spacer-xxl'></div>
               <div className='spacer-lg'></div>
             </div>
           </div>

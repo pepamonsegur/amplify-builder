@@ -21,7 +21,7 @@ mux-player::part(video) {
   min-height: 100vh;
   max-width: 1200px;
   margin: 0 auto;
-  gap: var(--space-lg);
+  gap: var(--space-xl);
 }
 
 @media (min-width: 768px) {
@@ -50,15 +50,15 @@ mux-player::part(video) {
   background-color: #4CAF50; /* Green color */
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-md);
-  font-size: var(--font-body-sm);
+  font-size: var(--font-h4);
   font-weight: var(--font-weight-accent);
   text-transform: uppercase;
   color: white;
   position: absolute;
-  top: -20px;
+  top: -25px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 100;
+  z-index: 3; /* below bottom sheet (max), above video */
   box-shadow: var(--shadow-sm);
   letter-spacing: 0.5px;
   white-space: nowrap;
@@ -184,7 +184,7 @@ mux-player::part(video) {
 .share-box mux-player {
   width: 100%;
   height: auto;
-  z-index: 1;
+  z-index: 1; /* background video */
   overflow: hidden;
   position: relative; /* ensure overlay stacks above in Safari */
   -webkit-transform: translateZ(0);
@@ -208,7 +208,7 @@ mux-player::part(video) {
   pointer-events: auto;
   box-shadow: var(--shadow-lg);
   color: var(--color-action);
-  z-index: 5; /* above mux-player within isolated context */
+  z-index: 2; /* above video, below badge */
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
   will-change: transform;
@@ -342,6 +342,24 @@ mux-player::part(video) {
   justify-content: center;
 }
 
+.share-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.action-label {
+  font-size: var(--font-caption);
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-body);
+  color: var(--color-content-60);
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
 /* ===== BOTTOM SHEET ===== */
 .bottom-sheet-overlay {
   position: fixed;
@@ -350,7 +368,7 @@ mux-player::part(video) {
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0);
-  z-index: 99;
+  z-index: 2147483647 !important; /* topmost across contexts */
   display: flex;
   align-items: flex-end;
   opacity: 0;
@@ -383,6 +401,12 @@ mux-player::part(video) {
   /* Add class to body when bottom sheet is active */
   .share-dropdown-container:focus-within {
     --bottom-sheet-active: true;
+  }
+
+  /* Allow close button to hide sheet by removing focus */
+  .bottom-sheet-close:focus,
+  .bottom-sheet-close:active {
+    outline: none;
   }
 }
 
@@ -519,9 +543,9 @@ mux-player::part(video) {
 /* Additional mobile Safari specific fixes */
 @supports (-webkit-touch-callout: none) {
   /* Safari-only: force overlay above video compositor */
-  .overlay {
-    z-index: 9999 !important;
-  }
+  .overlay { z-index: 2 !important; }
+  .share-video-container-badge { z-index: 3 !important; }
+  .bottom-sheet-overlay { z-index: 10000 !important; }
   .share-box {
     isolation: isolate;
     contain: paint;

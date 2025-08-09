@@ -141,7 +141,7 @@ Here’s how this unforgettable journey unfolded - one moment at a time. "
               <span className="boomtown-ticket-label">Early Bird</span>
               <span className="boomtown-ticket-status-soldout">SOLD OUT</span>
             </div>
-            <div className="spacer-xxl" />
+            <div className="spacer-md" />
             {config.tickets && (
               <TicketCarousel
                 {...config.tickets}

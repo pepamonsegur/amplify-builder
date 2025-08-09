@@ -60,6 +60,9 @@ export default function SliderWrapper<T>({
           observer={true}
           observeParents={true}
           centerInsufficientSlides={true}
+          allowTouchMove={true}
+          touchStartPreventDefault={false}
+          touchMoveStopPropagation={false}
           onSwiper={(swiper) => {
             if (swiperRef) {
               swiperRef.current = swiper;

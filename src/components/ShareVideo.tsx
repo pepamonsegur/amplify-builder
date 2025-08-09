@@ -353,7 +353,7 @@ export const ShareVideo = ({
   );
 
   const ShareActions = () => (
-    <div className="share-actions-container" id="share">
+    <div className="share-actions-container">
       <div className="share-actions-inner-buttons">
         <div className="share-action">
           <div className="share-dropdown-container">

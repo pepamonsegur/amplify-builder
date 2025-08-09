@@ -104,7 +104,7 @@ export default function Boomtown() {
     >
       <Layout config={config}>
         <div className="burst-container">
-          <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-left" />
+          <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-left" id="share"/>
           <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-right" />
           <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-bottom-right" />
           <div className="top-zigzag"></div>

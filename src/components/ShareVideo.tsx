@@ -392,7 +392,6 @@ export const ShareVideo = ({
           </div>
           <div className="action-label">SHARE</div>
         </div>
-        <div className='spacer-md'></div>
 
         <div className="share-action">
           <Button 

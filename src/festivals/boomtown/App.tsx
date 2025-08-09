@@ -237,8 +237,8 @@ Here’s how this unforgettable journey unfolded - one moment at a time. "
           <div className="footer-zigzag-container">
             <div className="bottom-zigzag-footer"></div>
           </div>
-
-          <FloatingCTA
+        </div>
+        <FloatingCTA
             ctaLabel={config.hero?.ctaLabel}
             ctaLabelSecondary={config.hero?.ctaLabelSecondary}
             ctaLink={config.hero?.ctaLink}
@@ -250,7 +250,6 @@ Here’s how this unforgettable journey unfolded - one moment at a time. "
               )
             }
           />
-        </div>
       </Layout>
     </div>
   );

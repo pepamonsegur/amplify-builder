@@ -119,6 +119,7 @@ export default function SliderWrapper<T>({
           <button
             ref={prevRef}
             className="navButton swiper-button-prev"
+            aria-label="Previous slide"
             data-event-category="Engagement"
             data-event-action="Click"
             data-event-label="Slider Previous"
@@ -128,6 +129,7 @@ export default function SliderWrapper<T>({
           <button
             ref={nextRef}
             className="navButton swiper-button-next"
+            aria-label="Next slide"
             data-event-category="Engagement"
             data-event-action="Click"
             data-event-label="Slider Next"

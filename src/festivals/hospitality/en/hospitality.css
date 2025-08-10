@@ -143,6 +143,16 @@
     --swiper-pagination-bullet-size: 8px;
     --swiper-pagination-bullet-horizontal-gap: 6px;
 
+    /* 🎯 Swiper Button States */
+    --swiper-button-default-color: var(--color-content-80);
+    --swiper-button-hover-color: var(--color-action);
+    --swiper-button-hover-bg: var(--color-content-20);
+    --swiper-button-active-color: var(--color-action-80);
+    --swiper-button-active-bg: var(--color-content-5);
+    --swiper-button-disabled-color: var(--color-content-40);
+    --swiper-button-disabled-bg: var(--color-content-10);
+    --swiper-button-focus-outline: var(--color-action);
+
     /* 🎨 Gradient Options */
     --gradient-overlay-color: #FBFAED;
     --gradient-highlight-color: linear-gradient(180deg, rgba(249, 249, 249, 0) 0%, #45717058 20%);

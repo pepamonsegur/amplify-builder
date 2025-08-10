@@ -99,8 +99,14 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
   useEffect(() => {
     const processMarkdown = () => {
       const rendered = allFaqs.map((faq) => {
-        // Process markdown directly
-        const raw = marked(faq.answer || '') as string;
+        // Simple approach: wrap text between underscores with <i> tags
+        let processedText = faq.answer || '';
+        
+        // Replace _text_ with <i>text</i>
+        processedText = processedText.replace(/_([^_]+)_/g, '<i>$1</i>');
+        
+        // Process markdown for other formatting (links, etc.)
+        const raw = marked(processedText) as string;
         const final = addTargetBlankToLinks(raw);
         return final;
       });

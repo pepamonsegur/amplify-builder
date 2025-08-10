@@ -84,10 +84,16 @@ export default function Boomtown() {
           <div className="container">
             <div className="spacer-xxl" />
             <div className="spacer-xxl" />
-            <div style={{ textAlign: "center", padding: "2rem" }}>
+
+            <div className="bt-loader" role="status" aria-live="polite" aria-busy="true">
+              <img src={`${import.meta.env.PROD ? '.' : ''}/boomtown/images/boomtown_logo_eye.png`} 
+                  alt="Boomtown" 
+                className="bt-loader-image" 
+              />
               <h2>Loading your personalized experience...</h2>
               <p>Please wait while we prepare your content.</p>
             </div>
+
             <div className="spacer-xxl" />
             <div className="spacer-xxl" />
           </div>

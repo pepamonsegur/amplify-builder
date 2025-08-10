@@ -462,5 +462,54 @@
   z-index: -1; /* Para que quede detrás del contenido del CTA si es necesario */
 }
 
+/* Boomtown Loader */
+.bt-loader {
+  display: grid;
+  place-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 2rem 1rem;
 }
 
+.bt-loader h2 {
+  margin: var(--spacing-md) 0 0;
+  font-size: var(--font-size-xl);
+  color: var(--color-content);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-heading);
+}
+
+.bt-loader p {
+  margin: var(--spacing-sm) 0 0;
+  color: var(--color-content-80);
+  font-size: var(--font-size-md);
+  opacity: 0.9;
+  font-family: var(--font-family-body);
+}
+
+
+
+}
+
+.bt-loader-image {
+  animation: eye-breathe-sway 1s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes eye-breathe-sway {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(3deg) scale(1.02);
+  }
+  50% {
+    transform: rotate(0deg) scale(1.04);
+  }
+  75% {
+    transform: rotate(-3deg) scale(1.02);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}

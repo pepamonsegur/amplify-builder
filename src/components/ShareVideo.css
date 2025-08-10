@@ -31,7 +31,7 @@ mux-player::part(video) {
 }
 
 .share-video-container {
-  width: 80%;
+  width: 70%;
   max-width: 400px;
   margin: 0 auto;
   margin-top: var(--space-xxl);

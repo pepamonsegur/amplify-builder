@@ -1,17 +1,3 @@
-/* Ensure Swiper can receive touch events */
-.swiper {
-  touch-action: pan-y;
-  user-select: none;
-}
-
-.swiper-wrapper {
-  touch-action: pan-y;
-}
-
-.swiper-slide {
-  touch-action: pan-y;
-}
-
 /* Nav container */
 .navWrapper {
   position: relative;

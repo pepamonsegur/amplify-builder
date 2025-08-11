@@ -1,19 +1,19 @@
 {
   "hero": {
-    "image": "./assets/4cbc481f.webp",
-    "logo": "./assets/b8713aa7.webp",
+    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/XnyLeZ6khzyliuNW9ofL-g/9wrP7OTuxnqMDLVEyFsnCjWJwTLz0lnUSQpn1l1Ho8pHrOjRJZj5TcJ2_iDrK57soLlZjHS8qVQCwki0bD5xGdr62Lh9IYIlpcu_nkf1g9aysGlXSxmk6eeISKVrzVlNe2Nx4CnRmkkfIDbaMBQ6OA/Qo0yrnOm6trbYQwsTvzNYa_JTgm5fDtxuWxL6jEEmrA",
+    "logo": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/3bwgp443zsNIHz0efPFJKg/gbv534FebMXsWvke2dmykDhm88GDtliHU6c3zrc4hKRYiPqtKh5clTLw2tD4maq3_QmgpP6N6RQWn_jwzYYydxsAWCe2aRb_xO1hiu5856e8TXvctB9EistxSGeKdOsXGioMDy-Kl8tWzOsZ_No3vw/RnO1jjNXIApjobC9fLoLoyo-i0NdUL01JKwRU43rlZk",
     "title": "",
     "subtitle": "",
     "ctaLabel": "Share",
     "ctaLabelSecondary": "Tickets 2026",
     "ctaLink": "#share",
     "ctaLinkSecondary": "#tickets",
-    "logoMobile": "./assets/4440b248.webp",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/u_3XMS-jNNtgKZFfkRGBng/Hq6WhcnN9ktMuDG4rn9LqKnnAl9TjUgutZWwtzGJYLXIo83VYqH2-RikXX_2wcLeQ3STm4Sqn9jSfddaHwly_T6yVcY8gcsoBbeRKyo-U-umK13s6oZjz91rGey8orJeFJQRKbYQwLwPv8w1Kxlcs3dX26A0gLjQsxoEm-JsUJk/IDAvZUQ8NX8Fn-qf862RGDdaK4Cpl5TRKwT9zkzZqwI",
     "festivalName": "Boomtown",
     "festivalDates": "6-10th Aug",
     "festivalLocation": "Hampshire, UK"
   },
-  "favicon": "./assets/54d3e30c.webp",
+  "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/LIqR6YrL1j8CTfNS8tqA-g/kczoTL3BwfDCo3phSkFbH0ITJf9TxEwoLuTkjL0GUcxL1-uaX4uDHAsAJYQsZzWd6FfDcA8pKktTsNdrwOi3RoLPFfbDC-3rvPLZIK59T7zXw8AFZKdzJBGB4IeSC_F2UdkE2qphmsQyUyfK6gbGLv4jDIsDEh6gLfiHYnKGdQ0/dxPvmaoTBZekxr0bahJnwsoF9cmtiuD37PUIRnHwZ_w",
   "tickets": {
     "title": "Don’t miss what happens next",
     "subtitle": "Phase 2 Citizenship Entry",
@@ -175,7 +175,7 @@
   "seo": {
     "title": "Boomtown: A Music Festival But Not As You Know It",
     "description": "Relive the magic of Boomtown 2025 with your personalized recap video. This wasn’t just a festival — it was your story. Watch, share, and get ready for what’s next.\n",
-    "image": "./assets/510dc530.webp",
+    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/IfPaFUGR6x76LTCo2yrEQQ/G2X58uEUDut5qmZCSeGG0H9HCB7wFsIR68HCTgt96T2qt24ow3oV0_VpZ8r6B_0b0nbaj6jVv4sJ22jKh6X3xkxRVyD8JR_hJmYYMEl9SQ-WR-vs1fq47fNfTirCebBIOPx0KyCC6zK9IAyMG0tyXQ/_uJVzHDwEm1JqVtVkgHJgpVPzzZL-TpTpXftXm1DX78",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

@@ -21,13 +21,10 @@ interface PlaybackInfo {
   mux_playback_id: string;
 }
 
-const config = adjustImagePathsInConfig(
-  configJson
-) as unknown as FestivalConfig;
+const config = adjustImagePathsInConfig(configJson) as unknown as FestivalConfig;
 const festival = "boomtown";
 
-// TODO: replace this with the actual generic video playback ID
-const defaultPlaybackId = "JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU";
+const defaultPlaybackId = "ydQoNtchYq00r81yngtVvXZr2FmwexCTOAkBK6Kue802E";
 
 export default function Boomtown() {
   const [searchParams] = useSearchParams();
@@ -42,9 +39,7 @@ export default function Boomtown() {
       try {
         const response = await fetch(
           `https://api-${
-            window.location.hostname === "boomtown-unboxed.amplify.one"
-              ? "prod"
-              : "dev"
+            window.location.hostname === "boomtown-unboxed.amplify.one" ? "prod" : "dev"
           }.bang.amplify.one/bang/playback`,
           {
             method: "POST",
@@ -75,20 +70,17 @@ export default function Boomtown() {
 
   if (isLoading) {
     return (
-      <div
-        className={`festival-theme-template ${festival}`}
-        data-festival={festival}
-        id="app-layout"
-      >
+      <div className={`festival-theme-template ${festival}`} data-festival={festival} id="app-layout">
         <Layout config={config}>
           <div className="container">
             <div className="spacer-xxl" />
             <div className="spacer-xxl" />
 
             <div className="bt-loader" role="status" aria-live="polite" aria-busy="true">
-              <img src={`${import.meta.env.PROD ? '.' : ''}/boomtown/images/boomtown_logo_eye.png`} 
-                  alt="Boomtown" 
-                className="bt-loader-image" 
+              <img
+                src={`${import.meta.env.PROD ? "." : ""}/boomtown/images/boomtown_logo_eye.png`}
+                alt="Boomtown"
+                className="bt-loader-image"
               />
               <h2>Loading your personalized experience...</h2>
               <p>Please wait while we prepare your content.</p>
@@ -103,22 +95,16 @@ export default function Boomtown() {
   }
 
   return (
-    <div
-      className={`festival-theme-template ${festival}`}
-      data-festival={festival}
-      id="app-layout"
-    >
+    <div className={`festival-theme-template ${festival}`} data-festival={festival} id="app-layout">
       <Layout config={config}>
         <div className="burst-container">
-          <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-left" id="share"/>
+          <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-left" id="share" />
           <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-right" />
           <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-bottom-right" />
           <div className="top-zigzag"></div>
           <ShareVideo
             playbackId={playbackInfo?.mux_playback_id ?? defaultPlaybackId}
-            day={`Thank you${
-              playbackInfo?.user_name ? `, ${playbackInfo.user_name}!` : "!"
-            }`}
+            day={`Thank you${playbackInfo?.user_name ? `, ${playbackInfo.user_name}!` : "!"}`}
             title="Boomtown: A Music Festival But Not As You Know It."
             subtitle="A massive thank‑you for turning Boomtown into pure magic.
 Here’s how this unforgettable journey unfolded - one moment at a time. "
@@ -148,12 +134,7 @@ Here’s how this unforgettable journey unfolded - one moment at a time. "
               <span className="boomtown-ticket-status-soldout">SOLD OUT</span>
             </div>
             <div className="spacer-md" />
-            {config.tickets && (
-              <TicketCarousel
-                {...config.tickets}
-                showInfoButton={false}
-              />
-            )}
+            {config.tickets && <TicketCarousel {...config.tickets} showInfoButton={false} />}
           </div>
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />
@@ -162,7 +143,7 @@ Here’s how this unforgettable journey unfolded - one moment at a time. "
         <div className="color-background">
           <div className="top-zigzag"></div>
           <div className="burst-container">
-             <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-right" />
+            <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-right" />
           </div>
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />
@@ -227,9 +208,7 @@ Here’s how this unforgettable journey unfolded - one moment at a time. "
             >
               <div className="footer-grid">
                 <SocialLinks
-                  socialLinks={
-                    config.social?.links ?? config.social?.socialLinks ?? []
-                  }
+                  socialLinks={config.social?.links ?? config.social?.socialLinks ?? []}
                   label={config.social?.label}
                 />
                 {config.legal && <LegalLinks legalLinks={config.legal} />}
@@ -245,17 +224,12 @@ Here’s how this unforgettable journey unfolded - one moment at a time. "
           </div>
         </div>
         <FloatingCTA
-            ctaLabel={config.hero?.ctaLabel}
-            ctaLabelSecondary={config.hero?.ctaLabelSecondary}
-            ctaLink={config.hero?.ctaLink}
-            ctaLinkSecondary={config.hero?.ctaLinkSecondary}
-            showSecondaryButton={
-              !!(
-                config.hero?.ctaLabelSecondary &&
-                config.hero?.ctaLabelSecondary.trim()
-              )
-            }
-          />
+          ctaLabel={config.hero?.ctaLabel}
+          ctaLabelSecondary={config.hero?.ctaLabelSecondary}
+          ctaLink={config.hero?.ctaLink}
+          ctaLinkSecondary={config.hero?.ctaLinkSecondary}
+          showSecondaryButton={!!(config.hero?.ctaLabelSecondary && config.hero?.ctaLabelSecondary.trim())}
+        />
       </Layout>
     </div>
   );

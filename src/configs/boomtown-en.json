@@ -1,19 +1,19 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/XnyLeZ6khzyliuNW9ofL-g/9wrP7OTuxnqMDLVEyFsnCjWJwTLz0lnUSQpn1l1Ho8pHrOjRJZj5TcJ2_iDrK57soLlZjHS8qVQCwki0bD5xGdr62Lh9IYIlpcu_nkf1g9aysGlXSxmk6eeISKVrzVlNe2Nx4CnRmkkfIDbaMBQ6OA/Qo0yrnOm6trbYQwsTvzNYa_JTgm5fDtxuWxL6jEEmrA",
-    "logo": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/3bwgp443zsNIHz0efPFJKg/gbv534FebMXsWvke2dmykDhm88GDtliHU6c3zrc4hKRYiPqtKh5clTLw2tD4maq3_QmgpP6N6RQWn_jwzYYydxsAWCe2aRb_xO1hiu5856e8TXvctB9EistxSGeKdOsXGioMDy-Kl8tWzOsZ_No3vw/RnO1jjNXIApjobC9fLoLoyo-i0NdUL01JKwRU43rlZk",
+    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754964000000/dLxOYXf8_rf5Q5-jXNscuQ/jqRIih9CzNKiPt4Cr2mPrt6ddQXJxYQYlmzoRWbgaUo6nQimyrmNMduYr8a8d0oiqXCZZxX-8AO40J0Px2RNr-lxRvTB7FnEOUo8vnQ44b08g1NlHfy7tR6k7lq_gPhZHt7My3DpOg8t4QzxH_tYiw/MT9Yb1v3663Rt8FPIV523eCWDhdQ48Ed3tdIH96v5Rc",
+    "logo": "https://v5.airtableusercontent.com/v3/u/44/44/1754964000000/3wVPpf_pjzVGNzObVGz4JQ/ssw1LQKwwOvSBt6KFdahkVozdJRQHOQ0VnAbA0XHmD6Flin9wc4vb27xzT0rmbKgIW-B28Ym1UdejTB7BwHUnGHH-p7unLgLpaQCpbXz_bqF8o_NXsUT06JAWyk5EgmlOI16q5XyqQl7ys6MVOL16A/9dyjig4fOhHgZbe1h0pclQon_epvfV-YXKtEesdnlB4",
     "title": "",
     "subtitle": "",
     "ctaLabel": "Share",
     "ctaLabelSecondary": "Tickets 2026",
-    "ctaLink": "#share",
+    "ctaLink": "",
     "ctaLinkSecondary": "#tickets",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/u_3XMS-jNNtgKZFfkRGBng/Hq6WhcnN9ktMuDG4rn9LqKnnAl9TjUgutZWwtzGJYLXIo83VYqH2-RikXX_2wcLeQ3STm4Sqn9jSfddaHwly_T6yVcY8gcsoBbeRKyo-U-umK13s6oZjz91rGey8orJeFJQRKbYQwLwPv8w1Kxlcs3dX26A0gLjQsxoEm-JsUJk/IDAvZUQ8NX8Fn-qf862RGDdaK4Cpl5TRKwT9zkzZqwI",
+    "logoMobile": "https://v5.airtableusercontent.com/v3/u/44/44/1754964000000/s7i0DFyk6h7vvXLYcpNQsw/6DUV2P4BRpBMKXEWUZg-11CgvEYdD9RN-dEOr4VH6j1XKZrV16RNm4FlrVmgO9WqKxr1F8Lueg1A0ptxPTuXg8c786v_4pvwl4_h7IA5vZ2AAPpU3Yn58gQVMHMhGPkQLzMRzAKUve-xGQFtK2U6onlzuIhmbjBGrOe9W61Q6eg/nf7BSYyuQ2cv6VLB8makIUI2K3nP2iA8NkFLm5Z1eNU",
     "festivalName": "Boomtown",
     "festivalDates": "12-16th Aug",
     "festivalLocation": "Hampshire, UK"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/LIqR6YrL1j8CTfNS8tqA-g/kczoTL3BwfDCo3phSkFbH0ITJf9TxEwoLuTkjL0GUcxL1-uaX4uDHAsAJYQsZzWd6FfDcA8pKktTsNdrwOi3RoLPFfbDC-3rvPLZIK59T7zXw8AFZKdzJBGB4IeSC_F2UdkE2qphmsQyUyfK6gbGLv4jDIsDEh6gLfiHYnKGdQ0/dxPvmaoTBZekxr0bahJnwsoF9cmtiuD37PUIRnHwZ_w",
+  "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1754964000000/B_fJXot01hpNmuqKZRzz9g/YSGSS6BlEwyjl03HoTG2-YJM0uMI75sTTIZp-z6nz21OtKfA8Mg6Nv5zYJTUWndfuwlq96d3Xk_q6uaGi09B_Vg3LlXzy56HVtgg653SEyZTw5k7CQcdwUAuoHpzYNdrPtgYQLmwx3z04pHkmQSaka768-LkEqQkfy1irUMKk9M/79nde3oU4kPn_ScNEtmFerlUhpfuZUy_j-7a_Ma4IL4",
   "tickets": {
     "title": "Don’t miss what happens next",
     "subtitle": "Phase 2 Citizenship Entry",
@@ -177,7 +177,7 @@
   "seo": {
     "title": "Your Unique Chapter Four Boomtown Unboxed is here! ",
     "description": "Relive the magic of Boomtown 2025 with your personalized recap video. This wasn’t just a festival — it was your story. Watch, share, and get ready for what’s next.\n",
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/IfPaFUGR6x76LTCo2yrEQQ/G2X58uEUDut5qmZCSeGG0H9HCB7wFsIR68HCTgt96T2qt24ow3oV0_VpZ8r6B_0b0nbaj6jVv4sJ22jKh6X3xkxRVyD8JR_hJmYYMEl9SQ-WR-vs1fq47fNfTirCebBIOPx0KyCC6zK9IAyMG0tyXQ/_uJVzHDwEm1JqVtVkgHJgpVPzzZL-TpTpXftXm1DX78",
+    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754964000000/Y9FhI_LeWWB3rHI1dtHYgg/P_Epz0uvRjxzSQuZY81HjrvyKvbUseHTutTatz0qhHmIXdhrmvlSCJYTV_gApuUXOFXLg7yYw7p_gSZ7DNsWUCjSKyMo0Cnzt6PDL4H-yHaPNz9j01kuWmLQFl5UaNx5JgNM0paJPs3N6Wxg0mLH1A/lvlXWRO98Wdk9zTIGbnndu-6xkkBeQlj-knoscEUqAk",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

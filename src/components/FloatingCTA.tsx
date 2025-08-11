@@ -56,7 +56,20 @@ export default function FloatingCTA({
     };
   }, []);
 
-
+  const handlePrimaryClick = (e: React.MouseEvent) => {
+    // Check if we're in Boomtown by looking for the data-festival attribute
+    const appLayout = document.querySelector('#app-layout') as HTMLElement;
+    const isBoomtown = appLayout?.getAttribute('data-festival') === 'boomtown';
+    
+    if (isBoomtown) {
+      // We're in Boomtown, prevent default and focus on the share button to open the bottom sheet
+      e.preventDefault();
+      const shareVideoButton = document.querySelector('#cta-share-dropdown') as HTMLButtonElement;
+      if (shareVideoButton) {
+        shareVideoButton.focus();
+      }
+    }
+  };
 
   return (
     <div className={`floating-cta-container ${isVisible ? 'floating-cta-visible' : 'floating-cta-hidden'} ${isScrollingDown ? 'floating-cta-scrolling-down' : ''}`}>
@@ -75,6 +88,7 @@ export default function FloatingCTA({
       <Button
         variant="primary"
         href={ctaLink}
+        onClick={handlePrimaryClick}
         className="floating-cta"
         data-event-category="Conversion"
         data-event-action="Click"

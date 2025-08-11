@@ -216,6 +216,7 @@ mux-player::part(center play button) {
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
   will-change: transform;
+  margin: 0 var(--space-md);
 }
 
 /* ===== SHARE ACTIONS ===== */

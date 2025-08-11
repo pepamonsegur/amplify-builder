@@ -10,7 +10,7 @@
     "ctaLinkSecondary": "#tickets",
     "logoMobile": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/u_3XMS-jNNtgKZFfkRGBng/Hq6WhcnN9ktMuDG4rn9LqKnnAl9TjUgutZWwtzGJYLXIo83VYqH2-RikXX_2wcLeQ3STm4Sqn9jSfddaHwly_T6yVcY8gcsoBbeRKyo-U-umK13s6oZjz91rGey8orJeFJQRKbYQwLwPv8w1Kxlcs3dX26A0gLjQsxoEm-JsUJk/IDAvZUQ8NX8Fn-qf862RGDdaK4Cpl5TRKwT9zkzZqwI",
     "festivalName": "Boomtown",
-    "festivalDates": "6-10th Aug",
+    "festivalDates": "12-16th Aug",
     "festivalLocation": "Hampshire, UK"
   },
   "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/LIqR6YrL1j8CTfNS8tqA-g/kczoTL3BwfDCo3phSkFbH0ITJf9TxEwoLuTkjL0GUcxL1-uaX4uDHAsAJYQsZzWd6FfDcA8pKktTsNdrwOi3RoLPFfbDC-3rvPLZIK59T7zXw8AFZKdzJBGB4IeSC_F2UdkE2qphmsQyUyfK6gbGLv4jDIsDEh6gLfiHYnKGdQ0/dxPvmaoTBZekxr0bahJnwsoF9cmtiuD37PUIRnHwZ_w",
@@ -20,39 +20,47 @@
     "tickets": [
       {
         "title": "Wednesday Public Transport",
-        "price": "£34/month <span class='small-price'>or £335.00</span>",
+        "price": "£38/month <span class='small-price'>or £325.00</span>",
         "cta": "Split Payment",
         "secondaryCta": "Get Tickets",
         "tooltip": "",
         "description": "Arrive at Boomtown by one of our public transport services on Wednesday",
-        "payment": "‍Reduced-price tickets for those arriving at the festival via public transport."
+        "payment": "‍Reduced-price tickets for those arriving at the festival via public transport.",
+        "url": "https://go.kaboodle.co.uk/bt26onsale",
+        "secondary_url": "https://go.kaboodle.co.uk/bt26onsale"
       },
       {
         "title": "Thursday Public Transport",
-        "price": "£34/month <span class='small-price'>or £335.00</span>",
+        "price": "£32/month <span class='small-price'>or £275.00</span>",
         "cta": "Split Payment",
         "secondaryCta": "Get Tickets",
         "tooltip": "",
         "description": "Arrive at Boomtown by one of our public transport services on Thursday",
-        "payment": "‍Reduced-price tickets for those arriving at the festival via public transport."
+        "payment": "‍Reduced-price tickets for those arriving at the festival via public transport.",
+        "url": "https://go.kaboodle.co.uk/bt26onsale",
+        "secondary_url": "https://go.kaboodle.co.uk/bt26onsale"
       },
       {
         "title": "Wednesday Entry",
-        "price": "£42/month <span class='small-price'>or £365.00</span>",
+        "price": "£41/month <span class='small-price'>or £355.00</span>",
         "cta": "Split Payment",
         "secondaryCta": "Get Tickets",
         "tooltip": "",
         "description": "Enjoy the full Boomtown experience and enter on the Wednesday.",
-        "payment": "Wednesday to Sunday ticket."
+        "payment": "Wednesday to Sunday ticket.",
+        "url": "https://go.kaboodle.co.uk/bt26onsale",
+        "secondary_url": "https://go.kaboodle.co.uk/bt26onsale"
       },
       {
         "title": "Thursday Entry",
-        "price": "£37/month <span class='small-price'>or £315.00</span>",
+        "price": "£38/month <span class='small-price'>or £305.00</span>",
         "cta": "Split Payment",
         "secondaryCta": "Get Tickets",
         "tooltip": "",
         "description": "Arrive on Thursday to enjoy the opening of the city and dive right into all the action.",
-        "payment": "Thursday to Sunday ticket."
+        "payment": "Thursday to Sunday ticket.",
+        "url": "https://go.kaboodle.co.uk/bt26onsale",
+        "secondary_url": "https://go.kaboodle.co.uk/bt26onsale"
       }
     ]
   },
@@ -83,19 +91,13 @@
     "subtitle": "Relive the vibes",
     "videos": [
       {
-        "embedUrl": "https://www.tiktok.com/@ddlovato/video/7481747639336176939"
+        "embedUrl": "https://www.tiktok.com/@boomtownfair/video/7536970247241256214"
       },
       {
-        "embedUrl": "https://www.tiktok.com/@sambucha/video/7306188735383620906"
+        "embedUrl": "https://www.tiktok.com/@boomtownfair/video/7536695170780220694"
       },
       {
-        "embedUrl": "https://www.tiktok.com/@sambucha/video/7306188735383620906"
-      },
-      {
-        "embedUrl": "https://www.tiktok.com/@someuser/video/6718335390845095173"
-      },
-      {
-        "embedUrl": "https://www.tiktok.com/@scout2015/video/6718335390845095173"
+        "embedUrl": "https://www.tiktok.com/@boomtownfair/video/7536294513682418967"
       }
     ]
   },
@@ -173,7 +175,7 @@
     }
   ],
   "seo": {
-    "title": "Boomtown: A Music Festival But Not As You Know It",
+    "title": "Your Unique Chapter Four Boomtown Unboxed is here! ",
     "description": "Relive the magic of Boomtown 2025 with your personalized recap video. This wasn’t just a festival — it was your story. Watch, share, and get ready for what’s next.\n",
     "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754928000000/IfPaFUGR6x76LTCo2yrEQQ/G2X58uEUDut5qmZCSeGG0H9HCB7wFsIR68HCTgt96T2qt24ow3oV0_VpZ8r6B_0b0nbaj6jVv4sJ22jKh6X3xkxRVyD8JR_hJmYYMEl9SQ-WR-vs1fq47fNfTirCebBIOPx0KyCC6zK9IAyMG0tyXQ/_uJVzHDwEm1JqVtVkgHJgpVPzzZL-TpTpXftXm1DX78",
     "themeColor": "",

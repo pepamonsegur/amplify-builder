@@ -1,19 +1,19 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754841600000/zNG_63KGAJnrRLyNhKKA7A/0PhZ02cOVkfnbtpAfBuNyI0Er5Otg1ICLfKh09ipROQd0OSV67vqOg6ZbVakbROm4J78ks82DNgUExD1asi_Sj4lTT47H8KaK3sRBw7BS1irtTdgv0iE7dImBcm3nWGMdZTeR8Fclhfc4K1zrLDNFQ/an9_qVLjEXnWQW7vL24DZ4s6c-X_cvcGsJZYQswnA5A",
-    "logo": "https://v5.airtableusercontent.com/v3/u/44/44/1754841600000/pkv5Vo8yXxNztXrKkQGhhA/f3croz6EI4XScg-qLvCLLdNjOmsAv6P0IWTdFx_n5yuLbwnZUgoEmbeqhfVkiGvrCniaGVxnkkqvP6bCvWo9iMt90CagQOr7WT5JBcfZK-FkLBfNISQoWQKkmIYMNFBhh1FcMPjZWnk_l7ky-ja8vw/ufX-7JAWf1XFq8R3db7jBK53nIfF5NVgojjLU4pQXNc",
+    "image": "./assets/4cbc481f.webp",
+    "logo": "./assets/b8713aa7.webp",
     "title": "",
     "subtitle": "",
     "ctaLabel": "Share",
     "ctaLabelSecondary": "Tickets 2026",
     "ctaLink": "#share",
     "ctaLinkSecondary": "#tickets",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/44/44/1754841600000/wQrIetUS6l3Abh1GjAq9Cg/PNbk58NmHIUVZx9800UB8xBQ8eVoTeIPmWbmUXGC7PC2aIhbtuVA3dsRs01unRfN_vjY8tW7h0djgT3AoYxFXGKrxRHgi-TAP4a9aW1oNBhEC12uKg9d9ekhdJVUVl_IucYf6Rry4yjlbxFCFeDKfHOBZOUkFyYuCoHv1pbw1po/TrKk24GYfARG3s6KXgq9PtpQHxLzaGjhzWLpCCmAB3Q",
+    "logoMobile": "./assets/4440b248.webp",
     "festivalName": "Boomtown",
     "festivalDates": "6-10th Aug",
     "festivalLocation": "Hampshire, UK"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1754841600000/8zjJM68s4j7iLldLSbCyGw/_5lXsXgxzRx64yPzI7RFVJ63IFUOG4ts092TBS1orgiOZ3kxtgXi600IM7ZlQuPjjHnOGtYrJ1HdroWvd1R7F317xu337mF9F8cix5cgtwa0jL-GwQO2RbkqAEArUs4GLc0dnwvZ7EWacKXmLPBQooWF3UKK4r3jYnuGtMRbRoI/p-hlqj0yZuiR11MPg0KhDmV8JmnSd_33jKjIF4H-4r8",
+  "favicon": "./assets/54d3e30c.webp",
   "tickets": {
     "title": "Don’t miss what happens next",
     "subtitle": "Phase 2 Citizenship Entry",
@@ -112,7 +112,7 @@
     },
     {
       "question": "Who is behind Boomtown?",
-      "answer": "Boomtown was started by a small team of young creative party goers who wanted to create something different - - an experience that brings to life underground music, art and theatre culture.\n\nThe festival is still run by the same people who started it - but we’ve come a long way in the last 15 years!\n",
+      "answer": "Boomtown was started by a small team of young creative party goers who wanted to create something different - an experience that brings to life underground music, art and theatre culture.\n\nThe festival is still run by the same people who started it - but we’ve come a long way in the last 15 years!\n",
       "order": 17
     },
     {
@@ -175,7 +175,7 @@
   "seo": {
     "title": "Boomtown: A Music Festival But Not As You Know It",
     "description": "Relive the magic of Boomtown 2025 with your personalized recap video. This wasn’t just a festival — it was your story. Watch, share, and get ready for what’s next.\n",
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1754841600000/0td8GIoVjSmSqsUT572d5A/qYahHp-1kwYW9BdkN90cQFe4k0y6o0CUOtojA47jKRDnS-v2oaCoLmlYAdSiZPbTulfDw4_P0sgP9m8v68dLbBqx6-iqikRd59M3TeBR3edYIo3f1-FKXddy3EqY5M-sXcMiksRp2qiAFeyCaSvD1A/Xajj2dz0Ma4d3pzj0MRD2mVg1NqduybTdCNGnkRD9Zo",
+    "image": "./assets/510dc530.webp",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

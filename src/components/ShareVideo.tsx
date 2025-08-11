@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
-import './ShareVideo.css';
-import '@mux/mux-player';
 import { Button } from '@/design-system/Button';
 import { Icon } from '@/design-system/Icons';
+import '@mux/mux-player';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import './ShareVideo.css';
 
 export const ShareVideo = ({
   playbackId,
@@ -34,14 +34,12 @@ export const ShareVideo = ({
   const videoUrls = {
     highQualityVideo: `https://stream.mux.com/${playbackId}/high.mp4`,
     animatedGif: `https://image.mux.com/${playbackId}/animated.gif?width=320`,
-    thumbnailImage: `https://image.mux.com/${playbackId}/thumbnail.jpg`,
     shareUrl: share.url,
     currentPageWithText: `${window.location.href}?text=${encodeURIComponent(share.short?.text || '')}&hashtags=${encodeHashtags(share.short?.hashtags)}`,
     longFormMessage: `${share.default?.text || ''}\n\n${share.url}\n\n${safeHashtags(share.default?.hashtags).map(tag => `#${tag}`).join(' ')}`,
     shortFormMessage: `${share.short?.text || ''}\n${window.location.href}\n${safeHashtags(share.short?.hashtags).map(tag => `#${tag}`).join(' ')}`
   };
 
-  const [showStartOverlay, setShowStartOverlay] = useState(true);
   const [copySuccess, setCopySuccess] = useState(false);
   const playerRef = useRef<HTMLDivElement>(null);
   const hasStartedPlayingRef = useRef(false);
@@ -50,7 +48,7 @@ export const ShareVideo = ({
   // CHANGE: gate real user gesture + arm player lazily
   const userStartedRef = useRef(false);            // 👈 nuevo flag
 
-  const handlePlayClick = () => {
+  const handlePlayClick = useCallback(() => {
     userStartedRef.current = true;
   
     const el = playerRef.current?.querySelector('mux-player') as HTMLMuxPlayerElement | null;
@@ -68,38 +66,22 @@ export const ShareVideo = ({
       });
     }
 
-    try {
-      el.muted = false;
-      el.removeAttribute('muted');
-      if (typeof el.volume === 'number') el.volume = 1;
-    } catch (e) {
-      console.warn('Failed to unmute video', e);
-    }
-  
     const mediaEl: HTMLMediaElement = el.media ?? (el as unknown as HTMLMediaElement);
     mediaEl.play?.()
-      .then(() => {
-        setShowStartOverlay(false);
-      })
       .catch((err: unknown) => {
         console.error('❌ play failed', err);
-        // fallback: si algo bloqueó, volvemos a mute para permitir reintento
-        try { el.muted = true; } catch (e) { console.warn('Failed to re-mute after play error', e); }
         userStartedRef.current = false;
       });
-  };
+  }, [title]);
 
   // ===== Event Handlers for the video player =====
   useEffect(() => {
     const el = playerRef.current?.querySelector('mux-player') as HTMLMuxPlayerElement | null;
     if (!el) return;
   
-    setShowStartOverlay(true);
     hasStartedPlayingRef.current = false;
     hasEndedRef.current = false;
   
-    el.removeAttribute('autoplay');
-    el.muted = false;
     try {
       el.pause?.();
       if (typeof el.currentTime === 'number') el.currentTime = 0;
@@ -117,7 +99,6 @@ export const ShareVideo = ({
           });
         }
         hasEndedRef.current = true;
-        setShowStartOverlay(true);
       }
     };
   
@@ -146,7 +127,7 @@ export const ShareVideo = ({
       el.removeEventListener('mediaend', handleEnded);
       el.removeEventListener('pause', onPause);
     };
-  }, [title]);
+  }, [handlePlayClick, title]);
 
   // ===== Share Handlers for Sharing the video =====
   const handleShareVideo = async () => {
@@ -297,37 +278,14 @@ export const ShareVideo = ({
           'metadata-video-title': title,
           'metadata-viewer-user-id': 'guest',
           'playback-id': playbackId,
-          poster: videoUrls.thumbnailImage,
+          poster: `${import.meta.env.PROD ? '.' : ''}/boomtown/images/boomtown_video_bg.png`,
           playsinline: true,
           'webkit-playsinline': true,
-          muted: false,
-          autoplay: true,
-          preload: 'none',
+          preload: 'auto',
           download: true,
           style: { aspectRatio: '9 / 16', width: '100%', borderRadius: '16px' },
         })}
       </div>
-
-      {showStartOverlay && (
-        <div className="overlay start" onClick={handlePlayClick}>
-          <img
-            src={`${import.meta.env.PROD ? '.' : ''}/boomtown/images/boomtown_video_bg.png`}
-            alt="Boomtown"
-            className="overlay-image"
-          />
-          <div className="overlay-content">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              width="48"
-              height="48"
-              fill="currentColor"
-            >
-              <polygon points="6,4 20,12 6,20 6,4" />
-            </svg>
-          </div>
-        </div>
-      )}
     </div>
   );
 

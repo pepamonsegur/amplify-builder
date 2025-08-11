@@ -85,38 +85,40 @@ export default function TicketCarousel({ title, subtitle, tickets, showInfoButto
             aria-labelledby={`ticket-title-${i}`}
           >
             <div className="spacer-sm"></div>
-            <div className="ticket-card-inner">
-              <div className="ticket-card-header">
-                <div 
-                  className="ticket-card-icon"
-                  aria-hidden="true"
-                >
-                  <Icon name="Ticket" size={20} strokeWidth={3} className="ticket-icon" />
-                </div>
-                <h3 
-                  className="ticket-card-title"
-                  id={`ticket-title-${i}`}
-                >
-                  {ticket.title}
-                </h3>
-                <p 
-                  className="ticket-card-price"
-                  aria-label={`Price: ${ticket.price.replace(/<[^>]*>/g, '')}`}
-                  dangerouslySetInnerHTML={{ __html: ticket.price }}
-                />
+              <div className="ticket-card-content">
+                <div className="ticket-card-inner">
+                  <div className="ticket-card-header">
+                    <div 
+                      className="ticket-card-icon"
+                      aria-hidden="true"
+                    >
+                      <Icon name="Ticket" size={20} strokeWidth={3} className="ticket-icon" />
+                    </div>
+                    <h3 
+                      className="ticket-card-title"
+                      id={`ticket-title-${i}`}
+                    >
+                      {ticket.title}
+                    </h3>
+                    <p 
+                      className="ticket-card-price"
+                      aria-label={`Price: ${ticket.price.replace(/<[^>]*>/g, '')}`}
+                      dangerouslySetInnerHTML={{ __html: ticket.price }}
+                    />
+                  </div>
+                  <p 
+                    className="ticket-card-description"
+                    aria-describedby={`ticket-title-${i}`}
+                  >
+                    {ticket.description}
+                  </p>
+                  <p 
+                    className="ticket-card-subtext"
+                    aria-label={`Payment methods: ${ticket.payment}`}
+                  >
+                    {ticket.payment}
+                  </p>
               </div>
-              <p 
-                className="ticket-card-description"
-                aria-describedby={`ticket-title-${i}`}
-              >
-                {ticket.description}
-              </p>
-              <p 
-                className="ticket-card-subtext"
-                aria-label={`Payment methods: ${ticket.payment}`}
-              >
-                {ticket.payment}
-              </p>
               <div className="ticket-card-footer">
                 {showInfoButton && (
                   <div 

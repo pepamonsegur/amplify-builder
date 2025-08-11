@@ -76,7 +76,7 @@ mux-player::part(center play button) {
   background-color: #4CAF50; /* Green color */
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-md);
-  font-size: var(--font-h4);
+  font-size: var(--font-h6);
   font-weight: var(--font-weight-accent);
   text-transform: uppercase;
   color: white;
@@ -88,6 +88,12 @@ mux-player::part(center play button) {
   box-shadow: var(--shadow-sm);
   letter-spacing: 0.5px;
   white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .share-video-container-badge {
+    font-size: var(--font-body-caption);
+  }
 }
 
 @media (min-width: 768px) {

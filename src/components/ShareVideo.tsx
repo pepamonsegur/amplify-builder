@@ -254,7 +254,7 @@ export const ShareVideo = ({
 
   const Badge = () => (
     <div className="share-video-container-badge">
-      Your Unboxed
+      Your Boomtown Unboxed
     </div>
   );
 

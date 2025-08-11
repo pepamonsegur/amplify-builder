@@ -375,7 +375,7 @@
 .burst-top-right {
   top: -200px;
   right: -150px;
-  transform: rotate(250deg);
+  transform: rotate(220deg);
   width: 500px;
   height: 470px;
   z-index: 0;

@@ -107,27 +107,6 @@ export const ShareVideo = ({
       console.warn('Failed to pause/reset on mount', e);
     }
   
-    const handlePlay = () => {
-      if (!userStartedRef.current) {
-        try { el.pause?.(); el.currentTime = 0; } catch (e) { console.warn('Pause/reset blocked without user gesture', e); }
-        return;
-      }
-    
-      // 🔔 fire once when playback truly starts
-      if (!userStartedRef.current && typeof gtag !== 'undefined') {
-        gtag('event', 'video_play', {
-          event_category: 'Video',
-          event_action: 'Play',
-          event_label: `Share Video: ${title}`
-        });
-        userStartedRef.current = true;
-      }
-    
-      hasStartedPlayingRef.current = true;
-      hasEndedRef.current = false;
-      setShowStartOverlay(false);
-    };
-  
     const handleEnded = () => {
       if (hasStartedPlayingRef.current && !hasEndedRef.current) {
         if (typeof gtag !== 'undefined') {
@@ -154,14 +133,14 @@ export const ShareVideo = ({
       }
     };
   
-    el.addEventListener('play', handlePlay);
+    el.addEventListener('play', handlePlayClick);
     el.addEventListener('ended', handleEnded);
     el.addEventListener('mediaended', handleEnded);
     el.addEventListener('mediaend', handleEnded);
     el.addEventListener('pause', onPause);
   
     return () => {
-      el.removeEventListener('play', handlePlay);
+      el.removeEventListener('play', handlePlayClick);
       el.removeEventListener('ended', handleEnded);
       el.removeEventListener('mediaended', handleEnded);
       el.removeEventListener('mediaend', handleEnded);

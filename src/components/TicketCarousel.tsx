@@ -85,8 +85,9 @@ export default function TicketCarousel({ title, subtitle, tickets, showInfoButto
             aria-labelledby={`ticket-title-${i}`}
           >
             <div className="spacer-sm"></div>
-              <div className="ticket-card-content">
-                <div className="ticket-card-inner">
+              <div className="ticket-card-inner">
+                <div className="ticket-card-content">
+                
                   <div className="ticket-card-header">
                     <div 
                       className="ticket-card-icon"

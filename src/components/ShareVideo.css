@@ -59,7 +59,7 @@ mux-player::part(center play button) {
   width: 70%;
   max-width: 400px;
   margin: 0 auto;
-  margin-top: var(--space-xxl);
+  margin: var(--space-md);
   position: relative;
   z-index: 0;
 }
@@ -205,12 +205,15 @@ mux-player::part(center play button) {
   position: relative;
   width: 100%;
   border-radius: var(--radius-lg);
-  overflow: visible;
+  overflow: hidden;
   box-shadow: var(--shadow-lg);
   z-index: 1;
   /* Isolate stacking to avoid Safari z-index issues */
   isolation: isolate;
   contain: paint;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .share-box mux-player {

@@ -298,6 +298,7 @@ export const ShareVideo = ({
               variant="primary" 
               size="small" 
               tabIndex={0}
+              id="cta-share-dropdown"
               data-event-category="Share"
               data-event-action="Click"
               data-event-label="Share Video Dropdown"
@@ -307,18 +308,18 @@ export const ShareVideo = ({
             </Button>
             <div style={{ display: 'none' }}></div>
             <div className="share-dropdown">
-              <div className="share-dropdown-item" onClick={() => handleUnifiedShare('facebook')}>
+              <div className="share-dropdown-item" id="cta-share-facebook" onClick={() => handleUnifiedShare('facebook')}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
                     strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                     <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                 </svg>
               </div>
-              <div className="share-dropdown-item" onClick={() => handleUnifiedShare('x')}>
+              <div className="share-dropdown-item" id="cta-share-x" onClick={() => handleUnifiedShare('x')}>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-label="X (formerly Twitter)" role="img">
                   <path fill="currentColor" d="M18.15 2H21.5l-7.02 8.01L22 22h-5.4l-4.38-6.5L7.7 22H2.5l7.8-8.84L2 2h5.4l4.07 6.07L18.15 2z"/>
                 </svg>
               </div>
-              <div className="share-dropdown-item" onClick={() => handleUnifiedShare('whatsapp')}>
+              <div className="share-dropdown-item" id="cta-share-whatsapp" onClick={() => handleUnifiedShare('whatsapp')}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
                   strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                   <path d="M21 11.5a9.5 9.5 0 1 0-17.6 5.7L3 21l3.9-1a9.5 9.5 0 0 0 14.1-8.5z" />
@@ -401,6 +402,7 @@ export const ShareVideo = ({
               <Button 
                 variant="secondary" 
                 onClick={() => handleUnifiedShare()}
+                id="cta-share-bottom-sheet"
                 data-event-category="Share"
                 data-event-action="Click"
                 data-event-label="Share Video Bottom Sheet CTA"

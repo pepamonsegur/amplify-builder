@@ -105,9 +105,8 @@ export default function Boomtown() {
           <ShareVideo
             playbackId={playbackInfo?.mux_playback_id ?? defaultPlaybackId}
             day={`Thank you${playbackInfo?.user_name ? `, ${playbackInfo.user_name}!` : "!"}`}
-            title="Boomtown: A Music Festival But Not As You Know It."
-            subtitle="A massive thank‑you for turning Boomtown into pure magic.
-Here’s how this unforgettable journey unfolded - one moment at a time. "
+            title="Your Unique Chapter Four Boomtown Unboxed is here!"
+            subtitle="Because of you, Boomtown was pure magic. Here’s how this unforgettable journey unfolded, one moment at a time!"
             share={{
               url: playbackInfo
                 ? `https://stream.mux.com/${playbackInfo.mux_playback_id}`

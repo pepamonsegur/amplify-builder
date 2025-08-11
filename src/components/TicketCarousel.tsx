@@ -131,6 +131,7 @@ export default function TicketCarousel({ title, subtitle, tickets, showInfoButto
                 <div className="ticket-buttons">
                   <Button
                     variant="primary"
+                    href={ticket.url}
                     aria-label={`Purchase ${ticket.title} for ${ticket.price}`}
                     data-event-category="Purchase"
                     data-event-action="Click"
@@ -141,6 +142,7 @@ export default function TicketCarousel({ title, subtitle, tickets, showInfoButto
                   {ticket.secondaryCta && (
                     <Button
                       variant="tertiary"
+                      href={ticket.secondary_url}
                       aria-label={`Secondary action for ${ticket.title}`}
                       data-event-category="Purchase"
                       data-event-action="Click"

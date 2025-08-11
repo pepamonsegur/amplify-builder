@@ -28,6 +28,7 @@ export type Ticket = {
   cta?: string;
   secondaryCta?: string;
   url?: string;
+  secondary_url?: string;
 };
 
 export type TicketCarouselProps = {

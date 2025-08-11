@@ -96,7 +96,7 @@ mux-player::part(center play button) {
 
 @media (max-width: 768px) {
   .share-video-container-badge {
-    font-size: var(--font-body);
+    font-size: var(--font-body-sm);
   }
 }
 

@@ -46,12 +46,16 @@ mux-player::part(center play button) {
   min-height: 100vh;
   max-width: 1200px;
   margin: 0 auto;
-  gap: var(--space-xl);
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
 }
 
 @media (min-width: 768px) {
   .hero-video-container {
     flex-direction: row;
+    margin-top: 0;
+    gap: var(--space-xl);
+
   }
 }
 
@@ -92,7 +96,7 @@ mux-player::part(center play button) {
 
 @media (max-width: 768px) {
   .share-video-container-badge {
-    font-size: var(--font-body-caption);
+    font-size: var(--font-body);
   }
 }
 

@@ -32,7 +32,7 @@ export const ShareVideo = ({
   const encodeHashtags = (arr: string[]) => encodeURIComponent(safeHashtags(arr).map(tag => `#${tag}`).join(' '));
 
   const videoUrls = {
-    highQualityVideo: `https://stream.mux.com/${playbackId}/high.mp4`,
+    highQualityVideo: `https://stream.mux.com/${playbackId}/highest.mp4`,
     animatedGif: `https://image.mux.com/${playbackId}/animated.gif?width=320`,
     shareUrl: share.url,
     currentPageWithText: `${window.location.href}?text=${encodeURIComponent(share.short?.text || '')}&hashtags=${encodeHashtags(share.short?.hashtags)}`,

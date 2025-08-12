@@ -172,7 +172,7 @@ export const ShareVideo = ({
 
       switch (platform) {
         case 'whatsapp': {
-          const whatsappText = `${videoUrls.shortFormMessage}\n\n${window.location.href}`;
+          const whatsappText = videoUrls.shortFormMessage;
           const encodedWhatsappText = encodeURIComponent(whatsappText);
           window.open(`https://wa.me/?text=${encodedWhatsappText}`, '_blank');
           break;

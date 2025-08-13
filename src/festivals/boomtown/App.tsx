@@ -24,7 +24,7 @@ interface PlaybackInfo {
 const config = adjustImagePathsInConfig(configJson) as unknown as FestivalConfig;
 const festival = "boomtown";
 
-const defaultPlaybackId = "ydQoNtchYq00r81yngtVvXZr2FmwexCTOAkBK6Kue802E";
+const defaultPlaybackId = "ZBShNrOpmpKfUC7JZ5lZdFnuoc7fhGjHYcaJ1kOzsC4";
 
 export default function Boomtown() {
   const [searchParams] = useSearchParams();

@@ -554,7 +554,8 @@ async function generateConfig(festival: string, lang: string = 'en'): Promise<bo
     
     if (urls.length > 0) {
       console.log(`📥 Processing static assets for ${festival}...`);
-      const urlMappings = await assetManager.processUrls(urls);
+      const faviconUrl = config.favicon;
+      const urlMappings = await assetManager.processUrls(urls, faviconUrl);
       
       if (Object.keys(urlMappings).length > 0) {
         console.log(`🔄 Replacing URLs in config...`);

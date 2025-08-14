@@ -1,19 +1,19 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1755187200000/eZmrl11vZlqqMmW2pF8iTg/nhnWEeNp6BqGOY5mOi3jg9QhbtEH3l21M_LWxViLaStqrdEkI_qARonm9J3BfEe4bC6WwWoJSEkEoi8MN5V8l1hedzHGnBUdxe8cAdTF_zBc05LWUJMOYXmHm26eBRh1zgW9Ih6blp8Scd9CskCp2A/MAxnUTm6d0CFIaj4IsMhT5Qs1WXeR-qCyGX8QxzP6MA",
-    "logo": "https://v5.airtableusercontent.com/v3/u/44/44/1755187200000/fYBqiWcyS61zz2rzDwZhdQ/ty1EFV6LybnRJDptgPHnIzjbCE3pZMcn01wZGOlMO_APlQdd3mfLkQwCl1xCrAZOJxTlEYC0iMvlj3UaOziHvBCvR71Jmnm2kKv8aM2DYPdPVQH59NEWZN0ySDCCn7u5ehKXikjh7GTeG0ppDPvXiw/tU1kEQK-0B6fLTxsLnSn9ahEODN5PZ6X4d3QGZXauYA",
+    "image": "./assets/4cbc481f.webp",
+    "logo": "./assets/b8713aa7.webp",
     "title": "",
     "subtitle": "",
     "ctaLabel": "Share",
     "ctaLabelSecondary": "Tickets 2026",
     "ctaLink": "",
     "ctaLinkSecondary": "#tickets",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/44/44/1755187200000/1-WXlxPXxGBvORNSit9P4A/LbUaHAVHF1ZHyVuiUvKAj1FkrIRIoI_YolKZjAuVZ0K5qfgwV8MnmF2wqNzhPr0008KBzyRFAt6KdvFD3UFJ0SPEeEv8cAzs2qZ_ULfBTS18JT3dDQCDRu0hgPimNelDcH7aLNj3hZ4cIsGOK06yna7qo31qff3obQftRBWsovg/BSBwYaJfDhlzMvkHl4wNd0L5ycc_ljObeYraHuWH2i4",
+    "logoMobile": "./assets/4440b248.webp",
     "festivalName": "Boomtown",
     "festivalDates": "12-16th Aug",
     "festivalLocation": "Hampshire, UK"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1755187200000/_QEvRH607X5rY_LUTRxdCw/YP6yvgR341ohD09mNIYwkvUZdm7pqT8UIW6f4S1_2vIa5uH6_HPpVK_oz9V2gfn1qO-ecwNlBEVlg4KzSLUAjF4ntDGlEnn21OwhYAtKNZjeHPJ98ifs1DvWlaVIH18A7rsO-FQ_FIerCelJWOp2UaaP8E53M2BPwxeaD_s6PXk/SnBwprzK4PRh1QjfZ9f0BvQo4F947XSkZUcYyMtn6x8",
+  "favicon": "./assets/1630084f.png",
   "tickets": {
     "title": "Don’t miss what happens next",
     "subtitle": "Phase 2 Citizenship Entry",
@@ -177,7 +177,7 @@
   "seo": {
     "title": "Your Unique Chapter Four Boomtown Unboxed is here! ",
     "description": "Relive the magic of Boomtown 2025 with your personalized recap video. This wasn’t just a festival — it was your story. Watch, share, and get ready for what’s next.\n",
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1755187200000/0wA59zn-64TiIecYYOOKbA/808f5DNDw1dW8v4XgRqN8iy2SeLYwtA5k2L-uP0kEwRqYjvlWNXNztmaeQE89noT8bTlW1PhSe01K3wcu8RixfGqerwsgelTa2v6uwieOmNTy7Xz-0KpZzlSp-7Rt_0fJpHDcKexr7eSq8KdBDnncQ/ep7korYDsuIyPEosDSS2kqoWxVHLfteAGd1QFlaiuPU",
+    "image": "./assets/510dc530.webp",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

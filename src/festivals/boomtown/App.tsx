@@ -129,7 +129,7 @@ export default function Boomtown() {
           <div className="container" data-event-label="Tickets" id="tickets">
             <div className="boomtown-ticket-status">
               <img src={config.favicon} alt="Boomtown Logo" className="boomtown-ticket-icon" />
-              <span className="boomtown-ticket-label">Pre-Sale</span>
+              <span className="boomtown-ticket-label">Pre-Sale & Phase 1</span>
               <span className="boomtown-ticket-status-soldout">SOLD OUT</span>
             </div>
             <div className="spacer-md" />

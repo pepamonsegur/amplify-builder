@@ -117,6 +117,12 @@ jobs:
       - name: Deploy festival
         run: |
           FESTIVAL="${{ matrix.festival }}"
+          
+          if [ "$FESTIVAL" = "boomtown" ] && [ "${{ github.ref }}" = "refs/heads/develop" ]; then
+            echo "🚫 Skipping boomtown deployment to staging"
+            exit 0
+          fi
+          
           echo "🚀 Deploying festival: $FESTIVAL"
 
           # Default project naming

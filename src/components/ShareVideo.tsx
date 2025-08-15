@@ -281,7 +281,7 @@ export const ShareVideo = ({
           poster: `${import.meta.env.PROD ? '.' : ''}/boomtown/images/boomtown_video_bg.png`,
           playsinline: true,
           'webkit-playsinline': true,
-          preload: 'auto',
+          preload: 'none',
           download: true,
           style: { aspectRatio: '9 / 16', width: '100%', borderRadius: '16px' },
         })}

@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import './FloatingCTA.css';
 import { Button } from '@/design-system'; // Update this path if needed
+import { LineupModal } from './LineupModal';
 
 type FloatingCTAProps = {
   ctaLabel?: string;
@@ -20,6 +21,7 @@ export default function FloatingCTA({
 }: FloatingCTAProps) {
   const [isVisible, setIsVisible] = useState(false);
   const [isScrollingDown, setIsScrollingDown] = useState(false);
+  const [isLineupModalOpen, setIsLineupModalOpen] = useState(false);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -71,31 +73,52 @@ export default function FloatingCTA({
     }
   };
 
+  const handleSecondaryClick = (e: React.MouseEvent) => {
+    // Check if we're in Hospitality Weekender
+    const appLayout = document.querySelector('#app-layout') as HTMLElement;
+    const isHospitalityWeekender = appLayout?.getAttribute('data-festival') === 'hospitalityweekender';
+    
+    if (isHospitalityWeekender) {
+      e.preventDefault();
+      setIsLineupModalOpen(true);
+    }
+  };
+
+
+
   return (
-    <div className={`floating-cta-container ${isVisible ? 'floating-cta-visible' : 'floating-cta-hidden'} ${isScrollingDown ? 'floating-cta-scrolling-down' : ''}`}>
-      {showSecondaryButton && (
+    <>
+      <div className={`floating-cta-container ${isVisible ? 'floating-cta-visible' : 'floating-cta-hidden'} ${isScrollingDown ? 'floating-cta-scrolling-down' : ''}`}>
+        {showSecondaryButton && (
+          <Button
+            variant="secondary"
+            href={ctaLinkSecondary}
+            className="floating-cta"
+            data-event-category="Conversion"
+            data-event-action="Click"
+            data-event-label={`Floating ${ctaLabelSecondary} Button Footer`}
+            onClick={handleSecondaryClick}
+          >
+            {ctaLabelSecondary}
+          </Button>
+        )}
         <Button
-          variant="secondary"
-          href={ctaLinkSecondary}
+          variant="primary"
+          href={ctaLink}
+          onClick={handlePrimaryClick}
           className="floating-cta"
           data-event-category="Conversion"
           data-event-action="Click"
-          data-event-label={`Floating ${ctaLabelSecondary} Button Footer`}
+          data-event-label={`Floating ${ctaLabel} Button Footer`}
         >
-          {ctaLabelSecondary}
+          {ctaLabel}
         </Button>
-      )}
-      <Button
-        variant="primary"
-        href={ctaLink}
-        onClick={handlePrimaryClick}
-        className="floating-cta"
-        data-event-category="Conversion"
-        data-event-action="Click"
-        data-event-label={`Floating ${ctaLabel} Button Footer`}
-      >
-        {ctaLabel}
-      </Button>
-    </div>
+      </div>
+      
+      <LineupModal 
+        isOpen={isLineupModalOpen} 
+        onClose={() => setIsLineupModalOpen(false)} 
+      />
+    </>
   );
 }

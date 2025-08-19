@@ -2,6 +2,7 @@ import './Hero.css';
 import { useEffect, useState } from 'react';
 import { Button } from '@/design-system';
 import { FloatingPill } from './FloatingPill';
+import { LineupModal } from './LineupModal';
 
 type HeroProps = {
   image: string;
@@ -58,6 +59,7 @@ export function Hero({
   const [gradientStartColor, setGradientStartColor] = useState('');
   const [gradientStartPosition, setGradientStartPosition] = useState('');
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [isLineupModalOpen, setIsLineupModalOpen] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 767px)');
@@ -124,6 +126,18 @@ export function Hero({
 
   const handleVideoPause = () => {
     setIsVideoPlaying(false);
+  };
+
+  const isHospitalityWeekender = () => {
+    const appLayout = document.querySelector('#app-layout') as HTMLElement;
+    return appLayout?.getAttribute('data-festival') === 'hospitalityweekender';
+  };
+
+  const handleLineupClick = (e: React.MouseEvent) => {
+    if (isHospitalityWeekender()) {
+      e.preventDefault();
+      setIsLineupModalOpen(true);
+    }
   };
 
   const renderMedia = () => {
@@ -205,6 +219,7 @@ export function Hero({
           data-event-label={ctaLabelSecondary}
           rel="noopener noreferrer"
           aria-label={`${ctaLabelSecondary} - opens in new tab`}
+          onClick={handleLineupClick}
         >
           {ctaLabelSecondary}
         </Button>
@@ -307,6 +322,11 @@ export function Hero({
           </div>
         </div>
       </section>
+      
+      <LineupModal 
+        isOpen={isLineupModalOpen} 
+        onClose={() => setIsLineupModalOpen(false)} 
+      />
     </>
   );
 }

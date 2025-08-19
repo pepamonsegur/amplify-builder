@@ -346,9 +346,9 @@
   z-index: 0;
   }
 
-  .button-group #cta-learn-more {
+  /* .button-group #cta-learn-more {
   display: none;
-  }
+  } */
 
   .AccommodationCarousel-title {
   display: none;

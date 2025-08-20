@@ -89,3 +89,9 @@
     display: var(--highlight-title-display);
     text-align: var(--var-title-text-align);
   }
+
+  @media (max-width: 768px) {
+    .highlight-stairs-textBoxTitle {
+      text-align: var(--var-mobile-title-text-align);
+    }
+  }

@@ -2,7 +2,7 @@ import * as Accordion from '@radix-ui/react-accordion';
 import { Icon, Button } from '@/design-system';
 import './Accordion.css';
 import { marked } from 'marked';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 
 // Configure marked to properly process links
 marked.setOptions({
@@ -89,16 +89,24 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
   const finalFaqs = faqs && faqs.length > 0 ? faqs : defaultFaqs;
   const isGrouped = isGroupedFaqs(finalFaqs);
   
-  // For processing markdown, we need all FAQs flattened
-  const allFaqs = isGrouped ? flattenGroupedFaqs(finalFaqs) : finalFaqs;
+  // For processing markdown, we need all FAQs flattened - memoized to prevent infinite loops
+  const allFaqs = useMemo(() => {
+    return isGrouped ? flattenGroupedFaqs(finalFaqs) : finalFaqs;
+  }, [finalFaqs, isGrouped]);
 
   const [htmlAnswers, setHtmlAnswers] = useState<string[]>([]);
 
   useEffect(() => {
     const processMarkdown = () => {
       const rendered = allFaqs.map((faq) => {
-        // Process markdown directly
-        const raw = marked(faq.answer || '') as string;
+        // Simple approach: wrap text between underscores with <i> tags
+        let processedText = faq.answer || '';
+        
+        // Replace _text_ with <i>text</i>
+        processedText = processedText.replace(/_([^_]+)_/g, '<i>$1</i>');
+        
+        // Process markdown for other formatting (links, etc.)
+        const raw = marked(processedText) as string;
         const final = addTargetBlankToLinks(raw);
         return final;
       });
@@ -110,10 +118,22 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
   // If grouped, render with navigation tabs and sections
   if (isGrouped) {
     return (
-      <div className="faq-accordion-grouped">
+      <div 
+        className="faq-accordion-grouped"
+        role="region"
+        aria-label="Frequently asked questions"
+      >
         {/* Navigation Tabs */}
-        <div className="faq-navigation">
-          <div className="faq-nav-tabs">
+        <div 
+          className="faq-navigation"
+          role="navigation"
+          aria-label="FAQ categories"
+        >
+          <div 
+            className="faq-nav-tabs"
+            role="tablist"
+            aria-label="FAQ category navigation"
+          >
             {(finalFaqs as FaqGroup[]).map((group, index) => (
               <Button
                 key={index}
@@ -123,6 +143,9 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
                 data-event-category="Awareness"
                 data-event-action="Click"
                 data-event-label={`FAQ Navigation: ${group.title}`}
+                role="tab"
+                aria-label={`Navigate to ${group.title} section`}
+                aria-describedby={`faq-group-${group.title.toLowerCase().replace(/\s+/g, '-')}`}
               >
                 {group.title}
               </Button>
@@ -135,8 +158,19 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
           const groupId = `faq-group-${group.title.toLowerCase().replace(/\s+/g, '-')}`;
           
           return (
-            <div key={groupIndex} className="faq-group" id={groupId}>
-              <h4 className="faq-group-title">{group.title}</h4>
+            <div 
+              key={groupIndex} 
+              className="faq-group" 
+              id={groupId}
+              role="region"
+              aria-labelledby={`${groupId}-title`}
+            >
+              <h4 
+                id={`${groupId}-title`}
+                className="faq-group-title"
+              >
+                {group.title}
+              </h4>
               <Accordion.Root
                 type="single"
                 collapsible
@@ -144,6 +178,7 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
                 data-event-category="Awareness"
                 data-event-action="Interact"
                 data-event-label={`FAQ Group: ${group.title}`}
+                aria-label={`${group.title} frequently asked questions`}
               >
                 {group.faqs.map((faq, faqIndex) => {
                   const globalIndex = finalFaqs
@@ -159,15 +194,27 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
                       data-event-action="Click"
                       data-event-label={`FAQ: ${faq.question}`}
                     >
-                      <Accordion.Trigger className="faq-trigger">
-                        {faq.question}
-                        <Icon name="ChevronDownIcon" className="faq-icon" />
+                      <Accordion.Trigger 
+                        className="faq-trigger"
+                        aria-label={`${faq.question} - click to expand answer`}
+                      >
+                        <span className="faq-question-text">{faq.question}</span>
+                        <Icon 
+                          name="ChevronDownIcon" 
+                          className="faq-icon" 
+                          aria-hidden="true"
+                        />
                       </Accordion.Trigger>
-                      <Accordion.Content className="faq-content">
+                      <Accordion.Content 
+                        className="faq-content"
+                        aria-label={`Answer to: ${faq.question}`}
+                      >
                         <div
                           dangerouslySetInnerHTML={{
                             __html: htmlAnswers[globalIndex] || '',
                           }}
+                          role="region"
+                          aria-label={`Answer to ${faq.question}`}
                         />
                       </Accordion.Content>
                     </Accordion.Item>
@@ -190,6 +237,7 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
       data-event-category="Awareness"
       data-event-action="Interact"
       data-event-label="FAQ Accordion"
+      aria-label="Frequently asked questions"
     >
       {(finalFaqs as Faq[]).map((faq, index) => (
         <Accordion.Item
@@ -200,15 +248,27 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
           data-event-action="Click"
           data-event-label={`FAQ: ${faq.question}`}
         >
-          <Accordion.Trigger className="faq-trigger">
-            {faq.question}
-            <Icon name="ChevronDownIcon" className="faq-icon" />
+          <Accordion.Trigger 
+            className="faq-trigger"
+            aria-label={`${faq.question} - click to expand answer`}
+          >
+            <span className="faq-question-text">{faq.question}</span>
+            <Icon 
+              name="ChevronDownIcon" 
+              className="faq-icon" 
+              aria-hidden="true"
+            />
           </Accordion.Trigger>
-          <Accordion.Content className="faq-content">
+          <Accordion.Content 
+            className="faq-content"
+            aria-label={`Answer to: ${faq.question}`}
+          >
             <div
               dangerouslySetInnerHTML={{
                 __html: htmlAnswers[index] || '',
               }}
+              role="region"
+              aria-label={`Answer to ${faq.question}`}
             />
           </Accordion.Content>
         </Accordion.Item>

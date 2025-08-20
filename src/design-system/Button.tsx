@@ -1,7 +1,7 @@
 import styles from './Button.module.css';
 import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from 'react';
 
-type Variant = 'primary' | 'secondary';
+type Variant = 'primary' | 'secondary' | 'tertiary';
 type Size = 'small' | 'default';
 
 type CommonProps = {

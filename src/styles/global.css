@@ -61,3 +61,38 @@ video {
 .spacer-xxl {
   height: var(--space-xxl); /* 48px */
 }
+
+/* 🎯 Accessibility - Screen Reader Only */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* SAFE: Focus styles for better accessibility - only for interactive elements */
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus,
+[tabindex]:focus {
+  outline: 1px solid rgba(0, 0, 0, 0.15);
+  outline-offset: 1px;
+}
+
+/* Natural text selection color */
+::selection {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: inherit;
+}
+
+::-moz-selection {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: inherit;
+}

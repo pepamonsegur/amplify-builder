@@ -72,7 +72,7 @@ export class AssetManager {
     }
   }
 
-  private async processImage(buffer: Buffer, ext: string, maxSize: number = 2 * 1024 * 1024): Promise<{ outBuffer: Buffer, outExt: string, dimensions?: { width: number, height: number } } > {
+  private async processImage(buffer: Buffer, ext: string, maxSize: number = 2 * 1024 * 1024, isFavicon: boolean = false): Promise<{ outBuffer: Buffer, outExt: string, dimensions?: { width: number, height: number } } > {
     const bufferString = buffer.toString('utf8', 0, Math.min(100, buffer.length));
     
     if (ext === '.svg' || bufferString.trim().startsWith('<svg') || bufferString.includes('<?xml') && bufferString.includes('<svg')) {
@@ -99,15 +99,21 @@ export class AssetManager {
       metadata = await image.metadata();
       dimensions = metadata.width && metadata.height ? { width: metadata.width, height: metadata.height } : undefined;
     }
-    const outBuffer = await image.webp({ quality: 85 }).toBuffer();
-    return { outBuffer, outExt: '.webp', dimensions };
+    
+    if (isFavicon) {
+      const outBuffer = await image.png().toBuffer();
+      return { outBuffer, outExt: '.png', dimensions };
+    } else {
+      const outBuffer = await image.webp({ quality: 85 }).toBuffer();
+      return { outBuffer, outExt: '.webp', dimensions };
+    }
   }
 
   private getFileHash(buffer: Buffer): string {
     return createHash('sha256').update(buffer).digest('hex').substring(0, 8);
   }
 
-  public async processUrl(url: string): Promise<string | null> {
+  public async processUrl(url: string, isFavicon: boolean = false): Promise<string | null> {
     if (!url.includes('airtableusercontent.com')) {
       return null;
     }
@@ -125,14 +131,14 @@ export class AssetManager {
     try {
       const buffer = await this.downloadFile(url);
       const ext = extname(url).toLowerCase();
-      const { outBuffer, outExt } = await this.processImage(buffer, ext);
+      const { outBuffer, outExt } = await this.processImage(buffer, ext, 2 * 1024 * 1024, isFavicon);
       const hash = this.getFileHash(outBuffer);
       const filename = `${hash}${outExt}`;
       const filePath = join(this.baseDir, filename);
       writeFileSync(filePath, outBuffer);
       this.registry.files[url] = filename;
       this.saveRegistry();
-      console.log(`✅ Processed: ${filename} (${(outBuffer.length / 1024 / 1024).toFixed(1)}MB)`);
+      console.log(`✅ Processed: ${filename} (${(outBuffer.length / 1024 / 1024).toFixed(1)}MB)${isFavicon ? ' as PNG' : ' as WebP'}`);
       return `/${this.registry.festival}/assets/${filename}`;
     } catch (error) {
       console.error(`❌ Failed to process ${url}: ${error instanceof Error ? error.message : 'Unknown error'}`);
@@ -140,12 +146,13 @@ export class AssetManager {
     }
   }
 
-  public async processUrls(urls: string[]): Promise<Record<string, string>> {
+  public async processUrls(urls: string[], faviconUrl?: string): Promise<Record<string, string>> {
     const urlMappings: Record<string, string> = {};
     const uniqueUrls = [...new Set(urls)];
     console.log(`🔄 Processing ${uniqueUrls.length} unique URLs...`);
     for (const url of uniqueUrls) {
-      const localPath = await this.processUrl(url);
+      const isFavicon = faviconUrl === url;
+      const localPath = await this.processUrl(url, isFavicon);
       if (localPath) {
         urlMappings[url] = localPath;
       }

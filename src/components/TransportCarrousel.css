@@ -18,7 +18,7 @@
   text-align: var(--var-title-text-align);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .TransportCarrousel-textBoxTitle {
     text-align: var(--var-mobile-title-text-align);
   }

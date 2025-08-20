@@ -126,6 +126,13 @@ const fixAssetPaths = () => {
     cssContent = cssContent.replace(/url\(\.\/assets\/fonts\//g, 'url(../../fonts/');
     cssContent = cssContent.replace(/url\(assets\/assets\/fonts\//g, 'url(../../fonts/');
     
+    // Fix font paths that are being resolved incorrectly from assets directory
+    cssContent = cssContent.replace(/url\(\.\/fonts\//g, 'url(../../fonts/');
+    
+    // Convert festival-specific font paths to relative paths
+    cssContent = cssContent.replace(new RegExp(`url\\(['"]?/${siteName}/fonts/([^'"]*?)['"]?\\)`, 'g'), 'url(\'../../fonts/$1\')');
+    cssContent = cssContent.replace(new RegExp(`url\\(['"]?\\./${siteName}/fonts/([^'"]*?)['"]?\\)`, 'g'), 'url(\'../../fonts/$1\')');
+    
     // Convert festival-specific asset paths to relative
     cssContent = cssContent.replace(new RegExp(`url\\(/${siteName}/assets/`, 'g'), 'url(./assets/');
     
@@ -144,11 +151,68 @@ const fixAssetPaths = () => {
     // Convert festival-specific image paths to generic paths
     // This handles paths like "./boomtown/images/boomtown_video_bg.png" -> "./images/boomtown_video_bg.png"
     jsContent = jsContent.replace(new RegExp(`\\./${siteName}/images/`, 'g'), './images/');
+    // Also handle absolute festival image paths used directly in markup strings
+    jsContent = jsContent.replace(new RegExp(`/${siteName}/images/`, 'g'), './images/');
     
     fs.writeFileSync(jsPath, jsContent);
   });
   
   console.log('✅ Asset paths fixed in CSS and JS files');
+};
+
+const fixVideoPaths = () => {
+  const assetsDir = path.resolve(`dist/${siteName}/assets`);
+  if (!fs.existsSync(assetsDir)) return;
+
+  // Check if any video files exist in the assets directory
+  const videoFiles = fs.readdirSync(assetsDir).filter(file => file.endsWith('.mp4'));
+  if (videoFiles.length === 0) {
+    console.log('📹 No video files found, skipping video path processing');
+    return;
+  }
+
+  console.log(`📹 Found ${videoFiles.length} video file(s), processing video paths...`);
+  
+  const cssFiles = fs.readdirSync(assetsDir).filter(file => file.endsWith('.css'));
+  const jsFiles = fs.readdirSync(assetsDir).filter(file => file.endsWith('.js'));
+  
+  // Process CSS files for video paths
+  cssFiles.forEach(cssFile => {
+    const cssPath = path.join(assetsDir, cssFile);
+    let cssContent = fs.readFileSync(cssPath, 'utf8');
+    
+    // Convert festival-specific video paths to relative paths
+    cssContent = cssContent.replace(new RegExp(`url\\(['"]?/${siteName}/assets/([^'"]*?\\.mp4)['"]?\\)`, 'g'), 'url(\'./assets/$1\')');
+    cssContent = cssContent.replace(new RegExp(`url\\(['"]?\\./${siteName}/assets/([^'"]*?\\.mp4)['"]?\\)`, 'g'), 'url(\'./assets/$1\')');
+    
+    fs.writeFileSync(cssPath, cssContent);
+  });
+  
+  // Process JavaScript files for video paths
+  jsFiles.forEach(jsFile => {
+    const jsPath = path.join(assetsDir, jsFile);
+    let jsContent = fs.readFileSync(jsPath, 'utf8');
+    
+    // Convert festival-specific video paths to relative paths in JavaScript
+    jsContent = jsContent.replace(new RegExp(`videoSrc:["']/${siteName}/assets/([^"']*\\.mp4)["']`, 'g'), 'videoSrc:"./assets/$1"');
+    jsContent = jsContent.replace(new RegExp(`videoSrc:["']\\./${siteName}/assets/([^"']*\\.mp4)["']`, 'g'), 'videoSrc:"./assets/$1"');
+    
+    fs.writeFileSync(jsPath, jsContent);
+  });
+  
+  // Process HTML file for video paths
+  const htmlPath = path.resolve(`dist/${siteName}/index.html`);
+  if (fs.existsSync(htmlPath)) {
+    let htmlContent = fs.readFileSync(htmlPath, 'utf8');
+    
+    // Fix video paths for production - convert festival-specific paths to relative paths
+    htmlContent = htmlContent.replace(new RegExp(`src="/${siteName}/assets/([^"]*\\.mp4)"`, 'g'), 'src="./assets/$1"');
+    htmlContent = htmlContent.replace(new RegExp(`src=\\./${siteName}/assets/([^"]*\\.mp4)"`, 'g'), 'src="./assets/$1"');
+    
+    fs.writeFileSync(htmlPath, htmlContent);
+  }
+  
+  console.log('✅ Video paths fixed in CSS, JS, and HTML files');
 };
 
 // Process HTML and replace placeholders with config data
@@ -503,9 +567,11 @@ copyImagesToFestival();
 moveFestivalAssets();
 cleanDuplicatedFestivals();
 fixAssetPaths();
+fixVideoPaths();
 
 console.log(`✅ Assets copied to: dist/${siteName}/assets/`);
 console.log(`✅ HTML processed with meta tags at: dist/${siteName}/index.html`);
 console.log(`✅ Common assets copied to dist root`);
 console.log(`✅ Festival assets moved to main directory`);
 console.log(`✅ Cleaned up duplicated festival directories`);
+console.log(`✅ Video paths fixed for production`);

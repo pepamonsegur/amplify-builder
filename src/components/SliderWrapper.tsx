@@ -60,6 +60,9 @@ export default function SliderWrapper<T>({
           observer={true}
           observeParents={true}
           centerInsufficientSlides={true}
+          allowTouchMove={true}
+          touchStartPreventDefault={false}
+          touchMoveStopPropagation={false}
           onSwiper={(swiper) => {
             if (swiperRef) {
               swiperRef.current = swiper;
@@ -116,6 +119,7 @@ export default function SliderWrapper<T>({
           <button
             ref={prevRef}
             className="navButton swiper-button-prev"
+            aria-label="Previous slide"
             data-event-category="Engagement"
             data-event-action="Click"
             data-event-label="Slider Previous"
@@ -125,6 +129,7 @@ export default function SliderWrapper<T>({
           <button
             ref={nextRef}
             className="navButton swiper-button-next"
+            aria-label="Next slide"
             data-event-category="Engagement"
             data-event-action="Click"
             data-event-label="Slider Next"

@@ -1,8 +1,18 @@
+/* Font declarations */
 @font-face {
   font-family: 'Barlow';
   src: url('./fonts/Barlow-Medium.woff2') format('woff2'),
        url('./fonts/Barlow-Medium.woff') format('woff');
-  font-weight: 400; /* Book */
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  src: url('./fonts/Barlow-SemiBold.woff2') format('woff2'),
+       url('./fonts/Barlow-SemiBold.woff') format('woff');
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -11,23 +21,29 @@
   font-family: 'Barlow';
   src: url('./fonts/Barlow-Bold.woff2') format('woff2'),
        url('./fonts/Barlow-Bold.woff') format('woff');
-  font-weight: 500; /* Medium */
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Resolve';
-  src: url('./fonts/Resolve-ExtraboldCn.woff2') format('woff2'),
-       url('./fonts/Resolve-ExtraboldCn.woff') format('woff');
-  font-weight: 600; /* SemiBold */
+  font-family: 'Gotham';
+  src: url('./fonts/Gotham-Book.woff2') format('woff2'),
+       url('./fonts/Gotham-Book.woff') format('woff');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
-.hospitalityweekender {
-  overflow: hidden;
+@font-face {
+  font-family: 'Gotham';
+  src: url('./fonts/Gotham-Medium.woff2') format('woff2'),
+       url('./fonts/Gotham-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
+
 
 .festival-theme-template.hospitalityweekender {
     /* 🎨 Brand */
@@ -75,10 +91,10 @@
     --color-outline-bg-hover: #EEEEEE;
   
     /* 🔤 Typography */
-    --font-family-heading: 'Barlow', sans-serif;
-    --font-family-body: 'Barlow', sans-serif;
-    --font-family-button: 'Barlow', sans-serif;
-  
+    --font-family-heading: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-family-body: 'Gotham', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-family-button: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
     
     --radius-sm: 0.25rem;
     --radius-md: 0.5rem;
@@ -127,6 +143,16 @@
     --swiper-pagination-bullet-inactive-opacity: 1;
     --swiper-pagination-bullet-size: 8px;
     --swiper-pagination-bullet-horizontal-gap: 6px;
+
+    /* 🎯 Swiper Button States */
+    --swiper-button-default-color: var(--color-content-80);
+    --swiper-button-hover-color: var(--color-action);
+    --swiper-button-hover-bg: var(--color-content-20);
+    --swiper-button-active-color: var(--color-action-80);
+    --swiper-button-active-bg: var(--color-content-5);
+    --swiper-button-disabled-color: var(--color-content-40);
+    --swiper-button-disabled-bg: var(--color-content-10);
+    --swiper-button-focus-outline: var(--color-action);
 
     /* 🎨 Gradient Options */
     --gradient-overlay-color: #F7F1EF;
@@ -192,9 +218,9 @@
     --button-secondary-text: var(--color-content);
     --button-secondary-hover-bg: rgba(0, 0, 0, 0.1);
     --button-secondary-hover-border: transparent;
-  } 
 
-.transport-hospitalityweekender {
+
+  .transport-hospitalityweekender {
     position: relative;
     background-image: url('./hospitalityweekender/images/bg_pastel.png');
     background-size: 100% 100%;
@@ -203,74 +229,74 @@
     z-index: 0;
   }  
 
-.tickets-hospitalityweekender {
+  .tickets-hospitalityweekender {
   position: relative;
-}
+  }
 
-.highlights-hospitalityweekender {
+  .highlights-hospitalityweekender {
   position: relative;
   background-image: url('./hospitalityweekender/images/bg_peach.png');
   background-size: 100% 100%;
   background-position: center top;
   background-repeat: no-repeat;
   z-index: 0;
-}
+  }
 
-.tiktok-hospitalityweekender {
+  .tiktok-hospitalityweekender {
   position: relative;
   background-image: url('./hospitalityweekender/images/bg_aqua.png');
   background-size: 100% 100%;
   background-position: center top;
   background-repeat: no-repeat;
   z-index: 0;
-}
+  }
 
-.tiktok-hospitalityweekender .TikTokCarrousel-textBoxTitle {
+  .tiktok-hospitalityweekender .TikTokCarrousel-textBoxTitle {
   color: white;
-}
+  }
 
 
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-pagination-bullet {
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-pagination-bullet {
   background-color: white !important;
   opacity: 0.5;
-}
+  }
 
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-pagination-bullet-active {
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-pagination-bullet-active {
   background-color: white !important;
   opacity: 1;
-}
+  }
 
 
-.tiktok-hospitalityweekender .tiktok-carousel .navButton {
+  .tiktok-hospitalityweekender .tiktok-carousel .navButton {
   background-color: rgba(255, 255, 255, 0.1) !important;
   border: 1px solid rgba(255, 255, 255, 0.3) !important;
   color: white !important;
-}
+  }
 
-.tiktok-hospitalityweekender .tiktok-carousel .navButton:hover {
+  .tiktok-hospitalityweekender .tiktok-carousel .navButton:hover {
   background-color: rgba(255, 255, 255, 0.2) !important;
   border-color: rgba(255, 255, 255, 0.5) !important;
-}
+  }
 
-.tiktok-hospitalityweekender .tiktok-carousel .navButton svg {
+  .tiktok-hospitalityweekender .tiktok-carousel .navButton svg {
   color: white !important;
-}
+  }
 
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-prev,
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-next {
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-button-prev,
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-button-next {
   color: white !important;
-}
+  }
 
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-prev:hover,
-.tiktok-hospitalityweekender .tiktok-carousel .swiper-button-next:hover {
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-button-prev:hover,
+  .tiktok-hospitalityweekender .tiktok-carousel .swiper-button-next:hover {
   color: rgba(255, 255, 255, 0.8) !important;
-}
+  }
 
-.footer-hospitalityweekender {
+  .footer-hospitalityweekender {
   position: relative;
-}
+  }
 
-.end-footer-hospitalityweekender {
+  .end-footer-hospitalityweekender {
   position: relative;
   background-image: url('./hospitalityweekender/images/bg_footer.png');
   background-size: cover;
@@ -279,9 +305,9 @@
   z-index: 0;
   width: 100%;
   aspect-ratio: 1920 / 700;
-}
+  }
 
-.hero-hospitalityweekender-cloud-light-pink {
+  .hero-hospitalityweekender-cloud-light-pink {
   background-image: url('./hospitalityweekender/images/hospitality_cloud_light_pink.png');
   background-size: contain;
   background-position: center;
@@ -292,9 +318,9 @@
   width: 240px;
   height: 100px;
   z-index: 0;
-}
+  }
 
-.hero-hospitalityweekender-cloud-peach {
+  .hero-hospitalityweekender-cloud-peach {
   background-image: url('./hospitalityweekender/images/hospitality_cloud_peach.png');
   background-size: contain;
   background-position: center;
@@ -305,9 +331,9 @@
   width: 300px;
   height: 100px;
     z-index: 0;
-}
+  }
 
-.hero-hospitalityweekender-cloud-pink {
+  .hero-hospitalityweekender-cloud-pink {
   background-image: url('./hospitalityweekender/images/hospitality_cloud_pink.png');
   background-size: contain;
   background-position: center;
@@ -318,12 +344,17 @@
   width: 300px;
   height: 150px;
   z-index: 0;
-}
+  }
 
-.button-group #cta-learn-more {
+  /* .button-group #cta-learn-more {
   display: none;
-}
+  } */
 
-.AccommodationCarousel-title {
+  .AccommodationCarousel-title {
   display: none;
+  }
+  
+  .hospitalityweekender {
+    overflow: hidden;
+  } 
 }

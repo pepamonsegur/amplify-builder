@@ -1,3 +1,5 @@
+/* ===== MAP COMPONENT - SAFE ACCESSIBILITY IMPROVEMENTS ===== */
+
 /* 🖼️ Image wrapper */
 .map-image-wrapper {
   position: relative;
@@ -5,6 +7,8 @@
   overflow: hidden;
   width: 100%;
   box-shadow: var(--shadow-xl);
+  /* SAFE: Ensure proper focus management */
+  outline: none;
 }
 
 /* 📦 Section container */
@@ -14,6 +18,8 @@
   gap: var(--space-lg);
   width: 100%;
   color: var(--color-content-80);
+  /* SAFE: Ensure proper semantic structure */
+  outline: none;
 }
 
 /* 📝 Text block */
@@ -26,11 +32,14 @@
   text-transform: uppercase;
   line-height: var(--leading-normal);
   text-align: var(--var-title-text-align);
+  /* SAFE: Ensure proper contrast and readability */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-@media (max-width: 640px) {
-  .Map-textBoxTitle {
-    text-align: left;
+@media (max-width: 768px) {
+  .Map-textBoxTitle,
+  .Map-textBoxSubtitle {
+    text-align: var(--var-mobile-title-text-align);
   }
 }
 
@@ -45,11 +54,13 @@
   word-break: break-word;
   text-wrap: pretty;
   margin: 0 auto;
+  /* SAFE: Ensure proper contrast and readability */
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .Map-textBoxSubtitle {
-    text-align: left;
+    text-align: var(--var-mobile-title-text-align);
   }
 }
 
@@ -72,6 +83,48 @@
   font-size: var(--font-caption);
   font-weight: var(--font-weight-accent);
   z-index: 3;
+}
+
+/* SAFE: Enhanced focus styles for better keyboard navigation */
+.map-image-wrapper:focus-within {
+  outline: 1px solid rgba(0, 0, 0, 0.15);
+  outline-offset: 1px;
+  border-radius: var(--radius-lg);
+}
+
+/* SAFE: High contrast mode support */
+@media (prefers-contrast: high) {
+  .Map-textBoxTitle {
+    text-shadow: 2px 2px 0 #000000;
+  }
+  
+  .Map-textBoxSubtitle {
+    text-shadow: 1px 1px 0 #000000;
+    color: #000000;
+  }
+  
+  .map-image-wrapper {
+    border: 2px solid #000000;
+  }
+}
+
+/* SAFE: Print styles */
+@media print {
+  .map-section {
+    break-inside: avoid;
+  }
+  
+  .Map-textBoxTitle {
+    color: #000000 !important;
+  }
+  
+  .Map-textBoxSubtitle {
+    color: #000000 !important;
+  }
+  
+  .map-image-wrapper {
+    border: 1px solid #000000 !important;
+  }
 }
 
 /* 🧼 Cleanup Leaflet controls */

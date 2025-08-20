@@ -124,6 +124,16 @@
   --swiper-pagination-bullet-size: 8px;
   --swiper-pagination-bullet-horizontal-gap: 6px;
 
+  /* 🎯 Swiper Button States */
+  --swiper-button-default-color: var(--color-content-80);
+  --swiper-button-hover-color: var(--color-action);
+  --swiper-button-hover-bg: var(--color-content-20);
+  --swiper-button-active-color: var(--color-action-80);
+  --swiper-button-active-bg: var(--color-content-5);
+  --swiper-button-disabled-color: var(--color-content-40);
+  --swiper-button-disabled-bg: var(--color-content-10);
+  --swiper-button-focus-outline: var(--color-action);
+
   /* 🎨 Gradient Options */
   --gradient-overlay-color: #FBFAED;
   --gradient-highlight-color: transparent;
@@ -160,7 +170,7 @@
 
   --highlight-title-display: block;
   --var-title-text-align: center;
-  --var-mobile-title-text-align: center;
+  --var-mobile-title-text-align: left;
 
   --floating-pill-background: transparent;
   --floating-pill-shadow: none;
@@ -189,7 +199,7 @@
   --button-secondary-text: var(--color-content);
   --button-secondary-hover-bg: #e6e1d8; 
   --button-secondary-hover-border: transparent;
-}
+
 
 .layout {
   overflow: hidden;
@@ -198,15 +208,19 @@
 .color-foreground {
   background-color: var(--color-foreground);
   position: relative;
+  z-index: 0; /* ensure it stays below global overlays */
 }
 
 .color-background {
   background-color: var(--color-background);
   position: relative;
+  z-index: 0; /* ensure it stays below global overlays */
 }
 
 .color-background .footer {
   background-color: var(--color-background);
+  z-index: 0; /* ensure it stays below global overlays */
+  position: relative;
 }
 
 
@@ -228,7 +242,7 @@
   height: 20px;
   box-shadow: 0 6px 8px rgba(0, 0, 0, 0.06);
   width: 100%;
-  z-index: 1;
+  z-index: 0;
   position: relative;
 }
 
@@ -297,15 +311,57 @@
 }
 
 .burst-svg {
-  background-image: url('./boomtown/images/boomtown_lighting.svg');
+  background-image: url('./images/boomtown_lighting.png');
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: contain;
   background-position: center;
   width: 200px;
   height: 200px;
   position: absolute;
   z-index: 0;
   pointer-events: none;
+  /* Mobile Safari fixes */
+  -webkit-background-size: contain;
+  -webkit-background-position: center;
+  -webkit-background-repeat: no-repeat;
+  /* Force hardware acceleration */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  /* Prevent mobile Safari from hiding elements */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* Force rendering */
+  will-change: transform;
+}
+
+/* Mobile-specific fixes for iPhone */
+@media screen and (max-width: 768px) {
+  .burst-svg {
+    background-image: url('./images/boomtown_lighting.png') !important;
+    -webkit-background-size: contain !important;
+    background-size: contain !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    /* Force mobile Safari to render */
+    display: block !important;
+    min-height: 100px !important;
+    min-width: 100px !important;
+  }
+}
+
+/* Additional mobile Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+  .burst-svg {
+    background-image: url('./images/boomtown_lighting.png') !important;
+    -webkit-background-size: contain !important;
+    background-size: contain !important;
+    /* Force mobile Safari to render */
+    -webkit-transform: translateZ(0) !important;
+    transform: translateZ(0) !important;
+    -webkit-backface-visibility: hidden !important;
+    backface-visibility: hidden !important;
+    will-change: transform !important;
+  }
 }
 
 .burst-top-left {
@@ -317,22 +373,143 @@
 }
 
 .burst-top-right {
-  top: -220px;
+  top: -215px;
   right: -150px;
-  transform: rotate(250deg);
+  transform: rotate(220deg);
   width: 500px;
   height: 470px;
-  z-index: 1;
+  z-index: 0;
 }
 
 .burst-bottom-right {
-  bottom: -50px;
+  bottom: 100px;
   right: -350px;
   transform: rotate(180deg);
   height: 400px;
   width: 600px;
 }
 
+@media (min-width: 768px) {
+  .burst-bottom-right {
+    bottom: -50px;
+    right: -350px;
+  }
+}
+
 .countdown {
   display: none;
+}
+
+.boomtown-ticket-status {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-family: 'Barlow', sans-serif;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .boomtown-ticket-status {
+    justify-content: center;
+  }
+}
+
+.boomtown-ticket-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.boomtown-ticket-label {
+  text-decoration: line-through;
+  color: #4a4a4a; /* or a lighter neutral */
+  opacity: 0.6;
+}
+
+.boomtown-ticket-status-soldout {
+  color: #EF5C23; /* Boomtown orange */
+  font-weight: 600;
+}
+
+.floating-cta-container {
+  background-color: #F4EAD9;
+}
+
+.floating-cta-container::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background-color: var(--color-foreground, #F4EAD9); /* o el color que necesites */
+
+  clip-path: polygon(
+    0% 20%, 2.5% 0%, 5% 20%, 7.5% 0%, 10% 20%,
+    12.5% 0%, 15% 20%, 17.5% 0%, 20% 20%,
+    22.5% 0%, 25% 20%, 27.5% 0%, 30% 20%,
+    32.5% 0%, 35% 20%, 37.5% 0%, 40% 20%,
+    42.5% 0%, 45% 20%, 47.5% 0%, 50% 20%,
+    52.5% 0%, 55% 20%, 57.5% 0%, 60% 20%,
+    62.5% 0%, 65% 20%, 67.5% 0%, 70% 20%,
+    72.5% 0%, 75% 20%, 77.5% 0%, 80% 20%,
+    82.5% 0%, 85% 20%, 87.5% 0%, 90% 20%,
+    92.5% 0%, 95% 20%, 97.5% 0%, 100% 20%,
+    100% 100%, 0% 100%
+  );
+
+  z-index: -1; /* Para que quede detrás del contenido del CTA si es necesario */
+}
+
+/* Boomtown Loader */
+.bt-loader {
+  display: grid;
+  place-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.bt-loader h2 {
+  margin: var(--spacing-md) 0 0;
+  font-size: var(--font-size-xl);
+  color: var(--color-content);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-heading);
+}
+
+.bt-loader p {
+  margin: var(--spacing-sm) 0 0;
+  color: var(--color-content-80);
+  font-size: var(--font-size-md);
+  opacity: 0.9;
+  font-family: var(--font-family-body);
+}
+
+
+
+}
+
+.bt-loader-image {
+  animation: eye-breathe-sway 1s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes eye-breathe-sway {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(3deg) scale(1.02);
+  }
+  50% {
+    transform: rotate(0deg) scale(1.04);
+  }
+  75% {
+    transform: rotate(-3deg) scale(1.02);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
 }

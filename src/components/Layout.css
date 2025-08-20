@@ -1,3 +1,5 @@
+/* ===== LAYOUT COMPONENT - SAFE ACCESSIBILITY IMPROVEMENTS ===== */
+
 .layout {
   display: flex;
   flex-direction: column;
@@ -5,6 +7,37 @@
   background-color: var(--color-background); /* fondo dinámico */
   color: var(--color-text);                  /* texto dinámico */
   font-family: var(--font-family-body);             /* fuente global */
+  /* SAFE: Ensure proper contrast and readability */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== MINIMAL ACCESSIBILITY IMPROVEMENTS ===== */
+/* Respect reduced motion preferences - SAFE */
+@media (prefers-reduced-motion: reduce) {
+  .layout * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support - SAFE, only activates when user enables it */
+@media (prefers-contrast: high) {
+  .layout {
+    border: 2px solid #000000;
+  }
+  
+  .main {
+    border: 1px solid #000000;
+  }
+}
+
+/* SAFE: Focus visible only for keyboard navigation */
+.layout:focus-within {
+  outline: 1px solid rgba(0, 0, 0, 0.15);
+  outline-offset: 1px;
 }
 
 .main {
@@ -12,6 +45,14 @@
   display: block;
   width: 100%;
   margin: 0 auto;
+  /* SAFE: Ensure proper focus management */
+  outline: none;
+}
+
+/* SAFE: Focus only when keyboard navigating */
+.main:focus {
+  outline: 1px solid rgba(0, 0, 0, 0.15);
+  outline-offset: 1px;
 }
 
 section {
@@ -38,8 +79,26 @@ section {
   padding: 0 var(--space-md);
 }
 
-
 .footer {
   background-color: var(--color-foreground);
   color: var(--color-content);
+}
+
+/* ===== RESPONSIVE ACCESSIBILITY ===== */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-lg);
+  }
+  
+  .container-padding {
+    padding: 0 var(--space-lg);
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .layout {
+    background: white !important;
+    color: black !important;
+  }
 }

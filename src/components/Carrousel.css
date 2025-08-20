@@ -1,7 +1,6 @@
 /* 🎟️ Card base */
 .card {
   border-radius: var(--radius-md);
-  padding: var(--space-sm);
   display: flex;
   flex-direction: column;
   align-items: start;
@@ -52,7 +51,7 @@
 }
 
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .ArtistCarrousel-textBoxTitle, 
   .TikTokCarrousel-textBoxTitle, 
   .HighlightsCarrousel-textBoxTitle {
@@ -71,7 +70,7 @@
   text-align: var(--var-title-text-align);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .ArtistCarrousel-textBoxSubtitle, 
   .TikTokCarrousel-textBoxSubtitle, 
   .HighlightsCarrousel-textBoxSubtitle {
@@ -80,9 +79,59 @@
 }
 
 blockquote.tiktok-embed {
-  overflow: hidden;
   border-radius: 0 !important;
-  clip-path: inset(0px 5px 0px 5px);
   margin: 0 !important;
+  /* Removed clip-path and overflow: hidden to allow touch events */
+  /* Added pointer-events: auto to ensure touch events work */
+  pointer-events: auto;
+}
+
+/* Ensure TikTok iframes don't interfere with Swiper touch events */
+.tiktok-embed iframe {
+  pointer-events: none !important;
+  /* Allow touch events to pass through to parent */
+}
+
+/* Ensure the card container allows touch events */
+.tiktok-carousel .card {
+  pointer-events: auto;
+  /* Ensure touch events work on the card level */
+}
+
+/* Specific handling for TikTok carousel touch events */
+.tiktok-carousel .swiper-slide {
+  pointer-events: auto;
+  /* Ensure touch events work on slide level */
+}
+
+/* TikTok wrapper to handle touch events */
+.tiktok-wrapper {
+  pointer-events: auto;
+  touch-action: pan-x pan-y;
+  /* Ensure wrapper can handle touch events */
+}
+
+/* Comprehensive iframe handling for TikTok carousel */
+.tiktok-carousel iframe,
+.tiktok-carousel embed,
+.tiktok-carousel object {
+  pointer-events: none !important;
+  /* Prevent all embedded content from capturing touch events */
+}
+
+/* Ensure Swiper can handle touch events in TikTok carousel */
+.tiktok-carousel .swiper {
+  pointer-events: auto !important;
+  touch-action: pan-x pan-y !important;
+}
+
+.tiktok-carousel .swiper-wrapper {
+  pointer-events: auto !important;
+  touch-action: pan-x pan-y !important;
+}
+
+.tiktok-carousel .swiper-slide {
+  pointer-events: auto !important;
+  touch-action: pan-x pan-y !important;
 }
 

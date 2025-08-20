@@ -1,7 +1,6 @@
 import Accordion from "@/components/Accordion";
 import Countdown from "@/components/Countdown";
 import FloatingCTA from "@/components/FloatingCTA";
-import { FloatingPill } from "@/components/FloatingPill";
 import "@/components/Footer.css";
 import { Layout } from "@/components/Layout";
 import { LegalLinks } from "@/components/Legal";
@@ -22,13 +21,10 @@ interface PlaybackInfo {
   mux_playback_id: string;
 }
 
-const config = adjustImagePathsInConfig(
-  configJson
-) as unknown as FestivalConfig;
+const config = adjustImagePathsInConfig(configJson) as unknown as FestivalConfig;
 const festival = "boomtown";
 
-// TODO: replace this with the actual generic video playback ID
-const defaultPlaybackId = "JPlVdzRRHGvUHTNQd9kH8we59ZSQ5s1gaDAVpP25ejU";
+const defaultPlaybackId = "ZBShNrOpmpKfUC7JZ5lZdFnuoc7fhGjHYcaJ1kOzsC4";
 
 export default function Boomtown() {
   const [searchParams] = useSearchParams();
@@ -40,11 +36,10 @@ export default function Boomtown() {
     if (!userHash) return;
     const fetchPlaybackInfo = async () => {
       setIsLoading(true);
-      await new Promise((resolve) => setTimeout(resolve, 2000));
       try {
         const response = await fetch(
           `https://api-${
-            process.env.NODE_ENV === "development" ? "dev" : "prod"
+            window.location.hostname === "boomtown-unboxed.amplify.one" ? "prod" : "dev"
           }.bang.amplify.one/bang/playback`,
           {
             method: "POST",
@@ -75,19 +70,22 @@ export default function Boomtown() {
 
   if (isLoading) {
     return (
-      <div
-        className={`festival-theme-template ${festival}`}
-        data-festival={festival}
-        id="app-layout"
-      >
+      <div className={`festival-theme-template ${festival}`} data-festival={festival} id="app-layout">
         <Layout config={config}>
           <div className="container">
             <div className="spacer-xxl" />
             <div className="spacer-xxl" />
-            <div style={{ textAlign: "center", padding: "2rem" }}>
+
+            <div className="bt-loader" role="status" aria-live="polite" aria-busy="true">
+              <img
+                src={`${import.meta.env.PROD ? "." : ""}/boomtown/images/boomtown_logo_eye.png`}
+                alt="Boomtown"
+                className="bt-loader-image"
+              />
               <h2>Loading your personalized experience...</h2>
               <p>Please wait while we prepare your content.</p>
             </div>
+
             <div className="spacer-xxl" />
             <div className="spacer-xxl" />
           </div>
@@ -97,25 +95,18 @@ export default function Boomtown() {
   }
 
   return (
-    <div
-      className={`festival-theme-template ${festival}`}
-      data-festival={festival}
-      id="app-layout"
-    >
+    <div className={`festival-theme-template ${festival}`} data-festival={festival} id="app-layout">
       <Layout config={config}>
         <div className="burst-container">
-          <div className="burst-svg burst-top-left"></div>
-          <div className="burst-svg burst-top-right"></div>
-          <div className="burst-svg burst-bottom-right"></div>
+          <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-left" id="share" />
+          <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-right" />
+          <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-bottom-right" />
           <div className="top-zigzag"></div>
           <ShareVideo
             playbackId={playbackInfo?.mux_playback_id ?? defaultPlaybackId}
-            day={`Thank you${
-              playbackInfo?.user_name ? `, ${playbackInfo.user_name}!` : "!"
-            }`}
-            title="Boomtown: The Festival Experience Reimagined"
-            subtitle="A massive thank-you for turning Boomtown into pure magic.
-Here's how this unforgettable journey unfolded - one moment at a time."
+            day={`Thank you${playbackInfo?.user_name ? `, ${playbackInfo.user_name}!` : "!"}`}
+            title="Your Unique Chapter Four Boomtown Unboxed is here!"
+            subtitle="Because of you, Boomtown was pure magic. Here’s how this unforgettable journey unfolded, one moment at a time!"
             share={{
               url: playbackInfo
                 ? `https://stream.mux.com/${playbackInfo.mux_playback_id}`
@@ -135,23 +126,14 @@ Here's how this unforgettable journey unfolded - one moment at a time."
         <div className="color-foreground">
           <div className="burst-svg burst-top-left"></div>
           <div className="spacer-xxl" />
-          <div className="spacer-xxl" />
-          <div className="spacer-xxl" />
           <div className="container" data-event-label="Tickets" id="tickets">
-            <FloatingPill
-              festivalDates={config.hero?.festivalDates}
-              festivalLocation={config.hero?.festivalLocation}
-              favicon={config.favicon}
-              position="static"
-            />
-            <div className="spacer-xxl" />
-            {config.tickets && (
-              <TicketCarousel
-                {...config.tickets}
-                buttonVariant="secondary"
-                showInfoButton={false}
-              />
-            )}
+            <div className="boomtown-ticket-status">
+              <img src={config.favicon} alt="Boomtown Logo" className="boomtown-ticket-icon" />
+              <span className="boomtown-ticket-label">Pre-Sale & Phase 1</span>
+              <span className="boomtown-ticket-status-soldout">SOLD OUT</span>
+            </div>
+            <div className="spacer-md" />
+            {config.tickets && <TicketCarousel {...config.tickets} showInfoButton={false} />}
           </div>
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />
@@ -159,11 +141,12 @@ Here's how this unforgettable journey unfolded - one moment at a time."
 
         <div className="color-background">
           <div className="top-zigzag"></div>
-          <div className="burst-svg burst-top-right"></div>
-          <div className="burst-svg burst-top-left"></div>
+          <div className="burst-container">
+            <img src="/boomtown/images/boomtown_lighting.png" alt="" className="burst-svg burst-top-right" />
+          </div>
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />
-          <div className="spacer-xxl" />
+
           {config.tiktok && (
             <div className="container" data-event-label="TikTok" id="tiktok">
               <TikTokCarousel
@@ -174,7 +157,6 @@ Here's how this unforgettable journey unfolded - one moment at a time."
             </div>
           )}
 
-          <div className="spacer-xxl" />
           <div className="spacer-xxl" />
           <div className="spacer-xxl" />
 
@@ -225,27 +207,12 @@ Here's how this unforgettable journey unfolded - one moment at a time."
             >
               <div className="footer-grid">
                 <SocialLinks
-                  socialLinks={
-                    config.social?.links ?? config.social?.socialLinks ?? []
-                  }
+                  socialLinks={config.social?.links ?? config.social?.socialLinks ?? []}
                   label={config.social?.label}
                 />
                 {config.legal && <LegalLinks legalLinks={config.legal} />}
               </div>
             </div>
-
-            <FloatingCTA
-              ctaLabel={config.hero?.ctaLabel}
-              ctaLabelSecondary={config.hero?.ctaLabelSecondary}
-              ctaLink={config.hero?.ctaLink}
-              ctaLinkSecondary={config.hero?.ctaLinkSecondary}
-              showSecondaryButton={
-                !!(
-                  config.hero?.ctaLabelSecondary &&
-                  config.hero?.ctaLabelSecondary.trim()
-                )
-              }
-            />
 
             <div className="spacer-xxl" />
             <div className="spacer-xxl" />
@@ -255,6 +222,13 @@ Here's how this unforgettable journey unfolded - one moment at a time."
             <div className="bottom-zigzag-footer"></div>
           </div>
         </div>
+        <FloatingCTA
+          ctaLabel={config.hero?.ctaLabel}
+          ctaLabelSecondary={config.hero?.ctaLabelSecondary}
+          ctaLink={config.hero?.ctaLink}
+          ctaLinkSecondary={config.hero?.ctaLinkSecondary}
+          showSecondaryButton={!!(config.hero?.ctaLabelSecondary && config.hero?.ctaLabelSecondary.trim())}
+        />
       </Layout>
     </div>
   );

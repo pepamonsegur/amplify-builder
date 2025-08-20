@@ -2,6 +2,7 @@ import './Hero.css';
 import { useEffect, useState } from 'react';
 import { Button } from '@/design-system';
 import { FloatingPill } from './FloatingPill';
+import { LineupModal } from './LineupModal';
 
 type HeroProps = {
   image: string;
@@ -57,6 +58,8 @@ export function Hero({
   const [gradientColor, setGradientColor] = useState('#000');
   const [gradientStartColor, setGradientStartColor] = useState('');
   const [gradientStartPosition, setGradientStartPosition] = useState('');
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [isLineupModalOpen, setIsLineupModalOpen] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 767px)');
@@ -110,8 +113,6 @@ export function Hero({
     checkForRoot();
   }, []);
 
-
-
   const shouldUseGradient = () => {
     const shouldUse = gradientStartColor && gradientStartPosition && gradientColor && 
            gradientStartColor !== '' && gradientStartPosition !== '' && gradientColor !== '';
@@ -119,19 +120,61 @@ export function Hero({
     return shouldUse;
   };
 
+  const handleVideoPlay = () => {
+    setIsVideoPlaying(true);
+  };
+
+  const handleVideoPause = () => {
+    setIsVideoPlaying(false);
+  };
+
+  const isHospitalityWeekender = () => {
+    const appLayout = document.querySelector('#app-layout') as HTMLElement;
+    return appLayout?.getAttribute('data-festival') === 'hospitalityweekender';
+  };
+
+  const handleLineupClick = (e: React.MouseEvent) => {
+    if (isHospitalityWeekender()) {
+      e.preventDefault();
+      setIsLineupModalOpen(true);
+    }
+  };
+
   const renderMedia = () => {
     // Case 1: Video only - show video instead of image
     if (videoSrc && !image) {
       return (
-        <video className="video" src={videoSrc} autoPlay muted loop playsInline />
+        <video 
+          className="video" 
+          src={videoSrc} 
+          autoPlay 
+          muted 
+          loop 
+          playsInline
+          aria-label={`${festivalName} background video`}
+          aria-describedby="video-description"
+          onPlay={handleVideoPlay}
+          onPause={handleVideoPause}
+        />
       );
     }
     
     // Case 2: Video + Image - show video as background with image on top
     if (videoSrc && image) {
       return (
-        <div className="video-container">
-          <video className="video" src={videoSrc} autoPlay muted loop playsInline />
+        <div className="video-container" role="region" aria-label="Hero media">
+          <video 
+            className="video" 
+            src={videoSrc} 
+            autoPlay 
+            muted 
+            loop 
+            playsInline
+            aria-label={`${festivalName} background video`}
+            aria-describedby="video-description"
+            onPlay={handleVideoPlay}
+            onPause={handleVideoPause}
+          />
           <div
             className="hero-image-overlay"
             style={{
@@ -141,6 +184,7 @@ export function Hero({
                   ? `linear-gradient(to bottom, ${gradientStartColor} ${gradientStartPosition}, ${gradientColor}), url(${image})`
                   : `url(${image})`,
             }}
+            aria-hidden="true"
           />
         </div>
       );
@@ -157,51 +201,53 @@ export function Hero({
               ? `linear-gradient(to bottom, ${gradientStartColor} ${gradientStartPosition}, ${gradientColor}), url(${image})`
               : `url(${image})`,
         }}
+        role="img"
+        aria-label={`${festivalName} hero background image`}
       />
     );
   };
 
-    const renderButtons = () => (
-      <div className="button-group">
-        {ctaLabelSecondary && ctaLinkSecondary && (
-          <Button
-            href={ctaLinkSecondary}
-            variant="secondary"
-            id="cta-learn-more"
-            data-event-category="CTA"
-            data-event-action="Click"
-            data-event-label={ctaLabelSecondary}
-            rel="noopener noreferrer"
-          >
-            {ctaLabelSecondary}
-          </Button>
-        )}
+  const renderButtons = () => (
+    <div className="button-group" role="group" aria-label="Hero call to action buttons">
+      {ctaLabelSecondary && ctaLinkSecondary && (
         <Button
-          href={ctaLink}
-          variant="primary"
-          id="cta-get-tickets"
+          href={ctaLinkSecondary}
+          variant="secondary"
+          id="cta-learn-more"
           data-event-category="CTA"
           data-event-action="Click"
-          data-event-label={ctaLabel}
+          data-event-label={ctaLabelSecondary}
           rel="noopener noreferrer"
+          aria-label={`${ctaLabelSecondary} - opens in new tab`}
+          onClick={handleLineupClick}
         >
-          {ctaLabel}
+          {ctaLabelSecondary}
         </Button>
-      </div>
-    );
+      )}
+      <Button
+        href={ctaLink}
+        variant="primary"
+        id="cta-get-tickets"
+        data-event-category="CTA"
+        data-event-action="Click"
+        data-event-label={ctaLabel}
+        rel="noopener noreferrer"
+        aria-label={`${ctaLabel} - opens in new tab`}
+      >
+        {ctaLabel}
+      </Button>
+    </div>
+  );
 
   return (
-    <section
-      className={isMobile ? 'hero-mobile' : 'hero'}
-      data-event-category="Awareness"
-      data-event-action="View"
-      data-event-label="Hero"
-    >
+    <>
       <div
         className="floating-pill"
         data-event-category="Awareness"
         data-event-action="Click"
         data-event-label="Hero Floating Pill"
+        role="complementary"
+        aria-label="Festival information pill"
       >
         <FloatingPill
           festivalDates={festivalDates}
@@ -211,38 +257,76 @@ export function Hero({
         />
       </div>
 
-      {!isMobile && <div className="heroGradient"></div>}
+      <section
+        className={isMobile ? 'hero-mobile' : 'hero'}
+        data-event-category="Awareness"
+        data-event-action="View"
+        data-event-label="Hero"
+        role="banner"
+        aria-labelledby="hero-title"
+        aria-describedby="hero-subtitle"
+      >
+        {/* Video status for screen readers */}
+        {videoSrc && (
+          <div id="video-description" className="sr-only">
+            {isVideoPlaying ? "Background video is playing" : "Background video is paused"}
+          </div>
+        )}
 
-      <div className="hero-media">{renderMedia()}</div>
+        {!isMobile && <div className="heroGradient" aria-hidden="true"></div>}
 
-      <div className={isMobile ? 'textBox' : 'content'}>
-        <div className="logoBox">
-          <img
-            loading="lazy"
-            src={isMobile && logoMobile ? logoMobile : logo}
-            alt={festivalName}
-            className="logo"
-            data-event-category="Awareness"
-            data-event-action="Click"
-            data-event-label="Hero Logo"
-          />
+        <div className="hero-media" role="region" aria-label="Hero media content">
+          {renderMedia()}
         </div>
 
-        <div className="textBox">
-          <h1 className="textBoxTitle">{title}</h1>
-          <div className="spacer-md"></div>
-          <p className="textBoxSubtitle">{subtitle}</p>
-          <div className={isMobile ? 'spacer-lg' : 'spacer-md'}></div>
+        <div className={isMobile ? 'textBox' : 'content'} role="main" aria-label="Hero content">
+          <div className="logoBox" role="img" aria-label={`${festivalName} logo`}>
+            <img
+              loading="lazy"
+              src={isMobile && logoMobile ? logoMobile : logo}
+              alt={`${festivalName} festival logo`}
+              className="logo"
+              data-event-category="Awareness"
+              data-event-action="Click"
+              data-event-label="Hero Logo"
+            />
+          </div>
 
-          <div
-            data-event-category="Awareness"
-            data-event-action="Click"
-            data-event-label="Hero CTA Buttons"
-          >
-            {renderButtons()}
+          <div className="textBox">
+            <h1 
+              id="hero-title" 
+              className="textBoxTitle"
+              aria-label={`${festivalName}: ${title}`}
+            >
+              {title}
+            </h1>
+            <div className="spacer-md"></div>
+            <p 
+              id="hero-subtitle" 
+              className="textBoxSubtitle"
+              aria-label={`Festival description: ${subtitle}`}
+            >
+              {subtitle}
+            </p>
+            <div className={isMobile ? 'spacer-lg' : 'spacer-md'}></div>
+
+            <div
+              data-event-category="Awareness"
+              data-event-action="Click"
+              data-event-label="Hero CTA Buttons"
+              role="group"
+              aria-label="Call to action buttons"
+            >
+              {renderButtons()}
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+      
+      <LineupModal 
+        isOpen={isLineupModalOpen} 
+        onClose={() => setIsLineupModalOpen(false)} 
+      />
+    </>
   );
 }

@@ -34,15 +34,32 @@ export function Layout({ children, config }: LayoutProps) {
               href={`https://fonts.googleapis.com/css2?family=${config.fontFamily.name.replace(/ /g, '+')}:wght@${config.fontFamily.weights || '400;600;700'}&display=swap`}
             />
           )}
+          {/* Accessibility meta tags */}
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <meta name="theme-color" content="#FBAF00" />
+          <meta name="color-scheme" content="light dark" />
         </Helmet>
-              <div
+        <div
           className="layout"
           id="app-layout"
           style={{
             ['--font-family-body' as string]: `'${config.fontFamily?.name}', sans-serif`
           }}
+          role="application"
+          aria-label={`${config.festivalName || 'Festival'} Application`}
         >
-          {children}
+
+          {/* Main content wrapper with proper landmark */}
+          <main 
+            id="main-content" 
+            className="main"
+            role="main"
+            aria-label="Main content"
+            tabIndex={-1}
+          >
+            {children}
+          </main>
+
           {/* TODO: Add a specific privacy policy url to the config */}
           <CookieConsentBanner privacyPolicyUrl={config.legal?.[0]?.url} />
         </div>

@@ -1,70 +1,74 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/cXIPiw8v6fyQ8YrWYSIGGw/0XMj03BOTPsYSNO1nVWYBhvuoPt0TkfzyA6KLeWyWsNrJVGe_cU28Vbco5uxIqqv_dlSTVZwUs0dZ1b-CDjO25lYJ1vJlnNHjfJ0TEqa9C5WCtBnGwUFub8SFoE0Bq8jJtiau1TuItlccEXFtdjwYw/mebW4OE3Ww7hLcfwDwb98C9L363oJb059W5VomOPY4I",
-    "logo": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/iMH2prbuaZSEZbNbCP99ZA/o4DXEjkhTf3eDknaTELEuWT02DLklK0ilas2HrDHshGGwBI6Bt-ncNkR4aIar5xDnmc8ECm6u41OS0WtOIc76UyrJtIhSZx5EGiZVaZJ9Chg84arbt8TLB1lI6vpcWKq4yleW11brL3tcpsiSWtB-g/52s0b08Mmdc7IrQLhKlQjMQc5aoO6tqKMSirCXkrK-k",
+    "image": "./assets/4cbc481f.webp",
+    "logo": "./assets/b8713aa7.webp",
     "title": "",
     "subtitle": "",
-    "ctaLabel": "Get Tickets",
-    "ctaLabelSecondary": "",
+    "ctaLabel": "Share",
+    "ctaLabelSecondary": "Tickets 2026",
     "ctaLink": "",
-    "ctaLinkSecondary": "",
-    "logoMobile": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/Lh__SysfvVzUFLDwM10biA/P5FPc_pMPPrQxhVDlcp10v43uOtAH_pwMqEUMXASWeap_lpggRIlUfy-CqqA-IcAdChCnNtkBdmwtjxR1CO3m6tw0XYbRhJ2JFYt2l1LHKGSXRjat1WA5u1U-u0Z2hoMP0d1gEJ6zYfElJEDY6VtPUsGgwIn8dD0848QsS5oN1I/Hq2_9Oa1IALHJvt66KU2tsbRY9D09YYhEDnVkMHpPsA",
+    "ctaLinkSecondary": "#tickets",
+    "logoMobile": "./assets/4440b248.webp",
     "festivalName": "Boomtown",
-    "festivalDates": "6-10th Aug",
+    "festivalDates": "12-16th Aug",
     "festivalLocation": "Hampshire, UK"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/RtqY1VTU_0MZFpR5cA43ZA/ZpZIUSthbP3Tr-HyLbBN9IJ6k_BSQ6q_aV9TjlLfe1wmwx5SJqss7r8TVZoWZDC7FBjHqmPB8g8YSH6BtV8nx6Ysau6fXEF49RKjEb8IzgSDLEI3IQz5zVNrPVXoI_cggzC2J11rE1f7vh9jPJTgA8TYGRm7OH4LBZKdJRL9O7c/nnVG1qIWIuaNQFV7cKCBFVfdgRa0XGEMB4oBvVLzqU8",
+  "favicon": "./assets/1630084f.png",
   "tickets": {
     "title": "Don’t miss what happens next",
-    "subtitle": "The next chapter starts with you",
+    "subtitle": "Phase 2 Citizenship Entry",
     "tickets": [
       {
-        "title": "Full Pass",
-        "price": "€89.99",
-        "cta": "Get Tickets",
-        "tooltip": "Access all days",
-        "payment": "Pay in 3 with Klarna",
-        "description": "Join us from Thursday 31st - Sunday 3rd August 2025!"
+        "title": "Thursday Public Transport",
+        "price": "£32/month <span class='small-price'>or £275.00</span>",
+        "cta": "Split Payment",
+        "secondaryCta": "Get Tickets",
+        "tooltip": "",
+        "description": "Arrive at Boomtown by one of our public transport services on Thursday",
+        "payment": "‍Reduced-price tickets for those arriving at the festival via public transport.",
+        "url": "https://go.kaboodle.co.uk/bt26onsale?utm_source=unbox&utm_medium=landing&utm_campaign=unbox_boomtown2025",
+        "secondary_url": "https://go.kaboodle.co.uk/bt26onsale?utm_source=unbox&utm_medium=landing&utm_campaign=unbox_boomtown2025"
       },
       {
-        "title": "1-Day Pass",
-        "price": "€39.99",
-        "cta": "Buy Now",
-        "tooltip": "Just for Sunday",
-        "payment": "PayPal available",
-        "description": "Join us from Thursday 31st - Sunday 3rd August 2025!"
+        "title": "Wednesday Public Transport",
+        "price": "£38/month <span class='small-price'>or £325.00</span>",
+        "cta": "Split Payment",
+        "secondaryCta": "Get Tickets",
+        "tooltip": "",
+        "description": "Arrive at Boomtown by one of our public transport services on Wednesday",
+        "payment": "‍Reduced-price tickets for those arriving at the festival via public transport.",
+        "url": "https://go.kaboodle.co.uk/bt26onsale?utm_source=unbox&utm_medium=landing&utm_campaign=unbox_boomtown2025",
+        "secondary_url": "https://go.kaboodle.co.uk/bt26onsale?utm_source=unbox&utm_medium=landing&utm_campaign=unbox_boomtown2025"
       },
       {
-        "title": "VIP Pass",
-        "price": "€149.99",
-        "cta": "Get VIP",
-        "tooltip": "Includes backstage access",
-        "payment": "Pay later with Klarna",
-        "description": "Experience the festival with premium perks and VIP lounges."
+        "title": "Wednesday Entry",
+        "price": "£41/month <span class='small-price'>or £355.00</span>",
+        "cta": "Split Payment",
+        "secondaryCta": "Get Tickets",
+        "tooltip": "",
+        "description": "Enjoy the full Boomtown experience and enter on the Wednesday.",
+        "payment": "Wednesday to Sunday ticket.",
+        "url": "https://go.kaboodle.co.uk/bt26onsale?utm_source=unbox&utm_medium=landing&utm_campaign=unbox_boomtown2025",
+        "secondary_url": "https://go.kaboodle.co.uk/bt26onsale?utm_source=unbox&utm_medium=landing&utm_campaign=unbox_boomtown2025"
       },
       {
-        "title": "Group Bundle",
-        "price": "€299.99",
-        "cta": "Grab Bundle",
-        "tooltip": "4 people pass",
-        "payment": "Split with friends",
-        "description": "Perfect for groups — access for 4 people at a discount."
-      },
-      {
-        "title": "Camping Add-On",
-        "price": "€29.99",
-        "cta": "Add Camping",
-        "tooltip": "Bring your tent",
-        "payment": "Card only",
-        "description": "Stay overnight and enjoy the full festival experience."
+        "title": "Thursday Entry",
+        "price": "£36/month <span class='small-price'>or £305.00</span>",
+        "cta": "Split Payment",
+        "secondaryCta": "Get Tickets",
+        "tooltip": "",
+        "description": "Arrive on Thursday to enjoy the opening of the city and dive right into all the action.",
+        "payment": "Thursday to Sunday ticket.",
+        "url": "https://go.kaboodle.co.uk/bt26onsale?utm_source=unbox&utm_medium=landing&utm_campaign=unbox_boomtown2025",
+        "secondary_url": "https://go.kaboodle.co.uk/bt26onsale?utm_source=unbox&utm_medium=landing&utm_campaign=unbox_boomtown2025"
       }
     ]
   },
   "countdown": {
     "target": "2025-08-24T00:00:00.000Z",
-    "title": "Ripples Become a Wave In…",
+    "title": "Want to learn more about Boomtown?",
     "labels": {
-      "title": "Hello, short time to go",
+      "title": "Want to learn more about Boomtown?",
       "labels": {
         "days": "Days",
         "hours": "Hours",
@@ -87,19 +91,13 @@
     "subtitle": "Relive the vibes",
     "videos": [
       {
-        "embedUrl": "https://www.tiktok.com/@ddlovato/video/7481747639336176939"
+        "embedUrl": "https://www.tiktok.com/@boomtownfair/video/7536970247241256214"
       },
       {
-        "embedUrl": "https://www.tiktok.com/@sambucha/video/7306188735383620906"
+        "embedUrl": "https://www.tiktok.com/@boomtownfair/video/7536695170780220694"
       },
       {
-        "embedUrl": "https://www.tiktok.com/@sambucha/video/7306188735383620906"
-      },
-      {
-        "embedUrl": "https://www.tiktok.com/@someuser/video/6718335390845095173"
-      },
-      {
-        "embedUrl": "https://www.tiktok.com/@scout2015/video/6718335390845095173"
+        "embedUrl": "https://www.tiktok.com/@boomtownfair/video/7536294513682418967"
       }
     ]
   },
@@ -111,17 +109,17 @@
     },
     {
       "question": "When is Boomtown?",
-      "answer": "Boomtown takes place over the second week of August between **6th-10th August 2025.**\n",
+      "answer": "Boomtown takes place over the second week of August between **12-16th August 2026**\n",
       "order": 16
     },
     {
       "question": "Who is behind Boomtown?",
-      "answer": "Boomtown was started by a small team of young creative party goers who wanted to create something different - - an experience that brings to life underground music, art and theatre culture.\nThe festival is still run by the same people who started it - but we’ve come a long way in the last 15 years!\n",
+      "answer": "Boomtown was started by a small team of young creative party goers who wanted to create something different - an experience that brings to life underground music, art and theatre culture.\n\nThe festival is still run by the same people who started it - but we’ve come a long way in the last 15 years!\n",
       "order": 17
     },
     {
       "question": "What is the Boomtown immersive world?",
-      "answer": "The Boomtown immersive world is a collection of storylines which create the living city that is Boomtown. Some storylines are _national news stories_ involving the whole city. Some storylines are_ local news stories_ involving just one district. Some storylines are_ town gossip_ involving just a few characters. Our audience also brings their own storylines… it might become confusing, but that’s all part of the fun_._\n\n**There may come a time when all storylines seem to connect, and it all suddenly makes sense.**\n‍‍\n",
+      "answer": "The Boomtown immersive world is a collection of storylines which create the living city that is Boomtown. Some storylines are _national news stories_ involving the whole city. Some storylines are_ local news stories_ involving just one district. Some storylines are_ town gossip_ involving just a few characters. Our audience also brings their own storylines… it might become confusing, but that’s all part of the fun_. _**There may come a time when all storylines seem to connect, and it all suddenly makes sense.**\n‍‍\n",
       "order": 19
     }
   ],
@@ -136,7 +134,7 @@
     "socialLinks": [
       {
         "platform": "instagram",
-        "url": "https://instagram.com/boomtownfairofficial"
+        "url": "https://www.instagram.com/boomtownfairofficial/"
       },
       {
         "platform": "facebook",
@@ -148,29 +146,43 @@
       },
       {
         "platform": "tiktok",
-        "url": "https://linktr.ee/boomtownfair"
+        "url": "https://www.tiktok.com/@boomtownfair"
       },
       {
         "platform": "spotify",
-        "url": "https://open.spotify.com/user/boomtownfair"
+        "url": "https://open.spotify.com/user/boomtownfairofficial/"
       },
       {
-        "platform": "x",
-        "url": "https://x.com/boomtownfairz"
+        "platform": "soundcloud",
+        "url": "https://soundcloud.com/boomtownfair"
       }
     ]
   },
   "highlights": [],
   "highlightsTitle": "",
+  "legal": [
+    {
+      "label": "Privacy Policy",
+      "url": "https://www.boomtownfair.co.uk/legal/privacy-policy?_gl=1*yzpq2c*_up*MQ..*_ga*ODA0NjY5NjYxLjE3NTQ0MDk4ODc.*_ga_0SE6E076BJ*czE3NTQ0MDk4ODYkbzEkZzEkdDE3NTQ0MDk5MTMkajMzJGwwJGgw"
+    },
+    {
+      "label": "Terms & Conditions",
+      "url": "https://www.boomtownfair.co.uk/legal/terms"
+    },
+    {
+      "label": "Cookies",
+      "url": "cookie banner"
+    }
+  ],
   "seo": {
-    "title": "Boomtown: A Music Festival But Not As You Know It",
+    "title": "Your Unique Chapter Four Boomtown Unboxed is here! ",
     "description": "Relive the magic of Boomtown 2025 with your personalized recap video. This wasn’t just a festival — it was your story. Watch, share, and get ready for what’s next.\n",
-    "image": "https://v5.airtableusercontent.com/v3/u/43/43/1754452800000/c9IcYwpbEh-qMMoBtrQ76A/HFt35Zc0XGzTtFHz4rxNXJKqt7v9QNvrZUemaqxvaYWMZqcux8zxj6bcyr7sXn9A4j3my6-3gHc4BnhgRrJukIJZ_lXR0iBNb-SBlC3LZGEUmZ0nhBxw1iJhuLidFwni7L5gRsGr0AMaEnYOKqAr9A/AqumTd3uqpTPWJk5O-xIzEwmuvF9JEojbA627mC_o3k",
+    "image": "./assets/510dc530.webp",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""
   },
   "gtm": {
-    "id": "MFF3KR4B"
+    "id": "GTM-MFF3KR4B"
   }
 }

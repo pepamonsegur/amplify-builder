@@ -35,17 +35,35 @@
   transition: background-color 0.2s ease;
   box-shadow: var(--shadow-sm);
   transition: color 0.2s ease, background 0.2s ease;
+  border: none;
+  cursor: pointer;
+  outline: none;
 }
 
-.navButton:hover {
+/* Default state */
+.navButton {
+  color: var(--color-content-80);
+}
+
+/* Hover state */
+.navButton:hover:not(:disabled):not(.swiper-button-disabled) {
+  color: var(--color-action);
+  background-color: var(--color-content-20);
+}
+
+/* Focus state for accessibility */
+.navButton:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
   color: var(--color-action);
   background-color: var(--color-content-20);
 }
 
 /* Active/clicked state */
-.navButton:active {
+.navButton:active:not(:disabled):not(.swiper-button-disabled) {
   color: var(--color-action-80);
   background: var(--color-content-5);
+  transform: scale(0.95);
 }
 
 /* Disabled state */
@@ -54,6 +72,39 @@
   color: var(--color-content-40);
   cursor: default;
   opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Disabled hover state - ensure no hover effects when disabled */
+.navButton:disabled:hover,
+.navButton.swiper-button-disabled:hover {
+  color: var(--color-content-40);
+  background-color: var(--color-content-10);
+  transform: none;
+}
+
+/* Disabled focus state - ensure no focus effects when disabled */
+.navButton:disabled:focus-visible,
+.navButton.swiper-button-disabled:focus-visible {
+  outline: none;
+  color: var(--color-content-40);
+  background-color: var(--color-content-10);
+}
+
+/* Specific swiper button states */
+.swiper-button-prev,
+.swiper-button-next {
+  /* Inherit from navButton */
+}
+
+.swiper-button-prev:disabled,
+.swiper-button-next:disabled,
+.swiper-button-prev.swiper-button-disabled,
+.swiper-button-next.swiper-button-disabled {
+  color: var(--color-content-40);
+  cursor: default;
+  opacity: 0.5;
+  pointer-events: none;
 }
 
 .ghost-slide {

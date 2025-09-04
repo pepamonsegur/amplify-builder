@@ -45,8 +45,12 @@ export const LineupModal: React.FC<LineupModalProps> = ({ isOpen, onClose, festi
     return appLayout?.getAttribute('data-festival') || 'template';
   })();
 
-  // Generate lineup image path based on festival
-  const lineupImagePath = `/${currentFestival}/images/line_up.jpg`;
+  // Generate lineup image path based on festival - use relative path for production
+  const lineupImagePath = `./images/line_up.jpg`;
+  
+  // Debug: Log the path being used
+  console.log('Lineup image path:', lineupImagePath);
+  console.log('Current festival:', currentFestival);
   
   // Generate alt text based on festival
   const festivalNames: Record<string, string> = {

@@ -1,4 +1,8 @@
+import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import SliderWrapper from './SliderWrapper';
+import { Button } from '@/design-system';
+import { LineupModal } from './LineupModal';
 import './Carrousel.css';
 
 type Artist = {
@@ -49,24 +53,41 @@ const defaultArtists: Artist[] = [
 ];
 
 export default function ArtistCarousel({
-  headline = 'Watch your favorite artists and make the most of the moment',
   subtitle = 'Lineup Highlights',
   artists,
-}: ArtistCarouselProps) {
+}: Omit<ArtistCarouselProps, 'headline'>) {
   const artistsToRender = Array.isArray(artists) && artists.length > 0 ? artists : defaultArtists;
+  const [isLineupModalOpen, setIsLineupModalOpen] = useState(false);
+
+  // Get current festival name
+  const getCurrentFestival = () => {
+    const appLayout = document.querySelector('#app-layout') as HTMLElement;
+    return appLayout?.getAttribute('data-festival') || '';
+  };
+
+  // Check if lineup data exists (artists array has items)
+  const hasLineupData = () => {
+    return Array.isArray(artists) && artists.length > 0;
+  };
+
+  const handleLineupClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsLineupModalOpen(true);
+  };
 
   return (
+    <>
     <div className="artist-carousel">
-      {headline && (
+{/*       {headline && (
         <h2 className="ArtistCarrousel-textBoxTitle">
           {headline}
         </h2>
-      )}
+      )} */}
 
       <div className="spacer-xxl"></div>
 
       {subtitle && (
-        <p className="ArtistCarrousel-textBoxSubtitle">
+        <p className="ArtistCarrousel-textBoxTitle">
           {subtitle}
         </p>
       )}
@@ -87,7 +108,7 @@ export default function ArtistCarousel({
         renderItem={(artist: Artist, index: number) => (
           <div
             key={index}
-            className="card"
+            className="artist-card"
             data-event-category="Awareness"
             data-event-action="View"
             data-event-label={`Artist ${artist.name}`}
@@ -99,6 +120,35 @@ export default function ArtistCarousel({
           </div>
         )}
       />
+
+      {hasLineupData() && (
+        <div className="spacer-lg"></div>
+      )}
+      
+      {hasLineupData() && (
+        <div className="artist-carousel-button-container">
+          <Button
+            variant="secondary"
+            onClick={handleLineupClick}
+            data-event-category="Awareness"
+            data-event-action="Click"
+            data-event-label="Full Lineup"
+            aria-label="View full lineup"
+          >
+            Full Line Up
+          </Button>
+        </div>
+      )}
     </div>
+    
+    {isLineupModalOpen && createPortal(
+      <LineupModal 
+        isOpen={isLineupModalOpen} 
+        onClose={() => setIsLineupModalOpen(false)}
+        festival={getCurrentFestival()}
+      />,
+      document.body
+    )}
+    </>
   );
 }

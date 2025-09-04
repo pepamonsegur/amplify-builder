@@ -117,7 +117,8 @@ export default function FloatingCTA({
       
       <LineupModal 
         isOpen={isLineupModalOpen} 
-        onClose={() => setIsLineupModalOpen(false)} 
+        onClose={() => setIsLineupModalOpen(false)}
+        festival="hospitalityweekender"
       />
     </>
   );

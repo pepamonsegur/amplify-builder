@@ -1,7 +1,7 @@
 {
   "hero": {
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1755691200000/dsVN2R3gleQXlyXgr9QYEQ/04r-_GMNRJRk4kMddeYqDstj5-JToVdcD0f1E7l6ut36RRKRskIm0jZDRTc7KtwJeI2DG7XSqPE-4NgboMgAfjny6bDK94ZmIMACzdMEqMlfy1oMxIfighQb9oUol9DA-AHCR2dvKmwAdONcWo_lXKyV8CsiqaBKNOEBo6durUw/B3ohwKiofnQq3y38zpYe7gTrEqigmY9yuQkKZp2HPNw",
-    "logo": "https://v5.airtableusercontent.com/v3/u/44/44/1755691200000/MmoNPeW75luSBeFp8A7M4g/RRXiUDiyO4pfesqpB-Le72fSmPMLNxczlgzZQmowpJ-mKRse1Q2YBOPbS2Eop8EzwNOShMRWu7Ai3_5Pj66U8phtOavfTFYaX-0X_L7LuA23xqmUs4rm8nmLkrnaP14GWGQxNYUcW_XngFfJh9pGNOEfBM7sKxQlk3aUDdcECwM/pzh-AtqCVx1fz6QeGhh16fy_ZLq1XeCU_6IeQ07X1Fc",
+    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/QURQ0agfbl6fxGrsg8_wFg/LnRmELaCATGRq1W66MnIzq7qq9ZAHB4DPmCcwIf64PCwe4rlQE9uhddD5h25h2LEURPkhNRfrj9WZ5MVHiqsp0ckOLqoIwo7f_BphnhIq7tAYNoiBb3nnxwfQ4p2blX6_C35mo2zurXoe9Uik0IhdfQCuIJgNZ83PxFJttT1f5Q/CDp3TiTOilLfCaE2-Cy1lGdQe8dC3RaP_AKOiqbXhLk",
+    "logo": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/Mue-Ldko5A1GyIgl0CuB3Q/JBUHGHD8y0BmlYcVXOSm7Zxg8mAYTTG4QwLHf08vi0xb0xu_Px_-u0lfWPBwu7Pqipafqn-JUW4UQf2rUsm-9DraVVQd7MXpwyeqebzmkQzQusMo3Fcr9aNNFpfEQU6FBIdR_4-vzTiLSBzRIWgDclJHRkoeYwGkPmKKNPLEdfM/fS69BmkCzg-5AwGPVdxu_bhbLJ7p1Qr-Mh-DIwu-9kI",
     "videoSrc": "/hospitalityweekender/assets/87bb129e.mp4",
     "title": "JOIN US FOR 2026",
     "subtitle": "THE ULTIMATE DRUM & BASS WINTER GETAWAY",
@@ -13,7 +13,7 @@
     "festivalDates": "30 Jan - 2 Feb 2026",
     "festivalLocation": "Bognor Regis, UK"
   },
-  "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1755691200000/ZeEesmNRXqEjmnNC492bIw/A9_WGVbPPrMy-8ksn9oDK1e6Eg9r036XChTj6-oyW6hpj5v9G8ACaXXm7mWVA77fxCfqDpL1i-3w43cyvYdTLrHn1NcWgL3JeVpe4EtLvLdSBAVUFfQaYT32tKZ2MduPxUZg0nBJaR7QaCSquvw77pflHkKLZ-IxiA3-FGcesuE/XzREsRuFUn8o35xaWiUXeUXyjkKlSvMH8pxvxeH22Uk",
+  "favicon": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/_y--am5G28zifbZ6znggxg/Td5rwXEH06rFtcZYnFwWUj06JYegrfPi8zm8WxuizIWYZZJft4U5PT5b8fThu3RdVJ4VsX2YIQLNRcEek2vstpjFZE88CDE3jwuvwxvrdA0k7kEfi9VN_b1BzIbQG6eiP9kVRf7LPssF4Im97yS8soQFHC6G7UTg287-KygXvu0/eiqA36oZIIJxQAysDaK6c1lZkpzWqcagFr3rnaNk7j4",
   "tickets": {
     "title": "Packages",
     "tickets": [
@@ -22,7 +22,7 @@
         "cta": "Book Packages",
         "url": "https://book.weekender.hospitalitydnb.com/?_gl=1*zx4i95*_up*MQ..*_ga*NTQzMTIzMDUzLjE3NTM4OTM3MjE.*_ga_H64PLK6K6S*czE3NTM4OTM3MjAkbzEkZzAkdDE3NTM4OTM3MjAkajYwJGwwJGgw",
         "tooltip": "Includes festival ticket AND accommodation",
-        "payment": "Pay in full, via payment plan or deposit. Payment plan price from £43.66pp/month. Deposit from £50.40pp",
+        "payment": "Pay in full, via payment plan or deposit. Payment plan price from £52.40pp/month. Deposit from £50.40pp",
         "description": "Your three day DNB winter getaway on the South Coast, transforming a legendary South Coast holiday resort into the ultimate Drum & Bass village. Each package includes your festival ticket and on-site accommodation for 3 nights"
       }
     ]
@@ -341,9 +341,55 @@
     }
   ],
   "artistSlider": {
-    "title": "",
-    "subtitle": "",
-    "artists": []
+    "title": "Line UP",
+    "subtitle": "Line Up",
+    "artists": [
+      {
+        "name": "DJ Storm",
+        "genre": "",
+        "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/a83T3FXbn-X7AGewVvgtCg/2ZKVHlXBASeToQbqBkMl4LW8767utzHr4B2zFibPMbeQ2lkAL8lx-5t5pWcr3kY_LJXsCkn8Iv3iOPoD8xefb5a6BhmDkaaIjHAqihA_IPDzlAg86D2oEFKV41uhXzHLIr8plPtDKz36Fdh7_1OfqQWXSyfICQyvWnhFXJv1xrw/mDoHQR_qo72bxFd3RkWtgs7gv5W2FLiUzpzLLbd91jE"
+      },
+      {
+        "name": "Mozey",
+        "genre": "",
+        "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/c6jYF7rrP-9LoKC8fwdk1A/yOkoHq5NrVkFIqdq-BDYbXOjFqpXvDAtacPn5lTpiStUZ_r7fo0mUFa6cRKSZtTLTrFV2D4QkZE606E3tPklczsqTyqtTt6bsP7oHex4iEr9a_ik7Ot29DAgCycpTnXAxDpxtcr3ECP9UNqx5AuFIg/A1zqol_CcOfE8y_rjAYKycLm0V1irPXIRavA18XMQng"
+      },
+      {
+        "name": " Kings Of The Rollers",
+        "genre": "",
+        "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/PU0w0_KRAmpVdrhNdoa03A/PTwPmD47KwnZmJpf641EPwBYGRTAKJ1OmCjYie9zbeyBNhiVlT_6w7Pa7NPLqXSV0ucZTBkUuFe9yM5qOMFl1Nx-AD1mogz5adLwZQhed37QGj1CTnxEw_bl8zJL6IE_S5BP_jLLN_WDIROOsIjBGETAgNWz8tI646uIpOuh65k/KRDfk2kESSIu8ciIn9_zWOA8WcrDFiNaRu36Q209LtQ"
+      },
+      {
+        "name": "Hazard",
+        "genre": "",
+        "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/3ZFeC7cCjVJ4XFJ9NQdtGw/v6VObEAXPmQ0QzQSaQDej97Tuc8QeYJE7LEeojVGHA5pjJ35pLGB6ZRPGqVWL-tya11SMJ4qqsjefjLiaTSAL2JvQ7FvpnmM9Rx4D8UbrJWHYS1RtNXJSJ2s61tQMManV4y8GLJ0M_9cyUURcio2k6Ni9ObSx26-O9d1_DWRcRI/7vkqyUqRxPH1PeYWRQZY-QHEi-vtlAp48OFO7vzvo1o"
+      },
+      {
+        "name": "Roni Size",
+        "genre": "",
+        "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/6JxKS7_dsyfVKsaadL8hFQ/asIsutm8ILN9CHkoPaFdq6bLxP-pVphBFgrltSpRBOSGsziDx6Ne46BY0yfOAGplg4FwLboO99H5Oy9fW9hzVYMb6gnnlUqaD93vdzSFN5rFxZ0XP75BjPWZRuIVoi45xrbSqJZd4TRT9Jx31YL3c-Uw0Cu_3zjwYrBHtq0slKc/4jRgYphxTbVUKD3L-jXS3Ga9RWcl-B2Sgd7UJjisceY"
+      },
+      {
+        "name": "Sota",
+        "genre": "",
+        "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/F-HevTclwt1GgD_MTEn7gQ/8rXmSyYUEhj8jqmQdslqo_mJDqJUaO7wgGyKoJ9inQPx4Tq_fKYY8HhTmGdWQY43xjLmoTwEdbZ6-1Ez_4S01JdeNs4qof_IL1Aht72wj2unXX-9UyGiDMkq-IMMGZfsG8j3vs4NjGr1yhYle7Urhg/JNzVAFWmLVEFBn7ZvYZk1ont_TMjqvAomGkv-38L0-k"
+      },
+      {
+        "name": "A Little Sound",
+        "genre": "",
+        "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/Lu3zfWB1M51QuYfo1EIjYQ/SsMSAgMConZ3BwPx2r4oCh0a8zYqDKfmJ5ONRJyqPMzLH_nT2nH0yMsKISrpeGEPyafg8fYKcr1ZNJ8294hG_5e4VP1s38yBMxfLrtRpKUtXvsbV9AlaDQ-nHA1Kxo2w4VXCKWRq6GPyX6P51Ueqp4DKpVjSP1laxZNVqv34M44/3T42-SZlIFGl8sfuLKsNbbt7dd--LbsSVa7zbBRdwXQ"
+      },
+      {
+        "name": "Hedex",
+        "genre": "",
+        "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/PLoYF02XoRnyw_8p2gbGxg/9WS3-SKn1QljqSkdo5OBHP1xQ-4h8jJxRnnTJd8sPKscVzIybdmQstqFog_R7oM6R96-2NPQus363cS3Ox-UclRJp49nCkORxqz1WEBDknGcxtqruye6GlF6oWerF4DWEFqpxCaMZl2nqymKKHY1Jg/c-qVGHHEAIodHf3c9NQyxPRTgV4Yt5mo5lCrsTGVhdo"
+      },
+      {
+        "name": "Mandidextrous",
+        "genre": "",
+        "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/dprgyy_1wcFW2IfM0TKshw/-mSeDskx2gAXA6suyaKoaRGm-LXIoGqUtsUvWy0JvakW_-aHdS6_sq9Iv8jWRFKzcnjZtKJ5V9g4o17nTBnGpw6ji9mcp7YEdOKu26sS_oJdLs4I2cYYi5A21VHOnLKpnQI_wVze4ux1odNjLwhrqMOrHgYq7AmyLAD4jnMMMAg/06qRjRV4Ma4Eo6GHvQR40IOQs2fa3ATRaQmHxNXblio"
+      }
+    ]
   },
   "infoBlocks": [
     {
@@ -380,17 +426,17 @@
     {
       "title": "A Line-Up for the Books",
       "description": "We’re working behind the scenes on a heavyweight lineup covering all flavours of DnB from liquid to jungle, rollers to jump-up, minimal to neuro, and everything in between. With 4 indoor arenas and over 100+ artists you’ll be lost for choice!",
-      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1755691200000/rGy6DRYJ5U0oLhWOLZSAZg/_jZvrkuqLkQNiZzeefMS4uqZTXCOolriig8IYuWg5R39cX5LKXE_S9Uhz6HbkZggEo0r7Z8x_aaRrlMRtFZQrraBGRZJ2LSXp5cDUJxj9VOYWYuR3LP6uWRsqALnJJ6Jbl248U7N90xldw30nJW8tbzHKh3fEZY9759loJ1MR3g/rtXGwgs75rHpmkasqGp3VbYzq-9doGX9-xhN6JBHdx8"
+      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/aNRUOZsh11Vtn6UVThBwPw/f93ZJTpA1-e_faQaLoDLrG4YHJGWLOhAmv1osUsYVIREAYfPcZkA_LUQFLJqU8OzfeNhSFaC92LQUZ_n43gqqTwQLBzFIksvT6bkyWS1fu3bWpLpdHHGsbMV03Rod8I-h57dgXHyuYmnmdHcwggRp_exTALdgwiS0AB3ubAOFpE/XK89FZlO5bR_FZgvWKd3PtFSbYwxHt4MQREqaWONzfw"
     },
     {
       "title": "Accommodation = Your Ticket",
       "description": "Leave behind the muddy fields and tents of traditional festivals as the site offers comfy, high-quality, on-site accommodation from Friday until Monday which includes your festival ticket.. Limited stock remaining but still plenty of great options for all budgets from premium hotel rooms to clean, modern-style self-catered apartments.",
-      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1755691200000/Obt5qdCo_QKRgxgz8EKNeA/bMQ7fLEvWcXRNMq0ULD8DdzGBrKMayRrBjPnkY4_TMgenlbswcwvSTOshYhwzkHARiLgAeJkahPA5R3lE8BgQdH0HLTpE3rRc1alHSCbRG_WseRujohL3_2oM91wdcGmPgrYQOfE5w_z5nLyJrEJb0xOU9AxyOIMAFUN9Zk8AI0/4AIGP1IehRB2svcOjsCVHaxm5XhETYVayxomIuEQ8iE"
+      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/1F3C-t-IT6EUpAhfDwYmDA/me98BcGIoWVPX4RgBlLpsFkMI6E70sLIGZq_nIaL-GVPIQh_RbD66SQ02lbX_j3YmhRbQUKsr0A3QOosjG7HdN0AGO2jWY-d8sIo0q_zbn8klf_fMQLqXFrnmGnE7Zno552ybnGqOKqNeR-iavOae_kSY6VVaAhHwcTIJLM65gM/mARoHMbcC_mub2ISxPMYwcpJZkaMnSXi8cAV78f0rTU"
     },
     {
       "title": "Our Own DnB Village",
       "description": "The resort has everything you need to fuel an unforgettable weekend of raving! 4 indoor stages, 24HR arcade, pool parties, funfair rides, immersive activity hub, UK-priced mini-market, and a stacked selection of restaurants, takeaways, pubs and so much more.",
-      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1755691200000/QEKh154jNd4KTvZsxBQCcA/binmw_iEizEZO_mXVnECSUy8UXNxskG3797_iJEYziU7psxprYK6kNix1Vpe5kqqGLCjIC5UX6H4A9tY0ZLJ2o8zklG490CKMcOKQMfXRA4YUZWC-KRdcR_qMiXVKkjLltyqvSx-lkinmfyrkjY9wZ5ZOTYeFaDCXx19MS7dkxv2RtJ5lhTUc-ZjE8pp3FnY/EqbQXqWuyBipSATFIZ338plBIyJiAz9zt-teDZKbwTY"
+      "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/NmGOpRfXGit3GndWG4ZbNA/nRE6Q_zdIrAqefIrMv9-uaZ_T37WNxp_eAxizHVw0bYeYJg-iwAJQjDwNcEAz9wtrJZTljayxghYIT-9IQNdIFeqyyMEFBQ3JvQqKSkJpKaJsO5GFiAO8--phkh8tsqYp3htpHEShVelWsuv7yKLEyIuXTCn5HJeJLpbmJnVUVh6i0Ek7xR6sl9AxOl5Yvxy/xJLEXl0LRgZy9jjx_sLFfZqraq_RNWWWUiqvpoui-_4"
     }
   ],
   "highlightsTitle": "",
@@ -411,7 +457,7 @@
   "seo": {
     "title": "Hospitality Weekender 2026 - Drum & Bass Winter Getaway in Bognor Regis",
     "description": "Join us for Hospitality Weekender 2026 in Bognor Regis, UK. Experience the ultimate Drum & Bass winter getaway with 4 indoor arenas and over 100+ artists.",
-    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1755691200000/emX8zfqUUJagc04dWbTDkw/IAcVOnfRKillDO6w7jOpqXq-ir6SZWGmv-kqO7_9iED751H2n91Zs2sijTroA7mrjMtNwZvgiQb92XWuqoRus2V5StxB024d3xDbOHW2bDi5O6Hmx3deAOjzT-vHmPV8TLxhKw5LoB1V7MT1MQN1AtranUHGH1X9b2-VUgMzClE/hbSL8lDxyE4jPrsFkZaM5OqlJoDtkI9vJOmdViny4Do",
+    "image": "https://v5.airtableusercontent.com/v3/u/44/44/1757008800000/_tTmTGEpDQTZL6HMzBmFyw/WkmyWGl4a4zclvpeUnmnW9DrSHI84bbQqsTUCZYeS6nmmBasWzI3J3ObldGSUjjo5P87tGTwgcKOsVcwdTrzaHV2azQiuTWCgarxiUgbeZ0NK4SJ39noC9xA0vtMNWPDMxgWBZAkDqZTPmBtvDAeWasBmXWp98NWP1pidhsXLb8/7OT_SX19Bg7-eOY6v3X8k7hkxfHFEFTeLWlZSby10ig",
     "themeColor": "",
     "robots": "",
     "canonicalUrl": ""

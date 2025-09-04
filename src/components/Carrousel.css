@@ -25,7 +25,7 @@
   align-items: start;
   text-align: left;
   color: var(--color-content);
-  height: 320px; /* Fixed height for artist cards */
+  height: 420px; /* Fixed height for artist cards - increased to accommodate 340px image + text */
 }
 
 .artist-card img {

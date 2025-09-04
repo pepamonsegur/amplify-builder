@@ -6,6 +6,7 @@ import { LineupModal } from './LineupModal';
 import './Carrousel.css';
 
 type Artist = {
+  order?: string | number;
   name: string;
   genre: string;
   image: string;
@@ -21,31 +22,37 @@ type ArtistCarouselProps = ArtistSlider;
 
 const defaultArtists: Artist[] = [
   {
+    order: 1,
     name: 'Default Artist 1',
     genre: 'Genre A',
     image: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/Artist%20Header%20Images/1.jpg',
   },
   {
+    order: 2,
     name: 'Default Artist 2',
     genre: 'Genre C',
     image: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/Artist%20Header%20Images/1.jpg',
   },
   {
+    order: 3,
     name: 'Default Artist 3',
     genre: 'Genre C',
     image: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/Artist%20Header%20Images/1.jpg',
   },
   {
+    order: 4,
     name: 'Default Artist 4',
     genre: 'Genre D',
     image: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/Artist%20Header%20Images/1.jpg',
   },
   {
+    order: 5,
     name: 'Default Artist 5',
     genre: 'Genre E',
     image: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/Artist%20Header%20Images/1.jpg',
   },
   {
+    order: 6,
     name: 'Default Artist 6',
     genre: 'Genre F',
     image: 'https://trnsmt-dev.ams3.cdn.digitaloceanspaces.com/Artist%20Header%20Images/1.jpg',
@@ -56,7 +63,25 @@ export default function ArtistCarousel({
   subtitle = 'Lineup Highlights',
   artists,
 }: Omit<ArtistCarouselProps, 'headline'>) {
-  const artistsToRender = Array.isArray(artists) && artists.length > 0 ? artists : defaultArtists;
+  let artistsToRender = Array.isArray(artists) && artists.length > 0 ? artists : defaultArtists;
+  
+  // Sort artists by order if available
+  if (Array.isArray(artists) && artists.length > 0) {
+    artistsToRender = [...artists].sort((a, b) => {
+      // If both artists have order, sort by order
+      if (a.order !== undefined && b.order !== undefined) {
+        return Number(a.order) - Number(b.order);
+      }
+      // If only one has order, prioritize it
+      if (a.order !== undefined) return -1;
+      if (b.order !== undefined) return 1;
+      // If neither has order, maintain original order
+      return 0;
+    });
+  }
+  
+  // Debug: Log the artists to see what order they're in
+  console.log('Artists to render:', artistsToRender.map(a => `${a.name} (Order: ${a.order || 'none'})`));
   const [isLineupModalOpen, setIsLineupModalOpen] = useState(false);
 
   // Get current festival name

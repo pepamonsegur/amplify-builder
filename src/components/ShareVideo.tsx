@@ -44,6 +44,9 @@ export const ShareVideo = ({
   const playerRef = useRef<HTMLDivElement>(null);
   const hasStartedPlayingRef = useRef(false);
   const hasEndedRef = useRef(false);
+  const [showPlayerMessage, setShowPlayerMessage] = useState(false);
+  const uiPollRef = useRef<number | null>(null);
+  const uiTimeoutRef = useRef<number | null>(null);
 
   // CHANGE: gate real user gesture + arm player lazily
   const userStartedRef = useRef(false);            // 👈 nuevo flag
@@ -115,17 +118,55 @@ export const ShareVideo = ({
     };
   
     el.addEventListener('play', handlePlayClick);
+    el.addEventListener('loadstart', () => {
+      setShowPlayerMessage(false);
+    });
     el.addEventListener('ended', handleEnded);
     el.addEventListener('mediaended', handleEnded);
     el.addEventListener('mediaend', handleEnded);
     el.addEventListener('pause', onPause);
-  
+
+    const checkUiVisible = () => {
+      const rect = el.getBoundingClientRect();
+      const hasSize = rect.width > 0 && rect.height > 0;
+      const hasShadow = !!(el as Element).shadowRoot;
+      if (hasSize && hasShadow) {
+        setShowPlayerMessage(false);
+        if (uiTimeoutRef.current !== null) {
+          window.clearTimeout(uiTimeoutRef.current);
+          uiTimeoutRef.current = null;
+        }
+        if (uiPollRef.current !== null) {
+          window.clearInterval(uiPollRef.current);
+          uiPollRef.current = null;
+        }
+        return true;
+      }
+      return false;
+    };
+
+    if (!checkUiVisible()) {
+      uiPollRef.current = window.setInterval(checkUiVisible, 200) as unknown as number;
+      uiTimeoutRef.current = window.setTimeout(() => {
+        if (!checkUiVisible()) setShowPlayerMessage(true);
+      }, 3000);
+    }
+
     return () => {
       el.removeEventListener('play', handlePlayClick);
       el.removeEventListener('ended', handleEnded);
       el.removeEventListener('mediaended', handleEnded);
       el.removeEventListener('mediaend', handleEnded);
       el.removeEventListener('pause', onPause);
+      if (uiPollRef.current !== null) {
+        window.clearInterval(uiPollRef.current);
+        uiPollRef.current = null;
+      }
+      if (uiTimeoutRef.current !== null) {
+        window.clearTimeout(uiTimeoutRef.current);
+        uiTimeoutRef.current = null;
+      }
+      setShowPlayerMessage(false);
     };
   }, [handlePlayClick, title]);
 
@@ -285,6 +326,30 @@ export const ShareVideo = ({
           download: true,
           style: { aspectRatio: '9 / 16', width: '100%', borderRadius: '16px' },
         })}
+        {showPlayerMessage && (
+          <div className="failure-message">
+            <div style={{ fontSize: "20px", lineHeight: 1.3, fontWeight: 700, marginBottom: "12px" }}>
+              We couldn't load the video.
+            </div>
+            <div style={{ fontSize: "14px", lineHeight: 1.5, opacity: 0.9, marginBottom: "24px" }}>
+              This can happen with ad blockers or restricted networks
+            </div>
+            <div className="share-action">
+              <Button
+                variant="secondary"
+                size="small"
+                onClick={handleDownload}
+                id="cta-share-download"
+                data-event-category="Video"
+                data-event-action="Click"
+                data-event-label="Download Video Button"
+              >
+                <Icon name="Download" />
+              </Button>
+              <div style={{ fontSize: "16px", color: "var(--color-content-80)" }}>Download Video</div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

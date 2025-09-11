@@ -48,6 +48,7 @@ type ArtistSliderItem = {
   subtitle?: string;
   slug?: string;
   image: string;
+  order?: number | string;
 };
 
 type FestivalConfig = {
@@ -207,6 +208,7 @@ async function fetchAirtableConfig(festival: string, lang: string = 'en'): Promi
           ['Artist Name']: string;
           ['Genre']?: string;
           ['Image URL']?: { url: string }[];
+          ['order']?: number | string;
         };
       };
 
@@ -216,6 +218,7 @@ async function fetchAirtableConfig(festival: string, lang: string = 'en'): Promi
           name: af['Artist Name'],
           genre: af['Genre'] ?? '',
           image: getUrl(af['Image URL']?.[0]) ?? '',
+          order: af['order'],
         };
       });
     }

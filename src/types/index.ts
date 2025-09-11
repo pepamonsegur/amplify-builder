@@ -86,6 +86,7 @@ export type FAQGroup = {
 };
 
 export type Artist = {
+  order?: string | number;
   name: string;
   genre: string;
   image: string;

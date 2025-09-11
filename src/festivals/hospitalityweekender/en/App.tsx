@@ -14,6 +14,7 @@ import { MapComponent } from "@/components/Map";
 import { SocialLinks } from "@/components/Social";
 import { LegalLinks } from "@/components/Legal";
 import AccommodationCarousel from "@/components/AccommodationsCarrousel";
+import ArtistCarousel from "@/components/ArtistCarrousel";
 import { InfoBlock } from "@/components/InfoBlock";
 import FloatingCTA from "@/components/FloatingCTA";
 import configJson from "@/configs/hospitalityweekender-en.json";
@@ -92,6 +93,12 @@ export default function HospitalityWeekender() {
                   : undefined
             } 
           />
+        </div>
+
+        <div className="spacer-xxl" />
+        <div className="spacer-xxl" />
+        <div className="container" data-event-label="Lineup" id="lineup">
+          <ArtistCarousel {...config.artistSlider} />
         </div>
 
         <div className="spacer-xxl" />

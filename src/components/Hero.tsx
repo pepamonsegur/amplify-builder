@@ -325,7 +325,8 @@ export function Hero({
       
       <LineupModal 
         isOpen={isLineupModalOpen} 
-        onClose={() => setIsLineupModalOpen(false)} 
+        onClose={() => setIsLineupModalOpen(false)}
+        festival="hospitalityweekender"
       />
     </>
   );

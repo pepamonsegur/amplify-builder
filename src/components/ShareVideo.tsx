@@ -128,7 +128,7 @@ export const ShareVideo = ({
 
     const checkUiVisible = () => {
       const rect = el.getBoundingClientRect();
-      const hasSize = rect.width > 0 && rect.height > 0;
+      const hasSize = rect.width > 50 && rect.height > 50;
       const hasShadow = !!(el as Element).shadowRoot;
       if (hasSize && hasShadow) {
         setShowPlayerMessage(false);

@@ -130,7 +130,8 @@ export const ShareVideo = ({
       const rect = el.getBoundingClientRect();
       const hasSize = rect.width > 50 && rect.height > 50;
       const hasShadow = !!(el as Element).shadowRoot;
-      if (hasSize && hasShadow) {
+      const isVisible = getComputedStyle(el).display !== 'none';
+      if (hasSize && hasShadow && isVisible) {
         setShowPlayerMessage(false);
         if (uiTimeoutRef.current !== null) {
           window.clearTimeout(uiTimeoutRef.current);
@@ -312,8 +313,8 @@ export const ShareVideo = ({
   };
 
   const VideoPlayer = () => (
-    <div className="share-wrap">
-      <div className="share-box" ref={playerRef}>
+    <div>
+      <div className="video-wrapper" ref={playerRef}>
         {React.createElement('mux-player', {
           'stream-type': 'on-demand',
           'metadata-video-title': title,
@@ -326,31 +327,31 @@ export const ShareVideo = ({
           download: true,
           style: { aspectRatio: '9 / 16', width: '100%', borderRadius: '16px' },
         })}
-        {showPlayerMessage && (
-          <div className="failure-message">
-            <div style={{ fontSize: "20px", lineHeight: 1.3, fontWeight: 700, marginBottom: "12px" }}>
-              We couldn't load the video.
-            </div>
-            <div style={{ fontSize: "14px", lineHeight: 1.5, opacity: 0.9, marginBottom: "24px" }}>
-              This can happen with ad blockers or restricted networks
-            </div>
-            <div className="share-action">
-              <Button
-                variant="secondary"
-                size="small"
-                onClick={handleDownload}
-                id="cta-share-download"
-                data-event-category="Video"
-                data-event-action="Click"
-                data-event-label="Download Video Button"
-              >
-                <Icon name="Download" />
-              </Button>
-              <div style={{ fontSize: "16px", color: "var(--color-content-80)" }}>Download Video</div>
-            </div>
-          </div>
-        )}
       </div>
+      {showPlayerMessage && (
+        <div className="failure-message">
+          <div style={{ fontSize: "20px", lineHeight: 1.3, fontWeight: 700, marginBottom: "12px" }}>
+            We couldn't load the video.
+          </div>
+          <div style={{ fontSize: "14px", lineHeight: 1.5, opacity: 0.9, marginBottom: "24px" }}>
+            This can happen with ad blockers or restricted networks
+          </div>
+          <div className="share-action">
+            <Button
+              variant="secondary"
+              size="small"
+              onClick={handleDownload}
+              id="cta-share-download"
+              data-event-category="Video"
+              data-event-action="Click"
+              data-event-label="Download Video Button"
+            >
+              <Icon name="Download" />
+            </Button>
+            <div style={{ fontSize: "16px", color: "var(--color-content-80)" }}>Download Video</div>
+          </div>
+        </div>
+      )}
     </div>
   );
 

@@ -57,6 +57,8 @@ mux-player::part(center play button):hover {
 .failure-message {
   position: absolute;
   inset: 0;
+  aspect-ratio: 9 / 16;
+  width: 100%;
   background: var(--color-background);
   font-size: var(--font-body-lg);
   font-weight: var(--font-weight-accent);
@@ -228,7 +230,7 @@ mux-player::part(center play button):hover {
 }
 
 /* ===== VIDEO CONTAINER ===== */
-.share-box {
+.video-wrapper {
   position: relative;
   width: 100%;
   border-radius: var(--radius-lg);
@@ -243,7 +245,7 @@ mux-player::part(center play button):hover {
   justify-content: center;
 }
 
-.share-box mux-player {
+.video-wrapper mux-player {
   width: 100%;
   height: auto;
   z-index: 1; /* background video */
@@ -506,7 +508,7 @@ mux-player::part(center play button):hover {
   .overlay { z-index: 2 !important; }
   .share-video-container-badge { z-index: 3 !important; }
   .bottom-sheet-overlay { z-index: 10000 !important; }
-  .share-box {
+  .video-wrapper {
     isolation: isolate;
     contain: paint;
   }

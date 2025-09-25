@@ -25,6 +25,8 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
+    "@builder.io/react": "^8.2.7",
+    "@builder.io/sdk-react": "^4.2.4",
     "@mux/mux-player": "^3.5.1",
     "@radix-ui/react-accordion": "^1.2.11",
     "airtable": "^0.12.2",

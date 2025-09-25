@@ -1,12 +1,6 @@
-import { Builder, builder } from '@builder.io/react';
+import { Builder } from '@builder.io/react';
 import { useEffect } from 'react';
-
-// Initialize Builder with your API key
-// You'll need to get this from your Builder.io account
-const BUILDER_API_KEY = process.env.VITE_BUILDER_API_KEY || 'your-builder-api-key';
-
-// Initialize Builder
-builder.init(BUILDER_API_KEY);
+import builder from '../builder.config';
 
 interface BuilderComponentProps {
   model?: string;

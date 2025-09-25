@@ -5,7 +5,7 @@ import { builder } from '@builder.io/react';
 
 // Example: Register a Hero component
 
-import { Hero } from './components/Hero';
+import { Hero } from '../components/Hero';
 
 builder.registerComponent(Hero, {
   name: 'Hero',
@@ -45,7 +45,7 @@ builder.registerComponent(Hero, {
 
 // Example: Register a Countdown component
 
-import { Countdown } from './components/Countdown';
+import { Countdown } from '../components/Countdown';
 
 builder.registerComponent(Countdown, {
   name: 'Countdown',
@@ -89,7 +89,7 @@ builder.registerComponent(Countdown, {
 
 // Example: Register a Footer component
 
-import { Footer } from './components/Footer';
+import { Footer } from '../components/Footer';
 
 builder.registerComponent(Footer, {
   name: 'Footer',
@@ -144,7 +144,7 @@ builder.registerComponent(Footer, {
 
 // Example: Register a Ticket component
 
-import { TicketCarousel } from './components/TicketCarousel';
+import { TicketCarousel } from '../components/TicketCarousel';
 
 builder.registerComponent(TicketCarousel, {
   name: 'TicketCarousel',

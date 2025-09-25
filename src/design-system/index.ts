@@ -1,2 +1,2 @@
-export * from './Button';
-export * from './Icons'; // if needed
+export { Icon } from './Icons';
+export { default as Icon } from './Icons';

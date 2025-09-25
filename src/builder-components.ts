@@ -1,5 +1,9 @@
 import { builder } from '@builder.io/react';
 
+// Initialize Builder first
+const BUILDER_API_KEY = import.meta.env.VITE_BUILDER_API_KEY || 'your-builder-api-key';
+builder.init(BUILDER_API_KEY);
+
 // This file shows how to register your existing components with Builder.io
 // Uncomment and modify these examples based on your actual components
 

@@ -64,7 +64,7 @@ import { builder } from '@builder.io/react';
 // });
 
 // Initialize Builder with your API key
-const BUILDER_API_KEY = process.env.VITE_BUILDER_API_KEY || 'your-builder-api-key';
+const BUILDER_API_KEY = import.meta.env.VITE_BUILDER_API_KEY || 'your-builder-api-key';
 builder.init(BUILDER_API_KEY);
 
 export default builder;

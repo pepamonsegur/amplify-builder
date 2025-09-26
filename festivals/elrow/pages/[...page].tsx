@@ -56,9 +56,15 @@ export default function Page({ page }: { page: BuilderContent | null }) {
   const isPreviewing = useIsPreviewing();
 
   // If the page content is not available
-  // and not in preview mode, show a 404 error page
+  // and not in preview mode, show a fallback page
   if (!page && !isPreviewing) {
-    return <DefaultErrorPage statusCode={404} />;
+    return (
+      <div style={{ padding: '2rem', textAlign: 'center' }}>
+        <h1>Welcome to Elrow Festival</h1>
+        <p>No Builder.io content found for this page.</p>
+        <p>Please create a page in Builder.io with the model "page" and set the URL path.</p>
+      </div>
+    );
   }
 
   // If the page content is available, render
@@ -70,14 +76,6 @@ export default function Page({ page }: { page: BuilderContent | null }) {
       </Head>
       {/* Render the Builder page */}
       <BuilderComponent model="page" content={page || undefined} />
-      <BuilderComponent model="home" content={page || undefined} />
-      <BuilderComponent model="pagabout" content={page || undefined} />
-      <BuilderComponent model="blog" content={page || undefined} />
-      <BuilderComponent model="contact" content={page || undefined} />
-      <BuilderComponent model="events" content={page || undefined} />
-      <BuilderComponent model="news" content={page || undefined} />
-      <BuilderComponent model="tickets" content={page || undefined} />
-      <BuilderComponent model="tours" content={page || undefined} />
     </>
   );
 }

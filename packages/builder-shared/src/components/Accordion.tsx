@@ -1,5 +1,5 @@
 import * as Accordion from '@radix-ui/react-accordion';
-import { Icon, Button } from '@/design-system';
+import { Icon, Button } from '../design-system';
 import './Accordion.css';
 import { marked } from 'marked';
 import { useEffect, useState, useMemo } from 'react';

@@ -1,4 +1,4 @@
-import { Icon } from '@/design-system/Icons';
+import { Icon } from '../design-system/Icons';
 import './FloatingPill.css';
 
 type FloatingPillProps = {
@@ -93,4 +93,4 @@ export function FloatingPill({
       </div>
     </div>
   );
-} 
+}

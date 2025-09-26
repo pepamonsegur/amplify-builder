@@ -6,13 +6,18 @@ interface IconProps {
   size?: number;
   className?: string;
   onClick?: () => void;
+  color?: string;
+  strokeWidth?: number;
+  'aria-hidden'?: boolean | string;
 }
 
-export const Icon: React.FC<IconProps> = ({ 
-  name, 
-  size = 24, 
-  className = '', 
-  onClick 
+export const Icon: React.FC<IconProps> = ({
+  name,
+  size = 24,
+  className = '',
+  onClick,
+  color,
+  strokeWidth
 }) => {
   // Simple SVG icon implementation
   const getIconPath = (iconName: string) => {

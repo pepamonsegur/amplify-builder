@@ -5,12 +5,10 @@ import { BuilderComponent, builder, useIsPreviewing } from "@builder.io/react";
 import { BuilderContent } from "@builder.io/sdk";
 import DefaultErrorPage from "next/error";
 import Head from "next/head";
-import { registerSharedComponents } from "@amplify-builder/shared";
 import { GetStaticProps } from "next";
 
 // Initialize Builder with environment variable
 builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
-registerSharedComponents();
 
 
 // Define a function that fetches the Builder

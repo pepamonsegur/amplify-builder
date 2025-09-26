@@ -1,30 +1,32 @@
 import { Builder } from '@builder.io/react';
 
-// Import all shared components
-import { Hero } from './components/Hero';
-import { Footer } from './components/Footer';
-import { Countdown } from './components/Countdown';
-import { Accordion } from './components/Accordion';
-import { Map } from './components/Map';
-import { Social } from './components/Social';
-import { FloatingCTA } from './components/FloatingCTA';
-import { FloatingPill } from './components/FloatingPill';
-import { InfoBlock } from './components/InfoBlock';
-import { Legal } from './components/Legal';
-import { OneTicket } from './components/OneTicket';
-import { ShareVideo } from './components/ShareVideo';
-import { SliderWrapper } from './components/SliderWrapper';
-import { HighlightStairs } from './components/HighlightStairs';
-import { HighlightsCarrousel } from './components/HighlightsCarrousel';
-import { AccommodationsCarrousel } from './components/AccommodationsCarrousel';
-import { TransportCarrousel } from './components/TransportCarrousel';
-import { TicketCarrousel } from './components/TicketCarrousel';
-import { ArtistCarrousel } from './components/ArtistCarrousel';
-import { TikTokCarrousel } from './components/TikTokCarrousel';
-import { AccommodationModal } from './components/AccommodationModal';
-import { LineupModal } from './components/LineupModal';
-import { VivenuModal } from './components/VivenuModal';
-import { CookieConsent } from './components/CookieConsent';
+// Import all shared components from the barrel
+import {
+  Hero,
+  Footer,
+  Countdown,
+  Accordion,
+  Map,
+  Social,
+  FloatingCTA,
+  FloatingPill,
+  InfoBlock,
+  Legal,
+  OneTicket,
+  ShareVideo,
+  SliderWrapper,
+  HighlightStairs,
+  HighlightsCarrousel,
+  AccommodationsCarrousel,
+  TransportCarrousel,
+  TicketCarrousel,
+  ArtistCarrousel,
+  TikTokCarrousel,
+  AccommodationModal,
+  LineupModal,
+  VivenuModal,
+  CookieConsent
+} from './components';
 
 // Import CSS
 import './styles/global.css';

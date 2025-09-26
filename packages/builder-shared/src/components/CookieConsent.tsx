@@ -3,6 +3,7 @@ import { Icon } from "../design-system/Icons";
 import { useCookieConsent } from "./useCookieConsent";
 import type { CookiePreferences } from "./CookieConsentTypes";
 import './CookieConsent.css';
+import { Button } from "../design-system";
 
 
 export default function CookieConsentBanner({ privacyPolicyUrl }: { privacyPolicyUrl?: string }) {

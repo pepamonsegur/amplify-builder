@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import SliderWrapper from './SliderWrapper';
-import { Button } from '@/design-system';
+import { Button } from '../design-system';
 import { LineupModal } from './LineupModal';
 import './Carrousel.css';
 

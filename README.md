@@ -31,7 +31,61 @@ cd festivals/elrow && npm install
 cd packages/builder-shared && npm install
 ```
 
-### 2. Start Development Servers
+### 2. Set Up Builder.io
+
+1. **Get your API key** from [builder.io](https://builder.io)
+2. **Add to `.env` file:**
+   ```bash
+   VITE_BUILDER_API_KEY=your_api_key_here
+   NEXT_PUBLIC_BUILDER_API_KEY=your_api_key_here
+   ```
+
+### 3. Use Shared Components
+
+**In any project, after `builder.init()`:**
+
+```typescript
+import { registerSharedComponents } from '@amplify-builder/shared';
+
+// Initialize Builder
+builder.init('YOUR_API_KEY');
+
+// Register all shared components
+registerSharedComponents();
+```
+
+**That's it!** All components are now available in Builder.io editor.
+
+## 📦 Available Components
+
+After calling `registerSharedComponents()`, these components are available in Builder.io:
+
+- **Hero** - Hero sections with CTA buttons
+- **Footer** - Site footers with social links  
+- **Countdown** - Event countdown timers
+- **Accordion** - Collapsible content sections
+- **Map** - Interactive maps with markers
+- **Social** - Social media sharing
+- **FloatingCTA** - Floating call-to-action buttons
+- **FloatingPill** - Notification pills
+- **InfoBlock** - Information display blocks
+- **Legal** - Legal content sections
+- **OneTicket** - Single ticket display
+- **ShareVideo** - Video sharing components
+- **SliderWrapper** - Image/content sliders
+- **HighlightStairs** - Staircase-style highlights
+- **HighlightsCarrousel** - Highlight carousels
+- **AccommodationsCarrousel** - Accommodation listings
+- **TransportCarrousel** - Transportation options
+- **TicketCarrousel** - Ticket listings
+- **ArtistCarrousel** - Artist/lineup displays
+- **TikTokCarrousel** - Social media content
+- **AccommodationModal** - Accommodation booking modals
+- **LineupModal** - Artist lineup modals
+- **VivenuModal** - Ticket purchasing modals
+- **CookieConsent** - GDPR cookie consent
+
+### 4. Start Development Servers
 
 ```bash
 # Main app (Vite + React)
@@ -124,42 +178,38 @@ The shared package includes these Builder.io components:
 - **VivenuModal** - Ticket purchasing modals
 - **CookieConsent** - GDPR cookie consent
 
-## 🎪 Festival Management
+## 🎪 Adding New Festivals
 
-### Adding a New Festival
+### Quick Festival Setup
 
-1. **Create Festival Directory**
+1. **Create festival directory:**
    ```bash
    mkdir festivals/new-festival
    cd festivals/new-festival
    ```
 
-2. **Initialize Next.js Project**
+2. **Initialize Next.js:**
    ```bash
-   npx create-next-app@latest . --typescript --tailwind --eslint
+   npx create-next-app@latest . --typescript
    ```
 
-3. **Install Builder.io Dependencies**
+3. **Install dependencies:**
    ```bash
-   npm install @builder.io/react @builder.io/sdk
+   npm install @builder.io/react @builder.io/sdk @amplify-builder/shared
    ```
 
-4. **Add to Festival Router**
+4. **Add to FestivalRouter.tsx:**
    ```typescript
-   // src/components/FestivalRouter.tsx
-   const festivals: Festival[] = [
-     // ... existing festivals
-     {
-       name: 'New Festival',
-       slug: 'new-festival',
-       description: 'Your festival description',
-       port: 3002, // Next available port
-       status: 'active'
-     }
-   ];
+   {
+     name: 'New Festival',
+     slug: 'new-festival', 
+     description: 'Your festival description',
+     port: 3002,
+     status: 'active'
+   }
    ```
 
-5. **Set Up Builder.io Integration**
+5. **Set up Builder.io:**
    ```typescript
    // pages/[...page].tsx
    import { BuilderComponent, builder } from '@builder.io/react';
@@ -168,6 +218,8 @@ The shared package includes these Builder.io components:
    builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
    registerSharedComponents();
    ```
+
+**That's it!** Your new festival is ready with all shared components.
 
 ### Festival Development
 

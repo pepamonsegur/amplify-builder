@@ -7,8 +7,9 @@ import DefaultErrorPage from "next/error";
 import Head from "next/head";
 import { GetStaticProps } from "next";
 
-// Replace with your Public API Key
-builder.init(d23fac9bfbb44a39949626340019ec06);
+// Initialize Builder with environment variable
+builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
+
 
 // Define a function that fetches the Builder
 // content for a given page
@@ -69,6 +70,14 @@ export default function Page({ page }: { page: BuilderContent | null }) {
       </Head>
       {/* Render the Builder page */}
       <BuilderComponent model="page" content={page || undefined} />
+      <BuilderComponent model="home" content={page || undefined} />
+      <BuilderComponent model="pagabout" content={page || undefined} />
+      <BuilderComponent model="blog" content={page || undefined} />
+      <BuilderComponent model="contact" content={page || undefined} />
+      <BuilderComponent model="events" content={page || undefined} />
+      <BuilderComponent model="news" content={page || undefined} />
+      <BuilderComponent model="tickets" content={page || undefined} />
+      <BuilderComponent model="tours" content={page || undefined} />
     </>
   );
 }

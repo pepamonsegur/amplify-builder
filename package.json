@@ -12,6 +12,7 @@
   "dependencies": {
     "@builder.io/react": "^8.2.7",
     "@builder.io/sdk-react": "^4.2.4",
+    "lucide-react": "^0.544.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

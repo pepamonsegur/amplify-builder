@@ -1,0 +1,112 @@
+/* Shared global styles for Builder.io components */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --amplify-primary: #6366f1;
+  --amplify-secondary: #8b5cf6;
+  --amplify-accent: #f59e0b;
+  --amplify-success: #10b981;
+  --amplify-warning: #f59e0b;
+  --amplify-error: #ef4444;
+  --amplify-text: #1f2937;
+  --amplify-text-light: #6b7280;
+  --amplify-bg: #ffffff;
+  --amplify-bg-light: #f9fafb;
+  --amplify-border: #e5e7eb;
+  --amplify-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --amplify-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  line-height: 1.6;
+  color: var(--amplify-text);
+  background-color: var(--amplify-bg);
+}
+
+/* Utility classes */
+.amplify-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.amplify-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.amplify-btn-primary {
+  background-color: var(--amplify-primary);
+  color: white;
+}
+
+.amplify-btn-primary:hover {
+  background-color: #4f46e5;
+  transform: translateY(-1px);
+  box-shadow: var(--amplify-shadow-lg);
+}
+
+.amplify-btn-secondary {
+  background-color: transparent;
+  color: var(--amplify-primary);
+  border: 2px solid var(--amplify-primary);
+}
+
+.amplify-btn-secondary:hover {
+  background-color: var(--amplify-primary);
+  color: white;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .amplify-container {
+    padding: 0 0.5rem;
+  }
+  
+  .amplify-btn {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Animation utilities */
+.amplify-fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.amplify-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

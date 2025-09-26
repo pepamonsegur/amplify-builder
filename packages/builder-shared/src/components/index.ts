@@ -1,0 +1,25 @@
+// Export all components for the shared package
+export { Hero } from '../../../src/components/Hero';
+export { Footer } from '../../../src/components/Footer';
+export { Countdown } from '../../../src/components/Countdown';
+export { Accordion } from '../../../src/components/Accordion';
+export { Map } from '../../../src/components/Map';
+export { Social } from '../../../src/components/Social';
+export { FloatingCTA } from '../../../src/components/FloatingCTA';
+export { FloatingPill } from '../../../src/components/FloatingPill';
+export { InfoBlock } from '../../../src/components/InfoBlock';
+export { Legal } from '../../../src/components/Legal';
+export { OneTicket } from '../../../src/components/OneTicket';
+export { ShareVideo } from '../../../src/components/ShareVideo';
+export { SliderWrapper } from '../../../src/components/SliderWrapper';
+export { HighlightStairs } from '../../../src/components/HighlightStairs';
+export { HighlightsCarrousel } from '../../../src/components/HighlightsCarrousel';
+export { AccommodationsCarrousel } from '../../../src/components/AccommodationsCarrousel';
+export { TransportCarrousel } from '../../../src/components/TransportCarrousel';
+export { TicketCarrousel } from '../../../src/components/TicketCarrousel';
+export { ArtistCarrousel } from '../../../src/components/ArtistCarrousel';
+export { TikTokCarrousel } from '../../../src/components/TikTokCarrousel';
+export { AccommodationModal } from '../../../src/components/AccommodationModal';
+export { LineupModal } from '../../../src/components/LineupModal';
+export { VivenuModal } from '../../../src/components/VivenuModal';
+export { CookieConsent } from '../../../src/components/CookieConsent';

@@ -49,7 +49,8 @@
     "src/components/useCookieConsent.ts",
     "src/design-system/**/*.tsx",
     "src/types.ts",
-    "src/types/modules.d.ts"
+    "src/types/modules.d.ts",
+    "src/types/styles.d.ts"
   ],
   "exclude": [
     "node_modules",

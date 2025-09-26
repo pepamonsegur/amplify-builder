@@ -1,11 +1,1 @@
-{
-  "version": 4,
-  "routes": {},
-  "dynamicRoutes": {},
-  "notFoundRoutes": [],
-  "preview": {
-    "previewModeId": "04e9cf8df0a5206e6ff25b515c5fa555",
-    "previewModeSigningKey": "69f443d9f8e2eeb1eb2217db0bae219cb0b1d47a587fc8b2219c2d42d90d025c",
-    "previewModeEncryptionKey": "9291de96e9bcacbde81eab6465d4ee1812421158261c8266c4c388fdcab77056"
-  }
-}
+{"version":4,"routes":{},"dynamicRoutes":{"/[...page]":{"dataRoute":null,"dataRouteRegex":null,"fallback":null,"fallbackRevalidate":false,"fallbackSourceRoute":"/[...page]","routeRegex":"^\\/(.+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[],"preview":{"previewModeId":"04e9cf8df0a5206e6ff25b515c5fa555","previewModeSigningKey":"69f443d9f8e2eeb1eb2217db0bae219cb0b1d47a587fc8b2219c2d42d90d025c","previewModeEncryptionKey":"9291de96e9bcacbde81eab6465d4ee1812421158261c8266c4c388fdcab77056"}}

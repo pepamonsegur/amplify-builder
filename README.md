@@ -98,85 +98,31 @@ npm run dev:elrow
 npm run build:shared
 ```
 
-## 📦 Shared Components Package
+## 🔧 Development Workflow
 
-### Overview
+### Updating Shared Components
 
-The `@amplify-builder/shared` package contains all Builder.io components that can be reused across multiple festivals and projects.
+1. **Make Changes**
+   ```bash
+   # Edit components in packages/builder-shared/src/
+   ```
 
-### Package Structure
+2. **Build Package**
+   ```bash
+   npm run build:shared
+   ```
 
-```
-packages/builder-shared/
-├── src/
-│   ├── index.ts                 # Main export with registerSharedComponents()
-│   ├── components/             # Component exports
-│   └── styles/
-│       └── global.css          # Shared styles
-├── package.json
-└── tsconfig.json
-```
+3. **Update Version**
+   ```bash
+   cd packages/builder-shared
+   npm version patch  # or minor, major
+   ```
 
-### Usage in Projects
-
-#### 1. Install the Package
-
-```bash
-# In your project directory
-npm install @amplify-builder/shared
-```
-
-#### 2. Register Components
-
-After `builder.init()`, import and call the registration function:
-
-```typescript
-// src/builder.config.ts or _app.tsx
-import { builder } from '@builder.io/react';
-import { registerSharedComponents } from '@amplify-builder/shared';
-
-// Initialize Builder.io
-builder.init('YOUR_API_KEY');
-
-// Register all shared components
-registerSharedComponents();
-```
-
-#### 3. Import Styles (Optional)
-
-```typescript
-// Import shared styles
-import '@amplify-builder/shared/dist/styles/global.css';
-```
-
-### Available Components
-
-The shared package includes these Builder.io components:
-
-- **Hero** - Hero sections with CTA
-- **Footer** - Site footers with social links
-- **Countdown** - Event countdown timers
-- **Accordion** - Collapsible content sections
-- **Map** - Interactive maps with markers
-- **Social** - Social media sharing
-- **FloatingCTA** - Floating call-to-action buttons
-- **FloatingPill** - Notification pills
-- **InfoBlock** - Information display blocks
-- **Legal** - Legal content sections
-- **OneTicket** - Single ticket display
-- **ShareVideo** - Video sharing components
-- **SliderWrapper** - Image/content sliders
-- **HighlightStairs** - Staircase-style highlights
-- **HighlightsCarrousel** - Highlight carousels
-- **AccommodationsCarrousel** - Accommodation listings
-- **TransportCarrousel** - Transportation options
-- **TicketCarrousel** - Ticket listings
-- **ArtistCarrousel** - Artist/lineup displays
-- **TikTokCarrousel** - Social media content
-- **AccommodationModal** - Accommodation booking modals
-- **LineupModal** - Artist lineup modals
-- **VivenuModal** - Ticket purchasing modals
-- **CookieConsent** - GDPR cookie consent
+4. **Update Projects**
+   ```bash
+   # In each project using the shared package
+   npm update @amplify-builder/shared
+   ```
 
 ## 🎪 Adding New Festivals
 
@@ -234,60 +180,6 @@ npm run dev
 npm run dev:elrow
 ```
 
-## 🔧 Development Workflow
-
-### Updating Shared Components
-
-1. **Make Changes**
-   ```bash
-   # Edit components in packages/builder-shared/src/
-   ```
-
-2. **Build Package**
-   ```bash
-   npm run build:shared
-   ```
-
-3. **Update Version**
-   ```bash
-   cd packages/builder-shared
-   npm version patch  # or minor, major
-   ```
-
-4. **Update Projects**
-   ```bash
-   # In each project using the shared package
-   npm update @amplify-builder/shared
-   ```
-
-### Component Development
-
-1. **Add New Component**
-   ```typescript
-   // packages/builder-shared/src/index.ts
-   import { NewComponent } from './components/NewComponent';
-   
-   export function registerSharedComponents() {
-     Builder.registerComponent(NewComponent, {
-       name: 'NewComponent',
-       inputs: [
-         {
-           name: 'title',
-           type: 'string',
-           defaultValue: 'Default Title'
-         }
-         // ... more inputs
-       ]
-     });
-   }
-   ```
-
-2. **Export Component**
-   ```typescript
-   // packages/builder-shared/src/components/index.ts
-   export { NewComponent } from '../../../src/components/NewComponent';
-   ```
-
 ## 📁 Project Structure
 
 ### Main App (`/`)
@@ -341,19 +233,6 @@ VITE_BUILDER_API_KEY=your_builder_api_key
 NEXT_PUBLIC_BUILDER_API_KEY=your_builder_api_key
 ```
 
-## 📚 Builder.io Setup
-
-1. **Create Builder.io Account**
-   - Sign up at [builder.io](https://builder.io)
-   - Get your API key from the dashboard
-
-2. **Create Models**
-   - Create a "page" model for dynamic pages
-   - Set up custom fields as needed
-
-3. **Register Components**
-   - Use `registerSharedComponents()` in your projects
-   - Components will appear in the Builder.io visual editor
 
 ## 🤝 Contributing
 

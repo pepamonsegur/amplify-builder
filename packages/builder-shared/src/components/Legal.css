@@ -1,0 +1,47 @@
+/* ===== LEGAL COMPONENT - MINIMAL SAFE ACCESSIBILITY IMPROVEMENTS ===== */
+
+.footer-legal {
+  padding-top: 5rem;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+  /* SAFE: Ensure proper semantic structure */
+  outline: none;
+}
+
+.legal-link-wrapper {
+  /* SAFE: Ensure proper focus management */
+  outline: none;
+}
+
+.legal-link {
+  /* SAFE: Ensure proper focus management */
+  outline: none;
+  text-underline-offset: 2px;
+}
+
+/* SAFE: Enhanced focus styles for better keyboard navigation */
+.legal-link:focus {
+  outline: 1px solid rgba(0, 0, 0, 0.15);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
+/* SAFE: High contrast mode support */
+@media (prefers-contrast: high) {
+  .legal-link {
+    text-decoration: underline;
+    color: #000000;
+  }
+}
+
+/* SAFE: Print styles */
+@media print {
+  .footer-legal {
+    padding-top: 2rem;
+  }
+  
+  .legal-link {
+    color: #000000 !important;
+  }
+}

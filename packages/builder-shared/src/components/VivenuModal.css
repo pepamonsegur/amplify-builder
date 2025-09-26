@@ -1,0 +1,67 @@
+/* VivenuModal.css */
+
+.ticket-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+  }
+  
+  .ticket-modal {
+    background: #FFFFFF;
+    width: 100%;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    height: 90vh;
+    animation: slideUp 0.3s ease;
+    max-width: 700px;
+    margin: auto;
+  }
+  
+
+  @media (max-width: 768px) {
+    .ticket-modal {
+      border-radius: 0;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 100%;
+      max-height: 90vh;
+      height: 80vh;
+      margin: 0;
+    }
+  }
+  
+  .ticket-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .ticket-modal-close-btn {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: var(--radius-button);
+    background-color: #0000001a;
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s ease;
+  }
+  
+  .ticket-modal-close-btn:hover {
+    background-color: #00000024;
+  }

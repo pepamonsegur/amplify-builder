@@ -1,0 +1,85 @@
+.button {
+  font-family: var(--font-family-button);
+  font-weight: 700;
+  font-size: var(--font-body-sm);
+  padding: var(--space-md) var(--space-md);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  min-width: var(--button-min-width);
+  border-radius: var(--radius-button);
+  border: none;
+  outline: none;
+  text-align: center;
+  box-shadow: var(--shadow-button);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.button.small {
+  font-size: var(--font-body-sm);
+  padding: var(--space-lg) var(--space-md);
+  min-width: auto;
+  line-height: 1;
+  gap: var(--space-xs);
+  height: 36px;
+  box-sizing: border-box;
+}
+
+.button.small:only-child {
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  min-width: unset;
+}
+
+.button.small svg {
+  margin: 0;
+}
+
+.button:focus-visible {
+  outline: var(--border-width) solid var(--button-outline);
+  outline-offset: var(--space-xs);
+}
+
+.primary {
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+
+.primary:hover:not(.disabled) {
+  background-color: var(--button-primary-hover-bg);
+  border-color: var(--button-primary-hover-border);
+  box-shadow: var(--shadow-button-hover);
+}
+
+.secondary {
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border: var(--border-width) solid var(--button-secondary-border);
+}
+
+.secondary:hover:not(.disabled) {
+  background-color: var(--button-secondary-hover-bg);
+  border-color: var(--button-secondary-hover-border);
+  box-shadow: var(--shadow-button-hover);
+}
+
+.tertiary {
+  background-color: transparent;
+  color: var(--button-tertiary-text, var(--color-primary));
+  border: var(--border-width) solid transparent;
+  box-shadow: none;
+}
+
+.tertiary:hover:not(.disabled) {
+  background-color: var(--button-tertiary-hover-bg, rgba(0, 0, 0, 0.05));
+  border-color: var(--button-tertiary-hover-border, transparent);
+  box-shadow: none;
+}
+
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

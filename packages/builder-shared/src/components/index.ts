@@ -1,24 +1,9 @@
-export { default as Accordion } from './Accordion';
-export { default as AccommodationModal } from './AccommodationModal';
-export { default as AccommodationsCarrousel } from './AccommodationsCarrousel';
-export { default as ArtistCarrousel } from './ArtistCarrousel';
-export { default as Countdown } from './Countdown';
-export { default as FloatingCTA } from './FloatingCTA';
-export { default as FloatingPill } from './FloatingPill';
-export { default as Footer } from './Footer';
-export { default as Hero } from './Hero';
-export { default as HighlightStairs } from './HighlightStairs';
-export { default as HighlightsCarrousel } from './HighlightsCarrousel';
-export { default as InfoBlock } from './InfoBlock';
-export { default as Legal } from './Legal';
-export { default as LineupModal } from './LineupModal';
-export { default as Map } from './Map';
-export { default as OneTicket } from './OneTicket';
-export { default as ShareVideo } from './ShareVideo';
-export { default as SliderWrapper } from './SliderWrapper';
-export { default as Social } from './Social';
-export { default as TicketCarrousel } from './TicketCarousel';
-export { default as TikTokCarrousel } from './TikTokCarrousel';
-export { default as TransportCarrousel } from './TransportCarrousel';
-export { default as VivenuModal } from './VivenuModal';
-export { default as CookieConsent } from './CookieConsent';
+// Export all components for Builder.io registration
+export { default as BuilderComponent } from './BuilderComponent';
+export { default as BuilderPage } from './BuilderPage';
+
+// Builder-ready components
+export { Hero } from './Hero';
+export { Countdown } from './Countdown';
+export { Footer } from './Footer';
+export { TicketCarousel } from './TicketCarousel';

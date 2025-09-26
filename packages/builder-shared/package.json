@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "build": "tsc",
+    "postbuild": "node scripts/copy-assets.mjs",
     "dev": "tsc --watch",
     "prepublishOnly": "npm run build"
   },

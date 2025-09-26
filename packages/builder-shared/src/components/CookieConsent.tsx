@@ -1,4 +1,3 @@
-import { Button } from "@/design-system";
 import { Icon } from "../design-system/Icons";
 import { useCookieConsent } from "./useCookieConsent";
 import type { CookiePreferences } from "./CookieConsentTypes";

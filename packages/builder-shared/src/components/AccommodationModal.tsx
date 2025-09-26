@@ -1,9 +1,9 @@
 import { useEffect, useState, useRef } from 'react';
 import ReactDOM from 'react-dom';
 import './AccommodationModal.css';
-import type { Accommodation } from '@/types';
-import { Button } from '@/design-system/Button';
-import { Icon } from '@/design-system/Icons';
+import type { Accommodation } from '../types';
+import { Button } from '../design-system/Button';
+import { Icon } from '../design-system/Icons';
 
 type Props = {
   accommodation: Accommodation;

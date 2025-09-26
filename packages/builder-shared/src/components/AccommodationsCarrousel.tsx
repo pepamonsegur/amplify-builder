@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import SliderWrapper from './SliderWrapper';
 import './AccommodationsCarrousel.css';
-import type { Accommodation } from '@/types';
+import type { Accommodation } from '../types';
 import { AccommodationModal } from './AccommodationModal'; // create this component
 
 type AccommodationCarouselProps = {
@@ -137,4 +137,4 @@ export default function AccommodationCarousel({ title, accommodations }: Accommo
       )}
     </section>
   );
-} 
+}

@@ -1,23 +1,23 @@
 {
   "pages": {
     "/page": [
-      "static/chunks/bbfda_next_dist_4e1eefd1._.js",
-      "static/chunks/festivals_elrow_app_favicon_ico_mjs_6b503edf._.js",
+      "static/chunks/node_modules_next_dist_8db7fb1f._.js",
+      "static/chunks/festivals_elrow_app_favicon_ico_mjs_b353e62f._.js",
       "static/chunks/[root-of-the-server]__6ece5083._.css",
-      "static/chunks/festivals_elrow_app_layout_tsx_1addc9d1._.js",
-      "static/chunks/bbfda_next_dist_client_components_builtin_global-error_2c5e202c.js",
-      "static/chunks/bbfda_next_dist_7d901688._.js",
+      "static/chunks/festivals_elrow_app_layout_tsx_0a548d63._.js",
+      "static/chunks/node_modules_next_dist_client_components_builtin_global-error_afbaa8a4.js",
+      "static/chunks/node_modules_next_dist_f13e31ba._.js",
       "static/chunks/festivals_elrow_app_page_module_ebc7e4e2.css",
-      "static/chunks/festivals_elrow_app_page_tsx_2c5e202c._.js",
-      "static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_bf45cb06._.js",
-      "static/chunks/bbfda_next_dist_compiled_react-dom_53bee133._.js",
-      "static/chunks/bbfda_next_dist_compiled_next-devtools_index_0d44bcc8.js",
-      "static/chunks/bbfda_next_dist_compiled_a1b1c8f6._.js",
-      "static/chunks/bbfda_next_dist_client_b4e57d42._.js",
-      "static/chunks/bbfda_next_dist_25bd8841._.js",
-      "static/chunks/bbfda_@swc_helpers_cjs_5528a6c3._.js",
+      "static/chunks/festivals_elrow_app_page_tsx_afbaa8a4._.js",
+      "static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_57d40746._.js",
+      "static/chunks/node_modules_next_dist_compiled_react-dom_1e674e59._.js",
+      "static/chunks/node_modules_next_dist_compiled_next-devtools_index_a9cb0712.js",
+      "static/chunks/node_modules_next_dist_compiled_5150ccfd._.js",
+      "static/chunks/node_modules_next_dist_client_cf1d9188._.js",
+      "static/chunks/node_modules_next_dist_b0daae9a._.js",
+      "static/chunks/node_modules_@swc_helpers_cjs_b3dc30d6._.js",
       "static/chunks/festivals_elrow_a0ff3932._.js",
-      "static/chunks/turbopack-festivals_elrow_81f78506._.js"
+      "static/chunks/turbopack-festivals_elrow_cdba956c._.js"
     ]
   }
 }

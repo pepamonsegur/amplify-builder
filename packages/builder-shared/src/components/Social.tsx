@@ -1,5 +1,5 @@
 import './Social.css';
-import type { SocialLink } from '@/types';
+import type { SocialLink } from '../types';
 
 const defaultSocialLinks: SocialLink[] = [
   { platform: 'instagram', url: 'https://www.instagram.com' },

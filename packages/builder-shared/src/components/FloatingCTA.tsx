@@ -1,7 +1,7 @@
 // components/FloatingCTA.tsx
 import { useState, useEffect } from 'react';
 import './FloatingCTA.css';
-import { Button } from '@/design-system'; // Update this path if needed
+import { Button } from '../design-system';
 import { LineupModal } from './LineupModal';
 
 type FloatingCTAProps = {

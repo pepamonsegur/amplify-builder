@@ -1,1 +1,11 @@
-{"version":4,"routes":{},"dynamicRoutes":{"/[...page]":{"dataRoute":null,"dataRouteRegex":null,"fallback":null,"fallbackRevalidate":false,"fallbackSourceRoute":"/[...page]","routeRegex":"^\\/(.+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[],"preview":{"previewModeId":"04e9cf8df0a5206e6ff25b515c5fa555","previewModeSigningKey":"69f443d9f8e2eeb1eb2217db0bae219cb0b1d47a587fc8b2219c2d42d90d025c","previewModeEncryptionKey":"9291de96e9bcacbde81eab6465d4ee1812421158261c8266c4c388fdcab77056"}}
+{
+  "version": 4,
+  "routes": {},
+  "dynamicRoutes": {},
+  "notFoundRoutes": [],
+  "preview": {
+    "previewModeId": "21da5f9b1426cd6e23139fb745b80238",
+    "previewModeSigningKey": "c2a18d29b992a4d884951c9c91a0af7b8079f42c263be55f041b261ffe5cacdf",
+    "previewModeEncryptionKey": "3ea4fd48ef608b5dd434147378461cce6c581db2ba1a6d8734f9e56f4ca8cc99"
+  }
+}

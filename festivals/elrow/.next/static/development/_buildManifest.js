@@ -1,7 +1,4 @@
 self.__BUILD_MANIFEST = {
-  "/[...page]": [
-    "./static/chunks/pages/[...page].js"
-  ],
   "__rewrites": {
     "afterFiles": [],
     "beforeFiles": [],

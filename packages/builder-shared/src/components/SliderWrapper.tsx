@@ -1,7 +1,7 @@
 import { useRef, useState, useLayoutEffect, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-import { Icon } from '@/design-system/Icons';
+import { Icon } from '../design-system/Icons';
 import SwiperCore from 'swiper';
 import type { SwiperOptions } from 'swiper/types';
 

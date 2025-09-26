@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Icon } from '@/design-system/Icons';
+import { Icon } from '../design-system/Icons';
 import './LineupModal.css';
 
 interface LineupModalProps {

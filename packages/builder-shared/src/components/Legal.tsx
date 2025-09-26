@@ -1,5 +1,5 @@
 import './Legal.css';
-import { useCookieConsent } from "@/components/useCookieConsent";
+import { useCookieConsent } from "./useCookieConsent";
 
 
 export type LegalLink = {

@@ -1,5 +1,5 @@
-import { Button } from '@/design-system/Button';
-import { Icon } from '@/design-system/Icons';
+import { Button } from '../design-system/Button';
+import { Icon } from '../design-system/Icons';
 import '@mux/mux-player';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import './ShareVideo.css';
